@@ -16,8 +16,8 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 8. File-based source of truth so lower-intelligence models can continue safely.
 
 ## Current Status
-- Phase: `P0 — Mission setup and feasibility framing`
-- Overall status: `in_progress — Sentinel returned REVISE; revised gates being applied`
+- Phase: `P1 — WoWee feasibility spike`
+- Overall status: `P0 approved by Sentinel; P1 preparation/audit may begin under claim-level gates`
 - Mission house: `blocked` — `POST http://localhost:8765/api/oc/missions/create` failed with curl exit 7; no `spawnkit` PM2 process/listener found on this node. Repo files are source of truth until mission API is restored.
 - Latest verified repo: `wow-game`, branch `main`.
 
@@ -36,8 +36,8 @@ Canonical phase mapping is defined in `PHASE_MAP.md`; `PROGRESS.md` remains auth
 
 | Phase | Name | Status | Owner | Sentinel Review |
 |---|---|---|---|---|
-| P0 | Mission setup / source-of-truth files | in_progress | Sycopa | pending |
-| P1 | WoWee feasibility spike | pending | Sycopa + ApoMac/Fable | pending |
+| P0 | Mission setup / source-of-truth files | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-10-003--p0-approval-verification-final-retry`) |
+| P1 | WoWee feasibility spike | in_progress | Sycopa + ApoMac/Fable | pending |
 | P2 | Tooling audit / no-reinvent check | pending | ApoMac/Fable | pending |
 | P3 | Asset manifest + Blender cleanup pipeline | pending | Sycopa | pending |
 | P4 | Animation pipeline | pending | Sycopa | pending |
@@ -150,7 +150,7 @@ Determine whether Kelsidavis/WoWee can be our local AzerothCore client and event
 - [x] Continuity packet records next P1 command/source, evidence locations, blockers, and stop conditions.
 - [x] Global evidence-ledger template created in `EVIDENCE_LEDGER.md`; evidence retention locations created under `evidence/`.
 - [x] Fresh-agent docs-only handoff/readback completed and appended as P0 evidence: `evidence/P0/2026-07-10-handoff-readback.md`.
-- [ ] Sentinel verifies artifacts and records `P0: APPROVED`.
+- [x] Sentinel verifies artifacts and records `P0: APPROVED` in `SENTINEL_REVIEWS.md`.
 
 ### Revised P1 Claim-Level Verdict Requirements
 P1 must produce separate verdicts for each claim:
