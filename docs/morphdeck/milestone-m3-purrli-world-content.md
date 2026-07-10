@@ -35,3 +35,7 @@ Expected local validation:
 - Find a verified blue/wind aura or spell visual from existing WotLK data.
 - Attach only after visual check to avoid random invisible/broken aura IDs.
 - Later replace placeholder Wind Curl spell with a custom spell/aura/resource gate.
+
+## Docker import compatibility
+
+The module SQL uses the `creature.id` column for the test spawn because Docker db-import can apply module updates while the world DB still exposes the classic `creature.id` schema. The Purrli kill hook still uses creature template `entry = 900001`.

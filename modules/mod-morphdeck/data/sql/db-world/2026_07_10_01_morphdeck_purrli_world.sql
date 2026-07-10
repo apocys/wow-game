@@ -4,7 +4,7 @@
 SET @PURRLI_ENTRY := 900001;
 SET @PURRLI_GUID  := 9000001;
 
-DELETE FROM `creature` WHERE `guid` = @PURRLI_GUID OR `id1` = @PURRLI_ENTRY;
+DELETE FROM `creature` WHERE `guid` = @PURRLI_GUID;
 DELETE FROM `creature_template_addon` WHERE `entry` = @PURRLI_ENTRY;
 DELETE FROM `creature_template_model` WHERE `CreatureID` = @PURRLI_ENTRY;
 DELETE FROM `creature_template` WHERE `entry` = @PURRLI_ENTRY;
@@ -43,12 +43,12 @@ INSERT INTO `creature_template_addon` (`entry`, `path_id`, `mount`, `bytes1`, `b
 -- Test spawn near Northshire Abbey / Elwynn for easy GM/local validation.
 -- Killing this entry triggers MorphDeck Purrli bonding via mod-morphdeck.
 INSERT INTO `creature` (
-  `guid`, `id1`, `id2`, `id3`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`,
+  `guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`,
   `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`,
   `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`,
   `ScriptName`, `VerifiedBuild`, `CreateObject`, `Comment`
 ) VALUES (
-  @PURRLI_GUID, @PURRLI_ENTRY, 0, 0, 0, 12, 87, 1, 1, 0,
+  @PURRLI_GUID, @PURRLI_ENTRY, 0, 12, 87, 1, 1, 0,
   -8949.95, -132.49, 83.53, 0.0, 60, 5,
   0, 8, 0, 1, 0, 0, 0,
   '', 12340, 0, 'MorphDeck M3 test spawn: Purrli / Wind Curl Cat'
