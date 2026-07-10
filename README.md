@@ -25,6 +25,7 @@ Build a custom AzerothCore module, not a forked core patch, that adds:
 - `docs/model-routing-evidence.md` — GPT-5.6 availability/routing evidence for OpenClaw/Jarvis/WatchTower.
 - `design/morphdeck-azerothcore-data-model.md` — proposed server/database data model.
 - `modules/mod-morphdeck/README.md` — first module skeleton/spec.
+- `docs/morphdeck/macos-launch.md` — MacOS Docker/native launch commands for this AzerothCore track.
 
 ## Recommendation
 

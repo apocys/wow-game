@@ -1,0 +1,2 @@
+-- Reserved for MorphDeck world strings/content.
+-- Initial module milestone uses direct chat text; future milestones should migrate player-facing text here.

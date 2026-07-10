@@ -1,0 +1,21 @@
+#
+# MorphDeck AzerothCore module configuration
+#
+
+[worldserver]
+
+########################################
+# MorphDeck module
+########################################
+#
+# MorphDeck.Enable
+#   Description: Enable MorphDeck AzerothCore adaptation scripts.
+#   Default:     1
+#
+# MorphDeck.LoginMessage
+#   Description: Show a small confirmation message when a player logs in.
+#   Default:     1
+#
+
+MorphDeck.Enable = 1
+MorphDeck.LoginMessage = 1
