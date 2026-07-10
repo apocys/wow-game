@@ -2,6 +2,11 @@
 
 This repo is the planning and implementation lane for porting MorphDeck's creature absorption / deck progression loop into an AzerothCore-based World of Warcraft WotLK server.
 
+
+## Positioning
+
+Important: the canonical/most advanced MorphDeck project remains `https://github.com/apocys/morphdeck`. This repo is the AzerothCore/WotLK adaptation track, one of three parallel game projects Kira/YI wants to compare. See `docs/project-positioning.md`.
+
 ## Current target
 
 Build a custom AzerothCore module, not a forked core patch, that adds:

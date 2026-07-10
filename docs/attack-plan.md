@@ -1,5 +1,10 @@
 # Attack Plan — Port MorphDeck Logic into AzerothCore
 
+
+## Scope correction — parallel track
+
+This plan assumes `https://github.com/apocys/morphdeck` is the canonical and most advanced MorphDeck implementation. `apocys/wow-game` is the AzerothCore adaptation track among three parallel game projects to compare. The goal is comparative adaptation, not replacement of the original MorphDeck codebase.
+
 ## Executive recommendation
 
 Build a standalone AzerothCore module `mod-morphdeck` that recreates MorphDeck's progression logic inside WotLK's server-supported systems:
