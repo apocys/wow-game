@@ -1,0 +1,131 @@
+# MorphDeck WoWee Clean Asset/Data Factory — PROGRESS
+
+Mission approved: 2026-07-10 15:27 UTC by YI/Kira.
+
+## Goal
+Build a repeatable, evidence-gated pipeline from clean/original assets through Blender cleanup/animation, WoWee client catalogs, AzerothCore SQL/module generation, and local launch/test.
+
+## Operating Rules
+1. All phases/steps/acceptance criteria tracked here.
+2. Every completed phase requires Sentinel review before promotion.
+3. Critical decisions are battle-tested and recorded in `DECISIONS.md`.
+4. Search-before-build: internal/external solution audit before custom implementation.
+5. Advance autonomously; escalate major blockers.
+6. Critical decisions logged with date and audit trail.
+7. Fail fast, ship faster.
+8. File-based source of truth so lower-intelligence models can continue safely.
+
+## Current Status
+- Phase: `P0 — Mission setup and feasibility framing`
+- Overall status: `in_progress`
+- Mission house: `blocked` — `POST http://localhost:8765/api/oc/missions/create` failed with curl exit 7; no `spawnkit` PM2 process/listener found on this node. Repo files are source of truth until mission API is restored.
+- Latest verified repo: `wow-game`, branch `main`.
+
+## Phase Index
+
+| Phase | Name | Status | Owner | Sentinel Review |
+|---|---|---|---|---|
+| P0 | Mission setup / source-of-truth files | in_progress | Sycopa | pending |
+| P1 | WoWee feasibility spike | pending | Sycopa + ApoMac/Fable | pending |
+| P2 | Tooling audit / no-reinvent check | pending | ApoMac/Fable | pending |
+| P3 | Asset manifest + Blender cleanup pipeline | pending | Sycopa | pending |
+| P4 | Animation pipeline | pending | Sycopa | pending |
+| P5 | WoWee catalog bridge | pending | Sycopa | pending |
+| P6 | AzerothCore SQL/module generator | pending | Sycopa | pending |
+| P7 | End-to-end local proof | pending | Sycopa | pending |
+
+## P0 — Mission setup / source-of-truth files
+
+### Acceptance Criteria
+- [x] `docs/morphdeck-wowee/PROGRESS.md` exists.
+- [x] `docs/morphdeck-wowee/DECISIONS.md` exists.
+- [x] `docs/morphdeck-wowee/RISK_REGISTER.md` exists.
+- [x] `docs/morphdeck-wowee/ACCEPTANCE.md` exists.
+- [x] `docs/morphdeck-wowee/TOOLING_AUDIT.md` exists.
+- [x] Phase docs exist.
+- [ ] Mission house created in SpawnKit, or blocker logged.
+- [x] ApoMac/Fable audit lane launched — subagent `agent:main:subagent:30dd000a-9c2c-4058-9fdb-b5bc5d7d8966` model override `fable`.
+- [x] WT/GPT-5.6 Sentinel lane launched — subagent `agent:main:subagent:cfd23997-fd83-4c31-ab9d-f015031c65b0` model override `gpt56terra`.
+
+### Tasks
+- [x] Create tracking directory.
+- [x] Write source-of-truth files.
+- [x] Record initial approval/decision.
+- [x] Launch audit/review subagents.
+- [x] Commit/push tracking files after subagent handles are recorded.
+
+## P1 — WoWee feasibility spike
+
+### Goal
+Determine whether Kelsidavis/WoWee can be our local AzerothCore client and eventual clean-data bridge.
+
+### Acceptance Criteria
+- [ ] WoWee repo cloned or source audited if clone impossible.
+- [ ] Build prerequisites identified.
+- [ ] Build attempted; outcome logged with commands/errors.
+- [ ] Runtime entrypoint identified.
+- [ ] AzerothCore connection path identified.
+- [ ] Custom data/catalog/zone/model entrypoints identified.
+- [ ] GO / GO-WITH-RISKS / NO-GO recommendation recorded.
+- [ ] Sentinel review completed.
+
+## P2 — Tooling audit / no-reinvent check
+
+### Acceptance Criteria
+- [ ] Blender CLI/MCP options audited.
+- [ ] GLB/FBX cleanup options audited.
+- [ ] glTF validation/optimization options audited.
+- [ ] Animation/retargeting/generation options audited.
+- [ ] WoWee conversion/catalog tooling audited.
+- [ ] AzerothCore SQL/module generation options audited.
+- [ ] Each tool has URL, license, maturity, use/reject decision, integration cost.
+- [ ] Sentinel review completed.
+
+## P3 — Asset manifest + Blender cleanup pipeline
+
+### Acceptance Criteria
+- [ ] Asset manifest schema drafted.
+- [ ] One sample asset entry added.
+- [ ] Blender CLI cleanup/export proof exists.
+- [ ] glTF validation command exists.
+- [ ] Thumbnail/preview render exists.
+- [ ] `just build-assets` or equivalent runs from clean checkout.
+- [ ] Sentinel review completed.
+
+## P4 — Animation pipeline
+
+### Acceptance Criteria
+- [ ] Animation action naming convention documented.
+- [ ] At least one humanoid/NPC animation path evaluated.
+- [ ] At least one creature/Purrli animation path evaluated.
+- [ ] Procedural placeholder animation script evaluated or built.
+- [ ] Preview artifact generated.
+- [ ] Sentinel review completed.
+
+## P5 — WoWee catalog bridge
+
+### Acceptance Criteria
+- [ ] Minimal `content/creatures/purrli.yaml` exists.
+- [ ] Generator emits WoWee-compatible catalog candidate.
+- [ ] Generated data layout documented.
+- [ ] Launch/test attempt logged.
+- [ ] Sentinel review completed.
+
+## P6 — AzerothCore SQL/module generator
+
+### Acceptance Criteria
+- [ ] Same content source emits AzerothCore SQL.
+- [ ] SQL is idempotent.
+- [ ] Schema compatibility handles `creature.id` vs `id1/id2/id3` style drift.
+- [ ] DB verification queries exist.
+- [ ] Sentinel review completed.
+
+## P7 — End-to-end local proof
+
+### Acceptance Criteria
+- [ ] One command builds assets/catalogs/SQL.
+- [ ] Docker import/start validation runs.
+- [ ] Worldserver readiness verified.
+- [ ] WoWee launch/prep verified or blocker precise.
+- [ ] `dist/reports/e2e_local_report.md` produced.
+- [ ] Final Sentinel review completed.
