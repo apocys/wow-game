@@ -118,3 +118,6 @@ __pycache__/
 #  !modules/yourmodule
 #
 # ==================
+
+# MorphDeck/WoWee temporary third-party downloads
+external/

@@ -21,3 +21,13 @@ Every criterion must be recorded as Pass / Fail / Blocked with inspectable evide
 | P1 | P1-E1 | Pass | 2026-07-10 | `git ls-remote https://github.com/Kelsidavis/WoWee.git HEAD refs/heads/* refs/tags/*` | 0 | `docs/morphdeck-wowee/evidence/P1/2026-07-10-wowee-ls-remote.log` | `ca47f2ca942a5f0c14e6033025fa9a20834b6eb3429de6f02224b7f43b51a147` | repo root `/home/apocyz_runner/wow-game` | Remote HEAD/master/tag refs captured; HEAD/master and v1.9.7-preview^{} resolve to c1f8e718... | pending Sentinel |
 
 | P1 | P1-E2 | Blocked | 2026-07-10 | Fable audit deliverable verification | n/a | `docs/morphdeck-wowee/TOOLING_AUDIT.md` / `docs/morphdeck-wowee/PHASE_0_WOWEE_SPIKE.md` | pending | parent review | Subagent researched but final write was aborted; parent recovered preliminary notes; not a completed subagent deliverable | pending Sentinel |
+
+| P1 | P1-E3 | Pass | 2026-07-10 | Capture host/toolchain inventory | 0 | `docs/morphdeck-wowee/evidence/P1/2026-07-10-host-toolchain-inventory.md` | `b0823ec007833ab460ed7696c3fcc179262e0b9f5ade61c58f023e3a209983ac` | repo root `/home/apocyz_runner/wow-game` | Host/toolchain inventory captured; SDL2 pkg-config/config missing evidence included | pending Sentinel |
+
+| P1 | P1-E4 | Pass | 2026-07-10 | Preserve WoWee source excerpts | 0 | `docs/morphdeck-wowee/evidence/P1/2026-07-10-wowee-source-excerpts.md` | `dd230f5bfaef89056af14637705930fc884e28ecf95243b7edf15f3cf047d1aa` | repo root `/home/apocyz_runner/wow-game` | Source excerpts preserved from pinned c1f8e718 audit clone for manifest/custom_zones/SQL/open-format risks | pending Sentinel |
+
+| P1 | P1-E5 | Pass | 2026-07-10 | Capture WoWee release metadata | 0 | `docs/morphdeck-wowee/evidence/P1/2026-07-10-wowee-release-metadata.json` | `a800bc88014666fd3e5300652fad52df03b18623c559c2ae9df30131c7c6cbb5` | repo root `/home/apocyz_runner/wow-game` | Latest release metadata and asset URLs captured via GitHub API | pending Sentinel |
+
+| P1 | P1-E6 | Pass | 2026-07-10 | Hash WoWee Linux release archive without execution | 0 | `docs/morphdeck-wowee/evidence/P1/2026-07-10-wowee-release-sha256.txt` | `26706c025bf692b8404f13716fef66cc6b72aa688ff0cb892055321d8cfc8f26` | repo root `/home/apocyz_runner/wow-game` | Release archive downloaded temporarily, hashed, then removed; binary not executed or committed | pending Sentinel |
+
+| P1 | P1-E7 | Pass | 2026-07-10 | List WoWee Linux release archive without execution | 0 | `docs/morphdeck-wowee/evidence/P1/2026-07-10-wowee-release-tar-listing.txt` | `d617b07031d6a16c4649e1ee3147c292d9f02351b26491ae7055f787ba7f84ed` | repo root `/home/apocyz_runner/wow-game` | Release archive contents listed; binary not executed or committed | pending Sentinel |

@@ -53,3 +53,32 @@ Format:
   - Build/run/custom-data entrypoints must be verified or route gets downgraded/abandoned.
 - Audit log:
   - Phase P1 acceptance criteria recorded in `PROGRESS.md` and `ACCEPTANCE.md`.
+
+## D-2026-07-10-004 — Phase-scoped ultrawork loops authorized
+
+- Date/time UTC: 2026-07-10 16:39
+- Status: accepted
+- Decision: Run `/ultrawork-iteration-loop` as a phase-scoped operating pattern after analysis, starting with P1 evidence collection only.
+- Evidence: YI authorized triggering the ultrawork loop for each phase once analysis is done.
+- Alternatives considered:
+  - Broad implementation loop now: rejected because P1 verdicts are not complete.
+  - No loop: rejected because evidence collection can proceed safely under gates.
+- Battle test:
+  - Each loop must preserve evidence, update ledger, and stop at Sentinel review.
+  - No P2/P3 implementation until P1 claim-level verdicts are reviewed.
+- Audit log:
+  - P1 loop pass 1 captured host/toolchain, WoWee source excerpts, release metadata/hash/listing without executing binaries.
+
+## D-2026-07-10-005 — Third-party WoWee binaries require containment decision before execution
+
+- Date/time UTC: 2026-07-10 16:45
+- Status: accepted
+- Decision: Do not execute prebuilt third-party WoWee release binaries directly on host during P1 without an explicit containment decision. Safe archive metadata/hash/listing is allowed.
+- Evidence: WoWee release archive was downloaded only for SHA-256 and tar listing, then removed from working tree.
+- Alternatives considered:
+  - Execute release binary immediately: rejected as unnecessary risk before containment choice.
+  - Avoid release entirely: rejected because release metadata/listing is useful buildability evidence.
+- Battle test:
+  - Next runtime test must choose prebuilt-in-container/sandbox, container build path, or native build with dependencies and preserve logs.
+- Audit log:
+  - Evidence files under `evidence/P1/`; release archive not committed.

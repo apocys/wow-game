@@ -144,3 +144,18 @@ No standalone `wowee_editor` binary was observed in the release tarball listing;
 - Local AzerothCore connectivity: **unknown**, no connection test yet.
 - Custom catalog ingestion: **GO-WITH-RISKS candidate**, not yet accepted.
 - Clean-data/distribution viability: **high-risk / likely NO-GO unless clean manifest path is proven**.
+
+## Ultrawork iteration loop — P1 evidence pass 1
+
+Authorization: YI approved phase-scoped ultrawork loops after analysis. This loop is scoped to P1 only. No P2/P3 implementation and no product-clean claims are allowed before P1 Sentinel review.
+
+Evidence captured:
+- Host/toolchain inventory: `evidence/P1/2026-07-10-host-toolchain-inventory.md`
+- WoWee source excerpts: `evidence/P1/2026-07-10-wowee-source-excerpts.md`
+- Release metadata: `evidence/P1/2026-07-10-wowee-release-metadata.json`
+- Release SHA-256: `evidence/P1/2026-07-10-wowee-release-sha256.txt`
+- Release tar listing: `evidence/P1/2026-07-10-wowee-release-tar-listing.txt`
+
+Guardrail applied: the Linux release archive was downloaded only to compute hash and tar listing, then removed from the working tree. No third-party binary was executed on host.
+
+Next gated decision: whether to test runtime using (a) prebuilt release in containment, (b) WoWee container build/run path, or (c) native build after installing SDL2 dev dependencies.

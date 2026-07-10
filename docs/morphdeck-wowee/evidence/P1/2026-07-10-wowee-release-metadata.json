@@ -1,0 +1,33 @@
+{
+  "tag_name": "v1.9.7-preview",
+  "target_commitish": "master",
+  "published_at": "2026-07-10T06:26:14Z",
+  "html_url": "https://github.com/Kelsidavis/WoWee/releases/tag/v1.9.7-preview",
+  "assets": [
+    {
+      "name": "wowee-v1.9.7-preview-linux-arm64.tar.gz",
+      "size": 62316363,
+      "browser_download_url": "https://github.com/Kelsidavis/WoWee/releases/download/v1.9.7-preview/wowee-v1.9.7-preview-linux-arm64.tar.gz"
+    },
+    {
+      "name": "wowee-v1.9.7-preview-linux-x86-64.tar.gz",
+      "size": 62748441,
+      "browser_download_url": "https://github.com/Kelsidavis/WoWee/releases/download/v1.9.7-preview/wowee-v1.9.7-preview-linux-x86-64.tar.gz"
+    },
+    {
+      "name": "wowee-v1.9.7-preview-macos-arm64.dmg",
+      "size": 113371282,
+      "browser_download_url": "https://github.com/Kelsidavis/WoWee/releases/download/v1.9.7-preview/wowee-v1.9.7-preview-macos-arm64.dmg"
+    },
+    {
+      "name": "wowee-v1.9.7-preview-windows-arm64.zip",
+      "size": 72845348,
+      "browser_download_url": "https://github.com/Kelsidavis/WoWee/releases/download/v1.9.7-preview/wowee-v1.9.7-preview-windows-arm64.zip"
+    },
+    {
+      "name": "wowee-v1.9.7-preview-windows-x86-64.zip",
+      "size": 75771729,
+      "browser_download_url": "https://github.com/Kelsidavis/WoWee/releases/download/v1.9.7-preview/wowee-v1.9.7-preview-windows-x86-64.zip"
+    }
+  ]
+}
