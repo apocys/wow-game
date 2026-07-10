@@ -37,3 +37,7 @@ Expected response:
 ```text
 MorphDeck: Deck 1/12, fragments 1, Wind Curl energy 100, Purrli owned.
 ```
+
+## M3 world content
+
+M3 world SQL adds Purrli entry `900001` and a Northshire test spawn using reused WoW cat display IDs. See `docs/morphdeck/milestone-m3-purrli-world-content.md`.
