@@ -17,7 +17,7 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 
 ## Current Status
 - Phase: `P0 — Mission setup and feasibility framing`
-- Overall status: `in_progress`
+- Overall status: `in_progress — Sentinel returned REVISE; revised gates being applied`
 - Mission house: `blocked` — `POST http://localhost:8765/api/oc/missions/create` failed with curl exit 7; no `spawnkit` PM2 process/listener found on this node. Repo files are source of truth until mission API is restored.
 - Latest verified repo: `wow-game`, branch `main`.
 
@@ -43,7 +43,8 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 - [x] `docs/morphdeck-wowee/ACCEPTANCE.md` exists.
 - [x] `docs/morphdeck-wowee/TOOLING_AUDIT.md` exists.
 - [x] Phase docs exist.
-- [ ] Mission house created in SpawnKit, or blocker logged.
+- [x] SpawnKit service state verified and evidence linked in `evidence/P0/2026-07-10-p0-evidence.md`.
+- [x] Repo-only fallback activated; owner Sycopa; retry trigger: when `spawnkit` process/listener on `:8765` is restored.
 - [x] ApoMac/Fable audit lane launched — original subagent `agent:main:subagent:30dd000a-9c2c-4058-9fdb-b5bc5d7d8966` failed due to unsupported thinking setting; relaunched as `agent:main:subagent:a3149064-3285-46de-9427-a9208e62766f` model override `fable`, thinking off.
 - [x] WT/GPT-5.6 Sentinel lane launched — subagent `agent:main:subagent:cfd23997-fd83-4c31-ab9d-f015031c65b0` model override `gpt56terra`.
 
@@ -129,3 +130,22 @@ Determine whether Kelsidavis/WoWee can be our local AzerothCore client and event
 - [ ] WoWee launch/prep verified or blocker precise.
 - [ ] `dist/reports/e2e_local_report.md` produced.
 - [ ] Final Sentinel review completed.
+
+
+### Revised P0 Promotion Gates from Sentinel
+- [x] Source-of-truth files and phase docs present and phase map recorded in `evidence/P0/CONTINUITY_PACKET.md`.
+- [x] Canonical repo path, branch, commit SHA, and `git status --short` captured in `evidence/P0/2026-07-10-p0-evidence.md`.
+- [x] SpawnKit outage split into service-state evidence and repo-only fallback activation.
+- [x] Continuity packet records next P1 command/source, evidence locations, blockers, and stop conditions.
+- [x] Global evidence-ledger template created in `EVIDENCE_LEDGER.md`; evidence retention locations created under `evidence/`.
+- [ ] Fresh-agent docs-only handoff/readback completed and appended as P0 evidence.
+- [ ] Sentinel verifies artifacts and records `P0: APPROVED`.
+
+### Revised P1 Claim-Level Verdict Requirements
+P1 must produce separate verdicts for each claim:
+- [ ] Buildability: GO / GO-WITH-RISKS / NO-GO.
+- [ ] Local AzerothCore connectivity: GO / GO-WITH-RISKS / NO-GO.
+- [ ] Custom catalog ingestion: GO / GO-WITH-RISKS / NO-GO.
+- [ ] Clean-data/distribution viability: GO / GO-WITH-RISKS / NO-GO.
+
+A broad single “WoWee viable” label is prohibited. README statements are not evidence.

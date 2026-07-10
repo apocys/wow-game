@@ -1,0 +1,11 @@
+# MorphDeck WoWee Evidence Ledger
+
+Every criterion must be recorded as Pass / Fail / Blocked with inspectable evidence.
+
+| Phase | Criterion ID | Status | UTC Timestamp | Command / Action | Exit Code | Artifact Path | Artifact SHA-256 | Environment | Observed Result | Reviewer Verdict |
+|---|---|---|---|---|---:|---|---|---|---|---|
+| P0 | P0-E1 | Pass | 2026-07-10 | Create source-of-truth docs | 0 | `docs/morphdeck-wowee/` | pending aggregate | repo `/home/apocyz_runner/wow-game` | Tracking docs exist | pending Sentinel |
+| P0 | P0-E2 | Pass | 2026-07-10 | Capture repo/service state | 0 | `docs/morphdeck-wowee/evidence/P0/2026-07-10-p0-evidence.md` | `610af4cfb98e104d5b1b2f56bd4aa08bd674737e0bc70aaf067ba950212dcf89` | Linux node | Repo state and SpawnKit outage evidence captured | pending Sentinel |
+| P0 | P0-E3 | Pass | 2026-07-10 | Write continuity packet | 0 | `docs/morphdeck-wowee/evidence/P0/CONTINUITY_PACKET.md` | `afb5a6195fcb12b378d64ecf07207bffc0a1230210f05fb2ba68ecd58124eee3` | repo docs | Fresh-agent handoff packet exists | pending Sentinel |
+| P0 | P0-E4 | Blocked | 2026-07-10 | SpawnKit mission house creation | 7 | `docs/morphdeck-wowee/evidence/P0/2026-07-10-p0-evidence.md` | `610af4cfb98e104d5b1b2f56bd4aa08bd674737e0bc70aaf067ba950212dcf89` | localhost | `:8765` not listening; repo-only fallback active | pending Sentinel |
+| P1 | P1-E1 | Blocked | 2026-07-10 | Formal WoWee feasibility execution | n/a | `docs/morphdeck-wowee/evidence/P1/` | n/a | n/a | Blocked until P0 approved; preparatory audit only | pending Sentinel |

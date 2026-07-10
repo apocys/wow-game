@@ -1,5 +1,73 @@
-# SENTINEL_REVIEWS
+# MorphDeck WoWee Clean Asset/Data Factory — Sentinel Reviews
 
-Status: pending.
+## SR-2026-07-10-001 — P0/P1 adversarial gate review
 
-See `PROGRESS.md` for phase acceptance criteria and current state.
+- **Date/time UTC:** 2026-07-10 15:29
+- **Reviewer:** WT/GPT-5.6 Sentinel
+- **Scope:** Mission plan, P0/P1 gates, legality, catalog feasibility, completion evidence, and continuity under context loss/model downgrade.
+- **Verdict:** **REVISE — P0 cannot be promoted and P1 cannot begin as a formal GO gate until the mandatory revisions below are recorded.**
+
+This is not a rejection of the mission. The mission has the right high-level sequence (feasibility before custom build) and correctly refuses README-only evidence. The current wording, however, permits a model to claim feasibility after an ambiguous build or a merely generated file, without proving the clean-data boundary, catalog ingestion, reproducibility, or a recoverable handoff.
+
+### Exact sections reviewed
+
+1. `PROGRESS.md` — **Goal**, **Operating Rules 1–8**, **Current Status**, **P0 — Acceptance Criteria/Tasks**, and **P1 — Goal/Acceptance Criteria**.
+2. `DECISIONS.md` — **D-2026-07-10-001**, **D-2026-07-10-002**, and **D-2026-07-10-003**, including each Battle test and Audit log.
+3. `RISK_REGISTER.md` — **R1–R8**.
+4. `ACCEPTANCE.md` — **Global Definition of Done**, **Evidence Standards**, and **Go/No-Go Labels**.
+
+### Findings
+
+| Finding | Attack / hidden failure mode | Required gate or change |
+|---|---|---|
+| P0 is a file-existence gate, not a continuity gate | A weak or downgraded model can see four markdown files and proceed while their phase-doc mapping, current commit, authoritative commands, repo state, and known blocker are contradictory or absent. `D-002` says every task update must land in `PROGRESS.md`, but there is no enforced handoff/readback artifact. | Add a P0 **continuity packet**: current commit SHA; `git status --short`; canonical repo root; phase-to-file map; exact next command; environment assumptions; blocker/owner; and a one-paragraph “do not infer” list. Require a fresh-agent readback against this packet before P0 promotion. |
+| Mission state can be falsely represented as operational | `PROGRESS.md` says the mission house is blocked but P0 has a checked “Mission house created in SpawnKit, or blocker logged” criterion. That combines success and failure paths, allowing a green checkbox to mask a persistent control-plane outage. | Split it into (a) “SpawnKit state verified and evidence linked” and (b) “repo-only fallback activated, owner and retry trigger recorded.” Neither is a substitute for the other. Keep the mission API blocker visible in Current Status. |
+| P1 does not define the test target or pin the source | “Repo cloned or source audited” and “build attempted” permit an unpinned branch, a stale fork, a partial clone, an incompatible host, or a failed build to be narrated as feasibility. | Record canonical remote URL, resolved commit SHA/tag, retrieval date, submodule/LFS state, host OS/toolchain versions, exact build/run commands, full exit codes, and log paths. A clone/source audit alone is **not** a P1 pass. |
+| “AzerothCore connection path identified” is weaker than an end-to-end connection | A README, config field, or networking code reference can satisfy the words while authentication/protocol/version compatibility fails. The client could connect only to data copied from Blizzard assets. | Require a local connection attempt to a specifically identified AzerothCore revision/configuration, with server/client logs and observed result. Classify it independently: authenticated world entry, login-only, socket reachability, or not attempted. Only authenticated world entry supports a compatibility GO. |
+| Clean-data viability is not an explicit P1 decision | R2 recognizes Blizzard-data dependency, but P1 does not demand provenance inspection of every runtime input. A route can be called “viable” even when the practical renderer requires proprietary client archives. | Require an input/provenance matrix for a minimal launch: each archive/model/texture/map/catalog/database input, source, license/rights basis, hash, whether it is required at runtime, and whether it is redistributable. Any unverified proprietary dependency forces **NO-GO for clean/open/product use**, while a separately labeled local research route may continue only if authorized. |
+| Asset legality is scoped too late and too narrowly | R7’s future manifest is good but it omits derivative/branding/database rights, tool/plugin licenses, notices, source availability, and a quarantine rule. “Clean/original” is an intent, not evidence. | Add a release/use gate before P3: manifest must include source URL/creator, license text/version, commercial/redistribution/derivative status, attribution/notice requirements, modification history, SHA-256, reviewer/date, and quarantine status. Do not ingest files whose rights are unknown. No Blizzard names/logos/data or deceptively similar content in distributable artifacts without documented authorization. |
+| Catalog proof is underspecified | `P5` accepts a generator that “emits WoWee-compatible catalog candidate.” A syntactically plausible YAML/JSON file may be unused, silently ignored, mapped to another ID, or load only because hidden legacy data fills the gap. | Tighten the P1 reconnaissance and P5 acceptance: identify parser/schema/source path; create one uniquely named minimal fixture; show validation or parser log; show it loaded in runtime/editor; prove a deliberate invalid-field mutation is rejected or reported; and show no fallback input supplied the result. |
+| Build success is not functional feasibility | A successful executable may open a menu, crash later, use stubs, or not exercise the catalog/model path. | Require a minimal scenario with a deterministic expected observation and evidence: launch, load catalog fixture, render/inspect fixture or explicit documented limitation, and collect process/server logs. Separate build status from runtime status. |
+| Acceptance is vulnerable to self-certification | `ACCEPTANCE.md` requires evidence but does not require a result-to-criterion map, negative evidence, evidence preservation, reviewer independence, or explicit failure labels. A screenshot or statement can be used to tick several incompatible items. | Add an evidence ledger per phase: criterion ID, command, UTC timestamp, exit code, artifact path, SHA-256, observed result, environment, reviewer verdict. Each criterion must be Pass / Fail / Blocked—not silently unchecked. Preserve logs outside ignored/temp paths. Sentinel must verify artifacts, not merely accept claims. |
+| GO-WITH-RISKS has no containment rule | The label currently has no expiration, owner, due gate, or prohibited claims. It can become a permanent waiver. | Every GO-WITH-RISKS must list risk IDs, explicit scope, owner, mitigation test, expiry/review phase, and a statement of what may **not** be claimed or shipped. An unresolved clean-data/legal risk prohibits “clean,” “open,” or distributable claims. |
+| Context-loss defense lacks a recovery test | The stated protection in Operating Rule 8/R6 is file-based truth, but no acceptance test proves a fresh/downgraded agent can resume without chat history. | Add a handoff drill to P0 and each phase promotion: a new agent receives only `docs/morphdeck-wowee/`; it identifies current phase/status, next safe command, required evidence, open risks, and stop conditions. Mismatch is a phase-blocking documentation defect. |
+| Fallback decision is absent | D-003 names Godot/custom as a fallback but provides no trigger, owner, or preservation plan. This creates sunk-cost pressure around WoWee. | Define P1 NO-GO triggers and the fallback decision record: preserve source audit/logs; stop custom WoWee integration; select/research a clean-client alternative under a new timebox; do not relabel an unproven WoWee route as viable. |
+
+### Revised P0 promotion criteria — **required**
+
+P0 is **not promotable** until all of the following are present and evidence-linked:
+
+1. Existing source-of-truth files and phase documents are present, internally cross-linked, and their phase numbering/names are unambiguous.
+2. `PROGRESS.md` records canonical repository path, current branch, commit SHA, and `git status --short` captured at the review time.
+3. The SpawnKit outage is split into explicit service-state evidence and explicit repo-only fallback activation, with owner plus retry trigger.
+4. A continuity packet records exact next P1 command, source URL to audit, required environment capture, expected evidence locations, known blockers, and stop conditions.
+5. The global evidence-ledger template and evidence retention location are created/documented before any P1 command is treated as proof.
+6. A fresh-agent handoff/readback using only the docs succeeds and is appended as P0 evidence.
+7. Sentinel verifies the above artifacts and records **P0: APPROVED**. Until then, status remains `P0 in_progress` and P1 may only perform non-promotional preparation.
+
+### Revised P1 go/no-go criteria — **required**
+
+P1 must issue exactly one of `GO`, `GO-WITH-RISKS`, or `NO-GO` for **each** of these claims independently: buildability, local AzerothCore connectivity, custom catalog ingestion, and clean-data/distribution viability. A broad single “WoWee viable” label is prohibited.
+
+1. **Reproducible source/build evidence:** canonical remote, immutable commit/tag, submodules/LFS condition, host/toolchain inventory, exact commands, exit codes, complete logs, and artifact hashes.
+2. **Runtime evidence:** exact runtime entrypoint/configuration plus a local launch attempt. Record the observed state—not an interpretation—including crash/no window/menu/login/world entry.
+3. **AzerothCore evidence:** identify both client and server revisions/config; run a local connection attempt; retain client/server logs; classify outcome as authenticated world entry, login-only, socket-only, or failure.
+4. **Catalog evidence:** identify schema/parser/path; use a unique minimal fixture; prove parse/load with logs or runtime/editor observation; test a deliberate invalid fixture to show validation/error behavior; prove no hidden fallback source provided the visible object.
+5. **Clean-data provenance evidence:** produce the minimal-runtime input matrix described above. A proprietary/unverified required input is a hard block on clean/open/distributable viability, not merely a risk note.
+6. **Legal boundary:** audit the WoWee project license and every P1 dependency/tool invoked; capture license/version/source. No assets/data are copied from Blizzard sources or other unlicensed sources into this repository or distribution candidate.
+7. **Timebox and stop conditions:** record P1 budget before execution. Hard NO-GO triggers include unreproducible build, inability to identify a catalog load path after source audit, inability to make any documented local connection attempt, or mandatory runtime proprietary inputs for the clean-data claim. A failed component may still allow a narrowly scoped research continuation, but its failed claim remains NO-GO.
+8. **Decision and audit:** append a decision record with claim-by-claim verdict, evidence-ledger links, risk IDs, mitigations, fallback action, and Sentinel verification. README statements never fulfill these criteria.
+
+### Phase-specific review decisions
+
+- **P0: REVISE.** Basic tracking is present, and the repository fallback is sensible, but the current criteria do not reliably preserve context or distinguish an outage from a completed operational integration.
+- **P1: REVISE BEFORE GO.** The feasibility spike is correctly sequenced, but it presently allows feasibility conclusions without proving source reproducibility, operational connection, catalog consumption, or clean-data provenance.
+- **P2–P7 note:** Their current one-line acceptance items are directionally useful but inherit the evidence-ledger, legal-quarantine, fresh-handoff, and claim-scope requirements above. In particular, P3 must not accept an unlicensed sample asset; P5 must require runtime consumption rather than candidate generation; P6 must prove idempotence against a disposable, pinned AzerothCore schema; P7 must distinguish “launch/prep blocked” from successful end-to-end proof.
+
+### Sentinel completion rule
+
+No checked criterion, phase promotion, or final claim is valid unless the evidence ledger contains a reproducible command/result or a preserved inspectable artifact for that exact criterion. If evidence is unavailable, transient, contradicted, or only asserted in a README/chat, label the criterion **Blocked/Fail** and do not infer a pass.
+
+### Required next action
+
+Update `PROGRESS.md`/`ACCEPTANCE.md` with the revised P0/P1 gates and evidence-ledger/handoff requirements, then return the concrete P0 evidence packet for Sentinel verification. Do not advance the phase status based on this review alone.
