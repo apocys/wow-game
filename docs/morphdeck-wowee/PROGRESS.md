@@ -44,7 +44,7 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 - [x] `docs/morphdeck-wowee/TOOLING_AUDIT.md` exists.
 - [x] Phase docs exist.
 - [ ] Mission house created in SpawnKit, or blocker logged.
-- [x] ApoMac/Fable audit lane launched — subagent `agent:main:subagent:30dd000a-9c2c-4058-9fdb-b5bc5d7d8966` model override `fable`.
+- [x] ApoMac/Fable audit lane launched — original subagent `agent:main:subagent:30dd000a-9c2c-4058-9fdb-b5bc5d7d8966` failed due to unsupported thinking setting; relaunched as `agent:main:subagent:a3149064-3285-46de-9427-a9208e62766f` model override `fable`, thinking off.
 - [x] WT/GPT-5.6 Sentinel lane launched — subagent `agent:main:subagent:cfd23997-fd83-4c31-ab9d-f015031c65b0` model override `gpt56terra`.
 
 ### Tasks
