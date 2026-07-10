@@ -1,0 +1,57 @@
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+ca2678b20700: Pulling fs layer
+55378bbcdb75: Download complete
+ca2678b20700: Download complete
+ca2678b20700: Pull complete
+Digest: sha256:4fbb8e6a8395de5a7550b33509421a2bafbc0aab6c06ba2cef9ebffbc7092d90
+Status: Downloaded newer image for ubuntu:24.04
+## files
+./asset_extract
+./asset_pipeline_gui.py
+./assets/Wowee.ico
+./assets/Wowee.png
+./assets/krayonload.png
+./assets/krayonsignin.png
+./extract_assets.sh
+./wowee
+
+## file types
+wowee:         ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=7cb9694dbf30a1c874453909621a26204776db75, for GNU/Linux 3.2.0, not stripped
+asset_extract: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=8c3351f8f3f169c58779c47942a1f72bf17fa4d2, for GNU/Linux 3.2.0, not stripped
+
+## ldd wowee missing
+no missing libs reported by ldd
+
+## ldd asset_extract missing
+	libstorm.so.9 => not found
+
+## wowee --help
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[2026-07-10 16:46:23.606] [ERROR] Failed to load Vulkan library: No dynamic Vulkan support in current SDL video driver (offscreen)
+[2026-07-10 16:46:23.607] [ERROR] Ensure the Vulkan runtime (vulkan-1.dll) is installed. Install the latest GPU drivers or the Vulkan Runtime from https://vulkan.lunarg.com/
+[2026-07-10 16:46:23.607] [FATAL] Failed to initialize window
+[2026-07-10 16:46:23.607] [FATAL] Failed to initialize application
+wowee_help_exit=1
+
+## wowee --version
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[2026-07-10 16:46:23.615] [ERROR] Failed to load Vulkan library: No dynamic Vulkan support in current SDL video driver (offscreen)
+[2026-07-10 16:46:23.615] [ERROR] Ensure the Vulkan runtime (vulkan-1.dll) is installed. Install the latest GPU drivers or the Vulkan Runtime from https://vulkan.lunarg.com/
+[2026-07-10 16:46:23.615] [FATAL] Failed to initialize window
+[2026-07-10 16:46:23.615] [FATAL] Failed to initialize application
+wowee_version_exit=1
+
+## asset_extract --help
+./asset_extract: error while loading shared libraries: libstorm.so.9: cannot open shared object file: No such file or directory
+asset_extract_help_exit=127
+
+## wowee no args no data under xvfb
+[2026-07-10 16:46:23.691] [ERROR] Failed to load Vulkan library: Installed Vulkan doesn't implement the VK_KHR_surface extension
+[2026-07-10 16:46:23.691] [ERROR] Ensure the Vulkan runtime (vulkan-1.dll) is installed. Install the latest GPU drivers or the Vulkan Runtime from https://vulkan.lunarg.com/
+[2026-07-10 16:46:23.692] [FATAL] Failed to initialize window
+[2026-07-10 16:46:23.692] [FATAL] Failed to initialize application
+wowee_noargs_xvfb_exit=1
+
+## generated home files
+/tmp/wowee-empty-home

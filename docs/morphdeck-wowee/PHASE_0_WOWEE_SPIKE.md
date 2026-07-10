@@ -165,3 +165,15 @@ Next gated decision: whether to test runtime using (a) prebuilt release in conta
 Evidence: `evidence/P1/2026-07-10-wowee-contained-release-probe.log`
 
 Result: Alpine/no-network container probe confirmed the release binary is dynamically linked and requires glibc-style runtime dependencies unavailable in Alpine: Vulkan, X11, Unicorn, SDL2, libstdc++/gcc, etc. This is **not** a WoWee functional failure; it is dependency evidence. Next contained probe must use an Ubuntu/glibc base with explicit runtime dependencies installed inside the disposable container.
+
+## Contained runtime probe — Ubuntu result
+
+Evidence: `evidence/P1/2026-07-10-wowee-ubuntu-contained-runtime-probe.log`
+
+Result:
+- `wowee` release binary is dynamically linked and `ldd` reports no missing libs after installing runtime dependencies in Ubuntu 24.04 container.
+- `wowee --help` and `wowee --version` still initialize the window/Vulkan path and fail in headless container before printing CLI metadata.
+- `xvfb-run ./wowee` fails because installed Vulkan stack lacks usable surface support in this headless/container setup.
+- `asset_extract` fails because `libstorm.so.9` is missing.
+
+Interpretation: buildability/runtime packaging is partially positive, but we have not reached app-level no-data behavior with release binary. Next safe probe should add Mesa Vulkan/llvmpipe and StormLib if packageable, still inside disposable container.
