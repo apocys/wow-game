@@ -215,6 +215,13 @@ Updates.AllowRehash = 1
 #                    -1 - (Enabled - unlimited)
 
 Updates.CleanDeadRefMaxCount = 3
+
+#
+#    Updates.ExceptionShutdownDelay
+#        Description: Time in milliseconds to wait before shutdown after an update exception.
+#        Default:     10000
+
+Updates.ExceptionShutdownDelay = 10000
 ###################################################################################################
 
 ###################################################################################################
