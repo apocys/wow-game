@@ -82,3 +82,20 @@ Format:
   - Next runtime test must choose prebuilt-in-container/sandbox, container build path, or native build with dependencies and preserve logs.
 - Audit log:
   - Evidence files under `evidence/P1/`; release archive not committed.
+
+## D-2026-07-10-006 — Ubuntu disposable container approved for WoWee runtime probe
+
+- Date/time UTC: 2026-07-10 16:49
+- Status: accepted
+- Decision: Execute the WoWee release binary only inside a disposable Ubuntu 24.04 Docker container with explicit runtime dependencies, no host execution, no proprietary data mounted.
+- Evidence: Alpine probe measured missing runtime dependencies rather than WoWee behavior. Docker is available on host.
+- Alternatives considered:
+  - Host execution: rejected.
+  - Alpine-only conclusion: rejected because musl/minimal base is not representative.
+  - Native source build now: deferred until release/container runtime probe clarifies buildability.
+- Battle test:
+  - Preserve complete logs.
+  - Do not mount proprietary data.
+  - Do not claim AzerothCore connectivity or clean-data viability from help/version/no-data probes alone.
+- Audit log:
+  - Next evidence file: `docs/morphdeck-wowee/evidence/P1/2026-07-10-wowee-ubuntu-contained-runtime-probe.log`.

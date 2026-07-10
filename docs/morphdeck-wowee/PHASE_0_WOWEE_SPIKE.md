@@ -159,3 +159,9 @@ Evidence captured:
 Guardrail applied: the Linux release archive was downloaded only to compute hash and tar listing, then removed from the working tree. No third-party binary was executed on host.
 
 Next gated decision: whether to test runtime using (a) prebuilt release in containment, (b) WoWee container build/run path, or (c) native build after installing SDL2 dev dependencies.
+
+## Contained runtime probe — Alpine result
+
+Evidence: `evidence/P1/2026-07-10-wowee-contained-release-probe.log`
+
+Result: Alpine/no-network container probe confirmed the release binary is dynamically linked and requires glibc-style runtime dependencies unavailable in Alpine: Vulkan, X11, Unicorn, SDL2, libstdc++/gcc, etc. This is **not** a WoWee functional failure; it is dependency evidence. Next contained probe must use an Ubuntu/glibc base with explicit runtime dependencies installed inside the disposable container.
