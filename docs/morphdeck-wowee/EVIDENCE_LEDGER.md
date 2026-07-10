@@ -9,3 +9,5 @@ Every criterion must be recorded as Pass / Fail / Blocked with inspectable evide
 | P0 | P0-E3 | Pass | 2026-07-10 | Write continuity packet | 0 | `docs/morphdeck-wowee/evidence/P0/CONTINUITY_PACKET.md` | `afb5a6195fcb12b378d64ecf07207bffc0a1230210f05fb2ba68ecd58124eee3` | repo docs | Fresh-agent handoff packet exists | pending Sentinel |
 | P0 | P0-E4 | Blocked | 2026-07-10 | SpawnKit mission house creation | 7 | `docs/morphdeck-wowee/evidence/P0/2026-07-10-p0-evidence.md` | `610af4cfb98e104d5b1b2f56bd4aa08bd674737e0bc70aaf067ba950212dcf89` | localhost | `:8765` not listening; repo-only fallback active | pending Sentinel |
 | P1 | P1-E1 | Blocked | 2026-07-10 | Formal WoWee feasibility execution | n/a | `docs/morphdeck-wowee/evidence/P1/` | n/a | n/a | Blocked until P0 approved; preparatory audit only | pending Sentinel |
+
+| P0 | P0-E5 | Pass | 2026-07-10 | Fresh-agent docs-only handoff/readback | 0 | `docs/morphdeck-wowee/evidence/P0/2026-07-10-handoff-readback.md` | `214e450f83fa7055896cf9beb41c44066066cc29100ae2b939b1571ec73821f6` | docs-only subagent | Readback succeeded and identified remediated gaps | pending Sentinel |

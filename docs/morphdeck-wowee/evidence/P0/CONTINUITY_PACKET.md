@@ -4,7 +4,7 @@
 - Path: `/home/apocyz_runner/wow-game`
 - Branch: `main`
 - Source of truth: `docs/morphdeck-wowee/`
-- Current mission status: `P0 in_progress — Sentinel REVISE received; applying revised gates`
+- Current mission status: `P0 in_progress — Sentinel REVISE received; revised gates applied; handoff readback completed; awaiting Sentinel P0 approval`
 
 ## Phase-to-file map
 - P0/P1 current status and checklists: `PROGRESS.md`
@@ -36,3 +36,9 @@
 - Do not mark a generated catalog as accepted unless runtime/editor/parser evidence proves it is consumed.
 - Do not claim phase completion from unchecked boxes, chat, or transient logs without an evidence-ledger row.
 - Do not treat local-only proprietary-data testing as product-clean feasibility.
+
+
+## Current committed state before remediation commit
+- Branch: `main`
+- HEAD: `fd77b14a7b01c140a32b9533c4025a9155d5075e` (`fd77b14`)
+- Note: A remediation commit follows this snapshot to record the handoff and direct `PROGRESS.md` canonical state.

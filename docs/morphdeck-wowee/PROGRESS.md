@@ -21,6 +21,25 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 - Mission house: `blocked` — `POST http://localhost:8765/api/oc/missions/create` failed with curl exit 7; no `spawnkit` PM2 process/listener found on this node. Repo files are source of truth until mission API is restored.
 - Latest verified repo: `wow-game`, branch `main`.
 
+
+## Canonical State Snapshot
+- Captured UTC: 2026-07-10T15:34:20Z
+- Repo path: `/home/apocyz_runner/wow-game`
+- Branch: `main`
+- Current committed HEAD before this remediation commit: `fd77b14a7b01c140a32b9533c4025a9155d5075e` (`fd77b14`)
+- Working tree status at capture:
+
+```text
+?? .openclaw/
+?? AGENTS.md
+?? HEARTBEAT.md
+?? IDENTITY.md
+?? SOUL.md
+?? TOOLS.md
+?? USER.md
+?? docs/morphdeck-wowee/evidence/P0/2026-07-10-handoff-readback.md
+```
+
 ## Phase Index
 
 | Phase | Name | Status | Owner | Sentinel Review |
@@ -138,7 +157,7 @@ Determine whether Kelsidavis/WoWee can be our local AzerothCore client and event
 - [x] SpawnKit outage split into service-state evidence and repo-only fallback activation.
 - [x] Continuity packet records next P1 command/source, evidence locations, blockers, and stop conditions.
 - [x] Global evidence-ledger template created in `EVIDENCE_LEDGER.md`; evidence retention locations created under `evidence/`.
-- [ ] Fresh-agent docs-only handoff/readback completed and appended as P0 evidence.
+- [x] Fresh-agent docs-only handoff/readback completed and appended as P0 evidence: `evidence/P0/2026-07-10-handoff-readback.md`.
 - [ ] Sentinel verifies artifacts and records `P0: APPROVED`.
 
 ### Revised P1 Claim-Level Verdict Requirements
