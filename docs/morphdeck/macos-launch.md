@@ -6,18 +6,28 @@ This repo is an AzerothCore-based server. On a Mac laptop, the clean path is Doc
 
 Requirements:
 
-- Docker Desktop for Mac
+- Docker Desktop for Mac installed and running
 - Git
+
+Install Docker Desktop if `docker` is missing:
+
+```bash
+brew install --cask docker
+open -a Docker
+# Wait until Docker Desktop says it is running, then verify:
+docker --version
+docker compose version
+```
 
 Commands:
 
 ```bash
 git clone https://github.com/apocys/wow-game.git
 cd wow-game
-# AzerothCore Docker uses env/dist/etc as the mounted config dir.
+
+# AzerothCore Docker initializes authserver/worldserver configs inside env/dist/etc.
+# We only pre-seed the MorphDeck module config.
 mkdir -p env/dist/etc
-cp conf/dist/authserver.conf.dist env/dist/etc/authserver.conf
-cp conf/dist/worldserver.conf.dist env/dist/etc/worldserver.conf
 cp modules/mod-morphdeck/conf/morphdeck.conf.dist env/dist/etc/morphdeck.conf
 
 docker compose up -d --build
@@ -28,6 +38,12 @@ Then inspect logs:
 ```bash
 docker compose logs -f ac-worldserver
 docker compose logs -f ac-authserver
+```
+
+If you want to verify configs were generated:
+
+```bash
+ls env/dist/etc
 ```
 
 Once the worldserver is running, use the server console or an in-game GM account:
