@@ -45,8 +45,6 @@ Do not clone/build yet until the remote/commit evidence is recorded and the clai
 
 
 ## Reviewer-time canonical snapshot
-- Evidence file: `evidence/P0/2026-07-10-reviewer-time-snapshot.md`
-- Branch: `main`
-- HEAD snapshot: `12ee77612be2db8ff6639c052ba52287fe390898` (`12ee776`)
-- Working tree status scope: `docs/morphdeck-wowee`
-- This same snapshot is recorded in `PROGRESS.md` and `evidence/P0/2026-07-10-reviewer-time-snapshot.md`.
+- Canonical snapshot file: `evidence/P0/2026-07-10-reviewer-time-snapshot.md`
+- `PROGRESS.md` points to this file and intentionally does not duplicate its SHA/status contents.
+- `evidence/P0/2026-07-10-p0-evidence.md` is historical SpawnKit service-state evidence only.

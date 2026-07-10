@@ -23,24 +23,11 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 
 
 ## Canonical State Snapshot
-- Captured evidence file: `evidence/P0/2026-07-10-reviewer-time-snapshot.md`
+- Canonical snapshot file: `evidence/P0/2026-07-10-reviewer-time-snapshot.md`
 - Repo path: `/home/apocyz_runner/wow-game`
 - Branch: `main`
-- Reviewer-time HEAD snapshot: `12ee77612be2db8ff6639c052ba52287fe390898` (`12ee776`)
-- Working tree status at reviewer-time snapshot scope `docs/morphdeck-wowee`:
-
-```text
-M docs/morphdeck-wowee/PHASE_0_WOWEE_SPIKE.md
- M docs/morphdeck-wowee/PHASE_1_ASSET_PIPELINE.md
- M docs/morphdeck-wowee/PHASE_2_ANIMATION_PIPELINE.md
- M docs/morphdeck-wowee/PHASE_3_CATALOG_BRIDGE.md
- M docs/morphdeck-wowee/PHASE_4_ACORE_GENERATOR.md
- M docs/morphdeck-wowee/PHASE_5_E2E_LOCAL_TEST.md
- M docs/morphdeck-wowee/SENTINEL_REVIEWS.md
-?? docs/morphdeck-wowee/PHASE_MAP.md
-?? docs/morphdeck-wowee/evidence/P0/2026-07-10-reviewer-time-snapshot.md
-```
-- Note: this snapshot is intentionally consistent across `PROGRESS.md`, `evidence/P0/2026-07-10-reviewer-time-snapshot.md`, and `evidence/P0/CONTINUITY_PACKET.md`.
+- Snapshot SHA/status: **do not duplicate here**; use the canonical snapshot file above to avoid drift between copied status blocks.
+- Scope note: `evidence/P0/2026-07-10-p0-evidence.md` is historical SpawnKit service-state evidence only, not repo-state evidence.
 
 ## Phase Index
 

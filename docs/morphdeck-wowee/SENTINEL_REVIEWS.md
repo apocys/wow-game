@@ -105,3 +105,16 @@ All other required P0 revisions were evidenced: the SpawnKit service-state evide
 3. **PASS — exact first P1 retrieval/source-audit command and expected evidence path.** The continuity packet specifies the complete `git ls-remote https://github.com/Kelsidavis/WoWee.git HEAD refs/heads/* refs/tags/*` command, records output with `tee`, and gives the expected log path `docs/morphdeck-wowee/evidence/P1/2026-07-10-wowee-ls-remote.log`.
 
 P0 remains `in_progress`; P1 may not be promoted until item 2 is corrected and reverified.
+
+---
+
+## SR-2026-07-10-002 — P0 final narrow approval verification
+
+- **Date/time UTC:** 2026-07-10 15:38
+- **Reviewer:** WT/GPT-5.6 Sentinel
+- **Evidence inspected:** `evidence/P0/2026-07-10-p0-evidence.md`, `evidence/P0/2026-07-10-reviewer-time-snapshot.md`, `PROGRESS.md`, `EVIDENCE_LEDGER.md`, and `evidence/P0/CONTINUITY_PACKET.md`.
+- **Verdict: P0: REVISE.**
+
+### Exact remaining issue
+
+`evidence/P0/2026-07-10-p0-evidence.md` is now explicitly and correctly scoped as historical service-state evidence, and all three required records identify `evidence/P0/2026-07-10-reviewer-time-snapshot.md` as the canonical reviewer-time snapshot. However, the canonical status evidence is internally contradictory: `2026-07-10-reviewer-time-snapshot.md` records the docs-scoped `status_short` as only `M docs/morphdeck-wowee/SENTINEL_REVIEWS.md`, while `PROGRESS.md` reproduces a different multi-file docs-scoped working-tree status and calls it intentionally consistent with that snapshot. Make the canonical status representation identical (or have `PROGRESS.md` defer without reproducing a conflicting status) before P0 approval.

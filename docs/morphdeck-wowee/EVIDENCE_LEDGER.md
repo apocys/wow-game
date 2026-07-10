@@ -6,7 +6,7 @@ Every criterion must be recorded as Pass / Fail / Blocked with inspectable evide
 |---|---|---|---|---|---:|---|---|---|---|---|
 | P0 | P0-E1 | Pass | 2026-07-10 | Create source-of-truth docs | 0 | `docs/morphdeck-wowee/` | pending aggregate | repo `/home/apocyz_runner/wow-game` | Tracking docs exist | pending Sentinel |
 | P0 | P0-E2 | Pass | 2026-07-10 | Capture historical SpawnKit service state | 0 | `docs/morphdeck-wowee/evidence/P0/2026-07-10-p0-evidence.md` | `a694d7ee816863026d73286bd118e3d1947ff2822c3189ed7808b41223b689be` | Linux node | Historical SpawnKit outage evidence captured; canonical repo snapshot superseded by P0-E7 | pending Sentinel |
-| P0 | P0-E3 | Pass | 2026-07-10 | Write continuity packet | 0 | `docs/morphdeck-wowee/evidence/P0/CONTINUITY_PACKET.md` | `c7f01aa53162aa9151680b8a2626dbadb1bffc3257a65652b89eb9563957f7f0` | repo docs | Fresh-agent handoff packet exists | pending Sentinel |
+| P0 | P0-E3 | Pass | 2026-07-10 | Write continuity packet | 0 | `docs/morphdeck-wowee/evidence/P0/CONTINUITY_PACKET.md` | `4f97b443fa2f18a74741769cb903e862430de55ff5aca7b9de4aa190743c99b6` | repo docs | Fresh-agent handoff packet exists | pending Sentinel |
 | P0 | P0-E4 | Blocked | 2026-07-10 | SpawnKit mission house creation | 7 | `docs/morphdeck-wowee/evidence/P0/2026-07-10-p0-evidence.md` | `a694d7ee816863026d73286bd118e3d1947ff2822c3189ed7808b41223b689be` | localhost | `:8765` not listening; repo-only fallback active | pending Sentinel |
 | P1 | P1-E1 | Blocked | 2026-07-10 | Formal WoWee feasibility execution | n/a | `docs/morphdeck-wowee/evidence/P1/` | n/a | n/a | Blocked until P0 approved; preparatory audit only | pending Sentinel |
 
@@ -14,4 +14,4 @@ Every criterion must be recorded as Pass / Fail / Blocked with inspectable evide
 
 | P0 | P0-E6 | Pass | 2026-07-10 | Create canonical phase map and update support docs | 0 | `docs/morphdeck-wowee/PHASE_MAP.md` | `afe3843718c59a9ab91cf273c2e88d95299e469079db5761fa403c73b19a7ab7` | repo docs | Phase-doc ↔ canonical P1–P7 mapping made explicit | pending Sentinel |
 | P0 | P0-E7 | Pass | 2026-07-10 | Capture consistent reviewer-time snapshot | 0 | `docs/morphdeck-wowee/evidence/P0/2026-07-10-reviewer-time-snapshot.md` | `d3b88d7ae5e58fe70df511c15fc238dfb66c4919f3a7f6d57a860942ae9abef0` | repo docs | Consistent HEAD/status snapshot linked from PROGRESS and continuity packet | pending Sentinel |
-| P0 | P0-E8 | Pass | 2026-07-10 | Record exact first P1 source-audit command | 0 | `docs/morphdeck-wowee/evidence/P0/CONTINUITY_PACKET.md` | `c7f01aa53162aa9151680b8a2626dbadb1bffc3257a65652b89eb9563957f7f0` | repo docs | First P1 command and evidence path recorded | pending Sentinel |
+| P0 | P0-E8 | Pass | 2026-07-10 | Record exact first P1 source-audit command | 0 | `docs/morphdeck-wowee/evidence/P0/CONTINUITY_PACKET.md` | `4f97b443fa2f18a74741769cb903e862430de55ff5aca7b9de4aa190743c99b6` | repo docs | First P1 command and evidence path recorded | pending Sentinel |
