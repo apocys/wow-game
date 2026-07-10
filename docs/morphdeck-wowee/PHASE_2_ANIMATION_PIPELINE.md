@@ -1,5 +1,9 @@
 # PHASE_2_ANIMATION_PIPELINE
 
-Status: pending.
+Canonical mapping: **P4 — Animation pipeline**.
 
-See `PROGRESS.md` for phase acceptance criteria and current state.
+Status source: `PROGRESS.md` section `P4 — Animation pipeline`.
+
+Phase map: `PHASE_MAP.md`.
+
+Status: pending unless `PROGRESS.md` says otherwise.

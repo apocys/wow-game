@@ -1,5 +1,9 @@
 # PHASE_0_WOWEE_SPIKE
 
-Status: pending.
+Canonical mapping: **P1 — WoWee feasibility spike**.
 
-See `PROGRESS.md` for phase acceptance criteria and current state.
+Status source: `PROGRESS.md` section `P1 — WoWee feasibility spike`.
+
+Phase map: `PHASE_MAP.md`.
+
+Status: pending unless `PROGRESS.md` says otherwise.

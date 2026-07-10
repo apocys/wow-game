@@ -11,3 +11,7 @@ Every criterion must be recorded as Pass / Fail / Blocked with inspectable evide
 | P1 | P1-E1 | Blocked | 2026-07-10 | Formal WoWee feasibility execution | n/a | `docs/morphdeck-wowee/evidence/P1/` | n/a | n/a | Blocked until P0 approved; preparatory audit only | pending Sentinel |
 
 | P0 | P0-E5 | Pass | 2026-07-10 | Fresh-agent docs-only handoff/readback | 0 | `docs/morphdeck-wowee/evidence/P0/2026-07-10-handoff-readback.md` | `214e450f83fa7055896cf9beb41c44066066cc29100ae2b939b1571ec73821f6` | docs-only subagent | Readback succeeded and identified remediated gaps | pending Sentinel |
+
+| P0 | P0-E6 | Pass | 2026-07-10 | Create canonical phase map and update support docs | 0 | `docs/morphdeck-wowee/PHASE_MAP.md` | `afe3843718c59a9ab91cf273c2e88d95299e469079db5761fa403c73b19a7ab7` | repo docs | Phase-doc ↔ canonical P1–P7 mapping made explicit | pending Sentinel |
+| P0 | P0-E7 | Pass | 2026-07-10 | Capture consistent reviewer-time snapshot | 0 | `docs/morphdeck-wowee/evidence/P0/2026-07-10-reviewer-time-snapshot.md` | `d3b88d7ae5e58fe70df511c15fc238dfb66c4919f3a7f6d57a860942ae9abef0` | repo docs | Consistent HEAD/status snapshot linked from PROGRESS and continuity packet | pending Sentinel |
+| P0 | P0-E8 | Pass | 2026-07-10 | Record exact first P1 source-audit command | 0 | `docs/morphdeck-wowee/evidence/P0/CONTINUITY_PACKET.md` | `c7f01aa53162aa9151680b8a2626dbadb1bffc3257a65652b89eb9563957f7f0` | repo docs | First P1 command and evidence path recorded | pending Sentinel |

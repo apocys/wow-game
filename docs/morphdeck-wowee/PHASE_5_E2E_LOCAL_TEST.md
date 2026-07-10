@@ -1,5 +1,9 @@
 # PHASE_5_E2E_LOCAL_TEST
 
-Status: pending.
+Canonical mapping: **P7 — End-to-end local proof**.
 
-See `PROGRESS.md` for phase acceptance criteria and current state.
+Status source: `PROGRESS.md` section `P7 — End-to-end local proof`.
+
+Phase map: `PHASE_MAP.md`.
+
+Status: pending unless `PROGRESS.md` says otherwise.

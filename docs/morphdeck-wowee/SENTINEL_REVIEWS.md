@@ -71,3 +71,20 @@ No checked criterion, phase promotion, or final claim is valid unless the eviden
 ### Required next action
 
 Update `PROGRESS.md`/`ACCEPTANCE.md` with the revised P0/P1 gates and evidence-ledger/handoff requirements, then return the concrete P0 evidence packet for Sentinel verification. Do not advance the phase status based on this review alone.
+
+---
+
+## SR-2026-07-10-001 — P0 verification follow-up
+
+- **Date/time UTC:** 2026-07-10 15:34
+- **Reviewer:** WT/GPT-5.6 Sentinel
+- **Evidence inspected:** `PROGRESS.md`, `ACCEPTANCE.md`, `EVIDENCE_LEDGER.md`, `RISK_REGISTER.md`, phase documents, `evidence/P0/CONTINUITY_PACKET.md`, `evidence/P0/2026-07-10-p0-evidence.md`, and `evidence/P0/2026-07-10-handoff-readback.md`.
+- **Verdict: P0: REVISE.**
+
+### Exact remaining P0 items
+
+1. **Make the phase-document map unambiguous and cross-linked.** `PROGRESS.md` defines P1 as “WoWee feasibility spike,” P2 as “Tooling audit,” etc., while the individual files are named `PHASE_1_ASSET_PIPELINE.md`, `PHASE_2_ANIMATION_PIPELINE.md`, `PHASE_3_CATALOG_BRIDGE.md`, `PHASE_4_ACORE_GENERATOR.md`, and `PHASE_5_E2E_LOCAL_TEST.md`. The phase documents merely say “See `PROGRESS.md`” and do not state their canonical phase mapping. Record the canonical mapping and link each phase document to its matching `PROGRESS.md` phase so no agent can mistake the shifted names for the authoritative P1–P7 sequence.
+2. **Replace the stale/contradictory canonical-state capture with one reviewer-time snapshot.** `PROGRESS.md` calls `fd77b14…` the current committed HEAD “before this remediation commit”; P0 evidence records `43c8427…`; and the handoff explicitly notes that its documented SHA was stale after later commits. Capture a single current `HEAD` SHA and current `git status --short` at the verification time, directly in `PROGRESS.md`, and update the linked P0 evidence/continuity packet to the same snapshot. Do not label a pre-remediation SHA as current state.
+3. **Record an exact P1 execution command in the continuity packet.** The packet names the WoWee URL and requirements, but its “Exact next safe action” is only the Sentinel/readback workflow. After P0 approval it must specify the exact first P1 source-audit/retrieval command (with the canonical URL) and the expected evidence-log path, rather than leaving the command to inference.
+
+All other required P0 revisions were evidenced: the SpawnKit service-state evidence and repo-only fallback are separately recorded with an owner/retry trigger; the evidence-ledger template and retained `evidence/` locations exist; and the docs-only handoff/readback plus P0-E5 ledger row exist. P0 remains `in_progress`; P1 may not be promoted.

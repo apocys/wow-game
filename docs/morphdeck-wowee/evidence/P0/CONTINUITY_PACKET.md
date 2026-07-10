@@ -7,20 +7,26 @@
 - Current mission status: `P0 in_progress — Sentinel REVISE received; revised gates applied; handoff readback completed; awaiting Sentinel P0 approval`
 
 ## Phase-to-file map
-- P0/P1 current status and checklists: `PROGRESS.md`
-- Critical decisions/audit trail: `DECISIONS.md`
-- Global definition of done and evidence rules: `ACCEPTANCE.md`
-- Risks: `RISK_REGISTER.md`
-- Tooling audit: `TOOLING_AUDIT.md`
-- Sentinel reviews: `SENTINEL_REVIEWS.md`
-- P0 evidence: `evidence/P0/`
-- P1 evidence: `evidence/P1/`
+Canonical phase mapping is defined in `PHASE_MAP.md`. Summary:
+- P0 Mission setup / source-of-truth files → `PROGRESS.md`, `SENTINEL_REVIEWS.md`, `EVIDENCE_LEDGER.md`, `evidence/P0/`
+- P1 WoWee feasibility spike → `PROGRESS.md`, support file `PHASE_0_WOWEE_SPIKE.md`, evidence `evidence/P1/`
+- P2 Tooling audit / no-reinvent check → `PROGRESS.md`, `TOOLING_AUDIT.md`
+- P3 Asset manifest + Blender cleanup pipeline → `PROGRESS.md`, support file `PHASE_1_ASSET_PIPELINE.md`
+- P4 Animation pipeline → `PROGRESS.md`, support file `PHASE_2_ANIMATION_PIPELINE.md`
+- P5 WoWee catalog bridge → `PROGRESS.md`, support file `PHASE_3_CATALOG_BRIDGE.md`
+- P6 AzerothCore SQL/module generator → `PROGRESS.md`, support file `PHASE_4_ACORE_GENERATOR.md`
+- P7 End-to-end local proof → `PROGRESS.md`, support file `PHASE_5_E2E_LOCAL_TEST.md`
 
 ## Exact next safe action
-1. Read `SENTINEL_REVIEWS.md` section `SR-2026-07-10-001`.
-2. Verify `PROGRESS.md` P0 revised gates and `ACCEPTANCE.md` evidence-ledger rules.
-3. Perform docs-only handoff/readback using this packet.
-4. Do not promote P0 until Sentinel records `P0: APPROVED`.
+After Sentinel records `P0: APPROVED`, run the first P1 retrieval/source-audit command from repo root:
+
+```bash
+mkdir -p docs/morphdeck-wowee/evidence/P1 external &&   git ls-remote https://github.com/Kelsidavis/WoWee.git HEAD refs/heads/* refs/tags/*   2>&1 | tee docs/morphdeck-wowee/evidence/P1/2026-07-10-wowee-ls-remote.log
+```
+
+Expected evidence path: `docs/morphdeck-wowee/evidence/P1/2026-07-10-wowee-ls-remote.log`.
+
+Do not clone/build yet until the remote/commit evidence is recorded and the claim-level P1 ledger rows are prepared.
 
 ## P1 source to audit after P0 approval
 - WoWee canonical remote candidate: `https://github.com/Kelsidavis/WoWee`
@@ -38,7 +44,9 @@
 - Do not treat local-only proprietary-data testing as product-clean feasibility.
 
 
-## Current committed state before remediation commit
+## Reviewer-time canonical snapshot
+- Evidence file: `evidence/P0/2026-07-10-reviewer-time-snapshot.md`
 - Branch: `main`
-- HEAD: `fd77b14a7b01c140a32b9533c4025a9155d5075e` (`fd77b14`)
-- Note: A remediation commit follows this snapshot to record the handoff and direct `PROGRESS.md` canonical state.
+- HEAD snapshot: `12ee77612be2db8ff6639c052ba52287fe390898` (`12ee776`)
+- Working tree status scope: `docs/morphdeck-wowee`
+- This same snapshot is recorded in `PROGRESS.md` and `evidence/P0/2026-07-10-reviewer-time-snapshot.md`.

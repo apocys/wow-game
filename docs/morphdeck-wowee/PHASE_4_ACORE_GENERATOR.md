@@ -1,5 +1,9 @@
 # PHASE_4_ACORE_GENERATOR
 
-Status: pending.
+Canonical mapping: **P6 — AzerothCore SQL/module generator**.
 
-See `PROGRESS.md` for phase acceptance criteria and current state.
+Status source: `PROGRESS.md` section `P6 — AzerothCore SQL/module generator`.
+
+Phase map: `PHASE_MAP.md`.
+
+Status: pending unless `PROGRESS.md` says otherwise.

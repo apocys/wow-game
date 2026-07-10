@@ -23,24 +23,29 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 
 
 ## Canonical State Snapshot
-- Captured UTC: 2026-07-10T15:34:20Z
+- Captured evidence file: `evidence/P0/2026-07-10-reviewer-time-snapshot.md`
 - Repo path: `/home/apocyz_runner/wow-game`
 - Branch: `main`
-- Current committed HEAD before this remediation commit: `fd77b14a7b01c140a32b9533c4025a9155d5075e` (`fd77b14`)
-- Working tree status at capture:
+- Reviewer-time HEAD snapshot: `12ee77612be2db8ff6639c052ba52287fe390898` (`12ee776`)
+- Working tree status at reviewer-time snapshot scope `docs/morphdeck-wowee`:
 
 ```text
-?? .openclaw/
-?? AGENTS.md
-?? HEARTBEAT.md
-?? IDENTITY.md
-?? SOUL.md
-?? TOOLS.md
-?? USER.md
-?? docs/morphdeck-wowee/evidence/P0/2026-07-10-handoff-readback.md
+M docs/morphdeck-wowee/PHASE_0_WOWEE_SPIKE.md
+ M docs/morphdeck-wowee/PHASE_1_ASSET_PIPELINE.md
+ M docs/morphdeck-wowee/PHASE_2_ANIMATION_PIPELINE.md
+ M docs/morphdeck-wowee/PHASE_3_CATALOG_BRIDGE.md
+ M docs/morphdeck-wowee/PHASE_4_ACORE_GENERATOR.md
+ M docs/morphdeck-wowee/PHASE_5_E2E_LOCAL_TEST.md
+ M docs/morphdeck-wowee/SENTINEL_REVIEWS.md
+?? docs/morphdeck-wowee/PHASE_MAP.md
+?? docs/morphdeck-wowee/evidence/P0/2026-07-10-reviewer-time-snapshot.md
 ```
+- Note: this snapshot is intentionally consistent across `PROGRESS.md`, `evidence/P0/2026-07-10-reviewer-time-snapshot.md`, and `evidence/P0/CONTINUITY_PACKET.md`.
 
 ## Phase Index
+
+Canonical phase mapping is defined in `PHASE_MAP.md`; `PROGRESS.md` remains authoritative for status.
+
 
 | Phase | Name | Status | Owner | Sentinel Review |
 |---|---|---|---|---|
@@ -152,7 +157,7 @@ Determine whether Kelsidavis/WoWee can be our local AzerothCore client and event
 
 
 ### Revised P0 Promotion Gates from Sentinel
-- [x] Source-of-truth files and phase docs present and phase map recorded in `evidence/P0/CONTINUITY_PACKET.md`.
+- [x] Source-of-truth files and phase docs present and phase map recorded in `PHASE_MAP.md` and `evidence/P0/CONTINUITY_PACKET.md`.
 - [x] Canonical repo path, branch, commit SHA, and `git status --short` captured in `evidence/P0/2026-07-10-p0-evidence.md`.
 - [x] SpawnKit outage split into service-state evidence and repo-only fallback activation.
 - [x] Continuity packet records next P1 command/source, evidence locations, blockers, and stop conditions.

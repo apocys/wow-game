@@ -1,5 +1,9 @@
 # PHASE_3_CATALOG_BRIDGE
 
-Status: pending.
+Canonical mapping: **P5 — WoWee catalog bridge**.
 
-See `PROGRESS.md` for phase acceptance criteria and current state.
+Status source: `PROGRESS.md` section `P5 — WoWee catalog bridge`.
+
+Phase map: `PHASE_MAP.md`.
+
+Status: pending unless `PROGRESS.md` says otherwise.
