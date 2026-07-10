@@ -88,3 +88,20 @@ Update `PROGRESS.md`/`ACCEPTANCE.md` with the revised P0/P1 gates and evidence-l
 3. **Record an exact P1 execution command in the continuity packet.** The packet names the WoWee URL and requirements, but its “Exact next safe action” is only the Sentinel/readback workflow. After P0 approval it must specify the exact first P1 source-audit/retrieval command (with the canonical URL) and the expected evidence-log path, rather than leaving the command to inference.
 
 All other required P0 revisions were evidenced: the SpawnKit service-state evidence and repo-only fallback are separately recorded with an owner/retry trigger; the evidence-ledger template and retained `evidence/` locations exist; and the docs-only handoff/readback plus P0-E5 ledger row exist. P0 remains `in_progress`; P1 may not be promoted.
+
+---
+
+## SR-2026-07-10-001 — P0 approval verification retry
+
+- **Date/time UTC:** 2026-07-10 15:37
+- **Reviewer:** WT/GPT-5.6 Sentinel
+- **Evidence inspected:** `PHASE_MAP.md`, `PROGRESS.md`, all legacy `PHASE_0_*` through `PHASE_5_*` support files, `evidence/P0/CONTINUITY_PACKET.md`, `evidence/P0/2026-07-10-reviewer-time-snapshot.md`, and `evidence/P0/2026-07-10-p0-evidence.md`.
+- **Verdict: P0: REVISE.**
+
+### Verification results
+
+1. **PASS — unambiguous phase-document mapping.** `PHASE_MAP.md` explicitly maps canonical P0–P7 to the support files, labels the `PHASE_0_*` through `PHASE_5_*` names as legacy/non-canonical, and every support phase file now states its canonical `PROGRESS.md` P-phase and links back to the map.
+2. **REVISE — one consistent reviewer-time canonical-state snapshot is still not present across the required P0 records.** `PROGRESS.md`, `evidence/P0/CONTINUITY_PACKET.md`, and `evidence/P0/2026-07-10-reviewer-time-snapshot.md` agree on HEAD `12ee77612be2db8ff6639c052ba52287fe390898` and a docs-scoped status snapshot. However, `evidence/P0/2026-07-10-p0-evidence.md` still records the incompatible earlier commit `43c8427d2c255d640185076bf3c34d8dc9206f79` and a different `git_status_short` output. Update that linked P0 evidence capture (or clearly supersede it from within that record) so the canonical reviewer-time HEAD and the same explicitly scoped `git status --short` output are identical in `PROGRESS.md`, the P0 evidence record, and the continuity packet. Do not retain the older snapshot as an apparently current canonical-state capture.
+3. **PASS — exact first P1 retrieval/source-audit command and expected evidence path.** The continuity packet specifies the complete `git ls-remote https://github.com/Kelsidavis/WoWee.git HEAD refs/heads/* refs/tags/*` command, records output with `tee`, and gives the expected log path `docs/morphdeck-wowee/evidence/P1/2026-07-10-wowee-ls-remote.log`.
+
+P0 remains `in_progress`; P1 may not be promoted until item 2 is corrected and reverified.

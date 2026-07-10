@@ -67,7 +67,7 @@ Canonical phase mapping is defined in `PHASE_MAP.md`; `PROGRESS.md` remains auth
 - [x] `docs/morphdeck-wowee/ACCEPTANCE.md` exists.
 - [x] `docs/morphdeck-wowee/TOOLING_AUDIT.md` exists.
 - [x] Phase docs exist.
-- [x] SpawnKit service state verified and evidence linked in `evidence/P0/2026-07-10-p0-evidence.md`.
+- [x] SpawnKit service state verified and historical outage evidence linked in `evidence/P0/2026-07-10-p0-evidence.md`; canonical repo snapshot is `evidence/P0/2026-07-10-reviewer-time-snapshot.md`.
 - [x] Repo-only fallback activated; owner Sycopa; retry trigger: when `spawnkit` process/listener on `:8765` is restored.
 - [x] ApoMac/Fable audit lane launched — original subagent `agent:main:subagent:30dd000a-9c2c-4058-9fdb-b5bc5d7d8966` failed due to unsupported thinking setting; relaunched as `agent:main:subagent:a3149064-3285-46de-9427-a9208e62766f` model override `fable`, thinking off.
 - [x] WT/GPT-5.6 Sentinel lane launched — subagent `agent:main:subagent:cfd23997-fd83-4c31-ab9d-f015031c65b0` model override `gpt56terra`.
@@ -158,7 +158,7 @@ Determine whether Kelsidavis/WoWee can be our local AzerothCore client and event
 
 ### Revised P0 Promotion Gates from Sentinel
 - [x] Source-of-truth files and phase docs present and phase map recorded in `PHASE_MAP.md` and `evidence/P0/CONTINUITY_PACKET.md`.
-- [x] Canonical repo path, branch, commit SHA, and `git status --short` captured in `evidence/P0/2026-07-10-p0-evidence.md`.
+- [x] Canonical repo path, branch, commit SHA, and `git status --short` captured in `evidence/P0/2026-07-10-reviewer-time-snapshot.md`.
 - [x] SpawnKit outage split into service-state evidence and repo-only fallback activation.
 - [x] Continuity packet records next P1 command/source, evidence locations, blockers, and stop conditions.
 - [x] Global evidence-ledger template created in `EVIDENCE_LEDGER.md`; evidence retention locations created under `evidence/`.
