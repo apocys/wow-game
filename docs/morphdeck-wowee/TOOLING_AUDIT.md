@@ -1,18 +1,55 @@
 # MorphDeck WoWee Clean Asset/Data Factory — TOOLING AUDIT
 
-Status: pending deep audit.
+Status: in progress. Initial audit recovered from Fable lane tool history after its final write step was aborted. Treat all non-preserved claims as preliminary until evidence files are added.
 
-## Audit Matrix Template
+## Audit Matrix
 
 | Stage | Candidate | URL | License | Maturity | Use/Reject | Evidence | Integration Cost | Notes |
 |---|---|---|---|---|---|---|---|---|
-| Blender automation | Blender Python CLI | https://www.blender.org/ | GPL | mature | likely use | pending | medium | Deterministic build-plane |
-| Blender MCP | ahujasid/blender-mcp | https://github.com/ahujasid/blender-mcp | pending | pending | evaluate | pending | medium | Control-plane only, not build-plane |
-| glTF optimization | glTF-Transform | https://github.com/donmccurdy/glTF-Transform | MIT | mature | likely use | pending | low | CLI/API |
-| glTF validation | Khronos glTF Validator | https://github.com/KhronosGroup/glTF-Validator | Apache-2.0 | mature | likely use | pending | low | Acceptance gate |
-| Mesh optimization | meshoptimizer | https://github.com/zeux/meshoptimizer | MIT | mature | evaluate | pending | medium | Compression/LOD |
-| Texture compression | KTX-Software | https://github.com/KhronosGroup/KTX-Software | Apache-2.0 | mature | evaluate | pending | medium | KTX/Basis |
-| Asset conversion | Assimp | https://github.com/assimp/assimp | BSD-3-Clause | mature | evaluate | pending | medium | Backup converter |
-| Animation retargeting | Mixamo Converter | https://github.com/enziop/mixamo_converter | pending | pending | evaluate | pending | medium | Humanoid path |
-| WoWee client/tools | WoWee | https://github.com/Kelsidavis/WoWee | pending | unknown | evaluate first | pending | high | Phase 1 gate |
-| AzerothCore | AzerothCore WotLK | https://github.com/azerothcore/azerothcore-wotlk | GPL-2.0 | mature | already use | local repo | medium | Server foundation |
+| WoWee client/tools | Kelsidavis/WoWee | https://github.com/Kelsidavis/WoWee | pending audit | active/high-churn | evaluate first | `evidence/P1/2026-07-10-wowee-ls-remote.log`; local audit clone at `c1f8e718...`; release v1.9.7-preview exists | high | Best bridge candidate but must be claim-tested. Runtime data dependency and SQL schema drift are major risks. |
+| WoWee release binary | WoWee v1.9.7-preview assets | GitHub releases | pending audit | active | evaluate | release assets listed by GitHub API; Linux tar includes `wowee`, `asset_extract`, `extract_assets.sh` | medium | May avoid host source-build dependency issues. Release tar did not visibly include a separate editor binary. |
+| WoWee container build | WoWee `container/` scripts | WoWee source `container/README.md` | pending audit | present | likely use for reproducible build | `container/run-linux.sh`, `builder-linux.Dockerfile` observed in source | medium/high | Good fallback to avoid host SDL2 install; may take disk/time. |
+| Native WoWee source build | CMake | WoWee source | pending audit | present | blocked currently | configure failed: missing SDL2 CMake package | medium | Requires SDL2 dev package/config. Do not count as failed buildability until deps are installed or container path tested. |
+| Blender automation | Blender Python CLI | https://www.blender.org/ | GPL | mature | likely use | local host currently has no Blender installed; apt candidate 4.0.2 observed | medium | Deterministic build-plane. Install/container decision later. |
+| Blender MCP | ahujasid/blender-mcp | https://github.com/ahujasid/blender-mcp | pending audit | unknown | evaluate | not yet verified in repo | medium | Control-plane only; not acceptance/build-plane. |
+| glTF optimization | glTF-Transform CLI | https://github.com/donmccurdy/glTF-Transform | MIT | mature | likely use | npm view recovered version `4.4.1` | low | Strong candidate for GLB validation/optimization pipeline. |
+| glTF validation | Khronos glTF Validator | https://github.com/KhronosGroup/glTF-Validator | Apache-2.0 likely, verify | mature | likely use | npm view recovered `2.0.0-dev.3.10` | low | Acceptance gate for generated GLB. |
+| Mesh optimization | meshoptimizer | https://github.com/zeux/meshoptimizer | MIT | mature | evaluate | prior known candidate; not yet preserved evidence | medium | Compression/LOD; likely via glTF-Transform integration. |
+| Texture compression | KTX-Software | https://github.com/KhronosGroup/KTX-Software | Apache-2.0 | mature | evaluate | prior known candidate; not yet preserved evidence | medium | KTX/Basis; useful later, not P1 gate. |
+| Asset conversion backup | Assimp | https://github.com/assimp/assimp | BSD-3-Clause | mature | evaluate | prior known candidate; not yet preserved evidence | medium | Backup for format conversion; Blender preferred first. |
+| Humanoid retargeting | Mixamo Converter | https://github.com/enziop/mixamo_converter | pending audit | common | evaluate | not yet verified | medium | Humanoid/NPC path only. |
+| Animation live capture/retarget | Rokoko Blender addon | https://github.com/Rokoko/rokoko-studio-live-blender | LGPL-3.0 observed | active-ish | evaluate | GitHub metadata recovered: LGPL-3.0, 482 stars, pushed 2026-05-13 | medium | Potential Blender animation bridge; license/plugin terms need audit. |
+| AI motion generation reference | GuyTevet/motion-diffusion-model | https://github.com/GuyTevet/motion-diffusion-model | MIT observed | research | reject for core pipeline now | GitHub metadata recovered: MIT, 4067 stars | high | Interesting research, too heavy for immediate deterministic pipeline. |
+| Test asset reference | Khronos glTF Sample Assets | https://github.com/KhronosGroup/glTF-Sample-Assets | no license in metadata observed | mature | evaluate cautiously | GitHub metadata recovered | low | Useful for test formats, not game assets unless license verified. |
+| glTF test generation | Khronos glTF Asset Generator | https://github.com/KhronosGroup/glTF-Asset-Generator | MIT observed | active | evaluate | GitHub metadata recovered: MIT, 176 stars, pushed 2026-07-02 | low | Useful for pipeline tests. |
+| Humanoid base mesh | MakeHuman | https://github.com/makehumancommunity/makehuman | NOASSERTION observed | mature-ish | evaluate cautiously | GitHub metadata recovered: 1526 stars | medium | License/asset output rights need audit before use. |
+| AzerothCore module skeleton | azerothcore/skeleton-module | https://github.com/azerothcore/skeleton-module | MIT observed | current | likely use/reference | GitHub metadata recovered: MIT, pushed 2026-04-12 | low | Good for clean module scaffolding patterns. |
+| AzerothCore server | AzerothCore WotLK | https://github.com/azerothcore/azerothcore-wotlk | GPL-2.0 | mature | already use | local repo, current MorphDeck module | medium | Server foundation; schema drift must be tested against target DB/runtime. |
+
+## Key preliminary findings
+
+### WoWee is active and promising, not yet proven
+- Remote HEAD/master and `v1.9.7-preview^{}` resolve to `c1f8e718851a9001ef1f139740b3f21ec7ff28ca`.
+- GitHub release assets exist for Linux/macOS/Windows.
+- Contributor metadata from recovered audit showed dominant single contributor `Kelsidavis` with 4707 contributions; bus-factor risk should be logged if not already.
+
+### WoWee build route has choices
+- Native source configure failed on this host due missing SDL2 dev/CMake config.
+- WoWee source includes Docker/container build scripts.
+- Release binaries exist and may be best for runtime tests.
+
+### WoWee still appears to expect a `manifest.json` data tree
+Recovered source evidence from `AssetManager::initialize` says missing `manifest.json` triggers: `Run asset_extract to extract MPQ archives first`. This is the core clean-data risk.
+
+### WoWee custom/open data path exists but needs runtime proof
+Recovered source evidence shows JSON DBC lookup in `custom_zones` / `output` and many `.w*` open formats. This supports a `GO-WITH-RISKS` posture for catalog research, not a pass.
+
+### WoWee SQL/module generation is not directly safe for our AzerothCore branch
+Recovered source evidence shows older SQL columns (`minhealth`, `maxhealth`, `modelid1`) and map/area insert columns that do not match current local schema. Treat WoWee SQL output as reference only until schema-aware tests pass.
+
+## Required next audit additions
+- Preserve exact source excerpts in `evidence/P1/`.
+- Audit WoWee license and dependency licenses.
+- Run/review release binary help/flags without proprietary data, if safe.
+- Test container build or prebuilt binary before claiming buildability.
+- Build the minimal runtime input/provenance matrix before any clean/open claim.

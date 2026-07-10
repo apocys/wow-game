@@ -17,3 +17,7 @@ Every criterion must be recorded as Pass / Fail / Blocked with inspectable evide
 | P0 | P0-E8 | Pass | 2026-07-10 | Record exact first P1 source-audit command | 0 | `docs/morphdeck-wowee/evidence/P0/CONTINUITY_PACKET.md` | `4f97b443fa2f18a74741769cb903e862430de55ff5aca7b9de4aa190743c99b6` | repo docs | First P1 command and evidence path recorded | pending Sentinel |
 
 | P0 | P0-E9 | Pass | 2026-07-10 | Sentinel P0 approval verification | 0 | `docs/morphdeck-wowee/SENTINEL_REVIEWS.md` | `44b03df925cee44e977fa9e9fcb79b4d54c6303d88be9979993aa9ecfcc23e11` | docs-only Sentinel review | `SR-2026-07-10-003` records `P0: APPROVED` | approved |
+
+| P1 | P1-E1 | Pass | 2026-07-10 | `git ls-remote https://github.com/Kelsidavis/WoWee.git HEAD refs/heads/* refs/tags/*` | 0 | `docs/morphdeck-wowee/evidence/P1/2026-07-10-wowee-ls-remote.log` | `ca47f2ca942a5f0c14e6033025fa9a20834b6eb3429de6f02224b7f43b51a147` | repo root `/home/apocyz_runner/wow-game` | Remote HEAD/master/tag refs captured; HEAD/master and v1.9.7-preview^{} resolve to c1f8e718... | pending Sentinel |
+
+| P1 | P1-E2 | Blocked | 2026-07-10 | Fable audit deliverable verification | n/a | `docs/morphdeck-wowee/TOOLING_AUDIT.md` / `docs/morphdeck-wowee/PHASE_0_WOWEE_SPIKE.md` | pending | parent review | Subagent researched but final write was aborted; parent recovered preliminary notes; not a completed subagent deliverable | pending Sentinel |
