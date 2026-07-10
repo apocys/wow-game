@@ -1,0 +1,81 @@
+## apt storm search
+smpq - StormLib MPQ archiving utility
+
+## apt install
+
+## vulkaninfo summary
+ERROR: [Loader Message] Code 0 : loader_get_json: Failed to open JSON file /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+ERROR: [Loader Message] Code 0 : vkCreateInstance: Found no drivers!
+Cannot create Vulkan instance.
+This problem is often caused by a faulty installation of the Vulkan driver or attempting to use a GPU that does not support Vulkan.
+ERROR at ./vulkaninfo/./vulkaninfo.h:458:vkCreateInstance failed with ERROR_INCOMPATIBLE_DRIVER
+vulkaninfo_exit=1
+
+## ldd missing
+wowee no missing libs
+asset_extract no missing libs
+
+## asset_extract --help
+Usage: ./asset_extract --mpq-dir <path> --output <path> [options]
+
+Extract WoW MPQ archives to organized loose files with manifest.
+
+Required:
+  --mpq-dir <path>    Path to WoW Data directory containing MPQ files
+  --output <path>     Output directory for extracted assets
+
+Options:
+  --expansion <id>    Expansion: classic, turtle, tbc, wotlk (default: auto-detect)
+  --locale <id>       Locale: enUS, deDE, frFR, etc. (default: auto-detect)
+  --only-used-dbcs    Extract only the DBCs wowee uses (no other assets)
+  --skip-dbc          Do not extract DBFilesClient/*.dbc (visual assets only)
+  --dbc-csv           Convert selected DBFilesClient/*.dbc to CSV under
+                      <output>/expansions/<expansion>/db/*.csv (for committing)
+  --listfile <path>   External listfile for MPQ file enumeration (auto-detected)
+  --reference-manifest <path>
+                      Only extract files NOT in this manifest (delta extraction)
+  --dbc-csv-out <dir> Write CSV DBCs into <dir> (overrides default output path)
+  --emit-png          Emit foo.png next to every extracted foo.blp
+  --emit-json-dbc     Emit foo.json next to every extracted foo.dbc
+  --emit-wom          Emit foo.wom next to every extracted foo.m2 (+skin)
+  --emit-wob          Emit foo.wob next to every extracted foo.wmo (+groups)
+  --emit-terrain      Emit foo.whm + foo.wot + foo.woc next to every foo.adt
+  --emit-open         Shortcut: enable every open-format emitter (png+json+wom+wob+terrain)
+  --upgrade-extract <dir> [--json]
+                      Standalone post-extract pass on an existing tree —
+                      writes open-format sidecars without re-running MPQ extract
+                      --json emits a structured summary instead of text
+  --purge-proprietary <dir> [--json]
+                      Walk tree and dry-run report which proprietary files have
+                      an open-format sidecar; add --confirm-purge to actually delete
+  --confirm-purge     Required to actually delete files in --purge-proprietary mode
+  --json              Emit machine-readable summary in --upgrade-extract /
+                      --purge-proprietary modes
+  --verify            CRC32 verify all extracted files
+  --threads <N>       Number of extraction threads (default: auto)
+  --verbose           Verbose output
+  --help              Show this help
+
+## wowee --help under xvfb+llvmpipe
+[2026-07-10 16:47:26.026] [ERROR] Failed to load Vulkan library: Installed Vulkan doesn't implement the VK_KHR_surface extension
+[2026-07-10 16:47:26.027] [ERROR] Ensure the Vulkan runtime (vulkan-1.dll) is installed. Install the latest GPU drivers or the Vulkan Runtime from https://vulkan.lunarg.com/
+[2026-07-10 16:47:26.028] [FATAL] Failed to initialize window
+[2026-07-10 16:47:26.028] [FATAL] Failed to initialize application
+wowee_help_exit=1
+
+## wowee --version under xvfb+llvmpipe
+[2026-07-10 16:47:26.119] [ERROR] Failed to load Vulkan library: Installed Vulkan doesn't implement the VK_KHR_surface extension
+[2026-07-10 16:47:26.119] [ERROR] Ensure the Vulkan runtime (vulkan-1.dll) is installed. Install the latest GPU drivers or the Vulkan Runtime from https://vulkan.lunarg.com/
+[2026-07-10 16:47:26.120] [FATAL] Failed to initialize window
+[2026-07-10 16:47:26.120] [FATAL] Failed to initialize application
+wowee_version_exit=1
+
+## wowee no args no data under xvfb+llvmpipe
+[2026-07-10 16:47:26.201] [ERROR] Failed to load Vulkan library: Installed Vulkan doesn't implement the VK_KHR_surface extension
+[2026-07-10 16:47:26.201] [ERROR] Ensure the Vulkan runtime (vulkan-1.dll) is installed. Install the latest GPU drivers or the Vulkan Runtime from https://vulkan.lunarg.com/
+[2026-07-10 16:47:26.202] [FATAL] Failed to initialize window
+[2026-07-10 16:47:26.202] [FATAL] Failed to initialize application
+wowee_noargs_exit=1
+
+## generated home files
+/tmp/wowee-empty-home

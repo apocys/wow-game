@@ -53,3 +53,13 @@ Recovered source evidence shows older SQL columns (`minhealth`, `maxhealth`, `mo
 - Run/review release binary help/flags without proprietary data, if safe.
 - Test container build or prebuilt binary before claiming buildability.
 - Build the minimal runtime input/provenance matrix before any clean/open claim.
+
+## Contained release runtime update
+
+Evidence from P1 contained probes upgrades WoWee release-binary buildability from unknown to **GO-WITH-RISKS candidate**:
+- Alpine was unsuitable due musl/missing deps.
+- Ubuntu 24.04 with runtime deps resolves dynamic libraries.
+- Ubuntu + Xvfb + Lavapipe starts the app loop, creates shader/Warden cache, and loads bundled expansion metadata.
+- `asset_extract --help` works once `libstorm9` is installed and documents open-format emitters plus `--purge-proprietary`.
+
+Remaining open: server connectivity, catalog fixture ingestion, and clean-data runtime viability.

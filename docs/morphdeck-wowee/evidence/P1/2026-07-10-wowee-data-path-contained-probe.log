@@ -1,0 +1,339 @@
+## default ./Data contents shipped in release
+Data/expansions/classic/dbc_layouts.json
+Data/expansions/classic/expansion.json
+Data/expansions/classic/opcodes.json
+Data/expansions/classic/update_fields.json
+Data/expansions/tbc/dbc_layouts.json
+Data/expansions/tbc/expansion.json
+Data/expansions/tbc/opcodes.json
+Data/expansions/tbc/update_fields.json
+Data/expansions/turtle/dbc_layouts.json
+Data/expansions/turtle/expansion.json
+Data/expansions/turtle/opcodes.json
+Data/expansions/turtle/update_fields.json
+Data/expansions/wotlk/dbc_layouts.json
+Data/expansions/wotlk/expansion.json
+Data/expansions/wotlk/opcodes.json
+Data/expansions/wotlk/update_fields.json
+Data/opcodes/aliases.json
+Data/opcodes/canonical.json
+
+## run with WOW_DATA_PATH=/tmp/empty-data
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5727:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_card_id returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5727:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM dmix
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_card_id returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5727:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM dmix:0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_card_id returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5727:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM dmix:0,0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+[2026-07-10 16:52:11.552] [INFO ] === Wowee Native Client ===
+[2026-07-10 16:52:11.553] [INFO ] Starting application...
+[2026-07-10 16:52:11.553] [INFO ] Initializing Wowee Native Client
+[2026-07-10 16:52:11.553] [INFO ] System RAM detected: 7 GB
+[2026-07-10 16:52:11.553] [INFO ] Initializing window: Wowee
+[2026-07-10 16:52:11.751] [INFO ] Initializing Vulkan context
+[2026-07-10 16:52:11.759] [INFO ] Vulkan instance created (instance API version: 1.3.275)
+[2026-07-10 16:52:11.763] [INFO ] GPU: llvmpipe (LLVM 20.1.2, 256 bits) (vendor 0x10005)
+[2026-07-10 16:52:11.763] [INFO ] Vulkan device: llvmpipe (LLVM 20.1.2, 256 bits)
+[2026-07-10 16:52:11.763] [INFO ] Vulkan API version: 1.4.318
+[2026-07-10 16:52:11.763] [INFO ] Depth resolve support: YES
+[2026-07-10 16:52:11.763] [INFO ] Graphics queue family 0 supports 1 queue(s)
+[2026-07-10 16:52:11.763] [INFO ] Enabling shaderFloat16 for FSR2 compute shaders
+[2026-07-10 16:52:11.863] [INFO ] Vulkan logical device created
+[2026-07-10 16:52:11.863] [INFO ] VMA allocator created
+[2026-07-10 16:52:11.863] [INFO ] Pipeline cache created (empty)
+[2026-07-10 16:52:11.864] [INFO ] Vulkan swapchain created: 1280x720 (3 images)
+[2026-07-10 16:52:11.864] [INFO ] Sampler anisotropy supported: YES
+[2026-07-10 16:52:11.864] [INFO ] Vulkan context initialized successfully
+[2026-07-10 16:52:11.864] [INFO ] Window initialized successfully (Vulkan)
+[2026-07-10 16:52:11.864] [INFO ] Initializing renderer (Vulkan)
+[2026-07-10 16:52:11.865] [INFO ] Camera reset to default position
+[2026-07-10 16:52:11.870] [INFO ] Per-frame Vulkan resources created (shadow map 4096x4096)
+[2026-07-10 16:52:11.870] [INFO ] Initializing sky system
+[2026-07-10 16:52:11.870] [INFO ] Initializing skybox
+[2026-07-10 16:52:11.874] [INFO ] Skybox initialized
+[2026-07-10 16:52:11.874] [INFO ] Initializing celestial renderer (Vulkan)
+[2026-07-10 16:52:11.878] [INFO ] Celestial renderer initialized
+[2026-07-10 16:52:11.878] [INFO ] Initializing star field
+[2026-07-10 16:52:11.881] [DEBUG] Generated 1000 stars
+[2026-07-10 16:52:11.882] [INFO ] Star field initialized: 1000 stars
+[2026-07-10 16:52:11.882] [INFO ] Initializing cloud system (Vulkan)
+[2026-07-10 16:52:11.901] [INFO ] Cloud system initialized: 512 triangles
+[2026-07-10 16:52:11.901] [INFO ] Initializing lens flare system
+[2026-07-10 16:52:11.902] [INFO ] Lens flare system initialized: 8 elements
+[2026-07-10 16:52:11.902] [INFO ] Sky system initialized successfully
+[2026-07-10 16:52:11.902] [INFO ] Initializing weather system
+[2026-07-10 16:52:11.902] [INFO ] Weather system initialized
+[2026-07-10 16:52:11.902] [INFO ] Initializing lightning system...
+[2026-07-10 16:52:11.903] [INFO ] Lightning system initialized
+[2026-07-10 16:52:11.904] [INFO ] Initializing swim effects
+[2026-07-10 16:52:11.907] [INFO ] Swim effects initialized
+[2026-07-10 16:52:11.907] [INFO ] Initializing mount dust effects
+[2026-07-10 16:52:11.908] [INFO ] Mount dust effects initialized
+[2026-07-10 16:52:11.909] [INFO ] Vulkan sub-renderers initialized (Phase 3)
+[2026-07-10 16:52:11.911] [INFO ] Zone manager initialized: 20 zones, 191 tile mappings
+[2026-07-10 16:52:11.911] [INFO ] Multithreaded rendering: 3 worker threads, 7 secondary buffers [ENABLED]
+[2026-07-10 16:52:11.912] [INFO ] Renderer initialized
+[2026-07-10 16:52:11.920] [INFO ] AudioEngine initialized (miniaudio, backend: Null (no output))
+[2026-07-10 16:52:11.920] [INFO ] AudioCoordinator initialized with 10 audio managers
+[2026-07-10 16:52:11.922] [INFO ] Initializing UI manager
+[2026-07-10 16:52:11.930] [INFO ] UI manager initialized successfully (Vulkan)
+[2026-07-10 16:52:11.930] [DEBUG] AuthHandler created
+[2026-07-10 16:52:11.931] [DEBUG] GameHandler created
+[2026-07-10 16:52:11.931] [INFO ] WardenModuleManager: Cache directory: /tmp/wowee-empty-home/.local/share/wowee/warden_cache
+[2026-07-10 16:52:11.934] [INFO ] Previous message repeated 1 times
+[2026-07-10 16:52:11.934] [WARN ] ExpansionRegistry: no expansions/ directory at /tmp/empty-data/expansions
+[2026-07-10 16:52:11.934] [INFO ] Attempting to load WoW assets from: /tmp/empty_data_exit=124
+
+## create minimal manifest only and run
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5727:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_card_id returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5727:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM dmix
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_card_id returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5727:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM dmix:0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_card_id returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5727:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM dmix:0,0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+[2026-07-10 16:52:23.515] [INFO ] === Wowee Native Client ===
+[2026-07-10 16:52:23.515] [INFO ] Starting application...
+[2026-07-10 16:52:23.515] [INFO ] Initializing Wowee Native Client
+[2026-07-10 16:52:23.515] [INFO ] System RAM detected: 7 GB
+[2026-07-10 16:52:23.515] [INFO ] Initializing window: Wowee
+[2026-07-10 16:52:23.542] [INFO ] Initializing Vulkan context
+[2026-07-10 16:52:23.544] [INFO ] Vulkan instance created (instance API version: 1.3.275)
+[2026-07-10 16:52:23.546] [INFO ] GPU: llvmpipe (LLVM 20.1.2, 256 bits) (vendor 0x10005)
+[2026-07-10 16:52:23.546] [INFO ] Vulkan device: llvmpipe (LLVM 20.1.2, 256 bits)
+[2026-07-10 16:52:23.546] [INFO ] Vulkan API version: 1.4.318
+[2026-07-10 16:52:23.546] [INFO ] Depth resolve support: YES
+[2026-07-10 16:52:23.546] [INFO ] Graphics queue family 0 supports 1 queue(s)
+[2026-07-10 16:52:23.546] [INFO ] Enabling shaderFloat16 for FSR2 compute shaders
+[2026-07-10 16:52:23.555] [INFO ] Vulkan logical device created
+[2026-07-10 16:52:23.555] [INFO ] VMA allocator created
+[2026-07-10 16:52:23.556] [INFO ] Pipeline cache created (empty)
+[2026-07-10 16:52:23.556] [INFO ] Vulkan swapchain created: 1280x720 (3 images)
+[2026-07-10 16:52:23.556] [INFO ] Sampler anisotropy supported: YES
+[2026-07-10 16:52:23.556] [INFO ] Vulkan context initialized successfully
+[2026-07-10 16:52:23.556] [INFO ] Window initialized successfully (Vulkan)
+[2026-07-10 16:52:23.556] [INFO ] Initializing renderer (Vulkan)
+[2026-07-10 16:52:23.556] [INFO ] Camera reset to default position
+[2026-07-10 16:52:23.557] [INFO ] Per-frame Vulkan resources created (shadow map 4096x4096)
+[2026-07-10 16:52:23.557] [INFO ] Initializing sky system
+[2026-07-10 16:52:23.557] [INFO ] Initializing skybox
+[2026-07-10 16:52:23.558] [INFO ] Skybox initialized
+[2026-07-10 16:52:23.558] [INFO ] Initializing celestial renderer (Vulkan)
+[2026-07-10 16:52:23.560] [INFO ] Celestial renderer initialized
+[2026-07-10 16:52:23.561] [INFO ] Initializing star field
+[2026-07-10 16:52:23.561] [DEBUG] Generated 1000 stars
+[2026-07-10 16:52:23.562] [INFO ] Star field initialized: 1000 stars
+[2026-07-10 16:52:23.562] [INFO ] Initializing cloud system (Vulkan)
+[2026-07-10 16:52:23.578] [INFO ] Cloud system initialized: 512 triangles
+[2026-07-10 16:52:23.578] [INFO ] Initializing lens flare system
+[2026-07-10 16:52:23.578] [INFO ] Lens flare system initialized: 8 elements
+[2026-07-10 16:52:23.578] [INFO ] Sky system initialized successfully
+[2026-07-10 16:52:23.578] [INFO ] Initializing weather system
+[2026-07-10 16:52:23.579] [INFO ] Weather system initialized
+[2026-07-10 16:52:23.579] [INFO ] Initializing lightning system...
+[2026-07-10 16:52:23.580] [INFO ] Lightning system initialized
+[2026-07-10 16:52:23.580] [INFO ] Initializing swim effects
+[2026-07-10 16:52:23.582] [INFO ] Swim effects initialized
+[2026-07-10 16:52:23.582] [INFO ] Initializing mount dust effects
+[2026-07-10 16:52:23.583] [INFO ] Mount dust effects initialized
+[2026-07-10 16:52:23.585] [INFO ] Vulkan sub-renderers initialized (Phase 3)
+[2026-07-10 16:52:23.585] [INFO ] Zone manager initialized: 20 zones, 191 tile mappings
+[2026-07-10 16:52:23.585] [INFO ] Multithreaded rendering: 3 worker threads, 7 secondary buffers [ENABLED]
+[2026-07-10 16:52:23.585] [INFO ] Renderer initialized
+[2026-07-10 16:52:23.588] [INFO ] AudioEngine initialized (miniaudio, backend: Null (no output))
+[2026-07-10 16:52:23.588] [INFO ] AudioCoordinator initialized with 10 audio managers
+[2026-07-10 16:52:23.588] [INFO ] Initializing UI manager
+[2026-07-10 16:52:23.589] [INFO ] UI manager initialized successfully (Vulkan)
+[2026-07-10 16:52:23.589] [DEBUG] AuthHandler created
+[2026-07-10 16:52:23.589] [DEBUG] GameHandler created
+[2026-07-10 16:52:23.589] [INFO ] WardenModuleManager: Cache directory: /tmp/wowee-empty-home/.local/share/wowee/warden_cache
+[2026-07-10 16:52:23.589] [INFO ] Previous message repeated 1 times
+[2026-07-10 16:52:23.589] [WARN ] ExpansionRegistry: no expansions/ directory at /tmp/min-data/expansions
+[2026-07-10 16:52:23.589] [INFO ] Attempting to load WoW assets from: /tmp/mimin_manifest_exit=124
+
+## run with release ./Data as WOW_DATA_PATH
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5727:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_card_id returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5727:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM dmix
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_card_id returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5727:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM dmix:0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_card_id returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5204:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5727:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM dmix:0,0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+[2026-07-10 16:52:35.520] [INFO ] === Wowee Native Client ===
+[2026-07-10 16:52:35.520] [INFO ] Starting application...
+[2026-07-10 16:52:35.520] [INFO ] Initializing Wowee Native Client
+[2026-07-10 16:52:35.520] [INFO ] System RAM detected: 7 GB
+[2026-07-10 16:52:35.520] [INFO ] Initializing window: Wowee
+[2026-07-10 16:52:35.545] [INFO ] Initializing Vulkan context
+[2026-07-10 16:52:35.546] [INFO ] Vulkan instance created (instance API version: 1.3.275)
+[2026-07-10 16:52:35.548] [INFO ] GPU: llvmpipe (LLVM 20.1.2, 256 bits) (vendor 0x10005)
+[2026-07-10 16:52:35.548] [INFO ] Vulkan device: llvmpipe (LLVM 20.1.2, 256 bits)
+[2026-07-10 16:52:35.548] [INFO ] Vulkan API version: 1.4.318
+[2026-07-10 16:52:35.548] [INFO ] Depth resolve support: YES
+[2026-07-10 16:52:35.548] [INFO ] Graphics queue family 0 supports 1 queue(s)
+[2026-07-10 16:52:35.548] [INFO ] Enabling shaderFloat16 for FSR2 compute shaders
+[2026-07-10 16:52:35.562] [INFO ] Vulkan logical device created
+[2026-07-10 16:52:35.562] [INFO ] VMA allocator created
+[2026-07-10 16:52:35.562] [INFO ] Pipeline cache created (empty)
+[2026-07-10 16:52:35.562] [INFO ] Vulkan swapchain created: 1280x720 (3 images)
+[2026-07-10 16:52:35.562] [INFO ] Sampler anisotropy supported: YES
+[2026-07-10 16:52:35.562] [INFO ] Vulkan context initialized successfully
+[2026-07-10 16:52:35.562] [INFO ] Window initialized successfully (Vulkan)
+[2026-07-10 16:52:35.562] [INFO ] Initializing renderer (Vulkan)
+[2026-07-10 16:52:35.562] [INFO ] Camera reset to default position
+[2026-07-10 16:52:35.563] [INFO ] Per-frame Vulkan resources created (shadow map 4096x4096)
+[2026-07-10 16:52:35.563] [INFO ] Initializing sky system
+[2026-07-10 16:52:35.563] [INFO ] Initializing skybox
+[2026-07-10 16:52:35.565] [INFO ] Skybox initialized
+[2026-07-10 16:52:35.565] [INFO ] Initializing celestial renderer (Vulkan)
+[2026-07-10 16:52:35.568] [INFO ] Celestial renderer initialized
+[2026-07-10 16:52:35.568] [INFO ] Initializing star field
+[2026-07-10 16:52:35.570] [DEBUG] Generated 1000 stars
+[2026-07-10 16:52:35.570] [INFO ] Star field initialized: 1000 stars
+[2026-07-10 16:52:35.570] [INFO ] Initializing cloud system (Vulkan)
+[2026-07-10 16:52:35.587] [INFO ] Cloud system initialized: 512 triangles
+[2026-07-10 16:52:35.587] [INFO ] Initializing lens flare system
+[2026-07-10 16:52:35.587] [INFO ] Lens flare system initialized: 8 elements
+[2026-07-10 16:52:35.587] [INFO ] Sky system initialized successfully
+[2026-07-10 16:52:35.587] [INFO ] Initializing weather system
+[2026-07-10 16:52:35.588] [INFO ] Weather system initialized
+[2026-07-10 16:52:35.588] [INFO ] Initializing lightning system...
+[2026-07-10 16:52:35.589] [INFO ] Lightning system initialized
+[2026-07-10 16:52:35.589] [INFO ] Initializing swim effects
+[2026-07-10 16:52:35.591] [INFO ] Swim effects initialized
+[2026-07-10 16:52:35.591] [INFO ] Initializing mount dust effects
+[2026-07-10 16:52:35.592] [INFO ] Mount dust effects initialized
+[2026-07-10 16:52:35.594] [INFO ] Vulkan sub-renderers initialized (Phase 3)
+[2026-07-10 16:52:35.594] [INFO ] Zone manager initialized: 20 zones, 191 tile mappings
+[2026-07-10 16:52:35.594] [INFO ] Multithreaded rendering: 3 worker threads, 7 secondary buffers [ENABLED]
+[2026-07-10 16:52:35.594] [INFO ] Renderer initialized
+[2026-07-10 16:52:35.596] [INFO ] AudioEngine initialized (miniaudio, backend: Null (no output))
+[2026-07-10 16:52:35.596] [INFO ] AudioCoordinator initialized with 10 audio managers
+[2026-07-10 16:52:35.596] [INFO ] Initializing UI manager
+[2026-07-10 16:52:35.598] [INFO ] UI manager initialized successfully (Vulkan)
+[2026-07-10 16:52:35.598] [DEBUG] AuthHandler created
+[2026-07-10 16:52:35.598] [DEBUG] GameHandler created
+[2026-07-10 16:52:35.598] [INFO ] WardenModuleManager: Cache directory: /tmp/wowee-empty-home/.local/share/wowee/warden_cache
+[2026-07-10 16:52:35.598] [INFO ] Previous message repeated 1 times
+[2026-07-10 16:52:35.598] [INFO ] ExpansionRegistry: loaded 'The Burning Crusade' (TBC) v2.4.3 build=8606
+[2026-07-10 16:52:35.598] [INFO ] ExpansionRegistry: loaded 'Wrath of the Licrelease_data_exit=124
+
+## generated home files
+/tmp/wowee-empty-home
+/tmp/wowee-empty-home/.cache
+/tmp/wowee-empty-home/.cache/mesa_shader_cache
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/37
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/37/127385f784910760890ba5e1e5d5475732cf88
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/45
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/45/9029b0620ecff8aa08270f7c1f060f4704687f
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/4c
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/4c/93a2cb1f2bbc385e50334f8dc4c2bf7d914264
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/77
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/77/0e3ba3221437294d91b957721c6b0e16920ff0
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/7e
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/7e/1f45ffca709440a0f2b6d7506cdc14f69b5752
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/95
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/95/a582ddb55b33a5a57ea70f82d42b2fc489de9f
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/a1
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/a1/5240faf944f74afd6d65d1c4896a44d1b84459
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/aa
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/aa/f0450a6efd8b584451af7930c24b6824083a1b
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/b9
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/b9/429868a41b1221fb279848743d4bd25ff2bc36
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/c7
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/c7/6c6adf723bcab010835e3d1aea088762844017
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/d1
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/d1/4aae3c68636efed5ec2d6533bd1433d8fee2c7
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/f2
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/f2/5464350160d49415115ce284cd56e679234213
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/index
+/tmp/wowee-empty-home/.cache/mesa_shader_cache/marker
+/tmp/wowee-empty-home/.local
+/tmp/wowee-empty-home/.local/share
+/tmp/wowee-empty-home/.local/share/wowee
+/tmp/wowee-empty-home/.local/share/wowee/warden_cache

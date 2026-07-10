@@ -177,3 +177,33 @@ Result:
 - `asset_extract` fails because `libstorm.so.9` is missing.
 
 Interpretation: buildability/runtime packaging is partially positive, but we have not reached app-level no-data behavior with release binary. Next safe probe should add Mesa Vulkan/llvmpipe and StormLib if packageable, still inside disposable container.
+
+## Contained runtime probe — Ubuntu + Lavapipe result
+
+Evidence:
+- `evidence/P1/2026-07-10-ubuntu-vulkan-probe.log`
+- `evidence/P1/2026-07-10-wowee-ubuntu-lvp-contained-runtime-probe.log`
+
+Result:
+- Ubuntu 24.04 disposable container can expose Vulkan llvmpipe via `/usr/share/vulkan/icd.d/lvp_icd.json`.
+- With Xvfb + Lavapipe, WoWee starts far enough to create Mesa shader cache and `~/.local/share/wowee/warden_cache`.
+- `--help`, `--version`, and no-args do not print CLI info; all hit timeout after ALSA warnings/app startup.
+- This is positive packaging/runtime evidence, but **not** proof of local AzerothCore connectivity, custom catalog ingestion, or clean-data viability.
+
+Next action: inspect source for argument parsing/data-path flags and run a targeted contained probe with explicit empty data path or config, if such flags exist.
+
+## Contained runtime probe — data path result
+
+Evidence: `evidence/P1/2026-07-10-wowee-data-path-contained-probe.log`
+
+Result:
+- WoWee main ignores `--help`/`--version`; source `src/main.cpp` marks argc/argv unused and enters app initialization.
+- Data path is controlled by `WOW_DATA_PATH`; default is `./Data`.
+- In Ubuntu 24.04 + Xvfb + Lavapipe, WoWee initializes Vulkan, renderer, UI, audio null backend, auth/game handlers, and Warden cache.
+- With empty/minimal data, logs warn about missing `expansions/` and then attempt to load assets from the provided path.
+- With bundled release `./Data`, it loads expansion metadata (TBC/WotLK etc.) and enters app loop until timeout.
+
+Interpretation:
+- Buildability/runtime packaging is now a **GO-WITH-RISKS candidate** for contained Linux runtime: release binary starts under software Vulkan.
+- This still does **not** prove AzerothCore connectivity, custom catalog ingestion, or clean-data distribution viability.
+- Clean-data risk remains: useful asset rendering still appears to require a `manifest.json` asset tree; bundled `Data` only includes expansion metadata, not full open assets.
