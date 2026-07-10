@@ -4,8 +4,10 @@
 
 #include "Chat.h"
 #include "ConfigValueCache.h"
+#include "Creature.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "morphdeck_state.h"
 
 namespace MorphDeck
 {
@@ -39,18 +41,37 @@ class MorphdeckPlayerScript : public PlayerScript
 {
 public:
     MorphdeckPlayerScript() : PlayerScript("MorphdeckPlayerScript", {
-        PLAYERHOOK_ON_LOGIN
+        PLAYERHOOK_ON_LOGIN,
+        PLAYERHOOK_ON_CREATURE_KILL
     }) { }
 
     void OnPlayerLogin(Player* player) override
     {
-        if (!MorphDeck::GetConfig().GetConfigValue<bool>(MorphDeck::Config::Enabled) ||
-            !MorphDeck::GetConfig().GetConfigValue<bool>(MorphDeck::Config::LoginMessage))
-        {
+        if (!MorphDeck::GetConfig().GetConfigValue<bool>(MorphDeck::Config::Enabled))
             return;
-        }
 
-        ChatHandler(player->GetSession()).PSendSysMessage("|cff66ccffMorphDeck|r: AzerothCore adaptation module loaded. Use .morphdeck status");
+        MorphDeck::EnsurePlayerState(player);
+
+        if (MorphDeck::GetConfig().GetConfigValue<bool>(MorphDeck::Config::LoginMessage))
+            ChatHandler(player->GetSession()).PSendSysMessage("|cff66ccffMorphDeck|r: module loaded. Use .morphdeck status");
+    }
+
+    void OnPlayerCreatureKill(Player* killer, Creature* killed) override
+    {
+        if (!killer || !killed || !MorphDeck::GetConfig().GetConfigValue<bool>(MorphDeck::Config::Enabled))
+            return;
+
+        if (killed->GetEntry() != MorphDeck::CREATURE_PURRLI_ENTRY)
+            return;
+
+        if (MorphDeck::GrantPurrli(killer))
+        {
+            ChatHandler(killer->GetSession()).PSendSysMessage("|cff66ccffMorphDeck|r: Purrli bonded. Deck 1/12. Wind Curl fragment unlocked.");
+        }
+        else
+        {
+            ChatHandler(killer->GetSession()).PSendSysMessage("|cff66ccffMorphDeck|r: Purrli resonance already recorded.");
+        }
     }
 };
 

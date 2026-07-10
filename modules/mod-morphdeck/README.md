@@ -4,21 +4,24 @@ AzerothCore module for the MorphDeck comparison track.
 
 ## Current milestone
 
-M1: prove the module compiles/loads before implementing Purrli absorption.
+M2 foundation: module compiles/loads, creates per-character state, and can grant/test Purrli -> Deck 1/12 -> Wind Curl placeholder.
 
 Included now:
 
 - player login hook: confirms MorphDeck module loaded;
-- `.morphdeck status` command;
+- `.morphdeck status` command with character deck summary;
+- `.morphdeck grant purrli` in-game command;
+- login-time character state creation;
+- Purrli kill hook for creature entry `900001`;
+- Wind Curl placeholder spell learn using an existing harmless spell ID;
 - config file: `conf/morphdeck.conf.dist`;
-- initial character DB tables for later deck/card/fragment persistence.
+- character DB tables for deck/card/fragment persistence.
 
 Next milestone:
 
-- Purrli kill/bond condition;
-- `Deck 1/12` persistence;
-- Wind Curl spell/aura unlock;
-- reuse-first creature visual mapping.
+- add world SQL for Purrli creature_template/spawn using reused WoW display IDs;
+- replace Wind Curl placeholder with a custom spell/aura/resource gate;
+- add Warden Bramblewick and First Thorn quest loop.
 
 ## Commands
 
@@ -26,10 +29,11 @@ In-game or worldserver console:
 
 ```text
 .morphdeck status
+.morphdeck grant purrli
 ```
 
 Expected response:
 
 ```text
-MorphDeck status: module loaded. Next milestone: Purrli -> Deck 1/12 -> Wind Curl.
+MorphDeck: Deck 1/12, fragments 1, Wind Curl energy 100, Purrli owned.
 ```
