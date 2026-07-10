@@ -99,3 +99,18 @@ Format:
   - Do not claim AzerothCore connectivity or clean-data viability from help/version/no-data probes alone.
 - Audit log:
   - Next evidence file: `docs/morphdeck-wowee/evidence/P1/2026-07-10-wowee-ubuntu-contained-runtime-probe.log`.
+
+## D-2026-07-10-007 — Proactive continuity status required
+
+- Date/time UTC: 2026-07-10 20:14
+- Status: accepted
+- Decision: Sycopa must proactively send concise status updates after every meaningful mission transition so YI does not need to ping for trivial status checks.
+- Evidence: YI requested continuity after needing to ask for status.
+- Alternatives considered:
+  - User-poll model: rejected; creates avoidable friction and violates autonomous-mode intent.
+  - Over-frequent noise: rejected; updates should be transition-based, not spam.
+- Battle test:
+  - Every commit/blocker/Sentinel verdict/phase verdict gets a status.
+  - Each status states phase, evidence/commit, next action, and whether user input is required.
+- Audit log:
+  - Rule added to `PROGRESS.md`; decision recorded here.

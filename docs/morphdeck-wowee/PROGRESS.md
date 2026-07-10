@@ -29,6 +29,13 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 - Snapshot SHA/status: **do not duplicate here**; use the canonical snapshot file above to avoid drift between copied status blocks.
 - Scope note: `evidence/P0/2026-07-10-p0-evidence.md` is historical SpawnKit service-state evidence only, not repo-state evidence.
 
+
+## Proactive Continuity / Status Rule
+- Sycopa must send a concise status update after every meaningful mission transition: commit pushed, blocker found, blocker cleared, Sentinel result, phase verdict, or risky decision.
+- During active ultrawork loops, if work continues without a commit/result for a long stretch, summarize current subtask and evidence path before going silent.
+- Status updates must include: current phase, last commit/evidence artifact, current blocker or next action, and whether user input is required.
+- Default assumption in autonomous mode: user input is **not** required unless explicitly marked `[blocked]`.
+
 ## Phase Index
 
 Canonical phase mapping is defined in `PHASE_MAP.md`; `PROGRESS.md` remains authoritative for status.
