@@ -29,3 +29,10 @@ Build a custom AzerothCore module, not a forked core patch, that adds:
 ## Recommendation
 
 Start with a thin vertical slice in Elwynn/Durotar/Northrend test island using existing creature templates and spell visuals. Do not start by editing client DBC/MPQ assets. The server loop can be proven first with AzerothCore modules + SQL + addon-style UI later.
+
+
+## AzerothCore base
+
+This repository is now the AzerothCore/WotLK-based MorphDeck comparison track. The upstream engine base is `https://github.com/azerothcore/azerothcore-wotlk`; MorphDeck gameplay should live in `modules/mod-morphdeck/` and docs under `docs/morphdeck/`.
+
+Visual direction matters: creature mobs should stay close to the cute/chibi collectible-card references Kira/YI provided, while reusing AzerothCore/WoW objects, spells, models, quests, items, gossip, SmartAI, and scripts wherever possible. See `docs/morphdeck/visual-style-and-reuse-plan.md`.
