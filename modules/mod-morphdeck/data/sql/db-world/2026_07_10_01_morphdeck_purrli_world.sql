@@ -2,7 +2,7 @@
 -- Reuse-first: Purrli starts as a small friendly cat using existing WotLK cat display IDs.
 
 SET @PURRLI_ENTRY := 900001;
-SET @PURRLI_GUID  := 900001;
+SET @PURRLI_GUID  := 9000001;
 
 DELETE FROM `creature` WHERE `guid` = @PURRLI_GUID OR `id1` = @PURRLI_ENTRY;
 DELETE FROM `creature_template_addon` WHERE `entry` = @PURRLI_ENTRY;

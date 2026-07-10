@@ -5,7 +5,7 @@ Status: implemented SQL foundation.
 ## What M3 adds
 
 - Purrli creature template: `entry = 900001`.
-- Purrli test spawn: `guid = 900001` near Northshire Abbey / Elwynn.
+- Purrli test spawn: `guid = 9000001` near Northshire Abbey / Elwynn.
 - Existing WoW cat display IDs reused:
   - `5555`
   - `5556`
