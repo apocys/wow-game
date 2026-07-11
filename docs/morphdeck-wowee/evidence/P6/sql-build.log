@@ -1,0 +1,1 @@
+Generated idempotent schema-aware SQL from /home/apocyz_runner/wow-game/content/creatures/purrli.yaml. Outputs: /home/apocyz_runner/wow-game/dist/sql/world/2026_07_11_00_morphdeck_purrli.sql, /home/apocyz_runner/wow-game/dist/sql/world/verify_morphdeck_purrli.sql

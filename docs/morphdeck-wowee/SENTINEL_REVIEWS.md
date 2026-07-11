@@ -207,3 +207,11 @@ P1 acceptance criteria are satisfied because the feasibility spike produced evid
 5. **Remaining risk is explicit.** Asset quarantine/license evidence remains a P3 gate; plugin/AI motion tooling is deferred rather than smuggled into core.
 
 P3 may begin with a clean/original sample asset manifest and deterministic Blender/glTF proof. Do not use product assets or bundled third-party binaries without source/license verification.
+
+## SR-2026-07-11-007 — P3 asset pipeline adversarial review
+
+Verdict: **P3 APPROVED WITH BLENDER ENVIRONMENT BOUNDARY**.
+
+Evidence: `docs/morphdeck-wowee/evidence/P3/sentinel-review.md`, `docs/morphdeck-wowee/evidence/P3/gltf-validation.json`, `dist/assets/purrli_clean_sample.glb`, `dist/previews/purrli_clean_sample.svg`.
+
+The P3 implementation satisfies the manifest/sample/validation/preview/one-command build gates using clean original generated assets. It must not be misrepresented as successful host Blender execution; Blender is absent on this host and fallback generation is the verified path.

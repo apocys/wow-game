@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220">
+<rect width="640" height="220" fill="#101820"/><text x="20" y="34" fill="#d7fff4" font-family="monospace" font-size="20">Purrli procedural placeholder animation preview</text>
+<path d="M40 160 C 140 90, 230 90, 320 160 S 500 230, 600 150" fill="none" stroke="#ffd052" stroke-width="4"/>
+<circle cx="40" cy="160" r="18" fill="#25b7a8"><animate attributeName="cx" values="40;320;600" dur="2s" repeatCount="indefinite"/></circle>
+<text x="20" y="198" fill="#9ad8d0" font-family="monospace" font-size="14">Actions: MD_IDLE_LOOP, MD_WALK_LOOP, MD_POUNCE_START, MD_POUNCE_LAND</text></svg>

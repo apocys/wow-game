@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morphdeck.local/schemas/asset-manifest.schema.json",
+  "title": "MorphDeck WoWee clean asset manifest",
+  "type": "object",
+  "required": ["schema_version", "assets"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "provenance", "source", "outputs", "license"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_\-]+$"},
+          "kind": {"enum": ["creature", "humanoid", "prop"]},
+          "provenance": {"enum": ["original_generated", "original_handmade", "clean_third_party"]},
+          "source": {"type": "string"},
+          "outputs": {"type": "object"},
+          "license": {"type": "string"},
+          "animations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

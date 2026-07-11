@@ -1,0 +1,72 @@
+{
+  "naming_convention": "MD_<SUBJECT>_<VERB>_<LOOP|START|LAND> uppercase actions; creature actions may omit subject for asset-local tracks",
+  "actions": {
+    "MD_IDLE_LOOP": {
+      "frames": [
+        1,
+        12,
+        24
+      ],
+      "root_z": [
+        0,
+        0.025,
+        0
+      ],
+      "path": "creature/purrli"
+    },
+    "MD_WALK_LOOP": {
+      "frames": [
+        1,
+        8,
+        16,
+        24
+      ],
+      "root_x": [
+        0,
+        0.12,
+        0.24,
+        0.36
+      ],
+      "path": "creature/purrli"
+    },
+    "MD_POUNCE_START": {
+      "frames": [
+        1,
+        10,
+        18
+      ],
+      "root_z": [
+        0,
+        0.18,
+        0.08
+      ],
+      "path": "creature/purrli"
+    },
+    "MD_POUNCE_LAND": {
+      "frames": [
+        1,
+        8,
+        16
+      ],
+      "root_z": [
+        0.08,
+        0.0,
+        0.02
+      ],
+      "path": "creature/purrli"
+    },
+    "MD_HUMANOID_IDLE_LOOP": {
+      "frames": [
+        1,
+        12,
+        24
+      ],
+      "root_z": [
+        0,
+        0.015,
+        0
+      ],
+      "path": "humanoid/npc"
+    }
+  }
+}

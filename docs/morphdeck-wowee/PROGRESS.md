@@ -16,8 +16,8 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 8. File-based source of truth so lower-intelligence models can continue safely.
 
 ## Current Status
-- Phase: `P2 — Tooling audit / no-reinvent check`
-- Overall status: `P2 completed with Sentinel-style review; next phase P3 may begin under clean/original asset quarantine gates`
+- Phase: `P3 — Asset manifest + Blender cleanup pipeline`
+- Overall status: `P3 completed with Sentinel-style review; next phase P4 may begin`
 - Mission house: `blocked` — `POST http://localhost:8765/api/oc/missions/create` failed with curl exit 7; no `spawnkit` PM2 process/listener found on this node. Repo files are source of truth until mission API is restored.
 - Latest verified repo: `wow-game`, branch `main`.
 
@@ -59,7 +59,7 @@ Canonical phase mapping is defined in `PHASE_MAP.md`; `PROGRESS.md` remains auth
 | P0 | Mission setup / source-of-truth files | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-10-003--p0-approval-verification-final-retry`) |
 | P1 | WoWee feasibility spike | completed | Sycopa + ApoMac/Fable | approved with claim-level NO-GO boundaries (`SENTINEL_REVIEWS.md#sr-2026-07-11-005--p1-adversarial-claim-level-review`) |
 | P2 | Tooling audit / no-reinvent check | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-006--p2-tooling-audit-adversarial-review`) |
-| P3 | Asset manifest + Blender cleanup pipeline | pending | Sycopa | pending |
+| P3 | Asset manifest + Blender cleanup pipeline | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-007--p3-asset-pipeline-adversarial-review`) |
 | P4 | Animation pipeline | pending | Sycopa | pending |
 | P5 | WoWee catalog bridge | pending | Sycopa | pending |
 | P6 | AzerothCore SQL/module generator | pending | Sycopa | pending |
@@ -116,13 +116,13 @@ Determine whether Kelsidavis/WoWee can be our local AzerothCore client and event
 ## P3 — Asset manifest + Blender cleanup pipeline
 
 ### Acceptance Criteria
-- [ ] Asset manifest schema drafted.
-- [ ] One sample asset entry added.
-- [ ] Blender CLI cleanup/export proof exists.
-- [ ] glTF validation command exists.
-- [ ] Thumbnail/preview render exists.
-- [ ] `just build-assets` or equivalent runs from clean checkout.
-- [ ] Sentinel review completed.
+- [x] Asset manifest schema drafted.
+- [x] One sample asset entry added.
+- [x] Blender CLI cleanup/export proof exists.
+- [x] glTF validation command exists.
+- [x] Thumbnail/preview render exists.
+- [x] `just build-assets` or equivalent runs from clean checkout.
+- [x] Sentinel review completed.
 
 ## P4 — Animation pipeline
 

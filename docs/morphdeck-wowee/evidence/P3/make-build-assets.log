@@ -1,0 +1,14 @@
+python3 scripts/morphdeck-wowee/build_assets.py
+/home/apocyz_runner/wow-game/dist/assets/purrli_clean_sample.glb
+python3 scripts/morphdeck-wowee/validate_gltf.py dist/assets/purrli_clean_sample.glb | tee docs/morphdeck-wowee/evidence/P3/gltf-validation.json
+{
+  "ok": true,
+  "path": "dist/assets/purrli_clean_sample.glb",
+  "bytes": 1072,
+  "chunks": [
+    "JSON",
+    "BIN\u0000"
+  ],
+  "issues": [],
+  "generator": "MorphDeck clean fallback GLB generator"
+}

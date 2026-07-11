@@ -1,0 +1,33 @@
+schema_version: 1.0.0
+id: purrli
+entry: 910001
+model_id: 910001
+name: Purrli
+subname: MorphDeck Clean Sample
+claim: catalog_and_sql_candidate_only_no_playability_claim
+provenance: original_generated
+asset:
+  manifest_id: purrli_clean_sample
+  glb: dist/assets/purrli_clean_sample.glb
+  thumbnail: dist/previews/purrli_clean_sample.svg
+stats:
+  level: 5
+  faction: 35
+  scale: 0.7
+  min_health: 96
+  max_health: 128
+  npcflag: 0
+  speed_walk: 1.0
+  speed_run: 1.14286
+spawn:
+  map: 0
+  zone: 12
+  position_x: -8949.95
+  position_y: -132.493
+  position_z: 83.5312
+  orientation: 0.0
+animations:
+  idle: MD_IDLE_LOOP
+  walk: MD_WALK_LOOP
+  pounce_start: MD_POUNCE_START
+  pounce_land: MD_POUNCE_LAND

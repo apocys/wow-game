@@ -1,0 +1,5 @@
+MorphDeck WoWee P3 asset build
+manifest=/home/apocyz_runner/wow-game/assets/morphdeck-wowee/manifest/assets.json
+blender_path=missing; using deterministic in-repo fallback GLB after discriminating apt/docker checks.
+wrote /home/apocyz_runner/wow-game/dist/assets/purrli_clean_sample.glb bytes=1072
+wrote /home/apocyz_runner/wow-game/dist/previews/purrli_clean_sample.svg bytes=773

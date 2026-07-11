@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "path": "dist/assets/purrli_clean_sample.glb",
+  "bytes": 1072,
+  "chunks": [
+    "JSON",
+    "BIN\u0000"
+  ],
+  "issues": [],
+  "generator": "MorphDeck clean fallback GLB generator"
+}

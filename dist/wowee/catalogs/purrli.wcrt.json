@@ -1,0 +1,44 @@
+{
+  "creatures": [
+    {
+      "animations": {
+        "idle": "MD_IDLE_LOOP",
+        "pounce_land": "MD_POUNCE_LAND",
+        "pounce_start": "MD_POUNCE_START",
+        "walk": "MD_WALK_LOOP"
+      },
+      "asset": {
+        "glb": "dist/assets/purrli_clean_sample.glb",
+        "manifest_id": "purrli_clean_sample",
+        "thumbnail": "dist/previews/purrli_clean_sample.svg"
+      },
+      "display_id": 910001,
+      "entry": 910001,
+      "id": "purrli",
+      "name": "Purrli",
+      "provenance": "original_generated",
+      "spawn": {
+        "map": 0,
+        "orientation": 0.0,
+        "position_x": -8949.95,
+        "position_y": -132.493,
+        "position_z": 83.5312,
+        "zone": 12
+      },
+      "stats": {
+        "faction": 35,
+        "level": 5,
+        "max_health": 128,
+        "min_health": 96,
+        "npcflag": 0,
+        "scale": 0.7,
+        "speed_run": 1.14286,
+        "speed_walk": 1.0
+      },
+      "subname": "MorphDeck Clean Sample"
+    }
+  ],
+  "format": "wowee-clean-catalog-candidate",
+  "format_version": "0.1.0",
+  "no_playability_claim": true
+}
