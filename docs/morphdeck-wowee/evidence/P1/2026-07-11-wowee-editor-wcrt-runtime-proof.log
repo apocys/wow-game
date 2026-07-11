@@ -1,0 +1,106 @@
+# WoWee editor WCRT runtime proof — 2026-07-11
+Sat Jul 11 03:59:40 PM UTC 2026
+debconf: delaying package configuration, since apt-utils is not installed
+Usage: ./build-p1-editor-submodules/bin/wowee_editor --data <path> [options]
+
+Options:
+  --data <path>          Path to extracted WoW data (manifest.json)
+  --adt <map> <x> <y>    Load an ADT tile on startup
+  --convert-m2 <path>    Convert M2 model to WOM open format (no GUI)
+  --convert-m2-batch <srcDir>
+                         Bulk M2→WOM conversion across every .m2 in <srcDir> (per-file pass/fail summary)
+  --convert-wmo <path>   Convert WMO building to WOB open format (no GUI)
+  --convert-wmo-batch <srcDir>
+                         Bulk WMO→WOB conversion across every .wmo in <srcDir> (skips _NNN group files)
+  --convert-dbc-batch <srcDir>
+                         Bulk DBC→JSON conversion across every .dbc in <srcDir> (sidecars next to source)
+  --migrate-data-tree <srcDir>
+                         Run all four bulk converters (m2/wmo/blp/dbc) end-to-end on an extracted Data tree
+  --info-data-tree <srcDir> [--json]
+                         Per-format migration-progress report (m2 vs wom, wmo vs wob, blp vs png, dbc vs json)
+  --strip-data-tree <srcDir> [--dry-run]
+                         Delete proprietary files (.m2/.wmo/.blp/.dbc) that already have an open sidecar
+  --audit-data-tree <srcDir>
+                         CI gate: exit 1 if any proprietary file lacks an open sidecar (100% migration check)
+  --bench-migrate-data-tree <srcDir> [--json]
+                         Time each step of --migrate-data-tree (m2/wmo/blp/dbc) and report wall-clock per step
+  --list-data-tree-largest <srcDir> [N]
+                         Top-N largest proprietary files (.m2/.wmo/.blp/.dbc) for migration prioritization
+  --export-data-tree-md <srcDir> [out.md]
+                         Markdown migration-progress report (per-pair table, share %, recommended next steps)
+  --gen-texture <out.png> <colorHex|pattern> [W H]
+                         Synthesize a placeholder texture (solid hex color or 'checker'/'grid'); default 256x256
+  --gen-texture-gradient <out.png> <fromHex> <toHex> [vertical|horizontal] [W H]
+                         Synthesize a linear gradient PNG (default vertical, 256x256)
+  --gen-texture-noise <out.png> [seed] [W H]
+                         Synthesize a smooth value-noise PNG (deterministic from seed; default 256x256)
+  --gen-texture-noise-color <out.png> <colorAHex> <colorBHex> [seed] [W H]
+                         Same noise pattern but blended between two colors instead of grayscale
+  --gen-texture-radial <out.png> <centerHex> <edgeHex> [W H]
+                         Synthesize a radial gradient PNG (center→edge, smooth distance-based blend)
+  --gen-texture-stripes <out.png> <colorAHex> <colorBHex> [stripePx] [diagonal|horizontal|vertical] [W H]
+                         Synthesize a two-color stripe pattern (default 16px diagonal, 256x256)
+  --gen-texture-dots <out.png> <bgHex> <dotHex> [dotRadius] [spacing] [W H]
+                         Synthesize a polka-dot pattern (default radius 8, spacing 32, 256x256)
+  --gen-texture-rings <out.png> <colorAHex> <colorBHex> [ringPx] [W H]
+                         Synthesize concentric ring pattern (target/seal style; default 16px rings, 256x256)
+  --gen-texture-checker <out.png> <colorAHex> <colorBHex> [cellPx] [W H]
+                         Synthesize checkerboard with custom colors (gen-texture's checker is BW only)
+  --gen-texture-brick <out.png> <brickHex> <mortarHex> [brickW] [brickH] [mortarPx] [W H]
+                         Brick wall pattern with offset rows + mortar lines (default 64×24, 4px mortar)
+  --gen-texture-wood <out.png> <lightHex> <darkHex> [grainSpacing] [seed] [W H]
+                         Wood grain pattern with vertical streaks + knots (default spacing 12px, seed 1)
+  --gen-texture-grass <out.png> <baseHex> <bladeHex> [density] [seed] [W H]
+                         Tiling grass texture with random blade highlights (default density=0.15, seed=1)
+  --gen-texture-fabric <out.png> <warpHex> <weftHex> [threadPx] [W H]
+                         Woven fabric pattern with alternating warp/weft threads (default thread=4px)
+  --gen-texture-cobble <out.png> <stoneHex> <mortarHex> [stonePx] [seed] [W H]
+                         Cobblestone street pattern: irregular packed stones (default stone=24px, seed 1)
+  --gen-texture-marble <out.png> <baseHex> <veinHex> [seed] [veinSharpness] [W H]
+                         Marble pattern with sinusoidal veining (default seed 1, sharpness 8)
+  --gen-texture-metal <out.png> <baseHex> [seed] [orientation] [W H]
+                         Brushed metal: directional anisotropic noise (orientation: horizontal|vertical)
+  --gen-texture-leather <out.png> <baseHex> [seed] [grainSize] [W H]
+                         Leather grain: irregular pebbled bumps via cellular noise (default grain=4px)
+  --gen-texture-sand <out.png> <baseHex> [seed] [rippleSpacing] [W H]
+                         Sand dunes: per-pixel grain noise + sinusoidal ripple bands (default ripple=24px)
+  --gen-texture-snow <out.png> <baseHex> [seed] [sparkleDensity] [W H]
+                         Snow: soft cool-white base + scattered bright sparkle pixels (default density=0.005)
+  --gen-texture-lava <out.png> <darkHex> <hotHex> [seed] [crackScale] [W H]
+                         Lava: dark cooled crust with bright glowing cracks via Worley cell boundaries
+  --gen-texture-tile <out.png> <tileHex> <groutHex> [tilePx] [groutPx] [W H]
+                         Square stone tiles with grout grid (default 32px tiles, 2px grout)
+  --gen-texture-bark <out.png> <baseHex> <crackHex> [seed] [crackDensity] [W H]
+                         Tree bark: vertical wavy streaks + dark vertical cracks (default density=0.04)
+  --gen-texture-clouds <out.png> <skyHex> <cloudHex> [seed] [coverage] [W H]
+                         Sky with puffy clouds: multi-octave noise thresholded by coverage (default 0.5)
+  --gen-texture-stars <out.png> <bgHex> <starHex> [seed] [density] [W H]
+                         Night sky with scattered stars (varied brightness, density 0..1, default 0.005)
+  --gen-texture-vines <out.png> <wallHex> <vineHex> [seed] [vineCount] [W H]
+                         Wall with climbing vines: meandering vertical paths via random walk (default 8 vines)
+  --gen-texture-mosaic <out.png> <colorAHex> <colorBHex> <colorCHex> [tilePx] [seed] [W H]
+                         3-color mosaic: small square tiles with random color picks + grout (default 16px)
+  --gen-texture-rust <out.png> <metalHex> <rustHex> [seed] [coverage] [W H]
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[2026-07-11 15:59:53.073] [ERROR] Failed to load Vulkan library: No dynamic Vulkan support in current SDL video driver (offscreen)
+[2026-07-11 15:59:53.073] [ERROR] Ensure the Vulkan runtime (vulkan-1.dll) is installed. Install the latest GPU drivers or the Vulkan Runtime from https://vulkan.lunarg.com/
+[2026-07-11 15:59:53.073] [ERROR] Failed to initialize window
+[2026-07-11 15:59:53.073] [ERROR] Failed to initialize editor
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[2026-07-11 15:59:53.085] [ERROR] Failed to load Vulkan library: No dynamic Vulkan support in current SDL video driver (offscreen)
+[2026-07-11 15:59:53.085] [ERROR] Ensure the Vulkan runtime (vulkan-1.dll) is installed. Install the latest GPU drivers or the Vulkan Runtime from https://vulkan.lunarg.com/
+[2026-07-11 15:59:53.085] [ERROR] Failed to initialize window
+[2026-07-11 15:59:53.085] [ERROR] Failed to initialize editor
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[2026-07-11 15:59:53.094] [ERROR] Failed to load Vulkan library: No dynamic Vulkan support in current SDL video driver (offscreen)
+[2026-07-11 15:59:53.094] [ERROR] Ensure the Vulkan runtime (vulkan-1.dll) is installed. Install the latest GPU drivers or the Vulkan Runtime from https://vulkan.lunarg.com/
+[2026-07-11 15:59:53.094] [ERROR] Failed to initialize window
+[2026-07-11 15:59:53.094] [ERROR] Failed to initialize editor
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+[2026-07-11 15:59:53.101] [ERROR] Failed to load Vulkan library: No dynamic Vulkan support in current SDL video driver (offscreen)
+[2026-07-11 15:59:53.101] [ERROR] Ensure the Vulkan runtime (vulkan-1.dll) is installed. Install the latest GPU drivers or the Vulkan Runtime from https://vulkan.lunarg.com/
+[2026-07-11 15:59:53.101] [ERROR] Failed to initialize window
+[2026-07-11 15:59:53.101] [ERROR] Failed to initialize editor
+total 4
+-rw-r--r-- 1 root root 156 Jul 11 15:59 purrli.wcrt.json
+cat: /tmp/wowee-clean-probe/purrli.roundtrip.json: No such file or directory

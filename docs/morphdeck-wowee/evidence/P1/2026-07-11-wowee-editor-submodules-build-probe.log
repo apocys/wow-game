@@ -1,0 +1,527 @@
+# WoWee editor submodules build/import probe — 2026-07-11
+Sat Jul 11 03:15:34 PM UTC 2026
+debconf: delaying package configuration, since apt-utils is not installed
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Warning at CMakeLists.txt:91 (message):
+  AMD FSR2 SDK not found at /src/extern/FidelityFX-FSR2; using internal
+  fallback implementation.
+
+
+CMake Warning at CMakeLists.txt:226 (message):
+  AMD FidelityFX-SDK Kits headers not found at
+  /src/extern/FidelityFX-SDK/Kits/FidelityFX; FSR3 framegen interface probe
+  disabled.
+
+
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.3")  
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1") 
+-- Checking for modules 'libavformat;libavcodec;libswscale;libavutil'
+--   Package 'libavformat', required by 'virtual:world', not found
+--   Package 'libavcodec', required by 'virtual:world', not found
+--   Package 'libswscale', required by 'virtual:world', not found
+--   Package 'libavutil', required by 'virtual:world', not found
+CMake Warning at CMakeLists.txt:370 (message):
+  FFmpeg not found — video_player will be disabled.  Install via vcpkg:
+  ffmpeg:x64-windows
+
+
+CMake Warning at CMakeLists.txt:377 (message):
+  Unicorn Engine not found.  Install with: sudo apt-get install
+  libunicorn-dev
+
+
+CMake Warning at CMakeLists.txt:378 (message):
+  Warden emulation will be disabled
+
+
+CMake Warning at CMakeLists.txt:401 (message):
+  glslc not found.  Install the Vulkan SDK or vulkan-tools package.
+
+
+CMake Warning at CMakeLists.txt:402 (message):
+  Shaders will not be compiled to SPIR-V.
+
+
+--   asset_extract tool: DISABLED (requires StormLib)
+--   wowee_editor tool: ENABLED
+-- 
+-- Wowee Configuration:
+--   C++ Standard: 20
+--   Build Type: Release
+--   SDL2: 2.30.0
+--   OpenSSL: 3.0.13
+--   ImGui: /src/extern/imgui
+--   ASAN: OFF
+-- 
+-- Configuring done (1.7s)
+-- Generating done (0.1s)
+-- Build files have been written to: /src/build-p1-editor-submodules
+[  0%] Building CXX object CMakeFiles/vk-bootstrap.dir/extern/vk-bootstrap/src/VkBootstrap.cpp.o
+[  0%] Building CXX object CMakeFiles/imgui.dir/extern/imgui/imgui.cpp.o
+[  0%] Linking CXX static library lib/libvk-bootstrap.a
+[  0%] Built target vk-bootstrap
+[  0%] Building CXX object CMakeFiles/imgui.dir/extern/imgui/imgui_draw.cpp.o
+[  0%] Building CXX object CMakeFiles/imgui.dir/extern/imgui/imgui_tables.cpp.o
+[  0%] Building CXX object CMakeFiles/imgui.dir/extern/imgui/imgui_widgets.cpp.o
+[  0%] Building CXX object CMakeFiles/imgui.dir/extern/imgui/imgui_demo.cpp.o
+[  0%] Building CXX object CMakeFiles/imgui.dir/extern/imgui/backends/imgui_impl_sdl2.cpp.o
+[  0%] Building CXX object CMakeFiles/imgui.dir/extern/imgui/backends/imgui_impl_vulkan.cpp.o
+[  0%] Linking CXX static library lib/libimgui.a
+[  0%] Built target imgui
+[  0%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/main.cpp.o
+[  0%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_gen_audio.cpp.o
+[  0%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_packs.cpp.o
+[  0%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_audits.cpp.o
+[  0%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_readmes.cpp.o
+[  2%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_inventory.cpp.o
+[  2%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_project_inventory.cpp.o
+[  2%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_help.cpp.o
+[  2%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_gen_texture.cpp.o
+[  2%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_gen_mesh.cpp.o
+[  2%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_mesh_io.cpp.o
+[  2%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_mesh_edit.cpp.o
+[  2%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_wom_info.cpp.o
+[  2%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_format_validate.cpp.o
+[  2%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_convert.cpp.o
+[  2%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_format_info.cpp.o
+[  4%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_pack.cpp.o
+[  4%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_content_info.cpp.o
+[  4%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_info.cpp.o
+[  4%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_data_tree.cpp.o
+[  4%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_diff.cpp.o
+[  4%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spawn_audit.cpp.o
+[  4%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_items.cpp.o
+[  4%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_extract_info.cpp.o
+[  4%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_export.cpp.o
+[  4%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_bake.cpp.o
+[  6%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_migrate.cpp.o
+[  6%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_convert_single.cpp.o
+[  6%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_validate_interop.cpp.o
+[  6%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_glb_inspect.cpp.o
+[  6%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_wom_io.cpp.o
+[  6%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_world_io.cpp.o
+[  6%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_info_tree.cpp.o
+[  6%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_info_bytes.cpp.o
+[  6%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_info_extents.cpp.o
+[  6%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_info_water.cpp.o
+[  9%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_info_density.cpp.o
+[  9%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_info_audio.cpp.o
+[  9%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_world_info.cpp.o
+[  9%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_world_map.cpp.o
+[  9%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_sound_catalog.cpp.o
+[  9%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spawns_catalog.cpp.o
+[  9%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_items_catalog.cpp.o
+[  9%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_loot_catalog.cpp.o
+[  9%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_creatures_catalog.cpp.o
+[  9%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_quests_catalog.cpp.o
+[ 11%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_objects_catalog.cpp.o
+[ 11%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_factions_catalog.cpp.o
+[ 11%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_locks_catalog.cpp.o
+[ 11%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_skills_catalog.cpp.o
+[ 11%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spells_catalog.cpp.o
+[ 11%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_achievements_catalog.cpp.o
+[ 11%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_trainers_catalog.cpp.o
+[ 11%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_gossip_catalog.cpp.o
+[ 11%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_taxi_catalog.cpp.o
+[ 11%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_talents_catalog.cpp.o
+[ 13%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_maps_catalog.cpp.o
+[ 13%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_chars_catalog.cpp.o
+[ 13%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_tokens_catalog.cpp.o
+[ 13%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_triggers_catalog.cpp.o
+[ 13%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_titles_catalog.cpp.o
+[ 13%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_events_catalog.cpp.o
+[ 13%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_mounts_catalog.cpp.o
+[ 13%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_battlegrounds_catalog.cpp.o
+[ 13%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_mail_catalog.cpp.o
+[ 13%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_gems_catalog.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_guilds_catalog.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_conditions_catalog.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_pets_catalog.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_auction_catalog.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_channels_catalog.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_cinematics_catalog.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_glyphs_catalog.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_vehicles_catalog.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_holidays_catalog.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_liquids_catalog.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_list_formats.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_info_magic.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_animations_catalog.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_visuals_catalog.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_format_table.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_summary_dir.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_rename_magic.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_world_state_ui_catalog.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_player_conditions_catalog.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_trade_skills_catalog.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_creature_equipment_catalog.cpp.o
+[ 20%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_item_sets_catalog.cpp.o
+[ 20%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_touch_tree.cpp.o
+[ 20%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_game_tips_catalog.cpp.o
+[ 20%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_companions_catalog.cpp.o
+[ 20%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_mechanics_catalog.cpp.o
+[ 20%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_keybindings_catalog.cpp.o
+[ 20%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_tree_summary_md.cpp.o
+[ 20%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_schools_catalog.cpp.o
+[ 20%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_lfg_catalog.cpp.o
+[ 20%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_catalog_grep.cpp.o
+[ 23%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_diff_headers.cpp.o
+[ 23%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_audit_tree.cpp.o
+[ 23%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_magic_fix.cpp.o
+[ 23%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_bulk_validate.cpp.o
+[ 23%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_bulk_json.cpp.o
+[ 23%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_diff_tree.cpp.o
+[ 23%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_orphan_jsons.cpp.o
+[ 23%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_list_by_magic.cpp.o
+[ 23%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_catalog_stats.cpp.o
+[ 23%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_macros_catalog.cpp.o
+[ 25%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_char_features_catalog.cpp.o
+[ 25%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_pvp_catalog.cpp.o
+[ 25%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_bags_catalog.cpp.o
+[ 25%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_runes_catalog.cpp.o
+[ 25%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_loading_screens_catalog.cpp.o
+[ 25%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_item_suffixes_catalog.cpp.o
+[ 25%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_combat_ratings_catalog.cpp.o
+[ 25%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_unit_movement_catalog.cpp.o
+[ 25%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_quest_sorts_catalog.cpp.o
+[ 25%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_ranges_catalog.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_cast_times_catalog.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_durations_catalog.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_cooldowns_catalog.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_creature_families_catalog.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_power_costs_catalog.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_glyph_slots_catalog.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_creature_difficulties_catalog.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_item_materials_catalog.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_player_spawn_profiles_catalog.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_talent_tabs_catalog.cpp.o
+[ 30%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_currency_types_catalog.cpp.o
+[ 30%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_reagents_catalog.cpp.o
+[ 30%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_achievement_criteria_catalog.cpp.o
+[ 30%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_effect_types_catalog.cpp.o
+[ 30%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_aura_types_catalog.cpp.o
+[ 30%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_item_qualities_catalog.cpp.o
+[ 30%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_skill_costs_catalog.cpp.o
+[ 30%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_item_flags_catalog.cpp.o
+[ 30%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_npc_services_catalog.cpp.o
+[ 30%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_token_rewards_catalog.cpp.o
+[ 30%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_procs_catalog.cpp.o
+[ 32%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_creature_patrols_catalog.cpp.o
+[ 32%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_boss_encounters_catalog.cpp.o
+[ 32%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_instance_lockouts_catalog.cpp.o
+[ 32%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_stable_slots_catalog.cpp.o
+[ 32%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_stat_curves_catalog.cpp.o
+[ 32%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_action_bars_catalog.cpp.o
+[ 32%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_group_compositions_catalog.cpp.o
+[ 32%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_hearth_binds_catalog.cpp.o
+[ 32%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_server_broadcasts_catalog.cpp.o
+[ 32%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_combat_maneuvers_catalog.cpp.o
+[ 34%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_realm_list_catalog.cpp.o
+[ 34%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_emotes_catalog.cpp.o
+[ 34%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_buff_book_catalog.cpp.o
+[ 34%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_tabards_catalog.cpp.o
+[ 34%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_markers_catalog.cpp.o
+[ 34%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_learning_notifications_catalog.cpp.o
+[ 34%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_creature_resists_catalog.cpp.o
+[ 34%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_pet_talents_catalog.cpp.o
+[ 34%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_heroic_scaling_catalog.cpp.o
+[ 34%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_reputation_rewards_catalog.cpp.o
+[ 37%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_minimap_levels_catalog.cpp.o
+[ 37%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_pet_care_catalog.cpp.o
+[ 37%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_movie_credits_catalog.cpp.o
+[ 37%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_variants_catalog.cpp.o
+[ 37%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_voiceovers_catalog.cpp.o
+[ 37%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_trade_rules_catalog.cpp.o
+[ 37%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_word_filters_catalog.cpp.o
+[ 37%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_raid_markers_catalog.cpp.o
+[ 37%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_loot_modes_catalog.cpp.o
+[ 37%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_sky_params_catalog.cpp.o
+[ 39%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_server_config_catalog.cpp.o
+[ 39%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_anniversary_events_catalog.cpp.o
+[ 39%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_pvp_ranks_catalog.cpp.o
+[ 39%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_localization_catalog.cpp.o
+[ 39%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_global_channels_catalog.cpp.o
+[ 39%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_addon_manifest_catalog.cpp.o
+[ 39%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_pack_catalog.cpp.o
+[ 39%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_player_movement_anim_catalog.cpp.o
+[ 39%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_transit_schedule_catalog.cpp.o
+[ 39%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_mage_portals_catalog.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_combat_stats_catalog.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_guild_bank_catalog.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_quest_graph_catalog.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_crafting_recipes_catalog.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_world_locations_catalog.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_soulbind_rules_catalog.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_creature_behavior_catalog.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_random_property_catalog.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_proc_rules_catalog.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_auction_houses_catalog.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_battleground_rewards_catalog.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_sound_swap_catalog.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_tutorial_steps_catalog.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_chat_commands_catalog.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_camera_presets_catalog.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_combat_formulas_catalog.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_chat_links_catalog.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_catalog_pluck.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_catalog_find.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_catalog_by_name.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_catalog_id_range.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_quest_objective.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_quest_reward.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_clone.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_remove.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_add.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_random.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_items_export.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_items_mutate.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_create.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_tiles.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_mgmt.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_strip.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_repair.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_makefile.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_list.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_tilemap.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_deps.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_for_each.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_check.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_introspect.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_subprocess.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_texture_helpers.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_mesh_info.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_data.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_project_actions.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_export.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_arg_required.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_multi_arg_required.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_weld.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_box_emitter.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_dispatch.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_app.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_camera.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_viewport.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_ui.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_brush.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_history.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/terrain_editor.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/texture_painter.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/object_placer.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/npc_spawner.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/npc_presets.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/sql_exporter.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/server_module_gen.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/quest_editor.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/transform_gizmo.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/zone_manifest.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/content_pack.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/wowee_terrain.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_project.cpp.o
+[ 58%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/texture_exporter.cpp.o
+[ 58%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/dbc_exporter.cpp.o
+[ 58%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/asset_browser.cpp.o
+[ 58%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_water.cpp.o
+[ 58%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_markers.cpp.o
+[ 58%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/adt_writer.cpp.o
+[ 58%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/blp_loader.cpp.o
+[ 58%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/dbc_loader.cpp.o
+[ 58%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/dbc_layout.cpp.o
+[ 58%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/asset_manager.cpp.o
+[ 58%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/asset_manifest.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/loose_file_reader.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/m2_loader.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wmo_loader.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/adt_loader.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wdt_loader.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_terrain_loader.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_model.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_model_fromm2.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_building.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_collision.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_light.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_weather.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_world_map.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_sound.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spawns.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_items.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_loot.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_creatures.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_quests.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_objects.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_factions.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_locks.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_skills.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spells.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_achievements.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_trainers.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_gossip.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_taxi.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_talents.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_maps.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_chars.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_tokens.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_triggers.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_titles.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_events.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_mounts.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_battlegrounds.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_mail.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_gems.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_guilds.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_conditions.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_pets.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_auction.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_channels.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_cinematics.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_glyphs.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_vehicles.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_holidays.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_liquids.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_animations.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_visuals.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_world_state_ui.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_player_conditions.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_trade_skills.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_creature_equipment.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_item_sets.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_game_tips.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_companions.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_mechanics.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_keybindings.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_schools.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_lfg.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_macros.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_char_features.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_pvp.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_bags.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_runes.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_loading_screens.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_item_suffixes.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_combat_ratings.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_unit_movement.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_quest_sorts.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_ranges.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_cast_times.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_durations.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_cooldowns.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_creature_families.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_power_costs.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_glyph_slots.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_creature_difficulties.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_item_materials.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_player_spawn_profiles.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_talent_tabs.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_currency_types.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_reagents.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_achievement_criteria.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_effect_types.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_aura_types.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_item_qualities.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_skill_costs.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_item_flags.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_npc_services.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_token_rewards.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_procs.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_creature_patrols.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_boss_encounters.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_instance_lockouts.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_stable_slots.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_stat_curves.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_action_bars.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_group_compositions.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_hearth_binds.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_server_broadcasts.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_combat_maneuvers.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_realm_list.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_emotes.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_buff_book.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_tabards.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_markers.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_learning_notifications.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_creature_resists.cpp.o
+[ 86%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_pet_talents.cpp.o
+[ 86%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_heroic_scaling.cpp.o
+[ 86%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_reputation_rewards.cpp.o
+[ 86%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_minimap_levels.cpp.o
+[ 86%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_pet_care.cpp.o
+[ 86%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_movie_credits.cpp.o
+[ 86%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_variants.cpp.o
+[ 86%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_voiceovers.cpp.o
+[ 86%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_trade_rules.cpp.o
+[ 86%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_word_filters.cpp.o
+[ 86%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_raid_markers.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_loot_modes.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_sky_params.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_server_config.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_anniversary_events.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_pvp_ranks.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_localization.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_global_channels.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_addon_manifest.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_pack.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_player_movement_anim.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_transit_schedule.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_mage_portals.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_combat_stats.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_guild_bank.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_quest_graph.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_crafting_recipes.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_world_locations.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_soulbind_rules.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_creature_behavior.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_random_property.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_proc_rules.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_auction_houses.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_battleground_rewards.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_sound_swap.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_tutorial_steps.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_chat_commands.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_camera_presets.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_combat_formulas.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_chat_links.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/custom_zone_discovery.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/terrain_mesh.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/vk_context.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/vk_utils.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/vk_shader.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/vk_texture.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/vk_buffer.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/vk_pipeline.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/camera.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/terrain_renderer.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/m2_renderer.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/m2_renderer_instance.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/m2_renderer_particles.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/m2_renderer_render.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/m2_model_classifier.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/wmo_renderer.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/frustum.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/core/window.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/core/logger.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/core/memory_monitor.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/stb_image_impl.cpp.o
+[100%] Linking CXX executable bin/wowee_editor
+[100%] Built target wowee_editor
+bash: line 9: ./build-p1-editor-submodules/wowee_editor: No such file or directory
+bash: line 10: ./build-p1-editor-submodules/wowee_editor: No such file or directory
+bash: line 15: ./build-p1-editor-submodules/wowee_editor: No such file or directory
+bash: line 16: ./build-p1-editor-submodules/wowee_editor: No such file or directory
+bash: line 17: ./build-p1-editor-submodules/wowee_editor: No such file or directory
+total 4
+-rw-r--r-- 1 root root 156 Jul 11 15:29 purrli.wcrt.json
+cat: /tmp/wowee-clean-probe/purrli.roundtrip.json: No such file or directory

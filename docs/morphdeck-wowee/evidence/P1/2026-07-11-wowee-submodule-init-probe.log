@@ -1,0 +1,26 @@
+# WoWee submodule init probe — 2026-07-11
+Sat Jul 11 03:15:02 PM UTC 2026
+## Before
+-3d22aefd90fd861e5cee1c3cde18ff185e221f2d extern/FidelityFX-FSR2
+-ce81c674d92d81ad1253841f39a359811dd738cf extern/FidelityFX-SDK
+-814c6a194bcb1172df8b8ac9d6520ac0e77654dc extern/imgui
+-2e7c8e8323c0fe7efc96dc241610fcba35d8f530 extern/vk-bootstrap
+## Init required submodules
+Submodule 'extern/imgui' (https://github.com/ocornut/imgui.git) registered for path 'extern/imgui'
+Submodule 'extern/vk-bootstrap' (https://github.com/charles-lunarg/vk-bootstrap.git) registered for path 'extern/vk-bootstrap'
+Cloning into '/tmp/wowee-audit/extern/imgui'...
+Cloning into '/tmp/wowee-audit/extern/vk-bootstrap'...
+From https://github.com/ocornut/imgui
+ * branch              814c6a194bcb1172df8b8ac9d6520ac0e77654dc -> FETCH_HEAD
+Submodule path 'extern/imgui': checked out '814c6a194bcb1172df8b8ac9d6520ac0e77654dc'
+From https://github.com/charles-lunarg/vk-bootstrap
+ * branch            2e7c8e8323c0fe7efc96dc241610fcba35d8f530 -> FETCH_HEAD
+Submodule path 'extern/vk-bootstrap': checked out '2e7c8e8323c0fe7efc96dc241610fcba35d8f530'
+## After
+-3d22aefd90fd861e5cee1c3cde18ff185e221f2d extern/FidelityFX-FSR2
+-ce81c674d92d81ad1253841f39a359811dd738cf extern/FidelityFX-SDK
+ 814c6a194bcb1172df8b8ac9d6520ac0e77654dc extern/imgui (814c6a19)
+ 2e7c8e8323c0fe7efc96dc241610fcba35d8f530 extern/vk-bootstrap (2e7c8e8)
+## Required files
+-rw-rw-r-- 1 apocyz_runner apocyz_runner 949338 Jul 11 15:15 extern/imgui/imgui.cpp
+-rw-rw-r-- 1 apocyz_runner apocyz_runner 106449 Jul 11 15:15 extern/vk-bootstrap/src/VkBootstrap.cpp

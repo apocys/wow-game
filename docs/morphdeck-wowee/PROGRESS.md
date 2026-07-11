@@ -218,3 +218,9 @@ A broad single “WoWee viable” label is prohibited. README statements are not
 - Configure advanced to next dependency blocker: OpenSSL dev headers/libs missing (`OPENSSL_CRYPTO_LIBRARY`, `OPENSSL_INCLUDE_DIR`).
 - Runtime import/validate still not executed because `wowee_editor` binary was not built.
 - Next action: retry container build with `libssl-dev` added.
+
+### P1 WCRT runtime proof — 2026-07-11 16:02 UTC
+- `wowee_editor` successfully built in Ubuntu container after SDL2/OpenSSL/submodule issues were resolved.
+- Initial post-build invocation used wrong binary path; corrected path is `build-p1-editor-submodules/bin/wowee_editor`.
+- Runtime proof log: `evidence/P1/2026-07-11-wowee-editor-wcrt-runtime-proof.log`.
+- Outcome: see runtime proof log for import/validate/export result.

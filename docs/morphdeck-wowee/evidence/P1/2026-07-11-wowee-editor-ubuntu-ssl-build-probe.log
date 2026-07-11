@@ -1,0 +1,110 @@
+# WoWee editor Ubuntu OpenSSL build/import probe — 2026-07-11
+Sat Jul 11 03:14:01 PM UTC 2026
+debconf: delaying package configuration, since apt-utils is not installed
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Warning at CMakeLists.txt:91 (message):
+  AMD FSR2 SDK not found at /src/extern/FidelityFX-FSR2; using internal
+  fallback implementation.
+
+
+CMake Warning at CMakeLists.txt:226 (message):
+  AMD FidelityFX-SDK Kits headers not found at
+  /src/extern/FidelityFX-SDK/Kits/FidelityFX; FSR3 framegen interface probe
+  disabled.
+
+
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.3")  
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1") 
+-- Checking for modules 'libavformat;libavcodec;libswscale;libavutil'
+--   Package 'libavformat', required by 'virtual:world', not found
+--   Package 'libavcodec', required by 'virtual:world', not found
+--   Package 'libswscale', required by 'virtual:world', not found
+--   Package 'libavutil', required by 'virtual:world', not found
+CMake Warning at CMakeLists.txt:370 (message):
+  FFmpeg not found — video_player will be disabled.  Install via vcpkg:
+  ffmpeg:x64-windows
+
+
+CMake Warning at CMakeLists.txt:377 (message):
+  Unicorn Engine not found.  Install with: sudo apt-get install
+  libunicorn-dev
+
+
+CMake Warning at CMakeLists.txt:378 (message):
+  Warden emulation will be disabled
+
+
+CMake Warning at CMakeLists.txt:401 (message):
+  glslc not found.  Install the Vulkan SDK or vulkan-tools package.
+
+
+CMake Warning at CMakeLists.txt:402 (message):
+  Shaders will not be compiled to SPIR-V.
+
+
+--   asset_extract tool: DISABLED (requires StormLib)
+--   wowee_editor tool: ENABLED
+-- 
+-- Wowee Configuration:
+--   C++ Standard: 20
+--   Build Type: Release
+--   SDL2: 2.30.0
+--   OpenSSL: 3.0.13
+--   ImGui: /src/extern/imgui
+--   ASAN: OFF
+-- 
+-- Configuring done (1.7s)
+CMake Error at CMakeLists.txt:455 (add_library):
+  Cannot find source file:
+
+    /src/extern/imgui/imgui.cpp
+
+  Tried extensions .c .C .c++ .cc .cpp .cxx .cu .mpp .m .M .mm .ixx .cppm
+  .ccm .cxxm .c++m .h .hh .h++ .hm .hpp .hxx .in .txx .f .F .for .f77 .f90
+  .f95 .f03 .hip .ispc
+
+
+CMake Error at CMakeLists.txt:477 (add_library):
+  Cannot find source file:
+
+    /src/extern/vk-bootstrap/src/VkBootstrap.cpp
+
+  Tried extensions .c .C .c++ .cc .cpp .cxx .cu .mpp .m .M .mm .ixx .cppm
+  .ccm .cxxm .c++m .h .hh .h++ .hm .hpp .hxx .in .txx .f .F .for .f77 .f90
+  .f95 .f03 .hip .ispc
+
+
+CMake Error at CMakeLists.txt:455 (add_library):
+  No SOURCES given to target: imgui
+
+
+CMake Error at CMakeLists.txt:477 (add_library):
+  No SOURCES given to target: vk-bootstrap
+
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+gmake: Makefile: No such file or directory
+gmake: *** No rule to make target 'Makefile'.  Stop.
+bash: line 9: ./build-p1-editor-ubuntu-ssl/wowee_editor: No such file or directory
+bash: line 10: ./build-p1-editor-ubuntu-ssl/wowee_editor: No such file or directory
+bash: line 15: ./build-p1-editor-ubuntu-ssl/wowee_editor: No such file or directory
+bash: line 16: ./build-p1-editor-ubuntu-ssl/wowee_editor: No such file or directory
+bash: line 17: ./build-p1-editor-ubuntu-ssl/wowee_editor: No such file or directory
+total 4
+-rw-r--r-- 1 root root 156 Jul 11 15:14 purrli.wcrt.json
+cat: /tmp/wowee-clean-probe/purrli.roundtrip.json: No such file or directory
