@@ -185,3 +185,9 @@ A broad single “WoWee viable” label is prohibited. README statements are not
 - Evidence artifact produced: `evidence/P1/2026-07-11-p1-claim-verdict-prep.md`.
 - Preliminary claim-level verdicts prepared for Sentinel.
 - Next action: run Sentinel review on P1 evidence; no user input required.
+
+### Watchdog operationalization — 2026-07-11 14:20 UTC
+- The prior 30-minute rule was only recorded, not operationalized; YI correctly flagged the absence of reports.
+- Added repo-local watchdog script: `scripts/morphdeck-status-watchdog.sh`.
+- Added status state/log docs under `docs/morphdeck-wowee/status/`.
+- Next action remains P1 Sentinel review; no user input required.
