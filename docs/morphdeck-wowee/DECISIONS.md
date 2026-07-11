@@ -130,3 +130,18 @@ Format:
 - Audit log:
   - Added `Continuity Breach Guardrail` to `PROGRESS.md`.
   - Added durable memory guardrail in `/home/apocyz_runner/clawd/MEMORY.md`.
+
+## D-2026-07-11-009 — 30-minute silence watchdog
+
+- Date/time UTC: 2026-07-11 08:55
+- Status: accepted
+- Decision: During active autonomous mission work, if no update has been shared for 30 minutes, Sycopa must send a concise status update even if there is no transition yet.
+- Evidence: YI requested: “give me updates every 30m if nothing was shared before.”
+- Alternatives considered:
+  - Transition-only updates: rejected; insufficient after the continuity breach.
+  - Very frequent heartbeat spam: rejected; 30-minute silence window is explicit and useful.
+- Battle test:
+  - Every active work segment must either produce a transition update or a 30-minute silence update.
+  - Each update includes phase, last commit/evidence, current work item, blocker/no-blocker, and user-input requirement.
+- Audit log:
+  - Added `30-Minute Silence Watchdog` to `PROGRESS.md`.

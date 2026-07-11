@@ -32,6 +32,12 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 
 ## Proactive Continuity / Status Rule
 
+### 30-Minute Silence Watchdog — 2026-07-11
+- If no mission update has been shared for 30 minutes during active autonomous work, Sycopa must send a concise status update even if no phase transition occurred.
+- The update must state: phase, last commit/evidence, current work item, blocker/no-blocker, and whether user input is required.
+- This is a silence watchdog, not a replacement for transition updates; transition updates still happen immediately.
+
+
 ### Continuity Breach Guardrail — 2026-07-11
 - Recorded breach: autonomous execution stalled after commit `be42bda` despite continuity promise. No technical blocker was found.
 - Prevention rule: after any status/continuity-only commit, Sycopa must immediately continue the current phase until either a real evidence artifact is produced, a commit is pushed, Sentinel is engaged, or a precise blocker is recorded.
