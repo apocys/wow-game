@@ -198,3 +198,9 @@ A broad single “WoWee viable” label is prohibited. README statements are not
 - Failure logged in `SENTINEL_REVIEWS.md#sr-2026-07-11-004--p1-sentinel-attempt-failure-log`.
 - Non-Sentinel fallback review preserved at `evidence/P1/2026-07-11-p1-fallback-review.md`.
 - P1 remains `in_progress`; next safe actions are minimal clean catalog ingestion probe and AzerothCore connectivity probe.
+
+### P1 targeted probe update — 2026-07-11 15:15 UTC
+- Added evidence artifact: `evidence/P1/2026-07-11-targeted-probes.md`.
+- Minimal clean catalog ingestion is supported at source-level through `wowee_editor` WCRT import/export/validate code surfaces, but runtime proof remains pending.
+- AzerothCore connectivity remains unproven; code surfaces exist, but no live local auth/world flow evidence exists.
+- Next action: attempt contained `wowee_editor` build or locate prebuilt CLI, then run minimal clean WCRT JSON import/validate.
