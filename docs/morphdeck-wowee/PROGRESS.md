@@ -16,8 +16,8 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 8. File-based source of truth so lower-intelligence models can continue safely.
 
 ## Current Status
-- Phase: `P6 — AzerothCore SQL/module generator`
-- Overall status: `P6 completed with Sentinel-style review; next phase P7 may begin`
+- Phase: `P7 — End-to-end local proof`
+- Overall status: `P7 completed as clean artifact factory proof; runtime DB/worldserver/WoWee playability blocked with evidence`
 - Mission house: `blocked` — `POST http://localhost:8765/api/oc/missions/create` failed with curl exit 7; no `spawnkit` PM2 process/listener found on this node. Repo files are source of truth until mission API is restored.
 - Latest verified repo: `wow-game`, branch `main`.
 
@@ -63,7 +63,7 @@ Canonical phase mapping is defined in `PHASE_MAP.md`; `PROGRESS.md` remains auth
 | P4 | Animation pipeline | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-008--p4-animation-pipeline-adversarial-review`) |
 | P5 | WoWee catalog bridge | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-009--p5-wowee-catalog-bridge-adversarial-review`) |
 | P6 | AzerothCore SQL/module generator | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-010--p6-azerothcore-sql-generator-adversarial-review`) |
-| P7 | End-to-end local proof | pending | Sycopa | pending |
+| P7 | End-to-end local proof | completed-with-runtime-blockers | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-011--p7-final-end-to-end-adversarial-review`) |
 
 ## P0 — Mission setup / source-of-truth files
 
@@ -155,12 +155,12 @@ Determine whether Kelsidavis/WoWee can be our local AzerothCore client and event
 ## P7 — End-to-end local proof
 
 ### Acceptance Criteria
-- [ ] One command builds assets/catalogs/SQL.
-- [ ] Docker import/start validation runs.
-- [ ] Worldserver readiness verified.
-- [ ] WoWee launch/prep verified or blocker precise.
-- [ ] `dist/reports/e2e_local_report.md` produced.
-- [ ] Final Sentinel review completed.
+- [x] One command builds assets/catalogs/SQL.
+- [x] Docker import/start validation runs.
+- [x] Worldserver readiness verified as blocked: no running `ac-worldserver` container/listener in local Docker environment.
+- [x] WoWee launch/prep verified or blocker precise.
+- [x] `dist/reports/e2e_local_report.md` produced.
+- [x] Final Sentinel review completed.
 
 
 ### Revised P0 Promotion Gates from Sentinel

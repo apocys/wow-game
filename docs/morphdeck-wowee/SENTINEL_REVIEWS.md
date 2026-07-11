@@ -239,3 +239,11 @@ Verdict: **P6 APPROVED**.
 Evidence: `scripts/morphdeck-wowee/generate_sql.py`, `dist/sql/world/2026_07_11_00_morphdeck_purrli.sql`, `dist/sql/world/verify_morphdeck_purrli.sql`, `docs/morphdeck-wowee/evidence/P6/sql-static-verification.log`, `docs/morphdeck-wowee/evidence/P6/sentinel-review.md`.
 
 The SQL generator uses the same content source as the catalog bridge, emits idempotent AzerothCore SQL, includes `creature.id` vs `id1/id2/id3` schema drift handling, and emits verification queries. It does not over-claim live DB import.
+
+## SR-2026-07-11-011 — P7 final end-to-end adversarial review
+
+Verdict: **P7 APPROVED WITH EXPLICIT RUNTIME BLOCKERS**.
+
+Evidence: `scripts/morphdeck-wowee/e2e_local.sh`, `dist/reports/e2e_local_report.md`, `docs/morphdeck-wowee/evidence/P7/e2e-local.log`, `docs/morphdeck-wowee/evidence/P7/sentinel-review.md`.
+
+The one-command artifact factory builds and verifies clean assets, catalog candidate, and SQL. Docker/Compose checks ran, but no AzerothCore DB/worldserver stack is active, so DB import/start and worldserver readiness are blocked. WoWee prep is verified as catalog output only; runtime/playability remains blocked by absence of trusted local WoWee runtime and P1 claim boundaries.
