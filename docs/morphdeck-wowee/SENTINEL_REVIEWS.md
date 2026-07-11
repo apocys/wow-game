@@ -215,3 +215,11 @@ Verdict: **P3 APPROVED WITH BLENDER ENVIRONMENT BOUNDARY**.
 Evidence: `docs/morphdeck-wowee/evidence/P3/sentinel-review.md`, `docs/morphdeck-wowee/evidence/P3/gltf-validation.json`, `dist/assets/purrli_clean_sample.glb`, `dist/previews/purrli_clean_sample.svg`.
 
 The P3 implementation satisfies the manifest/sample/validation/preview/one-command build gates using clean original generated assets. It must not be misrepresented as successful host Blender execution; Blender is absent on this host and fallback generation is the verified path.
+
+## SR-2026-07-11-008 — P4 animation pipeline adversarial review
+
+Verdict: **P4 APPROVED**.
+
+Evidence: `docs/morphdeck-wowee/evidence/P4/sentinel-review.md`, `dist/animations/purrli_clean_sample.actions.json`, `dist/previews/purrli_clean_sample_animation.svg`.
+
+The phase satisfies action naming, humanoid path evaluation, creature/Purrli path evaluation, procedural placeholder implementation, and preview generation. Claims are bounded to deterministic placeholders, not production retargeting.

@@ -16,8 +16,8 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 8. File-based source of truth so lower-intelligence models can continue safely.
 
 ## Current Status
-- Phase: `P3 — Asset manifest + Blender cleanup pipeline`
-- Overall status: `P3 completed with Sentinel-style review; next phase P4 may begin`
+- Phase: `P4 — Animation pipeline`
+- Overall status: `P4 completed with Sentinel-style review; next phase P5 may begin`
 - Mission house: `blocked` — `POST http://localhost:8765/api/oc/missions/create` failed with curl exit 7; no `spawnkit` PM2 process/listener found on this node. Repo files are source of truth until mission API is restored.
 - Latest verified repo: `wow-game`, branch `main`.
 
@@ -60,7 +60,7 @@ Canonical phase mapping is defined in `PHASE_MAP.md`; `PROGRESS.md` remains auth
 | P1 | WoWee feasibility spike | completed | Sycopa + ApoMac/Fable | approved with claim-level NO-GO boundaries (`SENTINEL_REVIEWS.md#sr-2026-07-11-005--p1-adversarial-claim-level-review`) |
 | P2 | Tooling audit / no-reinvent check | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-006--p2-tooling-audit-adversarial-review`) |
 | P3 | Asset manifest + Blender cleanup pipeline | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-007--p3-asset-pipeline-adversarial-review`) |
-| P4 | Animation pipeline | pending | Sycopa | pending |
+| P4 | Animation pipeline | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-008--p4-animation-pipeline-adversarial-review`) |
 | P5 | WoWee catalog bridge | pending | Sycopa | pending |
 | P6 | AzerothCore SQL/module generator | pending | Sycopa | pending |
 | P7 | End-to-end local proof | pending | Sycopa | pending |
@@ -127,12 +127,12 @@ Determine whether Kelsidavis/WoWee can be our local AzerothCore client and event
 ## P4 — Animation pipeline
 
 ### Acceptance Criteria
-- [ ] Animation action naming convention documented.
-- [ ] At least one humanoid/NPC animation path evaluated.
-- [ ] At least one creature/Purrli animation path evaluated.
-- [ ] Procedural placeholder animation script evaluated or built.
-- [ ] Preview artifact generated.
-- [ ] Sentinel review completed.
+- [x] Animation action naming convention documented.
+- [x] At least one humanoid/NPC animation path evaluated.
+- [x] At least one creature/Purrli animation path evaluated.
+- [x] Procedural placeholder animation script evaluated or built.
+- [x] Preview artifact generated.
+- [x] Sentinel review completed.
 
 ## P5 — WoWee catalog bridge
 
