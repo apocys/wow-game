@@ -1,0 +1,144 @@
+# WoWee editor WCRT CLI proof — 2026-07-11T19:54:25Z
+repo: /home/apocyz_runner/wow-game
+wowee_source: /tmp/wowee-audit
+wowee_commit: c1f8e718851a9001ef1f139740b3f21ec7ff28ca
+binary_sha256: 50fd9dd4d8da9e583e1f7fac973a0e0f7e535dfe9f6a5180595d404de4d94b5d  build-p1-editor-submodules/bin/wowee_editor
+--- CLI help excerpt confirms non-GUI WCRT commands ---
+                         Export binary .wlot to a human-editable JSON sidecar (defaults to <base>.wlot.json)
+  --import-wlot-json <json-path> [out-base]
+                         Import a .wlot.json sidecar back into binary .wlot (accepts flag int OR flagsList strings)
+  --gen-creatures <wcrt-base> [name]
+                         Emit .wcrt starter creature template: 1 friendly innkeeper (vendor + repair flags)
+  --gen-creatures-bandit <wcrt-base> [name]
+                         Emit .wcrt bandit (creatureId=1000, matches WSPN camp + WLOT bandit table, equips WIT sword)
+  --gen-creatures-merchants <wcrt-base> [name]
+                         Emit .wcrt 3-NPC village set (innkeeper / smith / alchemist, matches WSPN village creatureIds)
+  --info-wcrt <wcrt-base> [--json]
+                         Print WCRT entries (id / level / hp / type / faction / npc-flags / name + subname)
+  --validate-wcrt <wcrt-base> [--json]
+                         Static checks: creatureId>0+unique, level/hp>0, min<=max, attackSpeed>0, behavior flag conflicts
+  --export-wcrt-json <wcrt-base> [out.json]
+                         Export binary .wcrt to a human-editable JSON sidecar (defaults to <base>.wcrt.json)
+  --import-wcrt-json <json-path> [out-base]
+                         Import a .wcrt.json sidecar back into binary .wcrt (accepts type/family/flag int OR name forms)
+  --gen-quests <wqt-base> [name]
+                         Emit .wqt starter quest: 'Kill 10 Defias Bandits' giver=4001 (matches WCRT village innkeeper)
+  --gen-quests-chain <wqt-base> [name]
+                         Emit .wqt 3-quest chain: Investigate -> Recover -> Report (chained via prev/next questId)
+  --gen-quests-daily <wqt-base> [name]
+                         Emit .wqt daily repeatable quest with the Daily + Repeatable + AutoAccept flag combo
+  --info-wqt <wqt-base> [--json]
+                         Print WQT entries (questId / level / giver / objectives / rewards / chain links)
+--- clean JSON input ---
+{
+  "name": "MorphDeck Clean Creature Catalog",
+  "entries": [
+    {
+      "creatureId": 910001,
+      "displayId": 0,
+      "name": "Purrli Sentinel Cub",
+      "subname": "MorphDeck clean fixture",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "baseHealth": 42,
+      "healthPerLevel": 0,
+      "baseMana": 0,
+      "manaPerLevel": 0,
+      "factionId": 35,
+      "typeName": "beast",
+      "familyName": "cat",
+      "damageMin": 1,
+      "damageMax": 2,
+      "attackSpeedMs": 2000,
+      "baseArmor": 3,
+      "walkSpeed": 1.0,
+      "runSpeed": 1.14,
+      "aiFlagsList": ["passive"]
+    }
+  ]
+}
+--- import clean JSON -> WCRT ---
+Wrote /tmp/wowee-clean-wcrt-proof/purrli.wcrt
+  source  : /tmp/wowee-clean-wcrt-proof/purrli.wcrt.json
+  entries : 1
+import_exit=0
+total 8
+-rw-rw-r-- 1 apocyz_runner apocyz_runner 178 Jul 11 19:54 purrli.wcrt
+-rw-rw-r-- 1 apocyz_runner apocyz_runner 604 Jul 11 19:54 purrli.wcrt.json
+ff27f390aa00a9babebf08c24cfe1544db2eb6ecf3d381c5cb4c84aed54712b2  /tmp/wowee-clean-wcrt-proof/purrli.wcrt
+--- validate generated WCRT (json output) ---
+{
+  "errors": [],
+  "ok": true,
+  "warnings": [],
+  "wcrt": "/tmp/wowee-clean-wcrt-proof/purrli.wcrt"
+}
+validate_exit=0
+--- export WCRT -> JSON roundtrip ---
+Wrote /tmp/wowee-clean-wcrt-proof/purrli.roundtrip.json
+  source  : /tmp/wowee-clean-wcrt-proof/purrli.wcrt
+  entries : 1
+export_exit=0
+{
+  "entries": [
+    {
+      "aiFlags": 1,
+      "aiFlagsList": [
+        "passive"
+      ],
+      "attackSpeedMs": 2000,
+      "baseArmor": 3,
+      "baseHealth": 42,
+      "baseMana": 0,
+      "creatureId": 910001,
+      "damageMax": 2,
+      "damageMin": 1,
+      "displayId": 0,
+      "equippedMain": 0,
+      "equippedOffhand": 0,
+      "equippedRanged": 0,
+      "factionId": 35,
+      "familyId": 2,
+      "familyName": "cat",
+      "gossipId": 0,
+      "healthPerLevel": 0,
+      "manaPerLevel": 0,
+      "maxLevel": 1,
+      "minLevel": 1,
+      "name": "Purrli Sentinel Cub",
+      "npcFlags": 0,
+      "npcFlagsList": [],
+      "runSpeed": 1.1399999856948853,
+      "subname": "MorphDeck clean fixture",
+      "typeId": 1,
+      "typeName": "beast",
+      "walkSpeed": 1.0
+    }
+  ],
+  "name": "MorphDeck Clean Creature Catalog"
+}
+1305d9ca5fbe3fff5bfa179a0b704b5da953e1c33c1941ada4179e6646f7f3df  /tmp/wowee-clean-wcrt-proof/purrli.roundtrip.json
+--- invalid fixture import + validate expected failure ---
+Wrote /tmp/wowee-clean-wcrt-proof/purrli-invalid.wcrt
+  source  : /tmp/wowee-clean-wcrt-proof/purrli-invalid.wcrt.json
+  entries : 1
+{
+  "errors": [
+    "entry 0 (id=0 Invalid Zero): creatureId is 0",
+    "entry 0 (id=0 Invalid Zero): minLevel > maxLevel",
+    "entry 0 (id=0 Invalid Zero): baseHealth is 0 (creature dies on spawn)",
+    "entry 0 (id=0 Invalid Zero): damageMin > damageMax",
+    "entry 0 (id=0 Invalid Zero): attackSpeedMs is 0 (would divide by zero)",
+    "entry 0 (id=0 Invalid Zero): walk/runSpeed must be positive"
+  ],
+  "ok": false,
+  "warnings": [],
+  "wcrt": "/tmp/wowee-clean-wcrt-proof/purrli-invalid.wcrt"
+}
+invalid_validate_exit=1 (expected nonzero)
+--- proof directory hashes ---
+220842c7133956ed308fc5cb57d0e188ad056b20e878478e5540c9cc88752c6a  /tmp/wowee-clean-wcrt-proof/purrli-invalid.wcrt
+fc0aa84220b6d773b74119336065d8ea103884a027ac5d0c2762ccafcfe77b59  /tmp/wowee-clean-wcrt-proof/purrli-invalid.wcrt.json
+1305d9ca5fbe3fff5bfa179a0b704b5da953e1c33c1941ada4179e6646f7f3df  /tmp/wowee-clean-wcrt-proof/purrli.roundtrip.json
+ff27f390aa00a9babebf08c24cfe1544db2eb6ecf3d381c5cb4c84aed54712b2  /tmp/wowee-clean-wcrt-proof/purrli.wcrt
+e4621c0d25dc378388b96de950c264b97f81d2c14fec0f65c552684e5a7d9544  /tmp/wowee-clean-wcrt-proof/purrli.wcrt.json

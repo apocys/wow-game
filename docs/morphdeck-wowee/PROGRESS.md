@@ -17,7 +17,7 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 
 ## Current Status
 - Phase: `P1 — WoWee feasibility spike`
-- Overall status: `P0 approved by Sentinel; P1 preparation/audit may begin under claim-level gates`
+- Overall status: `P1 evidence complete; claim-level Sentinel review recorded; next phase may proceed only within NO-GO/GO-WITH-RISKS boundaries`
 - Mission house: `blocked` — `POST http://localhost:8765/api/oc/missions/create` failed with curl exit 7; no `spawnkit` PM2 process/listener found on this node. Repo files are source of truth until mission API is restored.
 - Latest verified repo: `wow-game`, branch `main`.
 
@@ -57,7 +57,7 @@ Canonical phase mapping is defined in `PHASE_MAP.md`; `PROGRESS.md` remains auth
 | Phase | Name | Status | Owner | Sentinel Review |
 |---|---|---|---|---|
 | P0 | Mission setup / source-of-truth files | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-10-003--p0-approval-verification-final-retry`) |
-| P1 | WoWee feasibility spike | in_progress | Sycopa + ApoMac/Fable | pending |
+| P1 | WoWee feasibility spike | completed | Sycopa + ApoMac/Fable | approved with claim-level NO-GO boundaries (`SENTINEL_REVIEWS.md#sr-2026-07-11-005--p1-adversarial-claim-level-review`) |
 | P2 | Tooling audit / no-reinvent check | pending | ApoMac/Fable | pending |
 | P3 | Asset manifest + Blender cleanup pipeline | pending | Sycopa | pending |
 | P4 | Animation pipeline | pending | Sycopa | pending |
@@ -92,14 +92,14 @@ Canonical phase mapping is defined in `PHASE_MAP.md`; `PROGRESS.md` remains auth
 Determine whether Kelsidavis/WoWee can be our local AzerothCore client and eventual clean-data bridge.
 
 ### Acceptance Criteria
-- [ ] WoWee repo cloned or source audited if clone impossible.
-- [ ] Build prerequisites identified.
-- [ ] Build attempted; outcome logged with commands/errors.
-- [ ] Runtime entrypoint identified.
-- [ ] AzerothCore connection path identified.
-- [ ] Custom data/catalog/zone/model entrypoints identified.
-- [ ] GO / GO-WITH-RISKS / NO-GO recommendation recorded.
-- [ ] Sentinel review completed.
+- [x] WoWee repo cloned or source audited if clone impossible.
+- [x] Build prerequisites identified.
+- [x] Build attempted; outcome logged with commands/errors.
+- [x] Runtime entrypoint identified.
+- [x] AzerothCore connection path identified.
+- [x] Custom data/catalog/zone/model entrypoints identified.
+- [x] GO / GO-WITH-RISKS / NO-GO recommendation recorded.
+- [x] Sentinel review completed.
 
 ## P2 — Tooling audit / no-reinvent check
 
@@ -174,10 +174,10 @@ Determine whether Kelsidavis/WoWee can be our local AzerothCore client and event
 
 ### Revised P1 Claim-Level Verdict Requirements
 P1 must produce separate verdicts for each claim:
-- [ ] Buildability: GO / GO-WITH-RISKS / NO-GO.
-- [ ] Local AzerothCore connectivity: GO / GO-WITH-RISKS / NO-GO.
-- [ ] Custom catalog ingestion: GO / GO-WITH-RISKS / NO-GO.
-- [ ] Clean-data/distribution viability: GO / GO-WITH-RISKS / NO-GO.
+- [x] Buildability: **GO-WITH-RISKS**.
+- [x] Local AzerothCore connectivity: **NO-GO for P1**.
+- [x] Custom catalog ingestion: **GO-WITH-RISKS**.
+- [x] Clean-data/distribution viability: **NO-GO for full clean client distribution at P1; GO-WITH-RISKS for catalog-only research**.
 
 A broad single “WoWee viable” label is prohibited. README statements are not evidence.
 
@@ -231,3 +231,12 @@ A broad single “WoWee viable” label is prohibited. README statements are not
 - Verification failure: `openclaw cron run 58b1e296-ac12-4ccc-bcae-4badf775b401` and direct `openclaw message send` both fail with `scope upgrade pending approval` / `pairing required`.
 - Current blocker: OpenClaw gateway scope approval is required before CLI-created/CLI-run scheduled delivery can be proven.
 - Until approval is cleared, do not claim automatic Telegram delivery is working.
+
+### P1 claim-level completion — 2026-07-11 19:56 UTC
+- Evidence artifacts produced:
+  - `evidence/P1/2026-07-11-wowee-editor-wcrt-cli-proof.log`
+  - `evidence/P1/2026-07-11-azerothcore-connectivity-discriminating-check.log`
+  - `evidence/P1/2026-07-11-p1-claim-level-verdicts.md`
+- Sentinel review recorded: `SENTINEL_REVIEWS.md#sr-2026-07-11-005--p1-adversarial-claim-level-review`.
+- Verdict summary: buildability `GO-WITH-RISKS`; custom WCRT catalog ingestion `GO-WITH-RISKS`; local AzerothCore connectivity `NO-GO`; full clean client distribution viability `NO-GO` at P1.
+- Advancement boundary: P2/tooling audit may proceed only for clean/original catalog + asset pipeline alternatives. Do not assume WoWee is a verified playable AzerothCore client or clean distributable client runtime.

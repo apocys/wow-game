@@ -149,3 +149,43 @@ The narrow canonical-state contradiction identified in SR-2026-07-10-002 is reso
   - Proceed with direct fallback review clearly marked as non-Sentinel, then rerun Sentinel when subagent/session execution is stable.
 - Promotion impact:
   - P1 remains `in_progress`; Sentinel review remains `pending`.
+
+## SR-2026-07-11-005 — P1 adversarial claim-level review
+
+- **Date/time UTC:** 2026-07-11 19:56
+- **Reviewer:** Sentinel-style adversarial review by current subagent, separated from evidence production after direct inspection of artifacts.
+- **Scope:** P1 WoWee feasibility spike claim-level evidence: buildability, local AzerothCore connectivity, custom catalog ingestion, clean-data/distribution viability.
+- **Evidence inspected:**
+  - `evidence/P1/2026-07-11-wowee-editor-submodules-build-probe.log`
+  - `evidence/P1/2026-07-11-wowee-editor-wcrt-cli-proof.log`
+  - `evidence/P1/2026-07-11-azerothcore-connectivity-discriminating-check.log`
+  - `evidence/P1/2026-07-11-p1-claim-level-verdicts.md`
+  - Earlier P1 source, release, containment, CLI/data-path, and targeted-probe artifacts listed in `EVIDENCE_LEDGER.md`.
+- **Verdict: P1: APPROVED AS A FEASIBILITY SPIKE, WITH CLAIM-LEVEL NO-GO BOUNDARIES.**
+
+### Adversarial findings
+
+1. **Buildability — GO-WITH-RISKS is supported, not full GO.**
+   - Positive evidence: the source build reached `[100%] Built target wowee_editor` in the Ubuntu/submodule build log, and the resulting binary was executed for non-GUI WCRT CLI operations.
+   - Attack resisted: the earlier failed path typo and SDL2/OpenSSL/submodule blockers are not hidden; they remain evidence that host-native/simple buildability is risky.
+
+2. **Custom catalog ingestion — GO-WITH-RISKS is supported for WCRT CLI/parser roundtrip.**
+   - Positive evidence: clean `purrli.wcrt.json` imported to `.wcrt`, validated `ok: true`, exported to roundtrip JSON, and a deliberately invalid fixture failed validation with exit `1` and field-level errors.
+   - Attack resisted: this does **not** prove live renderer/world consumption. The claim is scoped to WCRT CLI/catalog ingestion only.
+
+3. **Local AzerothCore connectivity — NO-GO is required.**
+   - Positive source evidence exists for AuthHandler, SRP/auth, realm list, and WorldSocket surfaces.
+   - Discriminating check found no local auth/world listeners on `3724`/`8085` and no obvious running AzerothCore/auth/world Docker container. No login/realm/world attempt was possible in the observed environment.
+   - Attack resisted: code-path presence is not accepted as compatibility proof.
+
+4. **Clean-data/distribution viability — NO-GO for full clean client distribution at P1 is required.**
+   - Positive evidence exists only for clean/original catalog fixture tooling.
+   - Runtime/data-path evidence still shows app runtime depends on a manifest/data tree, and P1 has not proven a fully clean/original minimal runtime render/world set.
+   - Attack resisted: no proprietary data was ingested, but absence of proprietary data in the probe is not proof of a complete clean client distribution path.
+
+### Promotion impact
+
+P1 acceptance criteria are satisfied because the feasibility spike produced evidence-backed claim verdicts and preserved a review. The mission may advance only into work that respects these boundaries:
+
+- Allowed: P2 tooling/no-reinvent audit for clean/original assets, Blender/glTF, catalog tooling, SQL/module generation, and fallback client options.
+- Prohibited: claiming WoWee is a verified playable AzerothCore client; claiming full clean/open/product-safe WoWee client distribution; building implementation phases that depend on live WoWee↔AzerothCore compatibility without a later explicit compatibility proof.

@@ -1,0 +1,220 @@
+# P1 AzerothCore connectivity discriminating check — 2026-07-11T19:54:51Z
+repo: /home/apocyz_runner/wow-game
+head: 538c833c5439393cedbba4bce61121c3d1f7edf6
+--- local listeners for auth/world ports ---
+no listeners on 3724/8085
+--- docker containers possibly acore/mysql ---
+no obvious running AzerothCore/auth/world container
+--- repo docker compose services ---
+ac-client-data-init
+ac-database
+ac-db-import
+ac-worldserver
+ac-authserver
+--- source network/auth surfaces in WoWee ---
+wowee_commit: c1f8e718851a9001ef1f139740b3f21ec7ff28ca
+src/auth/auth_packets.cpp:358:    LOG_DEBUG("REALM_LIST response packet size: ", packetSize, " bytes");
+src/auth/auth_packets.cpp:370:    LOG_INFO("REALM_LIST response: ", realmCount, " realms");
+src/auth/auth_handler.cpp:16:// WoW login security flags (CMD_AUTH_LOGON_CHALLENGE response, securityFlags byte).
+src/auth/auth_handler.cpp:30:bool AuthHandler::connect(const std::string& host, uint16_t port) {
+src/auth/auth_handler.cpp:151:    sendLogonChallenge();
+src/auth/auth_handler.cpp:186:    sendLogonChallenge();
+src/auth/auth_handler.cpp:189:void AuthHandler::sendLogonChallenge() {
+src/auth/auth_handler.cpp:407:    LOG_DEBUG("Handling REALM_LIST response");
+src/auth/auth_handler.cpp:411:        LOG_ERROR("Failed to parse REALM_LIST response");
+src/auth/auth_handler.cpp:509:                LOG_WARNING("Unexpected REALM_LIST response in state: ", static_cast<int>(state));
+src/network/world_socket.cpp:148:bool WorldSocket::connect(const std::string& host, uint16_t port) {
+src/network/tcp_socket.cpp:285:        case 0x10:  // REALM_LIST response
+include/auth/auth_handler.hpp:80:    void sendLogonChallenge();
+include/auth/auth_packets.hpp:125:// REALM_LIST response data
+include/auth/auth_packets.hpp:130:// REALM_LIST response parser
+--- AuthHandler connect excerpt ---
+
+AuthHandler::~AuthHandler() {
+    disconnect();
+}
+
+bool AuthHandler::connect(const std::string& host, uint16_t port) {
+    auto trimHost = [](std::string s) {
+        auto isSpace = [](unsigned char c) { return c == ' ' || c == '\t' || c == '\r' || c == '\n'; };
+        size_t b = 0;
+        while (b < s.size() && isSpace(static_cast<unsigned char>(s[b]))) ++b;
+        size_t e = s.size();
+        while (e > b && isSpace(static_cast<unsigned char>(s[e - 1]))) --e;
+        return s.substr(b, e - b);
+    };
+
+    const std::string hostTrimmed = trimHost(host);
+    LOG_INFO("Connecting to auth server: ", hostTrimmed, ":", port);
+
+    // Clear stale realm list from previous connection
+    realms.clear();
+
+    socket = std::make_unique<network::TCPSocket>();
+
+    // Set up packet callback
+    socket->setPacketCallback([this](const network::Packet& packet) {
+        // Create a mutable copy for handling
+        network::Packet mutablePacket = packet;
+        handlePacket(mutablePacket);
+    });
+
+    if (!socket->connect(hostTrimmed, port)) {
+        LOG_ERROR("Failed to connect to auth server");
+        setState(AuthState::FAILED);
+        return false;
+    }
+
+    setState(AuthState::CONNECTED);
+    LOG_INFO("Connected to auth server");
+    return true;
+}
+
+void AuthHandler::disconnect() {
+    if (socket) {
+        socket->disconnect();
+        socket.reset();
+    }
+
+    // Scrub sensitive material when tearing down the auth session.
+    if (!password.empty()) {
+        volatile char* p = const_cast<volatile char*>(password.data());
+        for (size_t i = 0; i < password.size(); ++i)
+            p[i] = '\0';
+        password.clear();
+        password.shrink_to_fit();
+    }
+    if (!sessionKey.empty()) {
+        volatile uint8_t* k = const_cast<volatile uint8_t*>(sessionKey.data());
+        for (size_t i = 0; i < sessionKey.size(); ++i)
+            k[i] = 0;
+        sessionKey.clear();
+        sessionKey.shrink_to_fit();
+    }
+    if (srp) {
+        srp->clearCredentials();
+    }
+
+    setState(AuthState::DISCONNECTED);
+    LOG_INFO("Disconnected from auth server");
+}
+
+bool AuthHandler::isConnected() const {
+    return socket && socket->isConnected();
+}
+
+void AuthHandler::requestRealmList() {
+    if (!isConnected()) {
+        LOG_ERROR("Cannot request realm list: not connected to auth server");
+        return;
+    }
+
+    // Allow callers (UI) to be dumb and call this repeatedly; we gate on state.
+    // After auth success we may already be in REALM_LIST_REQUESTED / REALM_LIST_RECEIVED.
+    if (state == AuthState::REALM_LIST_REQUESTED) {
+        return;
+    }
+    if (state != AuthState::AUTHENTICATED && state != AuthState::REALM_LIST_RECEIVED) {
+        LOG_ERROR("Cannot request realm list: not authenticated (state: ", static_cast<int>(state), ")");
+        return;
+    }
+
+    LOG_INFO("Requesting realm list");
+    sendRealmListRequest();
+}
+
+void AuthHandler::authenticate(const std::string& user, const std::string& pass) {
+    authenticate(user, pass, std::string());
+}
+
+void AuthHandler::authenticate(const std::string& user, const std::string& pass, const std::string& pin) {
+    if (!isConnected()) {
+        LOG_ERROR("Cannot authenticate: not connected to auth server");
+        fail("Not connected");
+        return;
+    }
+
+    if (state != AuthState::CONNECTED) {
+--- WorldSocket connect excerpt ---
+src/network/world_socket.cpp:148:bool WorldSocket::connect(const std::string& host, uint16_t port) {
+src/network/world_socket.cpp-149-    LOG_INFO("Connecting to world server: ", host, ":", port);
+src/network/world_socket.cpp-150-
+src/network/world_socket.cpp-151-    stopAsyncPump();
+src/network/world_socket.cpp-152-
+src/network/world_socket.cpp-153-    // Create socket
+src/network/world_socket.cpp-154-    sockfd = socket(AF_INET, SOCK_STREAM, 0);
+src/network/world_socket.cpp-155-    if (sockfd == INVALID_SOCK) {
+src/network/world_socket.cpp-156-        LOG_ERROR("Failed to create socket");
+src/network/world_socket.cpp-157-        return false;
+src/network/world_socket.cpp-158-    }
+src/network/world_socket.cpp-159-
+src/network/world_socket.cpp-160-    // Set non-blocking
+src/network/world_socket.cpp-161-    net::setNonBlocking(sockfd);
+src/network/world_socket.cpp-162-
+src/network/world_socket.cpp-163-    // Resolve host
+src/network/world_socket.cpp-164-    struct addrinfo hints{};
+src/network/world_socket.cpp-165-    hints.ai_family = AF_INET;
+src/network/world_socket.cpp-166-    hints.ai_socktype = SOCK_STREAM;
+src/network/world_socket.cpp-167-    struct addrinfo* res = nullptr;
+src/network/world_socket.cpp-168-    if (getaddrinfo(host.c_str(), nullptr, &hints, &res) != 0 || res == nullptr) {
+src/network/world_socket.cpp-169-        LOG_ERROR("Failed to resolve host: ", host);
+src/network/world_socket.cpp-170-        net::closeSocket(sockfd);
+src/network/world_socket.cpp-171-        sockfd = INVALID_SOCK;
+src/network/world_socket.cpp-172-        return false;
+src/network/world_socket.cpp-173-    }
+src/network/world_socket.cpp-174-
+src/network/world_socket.cpp-175-    // Connect
+src/network/world_socket.cpp-176-    struct sockaddr_in serverAddr;
+src/network/world_socket.cpp-177-    memset(&serverAddr, 0, sizeof(serverAddr));
+src/network/world_socket.cpp-178-    serverAddr.sin_family = AF_INET;
+src/network/world_socket.cpp-179-    serverAddr.sin_addr = reinterpret_cast<struct sockaddr_in*>(res->ai_addr)->sin_addr;
+src/network/world_socket.cpp-180-    serverAddr.sin_port = htons(port);
+src/network/world_socket.cpp-181-    freeaddrinfo(res);
+src/network/world_socket.cpp-182-
+src/network/world_socket.cpp-183-    int result = ::connect(sockfd, (struct sockaddr*)&serverAddr, sizeof(serverAddr));
+src/network/world_socket.cpp-184-    if (result < 0) {
+src/network/world_socket.cpp-185-        int err = net::lastError();
+src/network/world_socket.cpp-186-        if (!net::isInProgress(err)) {
+src/network/world_socket.cpp-187-            LOG_ERROR("Failed to connect: ", net::errorString(err));
+src/network/world_socket.cpp-188-            net::closeSocket(sockfd);
+src/network/world_socket.cpp-189-            sockfd = INVALID_SOCK;
+src/network/world_socket.cpp-190-            return false;
+src/network/world_socket.cpp-191-        }
+src/network/world_socket.cpp-192-
+src/network/world_socket.cpp-193-        // Non-blocking connect in progress — wait up to 10s for completion.
+src/network/world_socket.cpp-194-        // On Windows, calling recv() before the connect completes returns
+src/network/world_socket.cpp-195-        // WSAENOTCONN; we must poll writability before declaring connected.
+src/network/world_socket.cpp-196-        fd_set writefds, errfds;
+src/network/world_socket.cpp-197-        FD_ZERO(&writefds);
+src/network/world_socket.cpp-198-        FD_ZERO(&errfds);
+src/network/world_socket.cpp-199-        FD_SET(sockfd, &writefds);
+src/network/world_socket.cpp-200-        FD_SET(sockfd, &errfds);
+src/network/world_socket.cpp-201-
+src/network/world_socket.cpp-202-        struct timeval tv;
+src/network/world_socket.cpp-203-        tv.tv_sec  = 10;
+src/network/world_socket.cpp-204-        tv.tv_usec = 0;
+src/network/world_socket.cpp-205-
+src/network/world_socket.cpp-206-        int sel = ::select(static_cast<int>(sockfd) + 1, nullptr, &writefds, &errfds, &tv);
+src/network/world_socket.cpp-207-        if (sel <= 0) {
+src/network/world_socket.cpp-208-            LOG_ERROR("World server connection timed out (", host, ":", port, ")");
+src/network/world_socket.cpp-209-            net::closeSocket(sockfd);
+src/network/world_socket.cpp-210-            sockfd = INVALID_SOCK;
+src/network/world_socket.cpp-211-            return false;
+src/network/world_socket.cpp-212-        }
+src/network/world_socket.cpp-213-
+src/network/world_socket.cpp-214-        // Verify the socket error code — writeable doesn't guarantee success on all platforms
+src/network/world_socket.cpp-215-        int sockErr = 0;
+src/network/world_socket.cpp-216-        socklen_t errLen = sizeof(sockErr);
+src/network/world_socket.cpp-217-        getsockopt(sockfd, SOL_SOCKET, SO_ERROR,
+src/network/world_socket.cpp-218-                   reinterpret_cast<char*>(&sockErr), &errLen);
+src/network/world_socket.cpp-219-        if (sockErr != 0) {
+src/network/world_socket.cpp-220-            LOG_ERROR("Failed to connect to world server: ", net::errorString(sockErr));
+src/network/world_socket.cpp-221-            net::closeSocket(sockfd);
+src/network/world_socket.cpp-222-            sockfd = INVALID_SOCK;
+src/network/world_socket.cpp-223-            return false;
+src/network/world_socket.cpp-224-        }
+src/network/world_socket.cpp-225-    }
+src/network/world_socket.cpp-226-
+src/network/world_socket.cpp-227-    // Disable Nagle's algorithm — send small packets immediately.
+src/network/world_socket.cpp-228-    int one = 1;
+--- no local connection attempt made: absence of local server is observed above ---
