@@ -1,0 +1,14 @@
+P6 SQL static verification — 2026-07-11
+
+Verified properties:
+- Generated from the same source file used by P5: `content/creatures/purrli.yaml`.
+- Idempotent MorphDeck-owned cleanup exists before inserts:
+  - DELETE FROM `creature`
+  - DELETE FROM `creature_template`
+  - DELETE FROM `creature_model_info`
+- Schema drift handled at import time:
+  - `information_schema.COLUMNS` checks for `creature.id1`.
+  - Prepared statement chooses `id1/id2/id3` insert or legacy `id` insert.
+- Verification queries emitted in `dist/sql/world/verify_morphdeck_purrli.sql`.
+
+No live DB import is claimed in P6; P7 handles Docker/import/start validation if environment permits.

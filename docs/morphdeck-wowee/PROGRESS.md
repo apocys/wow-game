@@ -16,8 +16,8 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 8. File-based source of truth so lower-intelligence models can continue safely.
 
 ## Current Status
-- Phase: `P5 — WoWee catalog bridge`
-- Overall status: `P5 completed with Sentinel-style review; next phase P6 may begin`
+- Phase: `P6 — AzerothCore SQL/module generator`
+- Overall status: `P6 completed with Sentinel-style review; next phase P7 may begin`
 - Mission house: `blocked` — `POST http://localhost:8765/api/oc/missions/create` failed with curl exit 7; no `spawnkit` PM2 process/listener found on this node. Repo files are source of truth until mission API is restored.
 - Latest verified repo: `wow-game`, branch `main`.
 
@@ -62,7 +62,7 @@ Canonical phase mapping is defined in `PHASE_MAP.md`; `PROGRESS.md` remains auth
 | P3 | Asset manifest + Blender cleanup pipeline | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-007--p3-asset-pipeline-adversarial-review`) |
 | P4 | Animation pipeline | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-008--p4-animation-pipeline-adversarial-review`) |
 | P5 | WoWee catalog bridge | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-009--p5-wowee-catalog-bridge-adversarial-review`) |
-| P6 | AzerothCore SQL/module generator | pending | Sycopa | pending |
+| P6 | AzerothCore SQL/module generator | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-010--p6-azerothcore-sql-generator-adversarial-review`) |
 | P7 | End-to-end local proof | pending | Sycopa | pending |
 
 ## P0 — Mission setup / source-of-truth files
@@ -146,11 +146,11 @@ Determine whether Kelsidavis/WoWee can be our local AzerothCore client and event
 ## P6 — AzerothCore SQL/module generator
 
 ### Acceptance Criteria
-- [ ] Same content source emits AzerothCore SQL.
-- [ ] SQL is idempotent.
-- [ ] Schema compatibility handles `creature.id` vs `id1/id2/id3` style drift.
-- [ ] DB verification queries exist.
-- [ ] Sentinel review completed.
+- [x] Same content source emits AzerothCore SQL.
+- [x] SQL is idempotent.
+- [x] Schema compatibility handles `creature.id` vs `id1/id2/id3` style drift.
+- [x] DB verification queries exist.
+- [x] Sentinel review completed.
 
 ## P7 — End-to-end local proof
 

@@ -231,3 +231,11 @@ Verdict: **P5 APPROVED WITH NO-PLAYABILITY BOUNDARY**.
 Evidence: `content/creatures/purrli.yaml`, `scripts/morphdeck-wowee/generate_catalog.py`, `dist/wowee/catalogs/purrli.wcrt.json`, `docs/morphdeck-wowee/evidence/P5/launch-test-attempt.log`, `docs/morphdeck-wowee/evidence/P5/sentinel-review.md`.
 
 The catalog bridge emits a clean WoWee-compatible candidate from the shared content source and documents layout/test attempt. It preserves the P1 boundary: no playability or live client ingestion claim.
+
+## SR-2026-07-11-010 — P6 AzerothCore SQL generator adversarial review
+
+Verdict: **P6 APPROVED**.
+
+Evidence: `scripts/morphdeck-wowee/generate_sql.py`, `dist/sql/world/2026_07_11_00_morphdeck_purrli.sql`, `dist/sql/world/verify_morphdeck_purrli.sql`, `docs/morphdeck-wowee/evidence/P6/sql-static-verification.log`, `docs/morphdeck-wowee/evidence/P6/sentinel-review.md`.
+
+The SQL generator uses the same content source as the catalog bridge, emits idempotent AzerothCore SQL, includes `creature.id` vs `id1/id2/id3` schema drift handling, and emits verification queries. It does not over-claim live DB import.
