@@ -1,0 +1,13 @@
+P5 WoWee catalog launch/test attempt — 2026-07-11
+
+Command class attempted: deterministic local catalog generation and structural validation from clean source.
+
+Commands:
+  python3 scripts/morphdeck-wowee/generate_catalog.py
+  python3 scripts/morphdeck-wowee/verify_outputs.py
+
+Result:
+  PASS for catalog candidate emission and semantic checks.
+
+Runtime boundary:
+  P1 built/proved wowee_editor WCRT import/validate/export for a clean fixture, but this repository does not vendor the WoWee source/build output or an approved trusted binary. P5 therefore does not execute an external WoWee binary. The generated `dist/wowee/catalogs/purrli.wcrt.json` is a WoWee-compatible/open catalog candidate only and includes `no_playability_claim: true`.

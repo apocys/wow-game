@@ -223,3 +223,11 @@ Verdict: **P4 APPROVED**.
 Evidence: `docs/morphdeck-wowee/evidence/P4/sentinel-review.md`, `dist/animations/purrli_clean_sample.actions.json`, `dist/previews/purrli_clean_sample_animation.svg`.
 
 The phase satisfies action naming, humanoid path evaluation, creature/Purrli path evaluation, procedural placeholder implementation, and preview generation. Claims are bounded to deterministic placeholders, not production retargeting.
+
+## SR-2026-07-11-009 — P5 WoWee catalog bridge adversarial review
+
+Verdict: **P5 APPROVED WITH NO-PLAYABILITY BOUNDARY**.
+
+Evidence: `content/creatures/purrli.yaml`, `scripts/morphdeck-wowee/generate_catalog.py`, `dist/wowee/catalogs/purrli.wcrt.json`, `docs/morphdeck-wowee/evidence/P5/launch-test-attempt.log`, `docs/morphdeck-wowee/evidence/P5/sentinel-review.md`.
+
+The catalog bridge emits a clean WoWee-compatible candidate from the shared content source and documents layout/test attempt. It preserves the P1 boundary: no playability or live client ingestion claim.
