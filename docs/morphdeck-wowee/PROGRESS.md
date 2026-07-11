@@ -31,6 +31,13 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 
 
 ## Proactive Continuity / Status Rule
+
+### Continuity Breach Guardrail — 2026-07-11
+- Recorded breach: autonomous execution stalled after commit `be42bda` despite continuity promise. No technical blocker was found.
+- Prevention rule: after any status/continuity-only commit, Sycopa must immediately continue the current phase until either a real evidence artifact is produced, a commit is pushed, Sentinel is engaged, or a precise blocker is recorded.
+- Before sending “autonomous mode is running” or equivalent, verify all four: repo head, current phase, active work/subagent/process, and next evidence artifact path.
+- A bookkeeping commit alone is not progress.
+
 - Sycopa must send a concise status update after every meaningful mission transition: commit pushed, blocker found, blocker cleared, Sentinel result, phase verdict, or risky decision.
 - During active ultrawork loops, if work continues without a commit/result for a long stretch, summarize current subtask and evidence path before going silent.
 - Status updates must include: current phase, last commit/evidence artifact, current blocker or next action, and whether user input is required.

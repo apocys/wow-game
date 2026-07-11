@@ -114,3 +114,19 @@ Format:
   - Each status states phase, evidence/commit, next action, and whether user input is required.
 - Audit log:
   - Rule added to `PROGRESS.md`; decision recorded here.
+
+## D-2026-07-11-008 — Autonomous continuity breach prevention
+
+- Date/time UTC: 2026-07-11 08:40
+- Status: accepted
+- Decision: A continuity/status-rule commit is not sufficient progress. After promising autonomous mode, Sycopa must continue execution immediately or record a verified blocker with evidence.
+- Evidence: YI challenged the stalled P1 loop after commit `be42bda`; local verification showed no hard failure, but no active WoWee/MorphDeck work and no newer P1/Sentinel artifact.
+- Alternatives considered:
+  - Treat as one-off: rejected; this is exactly the failure mode the continuity rule was meant to prevent.
+  - Add only a chat promise: rejected; durable mission/source-of-truth guardrail required.
+- Battle test:
+  - Before any future “autonomous mode is running” update: verify repo head, phase status, active work/subagent/process, and next evidence artifact path.
+  - If no active work exists, start/resume work before replying unless a blocker is verified.
+- Audit log:
+  - Added `Continuity Breach Guardrail` to `PROGRESS.md`.
+  - Added durable memory guardrail in `/home/apocyz_runner/clawd/MEMORY.md`.
