@@ -211,3 +211,10 @@ A broad single “WoWee viable” label is prohibited. README statements are not
 - Result: configure failed because SDL2 CMake package/config is missing (`SDL2Config.cmake` / `sdl2-config.cmake`).
 - Runtime catalog import/validate remains unproven until SDL2 dev dependency path is installed in a container/build env.
 - Next action: use Ubuntu container with SDL2 dev packages or document dependency gate as P1 REVISE condition.
+
+### P1 Ubuntu SDL2 build retry — 2026-07-11 15:15 UTC
+- Evidence log: `evidence/P1/2026-07-11-wowee-editor-ubuntu-sdl2-build-probe.log`.
+- SDL2 blocker was resolved inside Ubuntu 24.04 container by installing `libsdl2-dev`.
+- Configure advanced to next dependency blocker: OpenSSL dev headers/libs missing (`OPENSSL_CRYPTO_LIBRARY`, `OPENSSL_INCLUDE_DIR`).
+- Runtime import/validate still not executed because `wowee_editor` binary was not built.
+- Next action: retry container build with `libssl-dev` added.

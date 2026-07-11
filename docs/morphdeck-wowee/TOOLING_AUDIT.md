@@ -69,3 +69,9 @@ Remaining open: server connectivity, catalog fixture ingestion, and clean-data r
 - Result: blocked at CMake configure because SDL2 development package/config is missing.
 - Evidence: `evidence/P1/2026-07-11-wowee-editor-contained-build-probe.log`.
 - Impact: source-level custom catalog ingestion remains GO-WITH-RISKS; runtime import/validate proof remains pending.
+
+## 2026-07-11 Ubuntu SDL2 retry update
+- Ubuntu 24.04 container with `libsdl2-dev` cleared the prior SDL2 CMake blocker.
+- Configure now fails at missing OpenSSL development headers/libraries.
+- Evidence: `evidence/P1/2026-07-11-wowee-editor-ubuntu-sdl2-build-probe.log`.
+- Impact: dependency chain is tractable; runtime import/validate remains pending until `libssl-dev` is included.
