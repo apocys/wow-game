@@ -174,3 +174,8 @@ P1 must produce separate verdicts for each claim:
 - [ ] Clean-data/distribution viability: GO / GO-WITH-RISKS / NO-GO.
 
 A broad single “WoWee viable” label is prohibited. README statements are not evidence.
+
+### P1 resumed after continuity breach — 2026-07-11 08:45 UTC
+- Evidence artifact produced: `evidence/P1/2026-07-11-p1-claim-verdict-prep.md`.
+- Preliminary claim-level verdicts prepared for Sentinel.
+- Next action: run Sentinel review on P1 evidence; no user input required.
