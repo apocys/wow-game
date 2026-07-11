@@ -191,3 +191,10 @@ A broad single “WoWee viable” label is prohibited. README statements are not
 - Added repo-local watchdog script: `scripts/morphdeck-status-watchdog.sh`.
 - Added status state/log docs under `docs/morphdeck-wowee/status/`.
 - Next action remains P1 Sentinel review; no user input required.
+
+### P1 Sentinel retry failure + fallback review — 2026-07-11 14:30 UTC
+- Two Sentinel subagent attempts failed before producing output.
+- Sentinel approval is **not** claimed.
+- Failure logged in `SENTINEL_REVIEWS.md#sr-2026-07-11-004--p1-sentinel-attempt-failure-log`.
+- Non-Sentinel fallback review preserved at `evidence/P1/2026-07-11-p1-fallback-review.md`.
+- P1 remains `in_progress`; next safe actions are minimal clean catalog ingestion probe and AzerothCore connectivity probe.

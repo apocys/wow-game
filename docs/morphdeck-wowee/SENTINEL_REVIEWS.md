@@ -135,3 +135,17 @@ P0 remains `in_progress`; P1 may not be promoted until item 2 is corrected and r
 3. **PASS — `evidence/P0/2026-07-10-p0-evidence.md` clearly labels itself historical SpawnKit service-state evidence only, explicitly excludes itself from current/canonical repo-state verification, and directs reviewers to the canonical reviewer-time snapshot.**
 
 The narrow canonical-state contradiction identified in SR-2026-07-10-002 is resolved. P0 promotion is approved; P1 remains subject to its separately documented claim-level gates and evidence requirements.
+
+## SR-2026-07-11-004 — P1 Sentinel Attempt Failure Log
+
+- Date/time UTC: 2026-07-11 14:30
+- Scope: P1 WoWee feasibility spike Sentinel review attempts.
+- Status: REVIEW BLOCKED — subagent execution failed before producing output.
+- Evidence:
+  - First P1 Sentinel lane launched after commit `5624949`; failed before output.
+  - Retry lane `agent:main:subagent:e6be90df-5303-46c6-9cb9-72d78b3f613a` failed before output.
+- Decision:
+  - Do not claim Sentinel approval.
+  - Proceed with direct fallback review clearly marked as non-Sentinel, then rerun Sentinel when subagent/session execution is stable.
+- Promotion impact:
+  - P1 remains `in_progress`; Sentinel review remains `pending`.
