@@ -204,3 +204,10 @@ A broad single “WoWee viable” label is prohibited. README statements are not
 - Minimal clean catalog ingestion is supported at source-level through `wowee_editor` WCRT import/export/validate code surfaces, but runtime proof remains pending.
 - AzerothCore connectivity remains unproven; code surfaces exist, but no live local auth/world flow evidence exists.
 - Next action: attempt contained `wowee_editor` build or locate prebuilt CLI, then run minimal clean WCRT JSON import/validate.
+
+### P1 runtime proof blocker — 2026-07-11 15:22 UTC
+- Attempted contained `wowee_editor` configure/build/import probe.
+- Evidence log: `evidence/P1/2026-07-11-wowee-editor-contained-build-probe.log`.
+- Result: configure failed because SDL2 CMake package/config is missing (`SDL2Config.cmake` / `sdl2-config.cmake`).
+- Runtime catalog import/validate remains unproven until SDL2 dev dependency path is installed in a container/build env.
+- Next action: use Ubuntu container with SDL2 dev packages or document dependency gate as P1 REVISE condition.

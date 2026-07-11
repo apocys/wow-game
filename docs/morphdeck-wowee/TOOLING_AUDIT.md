@@ -63,3 +63,9 @@ Evidence from P1 contained probes upgrades WoWee release-binary buildability fro
 - `asset_extract --help` works once `libstorm9` is installed and documents open-format emitters plus `--purge-proprietary`.
 
 Remaining open: server connectivity, catalog fixture ingestion, and clean-data runtime viability.
+
+## 2026-07-11 Editor runtime proof update
+- `wowee_editor` target configure/build was attempted in `/tmp/wowee-audit/build-p1-editor`.
+- Result: blocked at CMake configure because SDL2 development package/config is missing.
+- Evidence: `evidence/P1/2026-07-11-wowee-editor-contained-build-probe.log`.
+- Impact: source-level custom catalog ingestion remains GO-WITH-RISKS; runtime import/validate proof remains pending.

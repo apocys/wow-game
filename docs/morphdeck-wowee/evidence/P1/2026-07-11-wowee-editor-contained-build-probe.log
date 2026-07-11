@@ -1,0 +1,59 @@
+# WoWee editor contained build/import probe — 2026-07-11
+## Environment
+Sat Jul 11 03:12:10 PM UTC 2026
+## Source HEAD
+c1f8e718851a9001ef1f139740b3f21ec7ff28ca
+## Existing build dirs
+./tools/asset_extract
+## cmake version
+cmake version 3.28.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+## configure attempt
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Warning at CMakeLists.txt:91 (message):
+  AMD FSR2 SDK not found at /tmp/wowee-audit/extern/FidelityFX-FSR2; using
+  internal fallback implementation.
+
+
+CMake Warning at CMakeLists.txt:226 (message):
+  AMD FidelityFX-SDK Kits headers not found at
+  /tmp/wowee-audit/extern/FidelityFX-SDK/Kits/FidelityFX; FSR3 framegen
+  interface probe disabled.
+
+
+CMake Error at CMakeLists.txt:249 (find_package):
+  By not providing "FindSDL2.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "SDL2", but
+  CMake did not find one.
+
+  Could not find a package configuration file provided by "SDL2" with any of
+  the following names:
+
+    SDL2Config.cmake
+    sdl2-config.cmake
+
+  Add the installation prefix of "SDL2" to CMAKE_PREFIX_PATH or set
+  "SDL2_DIR" to a directory containing one of the above files.  If "SDL2"
+  provides a separate development package or SDK, be sure it has been
+  installed.
+
+
+-- Configuring incomplete, errors occurred!
+## build wowee_editor attempt
+gmake: Makefile: No such file or directory
+gmake: *** No rule to make target 'Makefile'.  Stop.
+## binary help/list formats
+/bin/bash: line 20: ./build-p1-editor/wowee_editor: No such file or directory
+/bin/bash: line 21: ./build-p1-editor/wowee_editor: No such file or directory
