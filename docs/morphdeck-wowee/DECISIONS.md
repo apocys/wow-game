@@ -145,3 +145,19 @@ Format:
   - Each update includes phase, last commit/evidence, current work item, blocker/no-blocker, and user-input requirement.
 - Audit log:
   - Added `30-Minute Silence Watchdog` to `PROGRESS.md`.
+
+## D-2026-07-11-010 — Status watchdog requires delivery proof
+
+- Date/time UTC: 2026-07-11 18:58
+- Status: accepted
+- Decision: The 30-minute update process is not considered fixed until a scheduled job can be manually run or naturally run with confirmed Telegram delivery.
+- Evidence: Direct OpenClaw CLI message send and `openclaw cron run` both failed with `scope upgrade pending approval` / `pairing required`; repo-local scripts alone did not deliver updates.
+- Alternatives considered:
+  - Continue with markdown/script-only watchdog: rejected because it already failed to notify YI.
+  - Claim cron exists because it is in `jobs.json`: rejected; existence is not delivery proof.
+- Battle test:
+  - Required proof is one successful run with delivery status or visible Telegram update.
+  - Until then, status delivery remains a verified blocker.
+- Audit log:
+  - Added OpenClaw cron registry job `58b1e296-ac12-4ccc-bcae-4badf775b401`.
+  - Manual run blocked by gateway pairing/scope approval.

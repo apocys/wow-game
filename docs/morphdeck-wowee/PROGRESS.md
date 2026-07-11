@@ -224,3 +224,10 @@ A broad single “WoWee viable” label is prohibited. README statements are not
 - Initial post-build invocation used wrong binary path; corrected path is `build-p1-editor-submodules/bin/wowee_editor`.
 - Runtime proof log: `evidence/P1/2026-07-11-wowee-editor-wcrt-runtime-proof.log`.
 - Outcome: see runtime proof log for import/validate/export result.
+
+### Status watchdog delivery blocker — 2026-07-11 18:58 UTC
+- YI reported regular updates still missing. Verified root cause: prior watchdog artifacts did not guarantee Telegram delivery.
+- Added OpenClaw cron registry job directly: `58b1e296-ac12-4ccc-bcae-4badf775b401` / `MorphDeck WoWee 30m direct status`, schedule `*/30 * * * *` UTC, delivery target Telegram direct `383031733`.
+- Verification failure: `openclaw cron run 58b1e296-ac12-4ccc-bcae-4badf775b401` and direct `openclaw message send` both fail with `scope upgrade pending approval` / `pairing required`.
+- Current blocker: OpenClaw gateway scope approval is required before CLI-created/CLI-run scheduled delivery can be proven.
+- Until approval is cleared, do not claim automatic Telegram delivery is working.
