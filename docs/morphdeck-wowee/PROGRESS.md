@@ -16,8 +16,8 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 8. File-based source of truth so lower-intelligence models can continue safely.
 
 ## Current Status
-- Phase: `P1 — WoWee feasibility spike`
-- Overall status: `P1 evidence complete; claim-level Sentinel review recorded; next phase may proceed only within NO-GO/GO-WITH-RISKS boundaries`
+- Phase: `P2 — Tooling audit / no-reinvent check`
+- Overall status: `P2 completed with Sentinel-style review; next phase P3 may begin under clean/original asset quarantine gates`
 - Mission house: `blocked` — `POST http://localhost:8765/api/oc/missions/create` failed with curl exit 7; no `spawnkit` PM2 process/listener found on this node. Repo files are source of truth until mission API is restored.
 - Latest verified repo: `wow-game`, branch `main`.
 
@@ -58,7 +58,7 @@ Canonical phase mapping is defined in `PHASE_MAP.md`; `PROGRESS.md` remains auth
 |---|---|---|---|---|
 | P0 | Mission setup / source-of-truth files | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-10-003--p0-approval-verification-final-retry`) |
 | P1 | WoWee feasibility spike | completed | Sycopa + ApoMac/Fable | approved with claim-level NO-GO boundaries (`SENTINEL_REVIEWS.md#sr-2026-07-11-005--p1-adversarial-claim-level-review`) |
-| P2 | Tooling audit / no-reinvent check | pending | ApoMac/Fable | pending |
+| P2 | Tooling audit / no-reinvent check | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-006--p2-tooling-audit-adversarial-review`) |
 | P3 | Asset manifest + Blender cleanup pipeline | pending | Sycopa | pending |
 | P4 | Animation pipeline | pending | Sycopa | pending |
 | P5 | WoWee catalog bridge | pending | Sycopa | pending |
@@ -104,14 +104,14 @@ Determine whether Kelsidavis/WoWee can be our local AzerothCore client and event
 ## P2 — Tooling audit / no-reinvent check
 
 ### Acceptance Criteria
-- [ ] Blender CLI/MCP options audited.
-- [ ] GLB/FBX cleanup options audited.
-- [ ] glTF validation/optimization options audited.
-- [ ] Animation/retargeting/generation options audited.
-- [ ] WoWee conversion/catalog tooling audited.
-- [ ] AzerothCore SQL/module generation options audited.
-- [ ] Each tool has URL, license, maturity, use/reject decision, integration cost.
-- [ ] Sentinel review completed.
+- [x] Blender CLI/MCP options audited.
+- [x] GLB/FBX cleanup options audited.
+- [x] glTF validation/optimization options audited.
+- [x] Animation/retargeting/generation options audited.
+- [x] WoWee conversion/catalog tooling audited.
+- [x] AzerothCore SQL/module generation options audited.
+- [x] Each tool has URL, license, maturity, use/reject decision, integration cost.
+- [x] Sentinel review completed.
 
 ## P3 — Asset manifest + Blender cleanup pipeline
 
@@ -240,3 +240,10 @@ A broad single “WoWee viable” label is prohibited. README statements are not
 - Sentinel review recorded: `SENTINEL_REVIEWS.md#sr-2026-07-11-005--p1-adversarial-claim-level-review`.
 - Verdict summary: buildability `GO-WITH-RISKS`; custom WCRT catalog ingestion `GO-WITH-RISKS`; local AzerothCore connectivity `NO-GO`; full clean client distribution viability `NO-GO` at P1.
 - Advancement boundary: P2/tooling audit may proceed only for clean/original catalog + asset pipeline alternatives. Do not assume WoWee is a verified playable AzerothCore client or clean distributable client runtime.
+
+### P2 completion — 2026-07-11 20:00 UTC
+- Evidence artifact: `evidence/P2-2026-07-11-tooling-audit-metadata.log`.
+- Audit updated: `TOOLING_AUDIT.md#p2-completion-audit--2026-07-11`.
+- Sentinel-style review recorded: `SENTINEL_REVIEWS.md#sr-2026-07-11-006--p2-tooling-audit-adversarial-review`.
+- Recommended path: Blender CLI + glTF-Transform + Khronos validation; WoWee editor CLI only for clean catalog tooling; local schema-aware AzerothCore generator using skeleton-module as reference.
+- Boundary: no unverified binary/vendor use; no product asset use without quarantine/license record.

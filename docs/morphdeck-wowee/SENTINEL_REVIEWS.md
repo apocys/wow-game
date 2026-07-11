@@ -189,3 +189,21 @@ P1 acceptance criteria are satisfied because the feasibility spike produced evid
 
 - Allowed: P2 tooling/no-reinvent audit for clean/original assets, Blender/glTF, catalog tooling, SQL/module generation, and fallback client options.
 - Prohibited: claiming WoWee is a verified playable AzerothCore client; claiming full clean/open/product-safe WoWee client distribution; building implementation phases that depend on live WoWee↔AzerothCore compatibility without a later explicit compatibility proof.
+
+## SR-2026-07-11-006 — P2 tooling audit adversarial review
+
+- **Date/time UTC:** 2026-07-11 20:00
+- **Reviewer:** Sentinel-style adversarial review by current subagent after metadata capture.
+- **Scope:** P2 tooling/no-reinvent check: Blender, GLB/FBX cleanup, glTF validation/optimization, animation tooling, WoWee catalog tooling, AzerothCore SQL/module generation.
+- **Evidence inspected:** `TOOLING_AUDIT.md#p2-completion-audit--2026-07-11`; `evidence/P2-2026-07-11-tooling-audit-metadata.log`.
+- **Verdict: P2: APPROVED.**
+
+### Adversarial findings
+
+1. **Search-before-build satisfied.** Metadata was captured for the major existing solutions instead of jumping into custom converters/generators.
+2. **No untrusted binary shortcut accepted.** The decisions prefer source-visible CLI/package paths and defer vendoring where license metadata is unclear (`NOASSERTION`).
+3. **P1 boundaries preserved.** WoWee is scoped to clean catalog tooling only; P2 does not relabel WoWee as a verified playable AzerothCore client.
+4. **Implementation path is concrete enough for P3.** Blender CLI, glTF-Transform, and glTF Validator form a deterministic first asset pipeline; local schema-aware SQL generation remains the AzerothCore route.
+5. **Remaining risk is explicit.** Asset quarantine/license evidence remains a P3 gate; plugin/AI motion tooling is deferred rather than smuggled into core.
+
+P3 may begin with a clean/original sample asset manifest and deterministic Blender/glTF proof. Do not use product assets or bundled third-party binaries without source/license verification.

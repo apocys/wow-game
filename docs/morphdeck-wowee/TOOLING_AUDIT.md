@@ -75,3 +75,24 @@ Remaining open: server connectivity, catalog fixture ingestion, and clean-data r
 - Configure now fails at missing OpenSSL development headers/libraries.
 - Evidence: `evidence/P1/2026-07-11-wowee-editor-ubuntu-sdl2-build-probe.log`.
 - Impact: dependency chain is tractable; runtime import/validate remains pending until `libssl-dev` is included.
+
+## P2 completion audit — 2026-07-11
+
+Evidence artifact: `evidence/P2-2026-07-11-tooling-audit-metadata.log` (`dba93d54a53c04a2cb1dd4a91569d03e3ab6102b4c10acc6ddc9ed6ebc0cfb47`).
+
+### P2 decision matrix
+
+| Area | Selected path | Use/Reject | License/maturity evidence | Integration cost | Decision notes |
+|---|---|---|---|---|---|
+| Blender CLI/MCP | Blender Python CLI first; Blender MCP optional only for interactive control-plane | Use CLI; defer MCP | Blender apt candidate available; official repo active. MCP repo `ahujasid/blender-mcp` MIT, high stars, active enough. | CLI medium; MCP medium | Build-plane must be deterministic CLI scripts. MCP is not an acceptance gate because it adds live-control complexity. |
+| GLB/FBX cleanup | Blender CLI + Assimp fallback | Use Blender; evaluate Assimp only if Blender import fails | Assimp GitHub active/high adoption but license metadata `NOASSERTION`; Blender mature. | medium | Avoid building custom converters first. Keep source-verification/license check before bundling Assimp. |
+| glTF validation/optimization | `@gltf-transform/cli` + Khronos glTF Validator | Use | glTF-Transform package/repo MIT, active; glTF Validator package/repo metadata captured. | low | Recommended default gate: validate, inspect, dedup/prune/texture resize/meshopt through glTF-Transform. |
+| Animation/retargeting/generation | Blender actions/NLA + Rokoko/Mixamo tools only as references; reject MDM for core now | Use Blender native first; evaluate plugins cautiously; reject AI motion generation for core | Mixamo converter GPL-3.0; Rokoko LGPL-3.0; MDM MIT but research-heavy. | medium/high | Determinism and license hygiene beat novelty. Use original/procedural placeholder animations first. |
+| WoWee conversion/catalog tooling | WoWee editor CLI for clean catalog roundtrip only | Use with risks | P1 built `wowee_editor`; WCRT clean fixture proof exists. WoWee repo license metadata `NOASSERTION`. | medium/high | Do not depend on live AzerothCore compatibility. Treat WoWee as catalog/open-format research tool until later proof. |
+| AzerothCore SQL/module generation | Local schema-aware generator + AzerothCore skeleton-module reference | Use local generator; reference skeleton-module | skeleton-module MIT, active; local repo is GPL-2.0 AzerothCore target. | medium | WoWee SQL output is reference only; local schema drift must be tested against this repo/DB. |
+| Mesh optimization | glTF-Transform meshopt/meshoptimizer | Use via maintained CLI where possible | meshoptimizer MIT, active/high adoption. | low/medium | Prefer glTF-Transform integration over vendoring binaries. |
+| Texture compression | KTX-Software/Basis after basic pipeline | Evaluate later | KTX repo active but metadata `NOASSERTION`; needs license/source audit before vendoring. | medium | Not required for first sample asset; delay until previews work. |
+| Test/sample assets | Khronos glTF Asset Generator, not sample art for product | Use generated tests only | Asset Generator MIT; Sample Assets repo active but product asset license must be inspected per asset. | low | Use generated/own assets to avoid rights ambiguity. |
+
+### P2 result
+P2 passes as a no-reinvent audit with explicit boundaries: use mature CLI tooling before custom implementation, avoid untrusted third-party binaries, do not bundle or ship anything whose license/source is not verified, and keep WoWee scoped to catalog tooling until connectivity/clean-runtime risks are resolved.

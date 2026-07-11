@@ -1,0 +1,228 @@
+# P2 tooling audit metadata — 2026-07-11T19:57:45Z
+repo: /home/apocyz_runner/wow-game
+head: f201a20ddac106bd9cf2ec8e892975ed5c5eaf66
+--- local tool availability ---
+blender: npx: /home/apocyz_runner/.nvm/versions/node/v22.22.3/bin/npx
+npm: /home/apocyz_runner/.nvm/versions/node/v22.22.3/bin/npm
+node: /home/apocyz_runner/.nvm/versions/node/v22.22.3/bin/node
+python3: /usr/bin/python3
+cmake: /usr/bin/cmake
+git: /usr/bin/git
+docker: /usr/bin/docker
+jq: /usr/bin/jq
+curl: /usr/bin/curl
+--- package metadata: gltf-transform ---
+{
+  "version": "4.4.1",
+  "license": "MIT",
+  "description": "CLI interface to glTF Transform"
+}
+--- package metadata: gltf-validator ---
+{
+  "version": "2.0.0-dev.3.10",
+  "license": "Apache-2.0",
+  "repository.url": "git+https://github.com/KhronosGroup/glTF-Validator.git",
+  "description": "Library for validating glTF 2.0 assets, compiled from Dart to JS."
+}
+--- package metadata: gltf-pipeline ---
+{
+  "version": "4.3.1",
+  "license": "Apache-2.0",
+  "repository.url": "git+ssh://git@github.com/CesiumGS/gltf-pipeline.git",
+  "description": "Content pipeline tools for optimizing glTF assets."
+}
+--- package metadata: sharp-cli ---
+{
+  "version": "5.2.0",
+  "license": "MIT",
+  "repository.url": "git+https://github.com/vseventer/sharp-cli.git",
+  "description": "CLI for sharp."
+}
+--- apt blender policy ---
+blender:
+  Installed: (none)
+  Candidate: 4.0.2+dfsg-1ubuntu8
+  Version table:
+     4.0.2+dfsg-1ubuntu8 500
+        500 https://mirror.hetzner.com/ubuntu/packages noble/universe amd64 Packages
+--- GitHub metadata candidates ---
+### KhronosGroup/glTF-Validator
+{
+  "full_name": "KhronosGroup/glTF-Validator",
+  "html_url": "https://github.com/KhronosGroup/glTF-Validator",
+  "license": "Apache-2.0",
+  "stargazers_count": 452,
+  "forks_count": 73,
+  "archived": false,
+  "pushed_at": "2025-12-30T10:44:16Z",
+  "default_branch": "main",
+  "description": "Tool to validate glTF assets."
+}
+### KhronosGroup/glTF-Sample-Assets
+{
+  "full_name": "KhronosGroup/glTF-Sample-Assets",
+  "html_url": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+  "license": null,
+  "stargazers_count": 985,
+  "forks_count": 100,
+  "archived": false,
+  "pushed_at": "2026-06-29T15:53:11Z",
+  "default_branch": "main",
+  "description": "An assortment of assets that demonstrate features and capabilities of the glTF format"
+}
+### KhronosGroup/glTF-Asset-Generator
+{
+  "full_name": "KhronosGroup/glTF-Asset-Generator",
+  "html_url": "https://github.com/KhronosGroup/glTF-Asset-Generator",
+  "license": "MIT",
+  "stargazers_count": 176,
+  "forks_count": 43,
+  "archived": false,
+  "pushed_at": "2026-07-02T15:50:43Z",
+  "default_branch": "main",
+  "description": "Tool for generating various glTF assets for importer validation"
+}
+### donmccurdy/glTF-Transform
+{
+  "full_name": "donmccurdy/glTF-Transform",
+  "html_url": "https://github.com/donmccurdy/glTF-Transform",
+  "license": "MIT",
+  "stargazers_count": 1910,
+  "forks_count": 195,
+  "archived": false,
+  "pushed_at": "2026-07-03T15:40:15Z",
+  "default_branch": "main",
+  "description": "glTF 2.0 SDK for JavaScript and TypeScript, on Web and Node.js."
+}
+### zeux/meshoptimizer
+{
+  "full_name": "zeux/meshoptimizer",
+  "html_url": "https://github.com/zeux/meshoptimizer",
+  "license": "MIT",
+  "stargazers_count": 8118,
+  "forks_count": 788,
+  "archived": false,
+  "pushed_at": "2026-07-11T16:03:15Z",
+  "default_branch": "master",
+  "description": "Mesh optimization library that makes meshes smaller and faster to render"
+}
+### assimp/assimp
+{
+  "full_name": "assimp/assimp",
+  "html_url": "https://github.com/assimp/assimp",
+  "license": "NOASSERTION",
+  "stargazers_count": 13049,
+  "forks_count": 3202,
+  "archived": false,
+  "pushed_at": "2026-07-10T09:20:13Z",
+  "default_branch": "master",
+  "description": "The official Open-Asset-Importer-Library Repository. Loads 40+ 3D-file-formats into one unified and clean data structure. "
+}
+### KhronosGroup/KTX-Software
+{
+  "full_name": "KhronosGroup/KTX-Software",
+  "html_url": "https://github.com/KhronosGroup/KTX-Software",
+  "license": "NOASSERTION",
+  "stargazers_count": 1303,
+  "forks_count": 306,
+  "archived": false,
+  "pushed_at": "2026-07-11T13:11:19Z",
+  "default_branch": "main",
+  "description": "KTX (Khronos Texture) Library and Tools"
+}
+### blender/blender
+{
+  "full_name": "blender/blender",
+  "html_url": "https://github.com/blender/blender",
+  "license": "NOASSERTION",
+  "stargazers_count": 19110,
+  "forks_count": 3034,
+  "archived": false,
+  "pushed_at": "2026-07-11T17:10:47Z",
+  "default_branch": "main",
+  "description": "Official mirror of Blender"
+}
+### ahujasid/blender-mcp
+{
+  "full_name": "ahujasid/blender-mcp",
+  "html_url": "https://github.com/ahujasid/blender-mcp",
+  "license": "MIT",
+  "stargazers_count": 23731,
+  "forks_count": 2322,
+  "archived": false,
+  "pushed_at": "2026-06-11T13:20:04Z",
+  "default_branch": "main",
+  "description": "Open-source MCP to use Blender with any LLM"
+}
+### enziop/mixamo_converter
+{
+  "full_name": "enziop/mixamo_converter",
+  "html_url": "https://github.com/enziop/mixamo_converter",
+  "license": "GPL-3.0",
+  "stargazers_count": 802,
+  "forks_count": 175,
+  "archived": false,
+  "pushed_at": "2024-03-01T03:50:03Z",
+  "default_branch": "master",
+  "description": "Blender addon for converting mixamo animations to Unreal 4 rootmotion"
+}
+### Rokoko/rokoko-studio-live-blender
+{
+  "full_name": "Rokoko/rokoko-studio-live-blender",
+  "html_url": "https://github.com/Rokoko/rokoko-studio-live-blender",
+  "license": "LGPL-3.0",
+  "stargazers_count": 483,
+  "forks_count": 58,
+  "archived": false,
+  "pushed_at": "2026-05-13T11:07:33Z",
+  "default_branch": "master",
+  "description": "Rokoko Studio Live plugin for Blender"
+}
+### GuyTevet/motion-diffusion-model
+{
+  "full_name": "GuyTevet/motion-diffusion-model",
+  "html_url": "https://github.com/GuyTevet/motion-diffusion-model",
+  "license": "MIT",
+  "stargazers_count": 4067,
+  "forks_count": 459,
+  "archived": false,
+  "pushed_at": "2025-10-01T00:29:26Z",
+  "default_branch": "main",
+  "description": "The official PyTorch implementation of the paper \"Human Motion Diffusion Model\""
+}
+### azerothcore/skeleton-module
+{
+  "full_name": "azerothcore/skeleton-module",
+  "html_url": "https://github.com/azerothcore/skeleton-module",
+  "license": "MIT",
+  "stargazers_count": 54,
+  "forks_count": 48,
+  "archived": false,
+  "pushed_at": "2026-04-12T20:57:41Z",
+  "default_branch": "master",
+  "description": "This is a template, a skeleton of a module to use as a base for your new modules."
+}
+### azerothcore/azerothcore-wotlk
+{
+  "full_name": "azerothcore/azerothcore-wotlk",
+  "html_url": "https://github.com/azerothcore/azerothcore-wotlk",
+  "license": "GPL-2.0",
+  "stargazers_count": 8580,
+  "forks_count": 3540,
+  "archived": false,
+  "pushed_at": "2026-07-11T17:51:28Z",
+  "default_branch": "master",
+  "description": "Complete Open Source and Modular solution for MMO"
+}
+### Kelsidavis/WoWee
+{
+  "full_name": "Kelsidavis/WoWee",
+  "html_url": "https://github.com/Kelsidavis/WoWee",
+  "license": "NOASSERTION",
+  "stargazers_count": 465,
+  "forks_count": 53,
+  "archived": false,
+  "pushed_at": "2026-07-11T19:23:38Z",
+  "default_branch": "master",
+  "description": "World of Warcraft Engine Experiment - a custom opensource client."
+}
