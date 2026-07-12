@@ -167,3 +167,35 @@ path prints a different message ("granted to …"), so this grant demonstrably
 came from the player kill hook.
 
 **P2 verdict: purrli-found PASS · client-session kill PASS · GrantPurrli fired PASS.**
+
+### Re-verification run (13:28 CEST, fresh worldserver restart)
+
+Independent second run to confirm reproducibility: cleared Morphhero's
+`character_morphdeck_{cards,fragments,state}` rows, restarted `ac-worldserver`
+(spawns respawned with new dynamic low-guids `0xbc8–0xbca`), then re-ran the
+same probe binary:
+
+```
+PURRLI FOUND guid=0xf1300dbba1000bc8 pos=-8949.95,-132.493,83.5312 hp=2
+TARGET SELECTED guid=0xf1300dbba1000bc8 dist=0 hp=2
+ATTACKERSTATEUPDATE attacker=0x1 target=0xf1300dbba1000bc8 dmg=5 overkill=3
+PARTYKILLLOG killer=0x1 victim=0xf1300dbba1000bc8
+MORPHDECK CHAT: MorphDeck|r: Purrli bonded. Deck 1/12. Wind Curl fragment unlocked.
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS purrli-found=PASS kill=PASS kill-log=PASS grant-chat=PASS
+```
+
+DB after (fresh grant, written by the kill hook at 11:28:01 UTC = 13:28 CEST):
+
+```
+mysql> SELECT * FROM acore_characters.character_morphdeck_cards WHERE guid=1;
+1  1  900001  Purrli  2026-07-12 11:28:01
+mysql> SELECT * FROM acore_characters.character_morphdeck_fragments WHERE guid=1;
+1  900101  Wind Curl  1  2026-07-12 11:28:01
+```
+
+Same verdict end-to-end on a second cold run — the pipeline is deterministic.
+All fast-kill staging (HealthModifier 0.01, RegenHealth 0, spawn A pinned to
+player coords with MovementType 0) was reverted afterwards to the canonical
+values from `2026_07_12_00_morphdeck_purrli_level5.sql` (HealthModifier 1.0,
+RegenHealth 1, spawn A at -8949.95/-132.49 wander 5).
