@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MorphDeck — WoW-like world, OUR story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="stars" aria-hidden="true"></div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">An AzerothCore module · 100% original assets</p>
+    <h1>Morph<span class="accent">Deck</span></h1>
+    <p class="tagline">A WoW-like world. <em>Our</em> story.</p>
+    <p class="lede">
+      You begin as a <strong>Mote</strong> — a spark of wild essence.
+      Defeat creatures to <strong>absorb their forms</strong> and build a living
+      deck of <strong>12 shapes</strong>. Your first catch:
+      <strong>Purrli</strong>, keeper of the <strong>Wind&nbsp;Curl</strong> fragment.
+    </p>
+    <div class="hero-cards">
+      <div class="mini-card"><span class="mc-num">01</span><h3>Begin as a Mote</h3><p>A formless spark, level 1, deck empty.</p></div>
+      <div class="mini-card"><span class="mc-num">02</span><h3>Absorb creatures</h3><p>Each defeated creature becomes a card — a playable form.</p></div>
+      <div class="mini-card"><span class="mc-num">03</span><h3>Evolve the deck</h3><p>12 slots. Fragments like Wind Curl fuel your evolution.</p></div>
+    </div>
+    <a class="cta" href="#viewer">Meet Purrli ↓</a>
+  </div>
+</header>
+
+<!-- ============ 3D VIEWER ============ -->
+<section id="viewer" class="section">
+  <div class="section-head">
+    <span class="sec-tag">First creature</span>
+    <h2>Purrli <span class="dim">· Wind Curl fragment</span></h2>
+    <p>Rendered live from the pipeline's own GLB output — <code>dist/assets/purrli_clean_sample.glb</code>. Drag to orbit, scroll to zoom.</p>
+  </div>
+
+  <div class="viewer-grid">
+    <div class="viewer-frame">
+      <model-viewer
+        src="/dist/assets/purrli_clean_sample.glb"
+        alt="Purrli clean sample GLB from the MorphDeck asset pipeline"
+        auto-rotate auto-rotate-delay="0" rotation-per-second="30deg"
+        camera-controls autoplay
+        shadow-intensity="1" exposure="1.1"
+        camera-orbit="35deg 75deg 105%"
+        style="width:100%;height:100%;">
+        <div slot="progress-bar"></div>
+      </model-viewer>
+      <p class="frame-caption">Clean-sample GLB (original geometry, no Blizzard assets). This build ships the fallback mesh; the animation catalog below maps its four clips.</p>
+    </div>
+
+    <div class="preview-stack">
+      <figure class="preview-card">
+        <img src="/dist/previews/purrli_clean_sample.svg" alt="Purrli stylized 2D preview from the pipeline" loading="lazy" />
+        <figcaption>Pipeline preview · <code>purrli_clean_sample.svg</code></figcaption>
+      </figure>
+      <figure class="preview-card">
+        <img src="/dist/previews/purrli_clean_sample_animation.svg" alt="Purrli procedural animation curve preview" loading="lazy" />
+        <figcaption>Animation curve preview · <code>purrli_clean_sample_animation.svg</code></figcaption>
+      </figure>
+      <div class="anim-chips">
+        <span class="chip">MD_IDLE_LOOP</span>
+        <span class="chip">MD_WALK_LOOP</span>
+        <span class="chip">MD_POUNCE_START</span>
+        <span class="chip">MD_POUNCE_LAND</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><span class="stat-v">910001</span><span class="stat-k">creature entry</span></div>
+    <div class="stat"><span class="stat-v">Lv 5</span><span class="stat-k">Elwynn spawn</span></div>
+    <div class="stat"><span class="stat-v">96–128</span><span class="stat-k">health</span></div>
+    <div class="stat"><span class="stat-v">1 / 12</span><span class="stat-k">deck slot</span></div>
+    <div class="stat"><span class="stat-v">Wind Curl</span><span class="stat-k">fragment drop</span></div>
+  </div>
+</section>
+
+<!-- ============ PIPELINE ============ -->
+<section id="pipeline" class="section">
+  <div class="section-head">
+    <span class="sec-tag">Asset factory</span>
+    <h2>From clean Blender assets to a live server</h2>
+    <p>One command (<code>make morphdeck-wowee-all</code>) drives the whole chain. Every artifact below is a real file in this repo.</p>
+  </div>
+
+  <div class="pipe-flow">
+    <div class="pipe-node"><span class="pn-icon">🧊</span><h3>Clean assets</h3><p>Original Blender-side geometry &amp; procedural previews. Zero proprietary content.</p></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-node"><span class="pn-icon">📦</span><h3>GLB export</h3><p><code>dist/assets/*.glb</code> — the model you orbited above.</p></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-node"><span class="pn-icon">📜</span><h3>WCRT catalog</h3><p>Typed creature manifest: stats, spawn, animation map.</p></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-node"><span class="pn-icon">🗃️</span><h3>SQL generator</h3><p>Idempotent, schema-drift-aware AzerothCore world SQL.</p></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-node glow"><span class="pn-icon">⚙️</span><h3>AzerothCore module</h3><p><code>mod-morphdeck</code>: kill-hook absorb, console grant, character DB tables.</p></div>
+  </div>
+
+  <div class="code-cols">
+    <div class="code-panel">
+      <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">dist/wowee/catalogs/purrli.wcrt.json</span></div>
+      <pre><code id="wcrt-code">loading…</code></pre>
+    </div>
+    <div class="code-panel">
+      <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">dist/sql/world/2026_07_11_00_morphdeck_purrli.sql</span></div>
+      <pre><code id="sql-code">loading…</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIVE PROOF ============ -->
+<section id="proof" class="section">
+  <div class="section-head">
+    <span class="sec-tag">Evidence</span>
+    <h2>Proof, honestly labeled</h2>
+    <p>Two classes of evidence: <span class="badge live">VERIFIED LIVE</span> ran against the real Docker stack on this machine; <span class="badge artifact">PIPELINE ARTIFACT</span> is generated output verified statically.</p>
+  </div>
+
+  <div class="proof-grid">
+    <article class="proof-card">
+      <div class="proof-head"><span class="badge live">VERIFIED LIVE</span><h3>Console grant — worldserver</h3></div>
+      <p class="proof-meta">2026-07-12 09:27 CEST · <code>docker attach ac-worldserver</code> · Route D (<code>Console::Yes</code> command)</p>
+      <pre class="terminal"><code><span class="tp">AC&gt;</span> morphdeck grant purrli Morphhero
+MorphDeck: Purrli granted to Morphhero (guid 1). Deck 1/12.
+          Wind Curl fragment unlocked.
+<span class="tp">AC&gt;</span> morphdeck grant purrli Morphhero
+MorphDeck: Morphhero already owns Purrli.   <span class="tc">← idempotency check</span>
+<span class="tp">AC&gt;</span> morphdeck status
+MorphDeck status: module loaded.
+Next milestone: spawn/kill Purrli entry 900001 → Deck 1/12 → Wind Curl.</code></pre>
+      <p class="proof-note">The console command calls <code>MorphDeck::GrantPurrliByGuid</code> — the same core path as the in-game creature-kill hook, exercising identical DB semantics.</p>
+    </article>
+
+    <article class="proof-card">
+      <div class="proof-head"><span class="badge live">VERIFIED LIVE</span><h3>Database state — acore_characters</h3></div>
+      <p class="proof-meta">ac-database (MySQL) · after grant</p>
+      <pre class="terminal"><code><span class="tp">mysql&gt;</span> SELECT * FROM character_morphdeck_cards;
+guid card_id creature_entry card_name absorbed_at
+1    1       900001         Purrli    2026-07-12 07:27:15
+
+<span class="tp">mysql&gt;</span> SELECT * FROM character_morphdeck_fragments;
+guid fragment_id fragment_name quantity
+1    900101      Wind Curl     1
+
+<span class="tp">mysql&gt;</span> SELECT * FROM character_morphdeck_state;
+guid deck_capacity wind_curl_energy mote_level active_form
+1    12            100              1          Mote</code></pre>
+      <p class="proof-note">Three module tables persist the deck: cards, fragments, and Mote evolution state.</p>
+    </article>
+
+    <article class="proof-card">
+      <div class="proof-head"><span class="badge artifact">PIPELINE ARTIFACT</span><h3>P7 end-to-end factory report</h3></div>
+      <p class="proof-meta">Sentinel adversarial review · verdict: <strong>APPROVED</strong> with explicit runtime blockers (since cleared by the live grant at left)</p>
+      <ul class="check-list">
+        <li class="ok">One command builds assets / catalog / SQL — <code>scripts/morphdeck-wowee/build_all.sh</code></li>
+        <li class="ok">Clean catalog candidate — <code>purrli.wcrt.json</code>, <code>no_playability_claim</code> preserved</li>
+        <li class="ok">SQL static verification — P6 log, drift-aware inserts</li>
+        <li class="ok">No proprietary Blizzard assets ingested — boundary check passed</li>
+        <li class="was">P7-time blocker: no running worldserver → <strong>resolved 2026-07-12</strong> by the live console grant</li>
+      </ul>
+      <p class="proof-note">Full logs: <code>docs/morphdeck-wowee/evidence/P7/</code> · grant evidence: <code>docs/morphdeck/evidence-client-grant.md</code></p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ WOWEE CLIENT ============ -->
+<section id="client" class="section">
+  <div class="section-head">
+    <span class="sec-tag">Client lane</span>
+    <h2>WoWee — native Mac client <span class="dim">· verdict: GO</span></h2>
+    <p>Open-source WoWee engine, built natively on Apple Silicon (arm64) 2026-07-12. Renders our clean assets via MoltenVK and authenticates against <em>our</em> AzerothCore server. Full report: <code>docs/demo/wowee-mac-report.md</code>.</p>
+  </div>
+
+  <div class="shot-grid">
+    <figure class="shot-card">
+      <img src="img/wowee-editor-window.png" alt="Wowee World Editor window running natively on macOS at 100.9 FPS" loading="lazy" />
+      <figcaption><span class="badge live">VERIFIED LIVE</span> Wowee World Editor, native macOS window (1512×897) — Sculpt / Paint / Objects / Water / NPCs / Quests tools · <strong>100.9 FPS</strong> status bar, MoltenVK.</figcaption>
+    </figure>
+    <figure class="shot-card">
+      <img src="img/editor-demozone.png" alt="WoWee editor rendering the procedural clean demozone terrain" loading="lazy" />
+      <figcaption><span class="badge live">VERIFIED LIVE</span> Procedural clean zone rendered in-engine — <strong>256 chunks / 65,536 tris</strong>, 5 NPCs + 10 objects loaded. Zero Blizzard data: empty clean manifest.</figcaption>
+    </figure>
+  </div>
+
+  <div class="client-facts">
+    <div class="fact">
+      <span class="badge live">VERIFIED LIVE</span>
+      <h3>SRP6 auth vs our server</h3>
+      <p><code>auth_login_probe</code> → <strong>Proof SUCCESS</strong> (SRP6 v8) against AzerothCore <code>:3724</code>; wrong-account error path returns <code>0x4</code> as expected.</p>
+    </div>
+    <div class="fact">
+      <span class="badge live">VERIFIED LIVE</span>
+      <h3>Purrli catalog imports</h3>
+      <p><code>--import-wcrt-json</code> → 1 entry · <code>--validate-wcrt</code> → <code>ok:true</code>, 0 errors · <code>--validate-glb</code> on our GLB → <code>passed:true</code>.</p>
+    </div>
+    <div class="fact">
+      <span class="badge artifact">PIPELINE ARTIFACT</span>
+      <h3>Build proof</h3>
+      <p>Native arm64 build, 930/930 steps, <code>BUILD_EXIT=0</code> — <code>wowee</code> (14.7&nbsp;MB) + <code>wowee_editor</code> (16.1&nbsp;MB) Mach-O binaries.</p>
+    </div>
+    <div class="fact">
+      <span class="badge artifact">PIPELINE ARTIFACT</span>
+      <h3>Honest scope</h3>
+      <p>World entry <strong>not yet tested</strong> — auth + render + asset import are the proven gates; realm/world session is the next milestone.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p><strong>MorphDeck</strong> · built on AzerothCore (AGPL) · all creature assets original &amp; generated · demo launcher: <code>demo/run-demo.sh</code></p>
+</footer>
+
+<script>
+async function loadExcerpt(url, el, maxLines) {
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    let t = await r.text();
+    if (url.endsWith('.json')) t = JSON.stringify(JSON.parse(t), null, 2);
+    const lines = t.split('\n');
+    el.textContent = lines.slice(0, maxLines).join('\n') + (lines.length > maxLines ? '\n…' : '');
+  } catch (e) {
+    el.textContent = '⚠ could not load ' + url + ' (serve from repo root: demo/run-demo.sh)';
+  }
+}
+loadExcerpt('/dist/wowee/catalogs/purrli.wcrt.json', document.getElementById('wcrt-code'), 34);
+loadExcerpt('/dist/sql/world/2026_07_11_00_morphdeck_purrli.sql', document.getElementById('sql-code'), 22);
+</script>
+</body>
+</html>
