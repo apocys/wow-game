@@ -1,0 +1,33 @@
+[
+  {
+    "id": 900002,
+    "title": "The Lost Warden",
+    "description": "Warden Bramblewick has stood vigil at the Morph Shrine for longer than anyone can remember. The forest whispers of a darkness creeping from the north — shadowy wisps that flicker between the trees, drawn to the shrine's ancient power. The Warden needs your help to drive them back before the shrine's light falters.",
+    "completionText": "You've done well, adventurer. The wisps retreat when they sense resistance. Perhaps the forest will know peace... for now.",
+    "requiredLevel": 1,
+    "questGiverNpcId": 7,
+    "turnInNpcId": 7,
+    "nextQuestId": 0,
+    "reward": {
+      "xp": 250,
+      "gold": 0,
+      "silver": 2,
+      "copper": 50,
+      "items": []
+    },
+    "objectives": [
+      {
+        "type": 0,
+        "desc": "Investigate the Wind Wisps around the shrine",
+        "target": "Wind Wisp",
+        "count": 3
+      },
+      {
+        "type": 2,
+        "desc": "Speak with the Warden at the Morph Shrine",
+        "target": "Warden Bramblewick",
+        "count": 1
+      }
+    ]
+  }
+]
