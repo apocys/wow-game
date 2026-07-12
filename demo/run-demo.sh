@@ -77,7 +77,7 @@ else
     warn "port $PORT is busy with something else — kill it or change PORT in this script"
     exit 1
   fi
-  ( cd "$REPO_ROOT" && nohup python3 -m http.server $PORT >/tmp/morphdeck-demo-http.log 2>&1 & )
+  ( cd "$REPO_ROOT" && nohup python3 -m http.server $PORT </dev/null >/tmp/morphdeck-demo-http.log 2>&1 & )
   sleep 1
   if curl -sf -o /dev/null "http://localhost:$PORT/demo/showcase/index.html"; then
     ok "serving repo root on port $PORT (log: /tmp/morphdeck-demo-http.log)"
