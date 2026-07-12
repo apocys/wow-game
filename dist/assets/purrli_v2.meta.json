@@ -1,0 +1,10 @@
+{
+  "asset": "purrli_v2",
+  "tris": 5688,
+  "animations": [
+    "MD_IDLE_LOOP",
+    "MD_WALK_LOOP"
+  ],
+  "preview": "dist/previews/purrli_v2.png",
+  "glb": "dist/assets/purrli_v2.glb"
+}

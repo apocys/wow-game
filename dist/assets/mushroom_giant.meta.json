@@ -1,0 +1,7 @@
+{
+  "asset": "mushroom_giant",
+  "tris": 1906,
+  "animations": [],
+  "preview": "dist/previews/mushroom_giant.png",
+  "glb": "dist/assets/mushroom_giant.glb"
+}

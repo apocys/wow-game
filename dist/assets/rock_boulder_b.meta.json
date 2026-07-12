@@ -1,0 +1,7 @@
+{
+  "asset": "rock_boulder_b",
+  "tris": 80,
+  "animations": [],
+  "preview": "dist/previews/rock_boulder_b.png",
+  "glb": "dist/assets/rock_boulder_b.glb"
+}

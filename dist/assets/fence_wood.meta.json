@@ -1,0 +1,7 @@
+{
+  "asset": "fence_wood",
+  "tris": 264,
+  "animations": [],
+  "preview": "dist/previews/fence_wood.png",
+  "glb": "dist/assets/fence_wood.glb"
+}

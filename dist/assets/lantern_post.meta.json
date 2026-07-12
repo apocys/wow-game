@@ -1,0 +1,7 @@
+{
+  "asset": "lantern_post",
+  "tris": 576,
+  "animations": [],
+  "preview": "dist/previews/lantern_post.png",
+  "glb": "dist/assets/lantern_post.glb"
+}

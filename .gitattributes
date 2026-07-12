@@ -28,3 +28,9 @@
 
 # Ignore sql/* files
 data/sql/*    linguist-documentation
+
+# Binary game assets (never normalize)
+*.png binary
+*.glb binary
+*.jpg binary
+*.blend binary

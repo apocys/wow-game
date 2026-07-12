@@ -1,0 +1,9 @@
+{
+  "asset": "warden_bramblewick",
+  "tris": 2284,
+  "animations": [
+    "MD_IDLE_LOOP"
+  ],
+  "preview": "dist/previews/warden_bramblewick.png",
+  "glb": "dist/assets/warden_bramblewick.glb"
+}

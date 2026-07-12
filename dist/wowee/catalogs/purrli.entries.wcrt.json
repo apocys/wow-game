@@ -1,0 +1,38 @@
+{
+  "name": "MorphDeck clean creatures",
+  "entries": [
+    {
+      "creatureId": 910001,
+      "displayId": 910001,
+      "name": "Purrli",
+      "subname": "MorphDeck Clean Sample",
+      "minLevel": 5,
+      "maxLevel": 5,
+      "baseHealth": 128,
+      "healthPerLevel": 0,
+      "baseMana": 0,
+      "manaPerLevel": 0,
+      "factionId": 35,
+      "npcFlags": 0,
+      "npcFlagsList": [],
+      "typeId": 1,
+      "typeName": "beast",
+      "familyId": 2,
+      "familyName": "cat",
+      "damageMin": 5,
+      "damageMax": 10,
+      "attackSpeedMs": 2000,
+      "baseArmor": 0,
+      "walkSpeed": 1.0,
+      "runSpeed": 1.14286,
+      "gossipId": 0,
+      "equippedMain": 0,
+      "equippedOffhand": 0,
+      "equippedRanged": 0,
+      "aiFlags": 1,
+      "aiFlagsList": [
+        "passive"
+      ]
+    }
+  ]
+}

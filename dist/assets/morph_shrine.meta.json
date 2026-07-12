@@ -1,0 +1,7 @@
+{
+  "asset": "morph_shrine",
+  "tris": 840,
+  "animations": [],
+  "preview": "dist/previews/morph_shrine.png",
+  "glb": "dist/assets/morph_shrine.glb"
+}

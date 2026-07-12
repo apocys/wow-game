@@ -1,0 +1,9 @@
+{
+  "asset": "wind_wisp",
+  "tris": 3432,
+  "animations": [
+    "MD_HOVER_LOOP"
+  ],
+  "preview": "dist/previews/wind_wisp.png",
+  "glb": "dist/assets/wind_wisp.glb"
+}

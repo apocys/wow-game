@@ -1,0 +1,95 @@
+{
+  "props": [
+    {
+      "id": "tree_oak_stylized",
+      "name": "Stylized Oak Tree",
+      "asset": {
+        "glb": "dist/assets/tree_oak_stylized.glb",
+        "manifest_id": "tree_oak_stylized",
+        "thumbnail": "dist/previews/tree_oak_stylized.png"
+      },
+      "category": "flora",
+      "provenance": "original_generated"
+    },
+    {
+      "id": "tree_pine_stylized",
+      "name": "Stylized Pine Tree",
+      "asset": {
+        "glb": "dist/assets/tree_pine_stylized.glb",
+        "manifest_id": "tree_pine_stylized",
+        "thumbnail": "dist/previews/tree_pine_stylized.png"
+      },
+      "category": "flora",
+      "provenance": "original_generated"
+    },
+    {
+      "id": "rock_boulder_a",
+      "name": "Boulder A",
+      "asset": {
+        "glb": "dist/assets/rock_boulder_a.glb",
+        "manifest_id": "rock_boulder_a",
+        "thumbnail": "dist/previews/rock_boulder_a.png"
+      },
+      "category": "rock",
+      "provenance": "original_generated"
+    },
+    {
+      "id": "rock_boulder_b",
+      "name": "Boulder B",
+      "asset": {
+        "glb": "dist/assets/rock_boulder_b.glb",
+        "manifest_id": "rock_boulder_b",
+        "thumbnail": "dist/previews/rock_boulder_b.png"
+      },
+      "category": "rock",
+      "provenance": "original_generated"
+    },
+    {
+      "id": "mushroom_giant",
+      "name": "Giant Mushroom",
+      "asset": {
+        "glb": "dist/assets/mushroom_giant.glb",
+        "manifest_id": "mushroom_giant",
+        "thumbnail": "dist/previews/mushroom_giant.png"
+      },
+      "category": "flora",
+      "provenance": "original_generated"
+    },
+    {
+      "id": "fence_wood",
+      "name": "Wooden Fence",
+      "asset": {
+        "glb": "dist/assets/fence_wood.glb",
+        "manifest_id": "fence_wood",
+        "thumbnail": "dist/previews/fence_wood.png"
+      },
+      "category": "structure",
+      "provenance": "original_generated"
+    },
+    {
+      "id": "lantern_post",
+      "name": "Lantern Post",
+      "asset": {
+        "glb": "dist/assets/lantern_post.glb",
+        "manifest_id": "lantern_post",
+        "thumbnail": "dist/previews/lantern_post.png"
+      },
+      "category": "structure",
+      "provenance": "original_generated"
+    },
+    {
+      "id": "morph_shrine",
+      "name": "Morph Shrine",
+      "asset": {
+        "glb": "dist/assets/morph_shrine.glb",
+        "manifest_id": "morph_shrine",
+        "thumbnail": "dist/previews/morph_shrine.png"
+      },
+      "category": "landmark",
+      "provenance": "original_generated"
+    }
+  ],
+  "format": "wowee-clean-catalog-candidate",
+  "format_version": "0.1.0",
+  "no_playability_claim": true
+}
