@@ -23,7 +23,7 @@ VALUES (
   'Investigate the Wind Wisps near the Morph Shrine and report back to Warden Bramblewick.',
   'Warden Bramblewick has stood vigil at the Morph Shrine for longer than anyone can remember. The forest whispers of a darkness creeping from the north — shadowy wisps that flicker between the trees, drawn to the shrine''s ancient power. The Warden needs your help to drive them back before the shrine''s light falters.',
   'Return to Warden Bramblewick at the Morph Shrine.',
-  900000,        -- RequiredNpcOrGo1: kill/interact Wind Wisps (creature template 900000 = Warden, objectives in quests.json use local IDs)
+  900001,        -- RequiredNpcOrGo1: kill 3 creatures (Purrli 900001 as proxy for Wind Wisps in AzerothCore)
   3,             -- RequiredNpcOrGoCount1: investigate 3 wisps
   2,             -- RewardXPDifficulty → ~250 XP at level 5
   250,           -- RewardMoney: 2s50c
