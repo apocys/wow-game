@@ -82,3 +82,88 @@ mysql> SELECT * FROM acore_characters.character_morphdeck_fragments;
 
 - SQL: `modules/mod-morphdeck/data/sql/db-world/2026_07_12_00_morphdeck_purrli_level5.sql` (applied to live `acore_world`).
 - This report: `docs/demo/p2-purrli-world-report.md`.
+
+## 7. In-world client kill — grant fired end-to-end (2026-07-12 13:20 CEST)
+
+The "remaining for full end-to-end" step from §5 is now done. WoWee's headless
+`world_entry_probe` gained a `--kill` mode (WoWee commit `035c5657`, on top of
+`a873b38f`): after `SMSG_LOGIN_VERIFY_WORLD` it parses
+`SMSG_UPDATE_OBJECT` / `SMSG_COMPRESSED_UPDATE_OBJECT` CREATE blocks for
+`OBJECT_FIELD_ENTRY == 900001`, picks the nearest Purrli, then sends
+`MSG_MOVE_SET_FACING` + `CMSG_SET_SELECTION` + `CMSG_ATTACKSWING` from the
+real, authenticated client session (RC4-encrypted WorldSocket, answers
+`SMSG_TIME_SYNC_REQ`). The kill is confirmed by three independent signals:
+`SMSG_ATTACKERSTATEUPDATE` overkill, `SMSG_PARTYKILLLOG`, and the target's
+`UNIT_FIELD_HEALTH` VALUES update reaching 0.
+
+### Staging (reproducible)
+
+```sql
+-- cleared grant state
+DELETE FROM acore_characters.character_morphdeck_cards WHERE guid=1;
+DELETE FROM acore_characters.character_morphdeck_fragments WHERE guid=1;
+-- fast-kill staging: spawn 9000001 sits at Morphhero's exact coords; 1 HP, no wander
+UPDATE acore_world.creature_template SET RegenHealth=0 WHERE entry=900001;
+UPDATE acore_world.creature SET curhealth=1, MovementType=0, wander_distance=0 WHERE guid=9000001;
+-- worldserver restarted to reload spawn state (all staging reverted after the run)
+```
+
+Morphhero is a plain level-1 Warrior (no GM flags); the melee swing dealt
+3 damage — the HP staging only shortens the fight, the damage and death come
+from the client session's auto-attack.
+
+### Probe log (verbatim)
+
+```
+$ WOWEE_NET_ASYNC_PUMP=0 ./build/bin/world_entry_probe 127.0.0.1 3724 WOWEEPROBE '<password>' Morphhero --kill --kill-timeout-ms 40000
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0x86c6c08b
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Morphhero' guid=1 map=0 pos=-8949.95,-132.493,83.5312
+CHARENUM PASS found='Morphhero' guid=1
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+VERIFY_WORLD PASS map=0 pos=-8949.95,-132.493,83.5312 orientation=0
+IN-WORLD, kill mode: hunting entry 900001...
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+PURRLI FOUND guid=0xf1300dbba1000787 pos=-8920.37,-135.727,80.6096 hp=102
+PURRLI FOUND guid=0xf1300dbba1000786 pos=-8949.95,-132.49,83.53 hp=1
+PURRLI FOUND guid=0xf1300dbba1000788 pos=-8970.53,-157.607,81.0122 hp=102
+TARGET SELECTED guid=0xf1300dbba1000786 dist=0.00322167 hp=1
+CMSG_SET_SELECTION sent target=0xf1300dbba1000786
+CMSG_ATTACKSWING sent target=0xf1300dbba1000786
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0x1 target=0xf1300dbba1000786 dmg=3 overkill=2
+KILLING BLOW dealt by player session (overkill=2)
+PARTYKILLLOG killer=0x1 victim=0xf1300dbba1000786
+MORPHDECK CHAT: MorphDeck|r: Purrli bonded. Deck 1/12. Wind Curl fragment unlocked.
+TARGET HP UPDATE guid=0xf1300dbba1000786 hp=0
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS purrli-found=PASS kill=PASS kill-log=PASS grant-chat=PASS
+```
+
+All three DB spawns were seen in the update stream; the co-located one
+(`0x…786` = low guid matching spawn 9000001 at -8949.95,-132.49,83.53) was
+selected at distance 0.003.
+
+### DB before/after
+
+Before (cleared): `character_morphdeck_cards` guid=1 → 0 rows,
+`character_morphdeck_fragments` guid=1 → 0 rows.
+
+After the kill (written by `OnPlayerCreatureKill` → `GrantPurrli`):
+
+```
+mysql> SELECT * FROM acore_characters.character_morphdeck_cards WHERE guid=1;
+1  1  900001  Purrli  2026-07-12 11:20:38
+mysql> SELECT * FROM acore_characters.character_morphdeck_fragments WHERE guid=1;
+1  900101  Wind Curl  1  2026-07-12 11:20:38
+```
+
+Timestamps (UTC) match the 13:20 CEST kill. The grant chat line
+(`MorphDeck: Purrli bonded. Deck 1/12. Wind Curl fragment unlocked.`) is the
+kill-hook branch of `morphdeck_player.cpp` — the console `morphdeck grant`
+path prints a different message ("granted to …"), so this grant demonstrably
+came from the player kill hook.
+
+**P2 verdict: purrli-found PASS · client-session kill PASS · GrantPurrli fired PASS.**
