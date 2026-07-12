@@ -37,7 +37,26 @@ WOM1 loaded: .../Prop/morph_shrine (1233 verts...)   [+10 more, 11/11]
 Editor loads from `output/demozone/` (shadows `custom_zones/demozone/`); both dirs
 synced. Zone data archived here: `dist/wowee/demozone/{objects,creatures}.json`.
 
+## Runtime WOT bake (follow-up, same day)
+**Key finding:** the game runtime (`src/rendering/terrain_manager.cpp`) renders
+placements only from the `.wot` (`doodadNames[]`/`doodads[]`) — `objects.json`
+is editor-side. The original commit left `demozone_32_32.wot` empty, so the
+client would show a bare zone. Fixed by `tools/wowee/populate_demozone.py`:
+
+- Bakes all 57 objects.json placements into both WOT mirrors
+  (transform mirrors editor `ObjectPlacer::syncToTerrain`: ADT coords,
+  rot `(-ry, rz-180, -rx)` deg, scale ×1024)
+- Drops the 10 unresolvable `World/Generic/*.wmo` legacy entries from the WOT
+- Collision rebuilt: `--regen-collision` → 32,768 tris, both mirrors
+- Verified: capture run imports **57 doodads + 0 WMOs from ADT**, 11/11 WOM
+  loads, **62 M2 instances / 11 models**, exit 0
+- Spawn-map frame: `docs/demo/demozone_spawns_p3.png` (10 creatures red,
+  57 objects green/blue — organic clusters, no grids)
+- Baked WOT archived: `dist/wowee/demozone/demozone_32_32.wot`
+- WoWee commit: `1c3feb9e` (zone tracked under `custom_zones/demozone/`)
+
 ## Remaining for P3 polish
 - WOL lighting pass (day/night mood) — knob exists (`--gen-light`)
-- Visual frame QA (screenshot flag not yet wired into capture mode)
+- Visual frame QA (GUI screenshot blocked by locked session; spawn-map +
+  log proof used instead)
 - Terrain texture (Elwynn BLP ref missing — needs original tileset swap)
