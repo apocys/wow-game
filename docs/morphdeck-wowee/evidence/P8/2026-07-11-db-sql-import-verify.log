@@ -1,0 +1,12 @@
+UTC 2026-07-11T20:24:10Z
+## database table probes before MorphDeck import
+mysql: [Warning] Using a password on the command line interface can be insecure.
+acore_auth	22
+acore_characters	108
+acore_world	310
+id
+## import module character SQL
+mysql: [Warning] Using a password on the command line interface can be insecure.
+## import generated clean Purrli SQL
+mysql: [Warning] Using a password on the command line interface can be insecure.
+ERROR 1054 (42S22) at line 7: Unknown column 'id1' in 'where clause'

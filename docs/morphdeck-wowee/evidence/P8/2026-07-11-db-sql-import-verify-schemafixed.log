@@ -1,0 +1,21 @@
+UTC 2026-07-11T20:25:09Z
+## import generated clean Purrli SQL after schema fix
+mysql: [Warning] Using a password on the command line interface can be insecure.
+## verify generated SQL
+mysql: [Warning] Using a password on the command line interface can be insecure.
+entry	name	subname
+910001	Purrli	MorphDeck Clean Sample
+DisplayID	BoundingRadius	CombatReach
+910001	0.45	0.75
+purrli_spawn_rows
+1
+## direct verification queries
+mysql: [Warning] Using a password on the command line interface can be insecure.
+entry	name	subname	minlevel	maxlevel	faction
+910001	Purrli	MorphDeck Clean Sample	5	5	35
+guid	id	map	zoneId	position_x	position_y
+910001	910001	0	12	-8949.95	-132.493
+Tables_in_acore_characters (character_morphdeck%)
+character_morphdeck_cards
+character_morphdeck_fragments
+character_morphdeck_state

@@ -1,0 +1,7 @@
+UTC 2026-07-11T20:22:24Z
+$ docker manifest inspect acore/ac-wotlk-db-import:master
+PASS
+$ docker manifest inspect acore/ac-wotlk-authserver:master
+PASS
+$ docker manifest inspect acore/ac-wotlk-worldserver:master
+PASS

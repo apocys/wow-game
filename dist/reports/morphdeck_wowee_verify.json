@@ -52,14 +52,14 @@
     {
       "path": "dist/sql/world/2026_07_11_00_morphdeck_purrli.sql",
       "exists": true,
-      "bytes": 2025,
-      "sha256": "3eed0e93b10b6395a459ce7fdaa48a78ba81b5c33a8948dc1c9badd367572694"
+      "bytes": 3311,
+      "sha256": "455638d357147a2d6ae292ccd3e09843973ee19903336462146dac7580a8387d"
     },
     {
       "path": "dist/sql/world/verify_morphdeck_purrli.sql",
       "exists": true,
-      "bytes": 297,
-      "sha256": "aeb8e38497bf2e3e8be6ef6569e35958aa1fac30bb226708e809024e81624b05"
+      "bytes": 656,
+      "sha256": "cee265ad66111a1e96bfd764681ea4356efed91df9e0897bf66083ff608261b3"
     }
   ],
   "checks": {

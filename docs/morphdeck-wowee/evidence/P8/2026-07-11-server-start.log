@@ -1,0 +1,259 @@
+UTC 2026-07-11T20:25:20Z
+$ DOCKER_IMAGE_TAG=master docker compose up -d ac-authserver ac-worldserver
+ ac-worldserver Pulling 
+ ac-authserver Pulling 
+ ac-client-data-init Pulling 
+ 82af94c78c62 Pulling fs layer 
+ 60cd0cdd97c4 Pulling fs layer 
+ 01048dee1dfb Pulling fs layer 
+ b5b54a4b316a Pulling fs layer 
+ 82af94c78c62 Download complete 
+ 60cd0cdd97c4 Download complete 
+ 01048dee1dfb Downloading [=>                                                 ]  3.146MB/119.8MB
+ 97c8cff83205 Download complete 
+ 44f86b290341 Download complete 
+ 8b7fba689662 Download complete 
+ 60cd0cdd97c4 Extracting 1 s
+ 01048dee1dfb Downloading [=======>                                           ]  16.78MB/119.8MB
+ 82af94c78c62 Pull complete 
+ b5b54a4b316a Download complete 
+ b5b54a4b316a Extracting 1 s
+ 82af94c78c62 Pull complete 
+ 60cd0cdd97c4 Pull complete 
+ ac-client-data-init Pulled 
+ b5b54a4b316a Pull complete 
+ ac-authserver Pulled 
+ 01048dee1dfb Downloading [=============>                                     ]  32.51MB/119.8MB
+ 01048dee1dfb Downloading [==============>                                    ]  35.65MB/119.8MB
+ 01048dee1dfb Downloading [=====================>                             ]  50.33MB/119.8MB
+ 01048dee1dfb Downloading [=====================>                             ]  50.33MB/119.8MB
+ 01048dee1dfb Downloading [==========================>                        ]  62.43MB/119.8MB
+ 01048dee1dfb Downloading [============================>                      ]  69.21MB/119.8MB
+ 01048dee1dfb Downloading [==============================>                    ]   73.4MB/119.8MB
+ 01048dee1dfb Downloading [===================================>               ]  83.89MB/119.8MB
+ 01048dee1dfb Downloading [=========================================>         ]  98.57MB/119.8MB
+ 01048dee1dfb Downloading [=========================================>         ]  99.61MB/119.8MB
+ 01048dee1dfb Downloading [=============================================>     ]    108MB/119.8MB
+ 01048dee1dfb Downloading [==================================================>]  119.8MB/119.8MB
+ 01048dee1dfb Download complete 
+ 01048dee1dfb Extracting 1 s
+ 01048dee1dfb Extracting 1 s
+ 01048dee1dfb Extracting 1 s
+ 01048dee1dfb Extracting 1 s
+ 01048dee1dfb Extracting 1 s
+ 01048dee1dfb Extracting 1 s
+ 01048dee1dfb Extracting 1 s
+ 01048dee1dfb Extracting 1 s
+ 01048dee1dfb Extracting 1 s
+ 01048dee1dfb Extracting 1 s
+ 01048dee1dfb Extracting 1 s
+ 01048dee1dfb Extracting 2 s
+ 01048dee1dfb Extracting 2 s
+ 01048dee1dfb Pull complete 
+ ac-worldserver Pulled 
+ Network wow-game_default  Creating
+ Network wow-game_default  Created
+ Volume wow-game_ac-client-data  Creating
+ Volume wow-game_ac-client-data  Created
+ Container ac-client-data-init  Creating
+ Container ac-database  Running
+ Container ac-authserver  Creating
+ Container ac-authserver  Created
+ Container ac-client-data-init  Created
+ Container ac-worldserver  Creating
+ Container ac-worldserver  Created
+ Container ac-client-data-init  Starting
+ Container ac-database  Waiting
+ Container ac-client-data-init  Started
+ Container ac-database  Healthy
+ Container ac-db-import  Starting
+ Container ac-db-import  Started
+ Container ac-db-import  Waiting
+ Container ac-database  Waiting
+ Container ac-client-data-init  Waiting
+ Container ac-database  Waiting
+ Container ac-db-import  Waiting
+ Container ac-database  Healthy
+ Container ac-database  Healthy
+ Container ac-db-import  Exited
+ Container ac-authserver  Starting
+ Container ac-db-import  Exited
+ Container ac-authserver  Started
+ Container ac-client-data-init  Exited
+ Container ac-worldserver  Starting
+ Container ac-worldserver  Started
+## compose ps
+NAME             IMAGE                               COMMAND                  SERVICE          CREATED          STATUS                   PORTS
+ac-authserver    acore/ac-wotlk-authserver:master    "/usr/bin/env bash /…"   ac-authserver    41 seconds ago   Up 39 seconds            0.0.0.0:3724->3724/tcp, [::]:3724->3724/tcp
+ac-database      mysql:8.4                           "docker-entrypoint.s…"   ac-database      4 minutes ago    Up 4 minutes (healthy)   0.0.0.0:3306->3306/tcp, [::]:3306->3306/tcp, 33060/tcp
+ac-worldserver   acore/ac-wotlk-worldserver:master   "/usr/bin/env bash /…"   ac-worldserver   41 seconds ago   Up Less than a second    0.0.0.0:7878->7878/tcp, [::]:7878->7878/tcp, 0.0.0.0:8085->8085/tcp, [::]:8085->8085/tcp
+## listeners
+LISTEN 0      4096         0.0.0.0:8085       0.0.0.0:*                                                 
+LISTEN 0      4096         0.0.0.0:7878       0.0.0.0:*                                                 
+LISTEN 0      4096         0.0.0.0:3724       0.0.0.0:*                                                 
+LISTEN 0      4096            [::]:8085          [::]:*                                                 
+LISTEN 0      4096            [::]:7878          [::]:*                                                 
+LISTEN 0      4096            [::]:3724          [::]:*                                                 
+## auth logs
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+'/azerothcore/env/dist/etc/authserver.conf.dist' -> '/azerothcore/env/dist/etc/authserver.conf'
+Starting authserver...
+[36mAzerothCore rev. 8e48af8091a0+ 2026-07-11 17:51:25 +0000 (master branch) (Unix, RelWithDebInfo, Static) (authserver)
+[0m[36m<Ctrl-C> to stop.
+
+[0m[36m   █████╗ ███████╗███████╗██████╗  ██████╗ ████████╗██╗  ██╗
+[0m[36m  ██╔══██╗╚══███╔╝██╔════╝██╔══██╗██╔═══██╗╚══██╔══╝██║  ██║
+[0m[36m  ███████║  ███╔╝ █████╗  ██████╔╝██║   ██║   ██║   ███████║
+[0m[36m  ██╔══██║ ███╔╝  ██╔══╝  ██╔══██╗██║   ██║   ██║   ██╔══██║
+[0m[36m  ██║  ██║███████╗███████╗██║  ██║╚██████╔╝   ██║   ██║  ██║
+[0m[36m  ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝ ╚═════╝    ╚═╝   ╚═╝  ╚═╝
+[0m[36m                                 ██████╗ ██████╗ ██████╗ ███████╗
+[0m[36m                                ██╔════╝██╔═══██╗██╔══██╗██╔════╝
+[0m[36m                                ██║     ██║   ██║██████╔╝█████╗
+[0m[36m                                ██║     ██║   ██║██╔══██╗██╔══╝
+[0m[36m                                ╚██████╗╚██████╔╝██║  ██║███████╗
+[0m[36m                                 ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝
+
+[0m[36m     AzerothCore 3.3.5a  -  www.azerothcore.org
+
+[0m[36m> Using configuration file       /azerothcore/env/dist/etc/authserver.conf
+[0m[36m> Using SSL version:             OpenSSL 3.0.13 30 Jan 2024 (library: OpenSSL 3.0.13 30 Jan 2024)
+[0m[36m> Using Boost version:           1.83.0
+[0m[36m 
+[0m[36m> Config: Found config value 'Updates.EnableDatabases' from environment variable 'AC_UPDATES_ENABLE_DATABASES'.
+[0m[33m> AUTOUPDATER: Automatic database updates are disabled for all databases in the config! This is not recommended!
+[0m[36m> Config: Found config value 'LoginDatabaseInfo' from environment variable 'AC_LOGIN_DATABASE_INFO'.
+[0m[36mOpening DatabasePool 'acore_auth'. Asynchronous connections: 1, synchronous connections: 1.
+[0m[36mMySQL client library: 8.0.46
+[0m[36mMySQL server ver: 8.4.10 
+[0m[36mConnected to MySQL database at ac-database
+[0m[36mMySQL client library: 8.0.46
+[0m[36mMySQL server ver: 8.4.10 
+[0m[36mConnected to MySQL database at ac-database
+[0m[36mDatabasePool 'acore_auth' opened successfully. 2 total connections running.
+[0m[36m 
+[0m[36mStarted auth database connection pool.
+[0m[36mLoading IP Location Database...
+[0m[36m 
+[0m[36mAdded realm "AzerothCore" at 127.0.0.1:8085.
+## world logs
+[0m[36m>> Loaded 453 Points Of Interest Locale Strings in 6 ms
+[0m[36m>> Loaded 106 Pet Name Locales Parts in 1 ms
+[0m[36m 
+[0m[36m>> Localization Strings loaded in 1312 ms
+[0m[36m 
+[0m[36mLoading Account Roles and Permissions...
+[0m[36m>> Loaded 634 RBAC permissions and 633 linked permissions in 3 ms
+[0m[36m 
+[0m[36m>> Loaded 4 RBAC default permissions in 4 ms
+[0m[36m 
+[0m[36mLoading Page Texts...
+[0m[36m>> Loaded 1951 Page Texts in 16 ms
+[0m[36m 
+[0m[36mLoading Game Object Templates...
+[0m[36m>> Loaded 21581 Game Object Templates in 100 ms
+[0m[36m 
+[0m[36mLoading Game Object Template Addons...
+[0m[36m>> Loaded 21493 Game Object Template Addons in 36 ms
+[0m[36m 
+[0m[36mLoading Transport Templates...
+[0m[36m>> Loaded 30 Transport Templates in 6 ms
+[0m[36m 
+[0m[36mLoading Spell Required Data...
+[0m[36m>> Loaded 50 Spell Required Records in 1 ms
+[0m[36m 
+[0m[36mLoading Spell Group Types...
+[0m[36m>> Loaded 567 spell group Definitions in 2 ms
+[0m[36m 
+[0m[36mLoading Spell Learn Skills...
+[0m[36m>> Loaded 103 Spell Learn Skills From DBC in 1 ms
+[0m[36m 
+[0m[36mLoading Spell Proc Conditions and Data...
+[0m[36m>> Loaded 894 spell proc conditions and data in 3 ms
+[0m[36m 
+[0m[36mGenerating spell proc data from SpellMap...
+[0m[36m>> Generated spell proc data for 1339 spells in 5 ms
+[0m[36m 
+[0m[36mLoading Spell Bonus Data...
+[0m[36m>> Loaded 1270 Extra Spell Bonus Data in 4 ms
+[0m[36m 
+[0m[36mLoading Aggro Spells Definitions...
+[0m[36m>> Loaded 106 SpellThreatEntries in 2 ms
+[0m[36m 
+[0m[36mLoading Mixology Bonuses...
+[0m[36m>> Loaded 21 Mixology Bonuses in 1 ms
+[0m[36m 
+[0m[36mLoading Spell Group Stack Rules...
+[0m[36m>> Loaded 69 spell group stack rules in 1 ms
+[0m[36m 
+[0m[36m>> Loaded 20 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT stack rules in 0 ms
+[0m[36m 
+[0m[36mLoading NPC Texts...
+[0m[36m>> Loaded 8364 Npc Texts in 79 ms
+[0m[36m 
+[0m[36mLoading Enchant Spells Proc Datas...
+[0m[36m>> Loaded 42 Enchant Proc Data Definitions in 1 ms
+[0m[36m 
+[0m[36mLoading Item Random Enchantments Table...
+[0m[36m>> Loaded 28594 Item Enchantment Definitions in 24 ms
+[0m[36m 
+[0m[36mLoading Disables
+[0m[36m>> Loaded 893 Disables in 2 ms
+[0m[36m 
+[0m[36mLoading Items...
+[0m[36m>> Loaded 46096 Item Templates in 457 ms
+[0m[36m 
+[0m[36mLoading Item Set Names...
+[0m[36m>> Loaded 2481 Item Set Names in 5 ms
+[0m[36m 
+[0m[36mLoading Creature Model Based Info Data...
+[31;1mTable `creature_model_info` has model for not existed display id (910001).
+[0mcp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+Starting worldserver...
+[36mAzerothCore rev. 8e48af8091a0+ 2026-07-11 17:51:25 +0000 (master branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon)
+[0m[36m<Ctrl-C> to stop.
+
+[0m[36m   █████╗ ███████╗███████╗██████╗  ██████╗ ████████╗██╗  ██╗
+[0m[36m  ██╔══██╗╚══███╔╝██╔════╝██╔══██╗██╔═══██╗╚══██╔══╝██║  ██║
+[0m[36m  ███████║  ███╔╝ █████╗  ██████╔╝██║   ██║   ██║   ███████║
+[0m[36m  ██╔══██║ ███╔╝  ██╔══╝  ██╔══██╗██║   ██║   ██║   ██╔══██║
+[0m[36m  ██║  ██║███████╗███████╗██║  ██║╚██████╔╝   ██║   ██║  ██║
+[0m[36m  ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝ ╚═════╝    ╚═╝   ╚═╝  ╚═╝
+[0m[36m                                 ██████╗ ██████╗ ██████╗ ███████╗
+[0m[36m                                ██╔════╝██╔═══██╗██╔══██╗██╔════╝
+[0m[36m                                ██║     ██║   ██║██████╔╝█████╗
+[0m[36m                                ██║     ██║   ██║██╔══██╗██╔══╝
+[0m[36m                                ╚██████╗╚██████╔╝██║  ██║███████╗
+[0m[36m                                 ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝
+
+[0m[36m     AzerothCore 3.3.5a  -  www.azerothcore.org
+
+[0m[36m> Using configuration file       /azerothcore/env/dist/etc/worldserver.conf
+[0m[36m> Using SSL version:             OpenSSL 3.0.13 30 Jan 2024 (library: OpenSSL 3.0.13 30 Jan 2024)
+[0m[36m> Using Boost version:           1.83.0
+[0m[36m 
+[31;1mCan't set process priority class, error: Permission denied
+[0m[0m[36m 
+[0m[36mLoading Modules Configuration...
+[31;1m> Config::LoadFile: Failed open file '/azerothcore/env/dist/etc/modules/mod_ale.conf'
+[0m[0m[36m> Not found modules config files
+[0m[36m 
+[0m[36mInitializing Scripts...
+[0m[36m> Loading C++ scripts
+[0m[36m 
+[0m[36m> Config: Found config value 'Updates.EnableDatabases' from environment variable 'AC_UPDATES_ENABLE_DATABASES'.
+[0m[33m> AUTOUPDATER: Automatic database updates are disabled for all databases in the config! This is not recommended!
+[0m[36m> Config: Found config value 'LoginDatabaseInfo' from environment variable 'AC_LOGIN_DATABASE_INFO'.
+[0m[36mOpening DatabasePool 'acore_auth'. Asynchronous connections: 1, synchronous connections: 1.
+[0m[36mDatabasePool 'acore_auth' opened successfully. 2 total connections running.
+[0m[36m 
+[0m[36m> Config: Found config value 'CharacterDatabaseInfo' from environment variable 'AC_CHARACTER_DATABASE_INFO'.
+[0m[36mOpening DatabasePool 'acore_characters'. Asynchronous connections: 1, synchronous connections: 1.
+[0m[36mDatabasePool 'acore_characters' opened successfully. 2 total connections running.
+[0m[36m 
+[0m[36m> Config: Found config value 'WorldDatabaseInfo' from environment variable 'AC_WORLD_DATABASE_INFO'.
+[0m[36mOpening DatabasePool 'acore_world'. Asynchronous connections: 1, synchronous connections: 1.
+[0m[36mDatabasePool 'acore_world' opened successfully. 2 total connections running.
+[0m[36m 

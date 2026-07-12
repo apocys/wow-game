@@ -1,0 +1,5 @@
+UTC 2026-07-11T20:27:30Z
+## remove stale invalid model row from previous generator version
+mysql: [Warning] Using a password on the command line interface can be insecure.
+stale_model_info_910001
+0

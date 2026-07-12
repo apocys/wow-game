@@ -15,17 +15,8 @@ def main():
 -- Idempotent and schema-drift aware for creature_template model columns.
 SET @ENTRY := {e};
 SET @MODEL := {mid};
+SET @ACORE_DISPLAY_ID := 5555;
 SET @GUID := {e};
-
-DELETE FROM `creature` WHERE `guid`=@GUID OR `id1`=@ENTRY OR `id`=@ENTRY;
-DELETE FROM `creature_template` WHERE `entry`=@ENTRY;
-DELETE FROM `creature_model_info` WHERE `DisplayID`=@MODEL;
-
-INSERT INTO `creature_model_info` (`DisplayID`, `BoundingRadius`, `CombatReach`, `Gender`, `DisplayID_Other_Gender`) VALUES
-(@MODEL, 0.45, 0.75, 2, 0);
-
-INSERT INTO `creature_template` (`entry`, `name`, `subname`, `minlevel`, `maxlevel`, `faction`, `npcflag`, `speed_walk`, `speed_run`, `scale`, `unit_class`, `unit_flags`, `type`, `type_flags`, `HealthModifier`, `ManaModifier`, `ArmorModifier`, `DamageModifier`, `ExperienceModifier`, `AIName`, `ScriptName`, `VerifiedBuild`) VALUES
-(@ENTRY, {q(d['name'])}, {q(d['subname'])}, {s['level']}, {s['level']}, {s['faction']}, {s['npcflag']}, {s['speed_walk']}, {s['speed_run']}, {s['scale']}, 1, 0, 1, 0, 1, 1, 1, 1, 1, '', '', 0);
 
 -- creature.id vs creature.id1/id2/id3 drift: choose at import time using information_schema.
 SET @creature_id_column := (
@@ -33,6 +24,42 @@ SET @creature_id_column := (
   FROM information_schema.COLUMNS
   WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME='creature' AND COLUMN_NAME='id1'
 );
+SET @delete_creature := CONCAT('DELETE FROM `creature` WHERE `guid`=? OR `', @creature_id_column, '`=?');
+PREPARE delete_stmt FROM @delete_creature;
+EXECUTE delete_stmt USING @GUID, @ENTRY;
+DEALLOCATE PREPARE delete_stmt;
+DELETE FROM `creature_template_addon` WHERE `entry`=@ENTRY;
+DELETE FROM `creature_template_model` WHERE `CreatureID`=@ENTRY;
+DELETE FROM `creature_template` WHERE `entry`=@ENTRY;
+-- Keep @MODEL as the clean catalog model id. AzerothCore runtime uses a verified in-client cat display id.
+DELETE FROM `creature_template_model` WHERE `CreatureID`=@ENTRY;
+
+INSERT INTO `creature_template` (
+  `entry`, `difficulty_entry_1`, `difficulty_entry_2`, `difficulty_entry_3`, `KillCredit1`, `KillCredit2`,
+  `name`, `subname`, `IconName`, `gossip_menu_id`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
+  `speed_walk`, `speed_run`, `speed_swim`, `speed_flight`, `detection_range`, `rank`, `dmgschool`,
+  `DamageModifier`, `BaseAttackTime`, `RangeAttackTime`, `BaseVariance`, `RangeVariance`, `unit_class`,
+  `unit_flags`, `unit_flags2`, `dynamicflags`, `family`, `type`, `type_flags`, `lootid`, `pickpocketloot`,
+  `skinloot`, `PetSpellDataId`, `VehicleId`, `mingold`, `maxgold`, `AIName`, `MovementType`, `HoverHeight`,
+  `HealthModifier`, `ManaModifier`, `ArmorModifier`, `ExperienceModifier`, `RacialLeader`, `movementId`,
+  `RegenHealth`, `CreatureImmunitiesId`, `flags_extra`, `ScriptName`, `VerifiedBuild`
+) VALUES (
+  @ENTRY, 0, 0, 0, 0, 0,
+  {q(d['name'])}, {q(d['subname'])}, NULL, 0, {s['level']}, {s['level']}, 0, {s['faction']}, {s['npcflag']},
+  {s['speed_walk']}, {s['speed_run']}, 1.0, 1.0, 18, 0, 0,
+  0.25, 2000, 2000, 1, 1, 1,
+  0, 2048, 0, 0, 1, 0, 0, 0,
+  0, 0, 0, 0, 0, '', 1, 1,
+  1, 1, 1, 1, 0, 0,
+  1, 0, 0, '', 0
+);
+
+INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`) VALUES
+(@ENTRY, 0, @ACORE_DISPLAY_ID, {s['scale']}, 1.0, 0);
+
+INSERT INTO `creature_template_addon` (`entry`, `path_id`, `mount`, `bytes1`, `bytes2`, `emote`, `visibilityDistanceType`, `auras`) VALUES
+(@ENTRY, 0, 0, 0, 1, 0, 0, NULL);
+
 SET @insert_creature := IF(@creature_id_column='id1',
   'INSERT INTO `creature` (`guid`,`id1`,`id2`,`id3`,`map`,`zoneId`,`areaId`,`position_x`,`position_y`,`position_z`,`orientation`,`spawntimesecs`,`wander_distance`,`MovementType`) VALUES (?, ?, 0, 0, ?, ?, 0, ?, ?, ?, ?, 300, 3, 1)',
   'INSERT INTO `creature` (`guid`,`id`,`map`,`zoneId`,`areaId`,`position_x`,`position_y`,`position_z`,`orientation`,`spawntimesecs`,`wander_distance`,`MovementType`) VALUES (?, ?, ?, ?, 0, ?, ?, ?, ?, 300, 3, 1)'
@@ -44,8 +71,16 @@ DEALLOCATE PREPARE stmt;
 '''
     OUT.write_text(sql)
     VERIFY.write_text(f'''SELECT `entry`, `name`, `subname` FROM `creature_template` WHERE `entry`={e};
-SELECT `DisplayID`, `BoundingRadius`, `CombatReach` FROM `creature_model_info` WHERE `DisplayID`={mid};
-SELECT COUNT(*) AS purrli_spawn_rows FROM `creature` WHERE (`guid`={e}) OR (`id1`={e}) OR (`id`={e});
+SELECT `CreatureID`, `CreatureDisplayID`, `DisplayScale`, `Probability` FROM `creature_template_model` WHERE `CreatureID`={e};
+SET @creature_id_column := (
+  SELECT CASE WHEN COUNT(*) > 0 THEN 'id1' ELSE 'id' END
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME='creature' AND COLUMN_NAME='id1'
+);
+SET @verify_spawn := CONCAT('SELECT COUNT(*) AS purrli_spawn_rows FROM `creature` WHERE (`guid`={e}) OR (`', @creature_id_column, '`={e})');
+PREPARE verify_stmt FROM @verify_spawn;
+EXECUTE verify_stmt;
+DEALLOCATE PREPARE verify_stmt;
 ''')
     EVID.write_text(f'Generated idempotent schema-aware SQL from {SRC}. Outputs: {OUT}, {VERIFY}\n')
     print(OUT)

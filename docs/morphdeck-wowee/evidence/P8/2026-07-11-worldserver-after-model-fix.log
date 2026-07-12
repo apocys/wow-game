@@ -1,0 +1,47 @@
+## compose ps
+NAME             IMAGE                               COMMAND                  SERVICE          CREATED              STATUS              PORTS
+ac-authserver    acore/ac-wotlk-authserver:master    "/usr/bin/env bash /…"   ac-authserver    About a minute ago   Up About a minute   0.0.0.0:3724->3724/tcp, [::]:3724->3724/tcp
+ac-worldserver   acore/ac-wotlk-worldserver:master   "/usr/bin/env bash /…"   ac-worldserver   About a minute ago   Up 2 seconds        0.0.0.0:7878->7878/tcp, [::]:7878->7878/tcp, 0.0.0.0:8085->8085/tcp, [::]:8085->8085/tcp
+## model error grep
+[31;1mTable `creature_model_info` has model for not existed display id (910001).
+[36mAzerothCore rev. 8e48af8091a0+ 2026-07-11 17:51:25 +0000 (master branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon)
+[0m[36mLoading Modules Configuration...
+[0m[36m>> Initialized 110 Data Stores in 467 ms
+[0m[36m>> Initialized Tables For PlayerDump in 28 ms.
+[31;1mTable `creature_model_info` has model for not existed display id (910001).
+[36mAzerothCore rev. 8e48af8091a0+ 2026-07-11 17:51:25 +0000 (master branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon)
+[0m[36mLoading Modules Configuration...
+[0m[36m>> Initialized 110 Data Stores in 404 ms
+[0m[36m>> Initialized Tables For PlayerDump in 30 ms.
+[31;1mTable `creature_model_info` has model for not existed display id (910001).
+[36mAzerothCore rev. 8e48af8091a0+ 2026-07-11 17:51:25 +0000 (master branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon)
+[0m[36mLoading Modules Configuration...
+[0m[36m>> Initialized 110 Data Stores in 387 ms
+[0m[36m>> Initialized Tables For PlayerDump in 21 ms.
+[31;1mTable `creature_model_info` has model for not existed display id (910001).
+[36mAzerothCore rev. 8e48af8091a0+ 2026-07-11 17:51:25 +0000 (master branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon)
+[0m[36mLoading Modules Configuration...
+[0m[36m>> Initialized 110 Data Stores in 438 ms
+[0m[36m>> Initialized Tables For PlayerDump in 23 ms.
+[31;1mTable `creature_model_info` has model for not existed display id (910001).
+[36mAzerothCore rev. 8e48af8091a0+ 2026-07-11 17:51:25 +0000 (master branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon)
+[0m[36mLoading Modules Configuration...
+[0m[36m>> Initialized 110 Data Stores in 539 ms
+[0m[36m>> Initialized Tables For PlayerDump in 35 ms.
+[31;1mTable `creature_model_info` has model for not existed display id (910001).
+[36mAzerothCore rev. 8e48af8091a0+ 2026-07-11 17:51:25 +0000 (master branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon)
+[0m[36mLoading Modules Configuration...
+[0m[36m>> Initialized 110 Data Stores in 475 ms
+[0m[36m>> Initialized Tables For PlayerDump in 47 ms.
+[31;1mTable `creature_model_info` has model for not existed display id (910001).
+[36mAzerothCore rev. 8e48af8091a0+ 2026-07-11 17:51:25 +0000 (master branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon)
+[0m[36mLoading Modules Configuration...
+[0m[36m>> Initialized 110 Data Stores in 592 ms
+[0m[36m>> Initialized Tables For PlayerDump in 34 ms.
+## listeners
+LISTEN 0      4096         0.0.0.0:8085       0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:7878       0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:3724       0.0.0.0:*          
+LISTEN 0      4096            [::]:8085          [::]:*          
+LISTEN 0      4096            [::]:7878          [::]:*          
+LISTEN 0      4096            [::]:3724          [::]:*          

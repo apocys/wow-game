@@ -1,0 +1,45 @@
+MorphDeck presentation sprint audit
+UTC: 2026-07-11T20:21:53Z
+HEAD: 44ffd6132ae2c026a1acb8bb81167912e784bcaa
+## git
+## main...origin/main
+?? .openclaw/
+?? AGENTS.md
+?? HEARTBEAT.md
+?? IDENTITY.md
+?? SOUL.md
+?? TOOLS.md
+?? USER.md
+?? docs/morphdeck-wowee/evidence/P8/
+## docker compose services
+ac-database
+ac-db-import
+ac-client-data-init
+ac-worldserver
+ac-authserver
+## docker ps before
+NAMES                      IMAGE                       STATUS                  PORTS
+## generated artifacts
+assets/morphdeck-wowee/manifest/assets.json
+assets/morphdeck-wowee/manifest/schema.json
+assets/morphdeck-wowee/src/purrli_clean_sample.blend.py
+content/creatures/purrli.yaml
+dist/animations/purrli_clean_sample.actions.json
+dist/assets/purrli_clean_sample.glb
+dist/previews/purrli_clean_sample_animation.svg
+dist/previews/purrli_clean_sample.svg
+dist/reports/e2e_local_report.md
+dist/reports/morphdeck_wowee_verify.json
+dist/sql/world/2026_07_11_00_morphdeck_purrli.sql
+dist/sql/world/verify_morphdeck_purrli.sql
+dist/wowee/catalogs/purrli.wcrt.json
+modules/mod-morphdeck/conf/morphdeck.conf.dist
+modules/mod-morphdeck/data/sql/db-characters/2026_07_10_00_morphdeck_state.sql
+modules/mod-morphdeck/data/sql/db-world/2026_07_10_00_morphdeck_acore_string.sql
+modules/mod-morphdeck/data/sql/db-world/2026_07_10_01_morphdeck_purrli_world.sql
+modules/mod-morphdeck/README.md
+modules/mod-morphdeck/src/mod_morphdeck_loader.cpp
+modules/mod-morphdeck/src/morphdeck_commands.cpp
+modules/mod-morphdeck/src/morphdeck_player.cpp
+modules/mod-morphdeck/src/morphdeck_state.cpp
+modules/mod-morphdeck/src/morphdeck_state.h

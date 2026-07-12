@@ -1,0 +1,4 @@
+UTC 2026-07-11T20:24:34Z
+## import generated clean Purrli SQL after schema-drift delete fix
+mysql: [Warning] Using a password on the command line interface can be insecure.
+ERROR 1054 (42S22) at line 23: Unknown column 'scale' in 'field list'

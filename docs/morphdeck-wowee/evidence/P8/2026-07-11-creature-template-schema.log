@@ -1,0 +1,72 @@
+difficulty_entry_1	2
+exp	13
+speed_swim	18
+speed_flight	19
+detection_range	20
+rank	21
+DamageModifier	23
+BaseAttackTime	24
+RangeAttackTime	25
+BaseVariance	26
+RangeVariance	27
+HoverHeight	44
+HealthModifier	45
+ManaModifier	46
+ArmorModifier	47
+ExperienceModifier	48
+RegenHealth	51
+entry	int unsigned	NO	PRI	0	
+difficulty_entry_1	int unsigned	NO		0	
+difficulty_entry_2	int unsigned	NO		0	
+difficulty_entry_3	int unsigned	NO		0	
+KillCredit1	int unsigned	NO		0	
+KillCredit2	int unsigned	NO		0	
+name	char(100)	NO	MUL	0	
+subname	char(100)	YES		NULL	
+IconName	char(100)	YES		NULL	
+gossip_menu_id	int unsigned	NO		0	
+minlevel	tinyint unsigned	NO		1	
+maxlevel	tinyint unsigned	NO		1	
+exp	smallint	NO		0	
+faction	smallint unsigned	NO		0	
+npcflag	int unsigned	NO		0	
+speed_walk	float	NO		1	
+speed_run	float	NO		1.14286	
+speed_swim	float	NO		1	
+speed_flight	float	NO		1	
+detection_range	float	NO		20	
+rank	tinyint unsigned	NO		0	
+dmgschool	tinyint	NO		0	
+DamageModifier	float	NO		1	
+BaseAttackTime	int unsigned	NO		0	
+RangeAttackTime	int unsigned	NO		0	
+BaseVariance	float	NO		1	
+RangeVariance	float	NO		1	
+unit_class	tinyint unsigned	NO		0	
+unit_flags	int unsigned	NO		0	
+unit_flags2	int unsigned	NO		0	
+dynamicflags	int unsigned	NO		0	
+family	tinyint	NO		0	
+type	tinyint unsigned	NO		0	
+type_flags	int unsigned	NO		0	
+lootid	int unsigned	NO		0	
+pickpocketloot	int unsigned	NO		0	
+skinloot	int unsigned	NO		0	
+PetSpellDataId	int unsigned	NO		0	
+VehicleId	int unsigned	NO		0	
+mingold	int unsigned	NO		0	
+maxgold	int unsigned	NO		0	
+AIName	char(64)	NO			
+MovementType	tinyint unsigned	NO		0	
+HoverHeight	float	NO		1	
+HealthModifier	float	NO		1	
+ManaModifier	float	NO		1	
+ArmorModifier	float	NO		1	
+ExperienceModifier	float	NO		1	
+RacialLeader	tinyint unsigned	NO		0	
+movementId	int unsigned	NO		0	
+RegenHealth	tinyint unsigned	NO		1	
+CreatureImmunitiesId	int	NO		0	
+flags_extra	int unsigned	NO		0	
+ScriptName	char(64)	NO			
+VerifiedBuild	int	YES		NULL	

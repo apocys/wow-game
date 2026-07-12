@@ -1,0 +1,17 @@
+UTC 2026-07-11T20:26:59Z
+## reimport fixed SQL with verified client display id
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+entry	name	subname
+910001	Purrli	MorphDeck Clean Sample
+CreatureID	CreatureDisplayID	DisplayScale	Probability
+910001	5555	0.7	1
+purrli_spawn_rows
+1
+mysql: [Warning] Using a password on the command line interface can be insecure.
+entry	name	subname
+910001	Purrli	MorphDeck Clean Sample
+CreatureID	CreatureDisplayID	DisplayScale
+910001	5555	0.7
+guid	id	map	zoneId	position_x	position_y
+910001	910001	0	12	-8949.95	-132.493
