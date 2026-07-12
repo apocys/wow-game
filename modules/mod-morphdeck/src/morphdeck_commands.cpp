@@ -2,8 +2,12 @@
  * MorphDeck AzerothCore module — developer commands.
  */
 
+#include "CharacterCache.h"
 #include "Chat.h"
 #include "CommandScript.h"
+#include "ObjectAccessor.h"
+#include "ObjectMgr.h"
+#include "Optional.h"
 #include "Player.h"
 #include "RBAC.h"
 #include "morphdeck_state.h"
@@ -19,7 +23,7 @@ public:
     {
         static ChatCommandTable morphdeckGrantCommandTable =
         {
-            { "purrli", HandleMorphdeckGrantPurrliCommand, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No }
+            { "purrli", HandleMorphdeckGrantPurrliCommand, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::Yes }
         };
 
         static ChatCommandTable morphdeckCommandTable =
@@ -58,19 +62,55 @@ public:
         return true;
     }
 
-    static bool HandleMorphdeckGrantPurrliCommand(ChatHandler* handler)
+    static bool HandleMorphdeckGrantPurrliCommand(ChatHandler* handler, Optional<std::string> charName)
     {
         Player* player = handler->GetPlayer();
-        if (!player)
+
+        // In-game, no name argument: grant to self (original behaviour, includes spell learn).
+        if (player && !charName)
         {
-            handler->PSendSysMessage("MorphDeck: .morphdeck grant purrli must be used in-game for now.");
+            if (MorphDeck::GrantPurrli(player))
+                handler->PSendSysMessage("MorphDeck: Purrli granted. Deck 1/12. Wind Curl fragment unlocked.");
+            else
+                handler->PSendSysMessage("MorphDeck: Purrli already owned.");
+            return true;
+        }
+
+        // Console/SOAP (or in-game with explicit name): resolve character by name.
+        if (!charName)
+        {
+            handler->PSendSysMessage("MorphDeck: usage from console: morphdeck grant purrli <charName>");
             return false;
         }
 
-        if (MorphDeck::GrantPurrli(player))
-            handler->PSendSysMessage("MorphDeck: Purrli granted. Deck 1/12. Wind Curl fragment unlocked.");
+        std::string name = *charName;
+        if (!normalizePlayerName(name))
+        {
+            handler->PSendSysMessage("MorphDeck: invalid character name '{}'.", name);
+            return false;
+        }
+
+        ObjectGuid guid = sCharacterCache->GetCharacterGuidByName(name);
+        if (!guid)
+        {
+            handler->PSendSysMessage("MorphDeck: character '{}' not found.", name);
+            return false;
+        }
+
+        // Prefer the full Player path when the character is online (spell learn side effect).
+        if (Player* target = ObjectAccessor::FindPlayerByName(name))
+        {
+            if (MorphDeck::GrantPurrli(target))
+                handler->PSendSysMessage("MorphDeck: Purrli granted to {} (online). Deck 1/12. Wind Curl fragment unlocked.", name);
+            else
+                handler->PSendSysMessage("MorphDeck: {} already owns Purrli.", name);
+            return true;
+        }
+
+        if (MorphDeck::GrantPurrliByGuid(guid.GetCounter()))
+            handler->PSendSysMessage("MorphDeck: Purrli granted to {} (guid {}). Deck 1/12. Wind Curl fragment unlocked.", name, guid.GetCounter());
         else
-            handler->PSendSysMessage("MorphDeck: Purrli already owned.");
+            handler->PSendSysMessage("MorphDeck: {} already owns Purrli.", name);
 
         return true;
     }

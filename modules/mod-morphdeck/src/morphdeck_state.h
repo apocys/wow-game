@@ -22,8 +22,10 @@ namespace MorphDeck
     };
 
     void EnsurePlayerState(Player* player);
+    void EnsurePlayerStateByGuid(ObjectGuid::LowType guid);
     PlayerSummary LoadSummary(ObjectGuid::LowType guid);
     bool HasCard(ObjectGuid::LowType guid, uint32 cardId);
     bool GrantCardAndFragment(ObjectGuid::LowType guid, uint32 cardId, uint32 creatureEntry, std::string const& cardName, uint32 fragmentId, std::string const& fragmentName);
     bool GrantPurrli(Player* player);
+    bool GrantPurrliByGuid(ObjectGuid::LowType guid);
 }

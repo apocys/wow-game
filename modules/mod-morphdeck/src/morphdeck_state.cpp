@@ -9,10 +9,15 @@ namespace MorphDeck
         if (!player)
             return;
 
+        EnsurePlayerStateByGuid(player->GetGUID().GetCounter());
+    }
+
+    void EnsurePlayerStateByGuid(ObjectGuid::LowType guid)
+    {
         CharacterDatabase.Execute(
             "INSERT IGNORE INTO character_morphdeck_state (guid, deck_capacity, wind_curl_energy, mote_level, mote_xp, active_form) "
             "VALUES ({}, 12, 100, 1, 0, 'Mote')",
-            player->GetGUID().GetCounter());
+            guid);
     }
 
     PlayerSummary LoadSummary(ObjectGuid::LowType guid)
@@ -54,13 +59,18 @@ namespace MorphDeck
         return true;
     }
 
+    bool GrantPurrliByGuid(ObjectGuid::LowType guid)
+    {
+        EnsurePlayerStateByGuid(guid);
+        return GrantCardAndFragment(guid, CARD_PURRLI, CREATURE_PURRLI_ENTRY, "Purrli", FRAGMENT_WIND_CURL, "Wind Curl");
+    }
+
     bool GrantPurrli(Player* player)
     {
         if (!player)
             return false;
 
-        EnsurePlayerState(player);
-        bool granted = GrantCardAndFragment(player->GetGUID().GetCounter(), CARD_PURRLI, CREATURE_PURRLI_ENTRY, "Purrli", FRAGMENT_WIND_CURL, "Wind Curl");
+        bool granted = GrantPurrliByGuid(player->GetGUID().GetCounter());
 
         if (granted && !player->HasSpell(SPELL_WIND_CURL_PLACEHOLDER))
             player->learnSpell(SPELL_WIND_CURL_PLACEHOLDER, false);
