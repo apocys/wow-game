@@ -12,7 +12,7 @@ Included now:
 - `.morphdeck status` command with character deck summary;
 - `.morphdeck grant purrli` in-game command;
 - login-time character state creation;
-- Purrli kill hook for creature entry `900001`;
+- Purrli kill hook for canonical creature entry `910001`;
 - Wind Curl placeholder spell learn using an existing harmless spell ID;
 - config file: `conf/morphdeck.conf.dist`;
 - character DB tables for deck/card/fragment persistence.
@@ -40,4 +40,4 @@ MorphDeck: Deck 1/12, fragments 1, Wind Curl energy 100, Purrli owned.
 
 ## M3 world content
 
-M3 world SQL adds Purrli entry `900001` and a Northshire test spawn using reused WoW cat display IDs. See `docs/morphdeck/milestone-m3-purrli-world-content.md`.
+M3 world SQL now converges on canonical Purrli entry/GUID `910001` and a Northshire test spawn using reused WoW cat display ID `5555`. The original `900001` prototype row is removed by the unification migration. See `docs/morphdeck/milestone-m3-purrli-world-content.md`.

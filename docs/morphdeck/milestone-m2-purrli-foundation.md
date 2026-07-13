@@ -13,12 +13,12 @@ Status: implemented foundation, compile-verified.
   - Wind Curl fragment (`fragment_id = 900101`),
   - placeholder Wind Curl spell using existing spell ID `6495`,
   - duplicate protection.
-- Killing creature entry `900001` also triggers Purrli bonding.
+- Killing canonical creature entry `910001` also triggers Purrli bonding.
 
 ## Reuse-first details
 
 - No custom client asset yet.
-- Purrli reserves creature entry `900001` for upcoming world SQL.
+- Purrli uses canonical creature entry `910001`, shared with the clean-content SQL generator.
 - Wind Curl currently uses a harmless existing spell placeholder until custom spell/aura SQL is created.
 
 ## Verification

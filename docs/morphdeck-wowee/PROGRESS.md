@@ -66,6 +66,7 @@ Canonical phase mapping is defined in `PHASE_MAP.md`; `PROGRESS.md` remains auth
 | P6 | AzerothCore SQL/module generator | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-010--p6-azerothcore-sql-generator-adversarial-review`) |
 | P7 | End-to-end local proof | completed-with-runtime-blockers | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-011--p7-final-end-to-end-adversarial-review`) |
 | P8 | Runtime readiness / live DB verification / presentation | completed-with-client-NO-GO | Sycopa | evidence package complete; prior P1/P5/P7 client boundaries preserved |
+| P9 | Laptop acceptance preparation / canonical Purrli unification | completed-awaiting-laptop-runtime-test | Sycopa | static checks complete; worldserver deliberately not started |
 
 ## P0 — Mission setup / source-of-truth files
 
@@ -179,6 +180,25 @@ Determine whether Kelsidavis/WoWee can be our local AzerothCore client and event
 - **MorphDeck DB import/content: PASS.** Existing live evidence was validated and is internally consistent with the generated verification SQL. A new DB query was not attempted after the explicit RAM-protection directive to stop runtime checks.
 - **Current server process state: intentionally stopped.** This protects constrained RAM and does not invalidate the prior ready-state or DB evidence.
 - **WoWee client connectivity/playability: NO-GO / unverified.** P8 does not widen the P1, P5, or P7 claims.
+
+## P9 — Laptop acceptance preparation and canonical Purrli unification
+
+### Acceptance Criteria
+- [x] Full Windows/macOS remote test guide exists at `LAPTOP_TEST_GUIDE.md`.
+- [x] Private two-port SSH tunnel documented for auth `3724` and world `8085`; no DB/SOAP forwarding required.
+- [x] Bounded start/status/stop helpers exist under `scripts/morphdeck-wowee/`.
+- [x] Start helper requires explicit `MORPHDECK_ALLOW_WORLD_START=YES`, at least 4 GiB available RAM, and bounded readiness/listener checks.
+- [x] Correct account workflow documented: `account create`, then separate `account set gmlevel`; stale combined syntax rejected.
+- [x] Canonical Purrli entry unified from prototype `900001` to generated/runtime candidate `910001` in module code and a schema-aware SQL migration.
+- [x] Existing output verification passes and shell helpers pass `bash -n`.
+- [x] Worldserver remained stopped throughout P9 preparation.
+- [ ] Laptop client login, realm handoff, world entry, module command, kill hook, and rendering acceptance run completed.
+
+### P9 Verdict — 2026-07-13
+- **Preparation/static readiness: PASS.** Guide, safety helpers, account correction, and canonical ID changes are present.
+- **Compile gate: BLOCKED on this checkout.** No configured host CMake cache exists (`env/build` absent and `var/build` contains only `.gitkeep`); a compile was therefore not claimed.
+- **Runtime/laptop acceptance: PENDING.** Requires Kira's legal build-12340 client and an explicitly approved short worldserver window.
+- **Resource safety: PASS.** No worldserver start/restart occurred during this phase.
 
 
 ### Revised P0 Promotion Gates from Sentinel

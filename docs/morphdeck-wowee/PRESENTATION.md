@@ -24,6 +24,8 @@ The boundary is equally important: this package does **not** prove a distributab
 
 ## Exact bounded demo runbook
 
+For the complete remote Windows/macOS procedure, SSH tunnel, account creation, acceptance matrix, and mandatory shutdown, use [`LAPTOP_TEST_GUIDE.md`](LAPTOP_TEST_GUIDE.md).
+
 All Docker operations must be bounded. Never run plain `docker ...` or `docker compose ...` in this environment.
 
 ### 1. Build and inspect the clean artifact package

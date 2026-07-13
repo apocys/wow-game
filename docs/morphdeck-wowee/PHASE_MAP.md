@@ -13,6 +13,7 @@ This file resolves the canonical phase numbering. `PROGRESS.md` is authoritative
 | P6 | AzerothCore SQL/module generator | `PROGRESS.md#p6--azerothcore-sqlmodule-generator` | `PHASE_4_ACORE_GENERATOR.md` |
 | P7 | End-to-end local proof | `PROGRESS.md#p7--end-to-end-local-proof` | `PHASE_5_E2E_LOCAL_TEST.md` |
 | P8 | Runtime readiness / live DB verification / presentation | `PROGRESS.md#p8--runtime-readiness-live-db-verification-and-presentation` | `PRESENTATION.md`, `evidence/P8/` |
+| P9 | Laptop acceptance preparation / canonical Purrli unification | `PROGRESS.md#p9--laptop-acceptance-preparation-and-canonical-purrli-unification` | `LAPTOP_TEST_GUIDE.md`, `scripts/morphdeck-wowee/test-server-*.sh` |
 
 ## Naming note
 The existing support files named `PHASE_0_*` through `PHASE_5_*` are legacy support-document names from the first scaffold. They do **not** define canonical phase numbers. Canonical phase numbers are P0–P8 in `PROGRESS.md` and in this map.
