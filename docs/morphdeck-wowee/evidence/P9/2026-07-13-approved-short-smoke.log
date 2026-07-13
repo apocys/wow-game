@@ -1,0 +1,74 @@
+Mon Jul 13 05:40:22 PM UTC 2026
+=== approved bounded start ===
+Starting bounded MorphDeck test runtime...
+ Container ac-database  Running
+ Container ac-authserver  Running
+ Container ac-database  Waiting
+ Container ac-client-data-init  Starting
+ Container ac-client-data-init  Started
+ Container ac-database  Healthy
+ Container ac-db-import  Starting
+ Container ac-db-import  Started
+ Container ac-db-import  Waiting
+ Container ac-database  Waiting
+ Container ac-database  Waiting
+ Container ac-db-import  Waiting
+ Container ac-client-data-init  Waiting
+ Container ac-database  Healthy
+ Container ac-client-data-init  Exited
+ Container ac-database  Healthy
+ Container ac-db-import  Exited
+ Container ac-db-import  Exited
+ Container ac-worldserver  Starting
+ Container ac-worldserver  Started
+/ac-database status=running running=true started=2026-07-13T09:05:59.91672859Z
+/ac-authserver status=running running=true started=2026-07-13T09:06:06.10085901Z
+/ac-worldserver status=running running=true started=2026-07-13T17:40:25.054553094Z
+
+Runtime ready. Keep access private through the SSH tunnel documented in LAPTOP_TEST_GUIDE.md.
+Create the test account from the server console if needed:
+  timeout 10s docker inspect -f "{{.State.Running}}" ac-worldserver
+  docker attach ac-worldserver
+  AC> account create <USERNAME> <PASSWORD>
+  AC> account set gmlevel <USERNAME> 3 -1   # only if GM access is needed
+Username max: 17 characters. Password max: 16 characters.
+Detach safely with Ctrl-P then Ctrl-Q. Do NOT press Ctrl-C.
+
+After testing, stop the RAM-heavy process:
+  scripts/morphdeck-wowee/test-server-stop.sh
+=== readiness ===
+[0m[36mWORLD: World Initialized In 0 Minutes 11 Seconds
+[0m[36mAzerothCore rev. 8e48af8091a0+ 2026-07-11 17:51:25 +0000 (master branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon) ready...
+=== ports ===
+LISTEN 0      4096         0.0.0.0:3724       0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:8085       0.0.0.0:*          
+LISTEN 0      4096            [::]:3724          [::]:*          
+LISTEN 0      4096            [::]:8085          [::]:*          
+=== canonical DB candidate ===
+mysql: [Warning] Using a password on the command line interface can be insecure.
+910001	Purrli	MorphDeck Clean Sample
+910001	5555	0.7	1
+=== module character tables ===
+mysql: [Warning] Using a password on the command line interface can be insecure.
+character_morphdeck_cards
+character_morphdeck_fragments
+character_morphdeck_state
+=== resource peak snapshot ===
+    PID %CPU %MEM   RSS     ELAPSED CMD
+ 877528 37.9  6.7 1081104     00:15 worldserver
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       6.6Gi       5.3Gi        36Mi       3.7Gi       8.6Gi
+Swap:          4.0Gi       2.5Gi       1.5Gi
+=== stopping after short smoke ===
+Stopping RAM-heavy worldserver...
+/ac-worldserver status=exited running=false
+/ac-authserver status=running running=true
+/ac-database status=running running=true
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       5.6Gi       6.3Gi        36Mi       3.7Gi       9.6Gi
+Swap:          4.0Gi       2.5Gi       1.5Gi
+Worldserver is stopped. Authserver/database remain available for the next bounded test window.
+=== final state ===
+/ac-worldserver status=exited running=false
+/ac-authserver status=running running=true
+/ac-database status=running running=true
