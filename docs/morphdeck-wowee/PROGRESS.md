@@ -16,8 +16,9 @@ Build a repeatable, evidence-gated pipeline from clean/original assets through B
 8. File-based source of truth so lower-intelligence models can continue safely.
 
 ## Current Status
-- Phase: `P7 — End-to-end local proof`
-- Overall status: `P7 completed as clean artifact factory proof; runtime DB/worldserver/WoWee playability blocked with evidence`
+- Phase: `P8 — Runtime readiness, live DB verification, and presentation package`
+- Overall status: `P8 completed for AzerothCore server readiness and live MorphDeck DB content verification; WoWee client distribution/playability remains NO-GO`
+- Runtime resource state: `ac-worldserver` was intentionally stopped on 2026-07-13 at operator request for RAM protection after fresh process/socket/readiness evidence was captured. This is an operational resource decision, not a product failure; do not restart without operator approval.
 - Mission house: `blocked` — `POST http://localhost:8765/api/oc/missions/create` failed with curl exit 7; no `spawnkit` PM2 process/listener found on this node. Repo files are source of truth until mission API is restored.
 - Latest verified repo: `wow-game`, branch `main`.
 
@@ -64,6 +65,7 @@ Canonical phase mapping is defined in `PHASE_MAP.md`; `PROGRESS.md` remains auth
 | P5 | WoWee catalog bridge | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-009--p5-wowee-catalog-bridge-adversarial-review`) |
 | P6 | AzerothCore SQL/module generator | completed | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-010--p6-azerothcore-sql-generator-adversarial-review`) |
 | P7 | End-to-end local proof | completed-with-runtime-blockers | Sycopa | approved (`SENTINEL_REVIEWS.md#sr-2026-07-11-011--p7-final-end-to-end-adversarial-review`) |
+| P8 | Runtime readiness / live DB verification / presentation | completed-with-client-NO-GO | Sycopa | evidence package complete; prior P1/P5/P7 client boundaries preserved |
 
 ## P0 — Mission setup / source-of-truth files
 
@@ -161,6 +163,22 @@ Determine whether Kelsidavis/WoWee can be our local AzerothCore client and event
 - [x] WoWee launch/prep verified or blocker precise.
 - [x] `dist/reports/e2e_local_report.md` produced.
 - [x] Final Sentinel review completed.
+
+## P8 — Runtime readiness, live DB verification, and presentation
+
+### Acceptance Criteria
+- [x] AzerothCore runtime reached ready state: worldserver PID `6587`, cwd `/azerothcore`, auth/world listeners on `3724` and `8085`, and log line `World Initialized ... ready` captured in `evidence/P8/2026-07-13-watchdog-runtime.log`; the prior live status artifact `evidence/P8/2026-07-12-live-db-verify.log` also records the SOAP `7878` port mapping.
+- [x] Live DB content verified: entry `910001` is `Purrli`, display `5555`, scale `0.7`, probability `1`, and spawn count `1` in `evidence/P8/2026-07-12-live-db-verify.log`; retained evidence validation is in `evidence/P8/2026-07-13-live-db-evidence-validation.log`.
+- [x] Fresh bounded check completed before the resource stop; all Docker commands in this sprint were wrapped by `timeout`.
+- [x] Worldserver intentionally stopped for RAM protection and absence of process/listeners confirmed in `evidence/P8/2026-07-13-worldserver-ram-protection-stop.log` and `evidence/P8/2026-07-13-worldserver-post-stop.log`.
+- [x] Presentation/demo package exists at `PRESENTATION.md`.
+- [x] Honest limitation preserved: no trusted distributable WoWee client, no verified client login/play session, and no clean full-client distribution claim.
+
+### P8 Verdict — 2026-07-13
+- **AzerothCore runtime readiness: PASS (historically and freshly evidenced before intentional stop).**
+- **MorphDeck DB import/content: PASS.** Existing live evidence was validated and is internally consistent with the generated verification SQL. A new DB query was not attempted after the explicit RAM-protection directive to stop runtime checks.
+- **Current server process state: intentionally stopped.** This protects constrained RAM and does not invalidate the prior ready-state or DB evidence.
+- **WoWee client connectivity/playability: NO-GO / unverified.** P8 does not widen the P1, P5, or P7 claims.
 
 
 ### Revised P0 Promotion Gates from Sentinel

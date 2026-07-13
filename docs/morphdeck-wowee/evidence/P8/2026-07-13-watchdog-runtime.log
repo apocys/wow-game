@@ -1,0 +1,15 @@
+Mon Jul 13 09:08:02 AM UTC 2026
+=== bounded container status ===
+/ac-worldserver running true 2026-07-13T09:06:06.663616247Z
+/ac-authserver running true 2026-07-13T09:06:06.10085901Z
+=== worldserver process ===
+    PID    PPID                  STARTED     ELAPSED %CPU %MEM S CMD
+   6587    6542 Mon Jul 13 09:06:05 2026       01:55 75.0 10.0 S worldserver
+=== listening sockets ===
+LISTEN 0      4096         0.0.0.0:3724       0.0.0.0:*
+LISTEN 0      4096         0.0.0.0:8085       0.0.0.0:*
+LISTEN 0      4096            [::]:3724          [::]:*
+LISTEN 0      4096            [::]:8085          [::]:*
+=== latest world readiness lines ===
+[0m[36mWORLD: World Initialized In 0 Minutes 11 Seconds
+[0m[36mAzerothCore rev. 8e48af8091a0+ 2026-07-11 17:51:25 +0000 (master branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon) ready...

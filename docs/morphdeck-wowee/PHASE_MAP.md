@@ -12,6 +12,7 @@ This file resolves the canonical phase numbering. `PROGRESS.md` is authoritative
 | P5 | WoWee catalog bridge | `PROGRESS.md#p5--wowee-catalog-bridge` | `PHASE_3_CATALOG_BRIDGE.md` |
 | P6 | AzerothCore SQL/module generator | `PROGRESS.md#p6--azerothcore-sqlmodule-generator` | `PHASE_4_ACORE_GENERATOR.md` |
 | P7 | End-to-end local proof | `PROGRESS.md#p7--end-to-end-local-proof` | `PHASE_5_E2E_LOCAL_TEST.md` |
+| P8 | Runtime readiness / live DB verification / presentation | `PROGRESS.md#p8--runtime-readiness-live-db-verification-and-presentation` | `PRESENTATION.md`, `evidence/P8/` |
 
 ## Naming note
-The existing support files named `PHASE_0_*` through `PHASE_5_*` are legacy support-document names from the first scaffold. They do **not** define canonical phase numbers. Canonical phase numbers are P0–P7 in `PROGRESS.md` and in this map.
+The existing support files named `PHASE_0_*` through `PHASE_5_*` are legacy support-document names from the first scaffold. They do **not** define canonical phase numbers. Canonical phase numbers are P0–P8 in `PROGRESS.md` and in this map.

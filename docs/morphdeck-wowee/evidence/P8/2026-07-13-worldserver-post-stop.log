@@ -1,0 +1,8 @@
+UTC 2026-07-13T09:09:22Z
+Post-stop bounded non-runtime confirmation (no Docker CLI):
+--- process ---
+    PID    PPID                  STARTED     ELAPSED STAT CMD
+PID 6587 not running (expected after RAM-protection stop).
+--- sockets ---
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+Worldserver intentionally stopped by operator directive for RAM protection; no restart attempted.

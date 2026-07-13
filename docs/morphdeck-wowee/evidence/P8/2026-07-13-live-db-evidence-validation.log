@@ -1,0 +1,15 @@
+UTC 2026-07-13T09:11:05Z
+Validation scope: retained live DB evidence only; no runtime/Docker query attempted after RAM-protection directive.
+--- SHA-256 ---
+eb06a9b010de23a6bb4efa7627215745849f47bc04cc390906a5e3412dea84db  docs/morphdeck-wowee/evidence/P8/2026-07-12-live-db-verify.log
+cee265ad66111a1e96bfd764681ea4356efed91df9e0897bf66083ff608261b3  dist/sql/world/verify_morphdeck_purrli.sql
+--- required retained evidence rows ---
+910001	Purrli	MorphDeck Clean Sample
+910001	5555	0.7	1
+purrli_spawn_rows
+1
+--- verification SQL semantic targets ---
+SELECT `entry`, `name`, `subname` FROM `creature_template` WHERE `entry`=910001;
+SELECT `CreatureID`, `CreatureDisplayID`, `DisplayScale`, `Probability` FROM `creature_template_model` WHERE `CreatureID`=910001;
+SET @verify_spawn := CONCAT('SELECT COUNT(*) AS purrli_spawn_rows FROM `creature` WHERE (`guid`=910001) OR (`', @creature_id_column, '`=910001)');
+VERDICT: retained DB evidence is complete and consistent with the generated verification SQL.

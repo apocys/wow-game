@@ -1,0 +1,5 @@
+UTC 2026-07-13T09:09:09Z
+Operator directive: stop ac-worldserver for RAM protection; do not restart.
+Command: timeout 15s docker stop -t 8 ac-worldserver
+ac-worldserver
+docker_stop_exit=0
