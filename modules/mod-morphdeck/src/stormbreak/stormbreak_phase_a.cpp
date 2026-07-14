@@ -37,6 +37,7 @@ struct State
 };
 
 static std::unordered_map<ObjectGuid, State> Sessions;
+static uint32 NextGeneration = 1;
 
 static bool IsCurrent(ObjectGuid guid, uint32 generation)
 {
@@ -156,13 +157,14 @@ public:
             return true;
         }
 
+        uint32 generation = NextGeneration++;
         Sessions.emplace(player->GetGUID(), State{ player->GetMapId(), player->GetPositionX(),
             player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), ObjectGuid::Empty,
-            0.0f, 1, {} });
+            0.0f, generation, {} });
         player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
 
         ObjectGuid guid = player->GetGUID();
-        ScheduleCountdown(player, guid, 1);
+        ScheduleCountdown(player, guid, generation);
         handler->PSendSysMessage("Stormbreak: entering arena.");
         return true;
     }
@@ -206,7 +208,8 @@ public:
         it->second.bot = ObjectGuid::Empty;
         it->second.radius = 0.0f;
         it->second.lastAbility = {};
-        uint32 generation = ++it->second.generation;
+        uint32 generation = NextGeneration++;
+        it->second.generation = generation;
 
         player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
         ScheduleCountdown(player, player->GetGUID(), generation);
