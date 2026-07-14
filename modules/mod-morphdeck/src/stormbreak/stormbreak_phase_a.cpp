@@ -49,6 +49,17 @@ constexpr float DodgeDistance = 5.0f;
 constexpr uint32 DodgeIntervalMs = 10000;
 constexpr uint32 WispCap = 3;
 constexpr float WispSpawnRadius = 10.0f;
+// Phase C Gate C2: summon-only hostile PvE pack. Normals ring the arena, the lone
+// elite anchors nearer the centre — every spawn sits inside the 14-yard combat ring.
+constexpr uint32 MarauderEntry = 900103;
+constexpr uint32 WardenEntry = 900104;
+constexpr uint32 PveNormalCount = 4;
+constexpr float PveNormalRadius = 12.0f;
+constexpr float PveEliteRadius = 6.0f;
+constexpr uint32 PveNormalXp = 10;
+constexpr uint32 PveNormalStormglass = 5;
+constexpr uint32 PveEliteXp = 30;
+constexpr uint32 PveEliteStormglass = 25;
 // Match-only temporary contestant progression (Phase 3 Gate C1). All values are
 // session-scoped model numbers, not the player's persisted level/health.
 constexpr uint32 LevelCap = 5;
@@ -59,6 +70,12 @@ constexpr uint32 BaseMaxHp = 100;
 constexpr uint32 HpPerLevel = 12;
 constexpr uint32 LevelDamageBonus = 2;
 
+struct PveMob
+{
+    ObjectGuid guid;
+    bool elite;
+};
+
 struct State
 {
     uint32 map;
@@ -66,6 +83,7 @@ struct State
     std::array<ObjectGuid, RivalCount> bots{};
     std::vector<ObjectGuid> boundary;
     std::vector<ObjectGuid> wisps;
+    std::vector<PveMob> pveMobs;
     float radius = 0.0f;
     uint32 generation = 1;
     bool ended = false;
@@ -155,6 +173,15 @@ static void GrantExperience(Player* player, State& state, uint32 amount)
     }
 }
 
+static void GrantStormglass(State& state, uint32 amount)
+{
+    // Saturating add so the Stormglass counter can never wrap around.
+    if (state.stormglass > std::numeric_limits<uint32>::max() - amount)
+        state.stormglass = std::numeric_limits<uint32>::max();
+    else
+        state.stormglass += amount;
+}
+
 static void ClearBoundary(Player* player, State& state)
 {
     for (ObjectGuid markerGuid : state.boundary)
@@ -214,6 +241,63 @@ static void ConsumeDeadWisps(Player* player, State& state)
     EnsureWisps(player, state);
 }
 
+static void SummonPveMobs(Player* player, State& state)
+{
+    // Summon-only PvE pack, all inside the combat ring. A failed summon simply leaves
+    // the pack short for this match; it never aborts the fight.
+    for (uint32 i = 0; i < PveNormalCount; ++i)
+    {
+        float angle = static_cast<float>(2.0 * M_PI * i / PveNormalCount);
+        if (Creature* mob = player->SummonCreature(MarauderEntry, ArenaX + PveNormalRadius * std::cos(angle),
+            ArenaY + PveNormalRadius * std::sin(angle), ArenaZ, angle, TEMPSUMMON_MANUAL_DESPAWN))
+        {
+            state.pveMobs.push_back({ mob->GetGUID(), false });
+            mob->AI()->AttackStart(player);
+        }
+    }
+    if (Creature* elite = player->SummonCreature(WardenEntry, ArenaX + PveEliteRadius, ArenaY, ArenaZ, 0.0f,
+        TEMPSUMMON_MANUAL_DESPAWN))
+    {
+        state.pveMobs.push_back({ elite->GetGUID(), true });
+        elite->AI()->AttackStart(player);
+    }
+}
+
+static void ConsumeDeadPveMobs(Player* player, State& state)
+{
+    // Each dead PvE mob is rewarded exactly once: it is erased here and can never be
+    // counted again. Only a creature we can resolve as dead grants its reward — a
+    // vanished (null) GUID is erased silently and yields nothing.
+    for (std::size_t i = 0; i < state.pveMobs.size();)
+    {
+        Creature* mob = ObjectAccessor::GetCreature(*player, state.pveMobs[i].guid);
+        if (mob && mob->IsAlive())
+        {
+            ++i;
+            continue;
+        }
+
+        bool const elite = state.pveMobs[i].elite;
+        bool const resolved = mob != nullptr;
+        if (mob)
+            mob->DespawnOrUnsummon();
+        state.pveMobs.erase(state.pveMobs.begin() + i);
+
+        if (!resolved)
+            continue;
+
+        uint32 const xp = elite ? PveEliteXp : PveNormalXp;
+        uint32 const stormglass = elite ? PveEliteStormglass : PveNormalStormglass;
+        // Apply both rewards before GrantExperience can emit a LEVELUP record, so its
+        // Stormglass field reflects the complete reward from this kill.
+        GrantStormglass(state, stormglass);
+        GrantExperience(player, state, xp);
+        // remaining reflects the post-erase count so consumers can track the pack draining.
+        ChatHandler(player->GetSession()).PSendSysMessage("SBREC|v={}|phase=KILL|kind={}|xp={}|sg={}|remaining={}",
+            ProtocolVersion, elite ? "elite" : "normal", xp, stormglass, state.pveMobs.size());
+    }
+}
+
 static void ShrinkOnce(ObjectGuid guid, uint32 generation)
 {
     Player* player = ObjectAccessor::FindPlayer(guid);
@@ -254,6 +338,7 @@ static void ResultTick(ObjectGuid guid, uint32 generation)
         return;
 
     ConsumeDeadWisps(player, it->second);
+    ConsumeDeadPveMobs(player, it->second);
 
     bool rivalAlive = false;
     for (ObjectGuid botGuid : it->second.bots)
@@ -300,6 +385,7 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
         return;
     }
     EnsureWisps(player, it->second);
+    SummonPveMobs(player, it->second);
     player->m_Events.AddEventAtOffset([guid, generation] { ResultTick(guid, generation); }, 1s);
     player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
     player->m_Events.AddEventAtOffset([guid, generation] { ShrinkOnce(guid, generation); }, 15s);
@@ -330,6 +416,9 @@ static void Cleanup(Player* player, bool restore)
     for (ObjectGuid wispGuid : state.wisps)
         if (Creature* wisp = ObjectAccessor::GetCreature(*player, wispGuid))
             wisp->DespawnOrUnsummon();
+    for (PveMob const& mob : state.pveMobs)
+        if (Creature* creature = ObjectAccessor::GetCreature(*player, mob.guid))
+            creature->DespawnOrUnsummon();
     ClearBoundary(player, state);
     Sessions.erase(it);
 
@@ -424,7 +513,7 @@ public:
 
         uint32 generation = NextGeneration++;
         Sessions.emplace(player->GetGUID(), State{ player->GetMapId(), player->GetPositionX(),
-            player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, {}, 0.0f,
+            player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, {}, {}, 0.0f,
             generation, false, 0, {} });
         player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
 
@@ -484,9 +573,13 @@ public:
         for (ObjectGuid wispGuid : it->second.wisps)
             if (Creature* wisp = ObjectAccessor::GetCreature(*player, wispGuid))
                 wisp->DespawnOrUnsummon();
+        for (PveMob const& mob : it->second.pveMobs)
+            if (Creature* creature = ObjectAccessor::GetCreature(*player, mob.guid))
+                creature->DespawnOrUnsummon();
         ClearBoundary(player, it->second);
         it->second.bots.fill(ObjectGuid::Empty);
         it->second.wisps.clear();
+        it->second.pveMobs.clear();
         it->second.radius = 0.0f;
         it->second.ended = false;
         it->second.galeArcRank = 0;
