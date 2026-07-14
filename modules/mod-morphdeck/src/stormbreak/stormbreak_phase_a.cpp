@@ -24,6 +24,7 @@ constexpr uint32 ArenaMap = 44;
 constexpr float ArenaX = 0.0f, ArenaY = 0.0f, ArenaZ = 20.0f, ArenaO = 0.0f;
 constexpr uint32 BotEntry = 900100;
 constexpr uint32 BoundaryEntry = 900101;
+constexpr uint32 WispEntry = 900102;
 constexpr uint32 BoundaryMarkerCount = 24;
 constexpr uint32 RivalCount = 5;
 constexpr uint32 ProtocolVersion = 1;
@@ -37,12 +38,15 @@ constexpr std::array<std::array<float, 2>, RivalCount> RivalOffsets =
 }};
 constexpr float InitialRadius = 30.0f;
 constexpr float ShrunkRadius = 20.0f;
-constexpr uint32 GaleArcDamage = 24;
+constexpr std::array<uint32, 3> GaleArcDamageByRank = {{ 24, 36, 48 }};
+constexpr uint32 GaleArcMaxRank = 2;
 constexpr float GaleArcRange = 8.0f;
 constexpr float GaleArcKnockback = 4.0f;
 constexpr uint32 BoundaryDamage = 200;
 constexpr float DodgeDistance = 5.0f;
 constexpr uint32 DodgeIntervalMs = 10000;
+constexpr uint32 WispCap = 3;
+constexpr float WispSpawnRadius = 10.0f;
 
 struct State
 {
@@ -50,9 +54,11 @@ struct State
     float x, y, z, o;
     std::array<ObjectGuid, RivalCount> bots{};
     std::vector<ObjectGuid> boundary;
+    std::vector<ObjectGuid> wisps;
     float radius = 0.0f;
     uint32 generation = 1;
     bool ended = false;
+    uint32 galeArcRank = 0;
     std::chrono::steady_clock::time_point lastAbility{};
 };
 
@@ -122,6 +128,45 @@ static void RenderBoundary(Player* player, State& state)
     }
 }
 
+static void EnsureWisps(Player* player, State& state)
+{
+    // Respawn below cap only; a failed summon simply leaves the flock short this pass.
+    for (std::size_t i = state.wisps.size(); i < WispCap; ++i)
+    {
+        float angle = static_cast<float>(2.0 * M_PI * i / WispCap);
+        if (Creature* wisp = player->SummonCreature(WispEntry, ArenaX + WispSpawnRadius * std::cos(angle),
+            ArenaY + WispSpawnRadius * std::sin(angle), ArenaZ, angle, TEMPSUMMON_MANUAL_DESPAWN))
+            state.wisps.push_back(wisp->GetGUID());
+    }
+}
+
+static void ConsumeDeadWisps(Player* player, State& state)
+{
+    // Each dead or vanished wisp is consumed exactly once: it leaves the flock here and can
+    // never be counted again, so a single death yields at most one Gale Arc rank.
+    for (std::size_t i = 0; i < state.wisps.size();)
+    {
+        Creature* wisp = ObjectAccessor::GetCreature(*player, state.wisps[i]);
+        if (wisp && wisp->IsAlive())
+        {
+            ++i;
+            continue;
+        }
+
+        if (wisp)
+            wisp->DespawnOrUnsummon();
+        state.wisps.erase(state.wisps.begin() + i);
+
+        if (state.galeArcRank < GaleArcMaxRank)
+        {
+            ++state.galeArcRank;
+            SendRecord(player, state, "RANKUP");
+            player->GetSession()->SendAreaTriggerMessage("Gale Arc empowered!");
+        }
+    }
+    EnsureWisps(player, state);
+}
+
 static void ShrinkOnce(ObjectGuid guid, uint32 generation)
 {
     Player* player = ObjectAccessor::FindPlayer(guid);
@@ -160,6 +205,8 @@ static void ResultTick(ObjectGuid guid, uint32 generation)
     auto it = Sessions.find(guid);
     if (!player || it == Sessions.end() || it->second.generation != generation || it->second.ended)
         return;
+
+    ConsumeDeadWisps(player, it->second);
 
     bool rivalAlive = false;
     for (ObjectGuid botGuid : it->second.bots)
@@ -205,6 +252,7 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
         Cleanup(player, true);
         return;
     }
+    EnsureWisps(player, it->second);
     player->m_Events.AddEventAtOffset([guid, generation] { ResultTick(guid, generation); }, 1s);
     player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
     player->m_Events.AddEventAtOffset([guid, generation] { ShrinkOnce(guid, generation); }, 15s);
@@ -232,6 +280,9 @@ static void Cleanup(Player* player, bool restore)
     for (ObjectGuid botGuid : state.bots)
         if (Creature* bot = ObjectAccessor::GetCreature(*player, botGuid))
             bot->DespawnOrUnsummon();
+    for (ObjectGuid wispGuid : state.wisps)
+        if (Creature* wisp = ObjectAccessor::GetCreature(*player, wispGuid))
+            wisp->DespawnOrUnsummon();
     ClearBoundary(player, state);
     Sessions.erase(it);
 
@@ -325,8 +376,8 @@ public:
 
         uint32 generation = NextGeneration++;
         Sessions.emplace(player->GetGUID(), State{ player->GetMapId(), player->GetPositionX(),
-            player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, 0.0f,
-            generation, false, {} });
+            player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, {}, 0.0f,
+            generation, false, 0, {} });
         player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
 
         ObjectGuid guid = player->GetGUID();
@@ -372,10 +423,15 @@ public:
         for (ObjectGuid botGuid : it->second.bots)
             if (Creature* bot = ObjectAccessor::GetCreature(*player, botGuid))
                 bot->DespawnOrUnsummon();
+        for (ObjectGuid wispGuid : it->second.wisps)
+            if (Creature* wisp = ObjectAccessor::GetCreature(*player, wispGuid))
+                wisp->DespawnOrUnsummon();
         ClearBoundary(player, it->second);
         it->second.bots.fill(ObjectGuid::Empty);
+        it->second.wisps.clear();
         it->second.radius = 0.0f;
         it->second.ended = false;
+        it->second.galeArcRank = 0;
         it->second.lastAbility = {};
         uint32 generation = NextGeneration++;
         it->second.generation = generation;
@@ -430,11 +486,13 @@ public:
         }
 
         it->second.lastAbility = now;
-        Unit::DealDamage(player, bot, GaleArcDamage, nullptr, DIRECT_DAMAGE, SPELL_SCHOOL_MASK_NATURE);
+        uint32 damage = GaleArcDamageByRank[it->second.galeArcRank];
+        Unit::DealDamage(player, bot, damage, nullptr, DIRECT_DAMAGE, SPELL_SCHOOL_MASK_NATURE);
         float angle = player->GetAngle(bot);
         bot->GetMotionMaster()->MovePoint(0, bot->GetPositionX() + GaleArcKnockback * std::cos(angle),
             bot->GetPositionY() + GaleArcKnockback * std::sin(angle), bot->GetPositionZ());
-        handler->PSendSysMessage("Stormbreak: Gale Arc hit for {}! Rival knocked back.", GaleArcDamage);
+        handler->PSendSysMessage("Stormbreak: Gale Arc (rank {}) hit for {}! Rival knocked back.",
+            it->second.galeArcRank + 1, damage);
         return true;
     }
 };
