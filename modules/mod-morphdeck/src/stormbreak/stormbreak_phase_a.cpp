@@ -11,6 +11,7 @@
 #include <chrono>
 #include <cmath>
 #include <array>
+#include <string_view>
 #include <unordered_map>
 #include <vector>
 
@@ -51,6 +52,7 @@ struct State
     std::vector<ObjectGuid> boundary;
     float radius = 0.0f;
     uint32 generation = 1;
+    bool ended = false;
     std::chrono::steady_clock::time_point lastAbility{};
 };
 
@@ -131,6 +133,49 @@ static void ShrinkOnce(ObjectGuid guid, uint32 generation)
     player->GetSession()->SendAreaTriggerMessage("The storm shrinks!");
 }
 
+static void Cleanup(Player* player, bool restore);
+
+static void EndMatch(ObjectGuid guid, uint32 generation, char const* result)
+{
+    Player* player = ObjectAccessor::FindPlayer(guid);
+    auto it = Sessions.find(guid);
+    if (!player || it == Sessions.end() || it->second.generation != generation || it->second.ended)
+        return;
+
+    it->second.ended = true;
+    SendRecord(player, it->second, result);
+    player->GetSession()->SendAreaTriggerMessage(std::string_view(result) == "VICTORY" ? "You win!" : "You fell!");
+    player->m_Events.AddEventAtOffset([guid, generation]
+    {
+        Player* current = ObjectAccessor::FindPlayer(guid);
+        if (current && IsCurrent(guid, generation))
+            Cleanup(current, true);
+    }, 3s);
+}
+
+static void ResultTick(ObjectGuid guid, uint32 generation)
+{
+    Player* player = ObjectAccessor::FindPlayer(guid);
+    auto it = Sessions.find(guid);
+    if (!player || it == Sessions.end() || it->second.generation != generation || it->second.ended)
+        return;
+
+    bool rivalAlive = false;
+    for (ObjectGuid botGuid : it->second.bots)
+        if (Creature* bot = ObjectAccessor::GetCreature(*player, botGuid); bot && bot->IsAlive())
+        {
+            rivalAlive = true;
+            break;
+        }
+
+    if (!rivalAlive)
+        EndMatch(guid, generation, "VICTORY");
+    else if (!player->IsAlive())
+        EndMatch(guid, generation, "DEFEAT");
+    else
+        player->m_Events.AddEventAtOffset([guid, generation] { ResultTick(guid, generation); }, 1s);
+}
+
 static void StartMatch(ObjectGuid guid, uint32 generation)
 {
     Player* player = ObjectAccessor::FindPlayer(guid);
@@ -151,6 +196,7 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
             bot->AI()->AttackStart(player);
         }
     }
+    player->m_Events.AddEventAtOffset([guid, generation] { ResultTick(guid, generation); }, 1s);
     player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
     player->m_Events.AddEventAtOffset([guid, generation] { ShrinkOnce(guid, generation); }, 15s);
 }
@@ -271,7 +317,7 @@ public:
         uint32 generation = NextGeneration++;
         Sessions.emplace(player->GetGUID(), State{ player->GetMapId(), player->GetPositionX(),
             player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, 0.0f,
-            generation, {} });
+            generation, false, {} });
         player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
 
         ObjectGuid guid = player->GetGUID();
@@ -320,6 +366,7 @@ public:
         ClearBoundary(player, it->second);
         it->second.bots.fill(ObjectGuid::Empty);
         it->second.radius = 0.0f;
+        it->second.ended = false;
         it->second.lastAbility = {};
         uint32 generation = NextGeneration++;
         it->second.generation = generation;
@@ -341,9 +388,9 @@ public:
             handler->PSendSysMessage("Stormbreak: not inside.");
             return true;
         }
-        if (it->second.radius <= 0.0f)
+        if (it->second.radius <= 0.0f || it->second.ended)
         {
-            handler->PSendSysMessage("Stormbreak: fight has not started.");
+            handler->PSendSysMessage(it->second.ended ? "Stormbreak: match finished." : "Stormbreak: fight has not started.");
             return true;
         }
 
