@@ -8,9 +8,11 @@
 #include "ScriptedCreature.h"
 #include "WorldSession.h"
 
+#include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <array>
+#include <limits>
 #include <string_view>
 #include <unordered_map>
 #include <vector>
@@ -47,6 +49,15 @@ constexpr float DodgeDistance = 5.0f;
 constexpr uint32 DodgeIntervalMs = 10000;
 constexpr uint32 WispCap = 3;
 constexpr float WispSpawnRadius = 10.0f;
+// Match-only temporary contestant progression (Phase 3 Gate C1). All values are
+// session-scoped model numbers, not the player's persisted level/health.
+constexpr uint32 LevelCap = 5;
+// Cumulative XP required to have reached each level, indexed by (level - 1).
+// XpThresholds[level] is therefore the bar to advance from `level` to `level + 1`.
+constexpr std::array<uint32, LevelCap> XpThresholds = {{ 0, 25, 60, 105, 160 }};
+constexpr uint32 BaseMaxHp = 100;
+constexpr uint32 HpPerLevel = 12;
+constexpr uint32 LevelDamageBonus = 2;
 
 struct State
 {
@@ -60,6 +71,14 @@ struct State
     bool ended = false;
     uint32 galeArcRank = 0;
     std::chrono::steady_clock::time_point lastAbility{};
+    // Progression trailer — kept last so HandleEnter's positional aggregate
+    // initializer leaves these at their fresh defaults. Do not insert members
+    // above this line without updating that initializer.
+    uint32 level = 1;
+    uint32 xp = 0;
+    uint32 hp = BaseMaxHp;
+    uint32 maxHp = BaseMaxHp;
+    uint32 stormglass = 0;
 };
 
 static std::unordered_map<ObjectGuid, State> Sessions;
@@ -106,6 +125,34 @@ static void SendRecord(Player* player, State const& state, char const* phase)
 {
     ChatHandler(player->GetSession()).PSendSysMessage(
         "SBREC|v={}|phase={}|radius={:.0f}", ProtocolVersion, phase, state.radius);
+}
+
+static void SendLevelUpRecord(Player* player, State const& state)
+{
+    ChatHandler(player->GetSession()).PSendSysMessage(
+        "SBREC|v={}|phase=LEVELUP|level={}|xp={}|hp={}|maxhp={}|sg={}", ProtocolVersion,
+        state.level, state.xp, state.hp, state.maxHp, state.stormglass);
+}
+
+static void GrantExperience(Player* player, State& state, uint32 amount)
+{
+    if (amount == 0 || state.level >= LevelCap)
+        return;
+
+    // Saturating add so the cumulative XP counter can never wrap around.
+    if (state.xp > std::numeric_limits<uint32>::max() - amount)
+        state.xp = std::numeric_limits<uint32>::max();
+    else
+        state.xp += amount;
+
+    while (state.level < LevelCap && state.xp >= XpThresholds[state.level])
+    {
+        ++state.level;
+        state.maxHp += HpPerLevel;
+        state.hp = std::min(state.hp + HpPerLevel, state.maxHp);
+        SendLevelUpRecord(player, state);
+        player->GetSession()->SendAreaTriggerMessage("Stormbreak — level {}!", state.level);
+    }
 }
 
 static void ClearBoundary(Player* player, State& state)
@@ -357,7 +404,8 @@ public:
             { "leave", HandleLeave, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "status", HandleStatus, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "ability", HandleAbility, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
-            { "replay", HandleReplay, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No }
+            { "replay", HandleReplay, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
+            { "xp", HandleXp, rbac::RBAC_PERM_COMMAND_DEV, Console::No }
         };
         static ChatCommandTable root = { { "stormbreak", sub } };
         return root;
@@ -404,7 +452,17 @@ public:
     static bool HandleStatus(ChatHandler* handler)
     {
         Player* player = handler->GetPlayer();
-        handler->PSendSysMessage("Stormbreak: {}.", player && Sessions.contains(player->GetGUID()) ? "inside" : "outside");
+        if (!player)
+            return false;
+        auto it = Sessions.find(player->GetGUID());
+        if (it == Sessions.end())
+        {
+            handler->PSendSysMessage("Stormbreak: outside.");
+            return true;
+        }
+        State const& state = it->second;
+        handler->PSendSysMessage("Stormbreak: inside — level {} xp {} hp {}/{} sg {}.",
+            state.level, state.xp, state.hp, state.maxHp, state.stormglass);
         return true;
     }
 
@@ -433,6 +491,11 @@ public:
         it->second.ended = false;
         it->second.galeArcRank = 0;
         it->second.lastAbility = {};
+        it->second.level = 1;
+        it->second.xp = 0;
+        it->second.hp = BaseMaxHp;
+        it->second.maxHp = BaseMaxHp;
+        it->second.stormglass = 0;
         uint32 generation = NextGeneration++;
         it->second.generation = generation;
 
@@ -486,13 +549,42 @@ public:
         }
 
         it->second.lastAbility = now;
-        uint32 damage = GaleArcDamageByRank[it->second.galeArcRank];
+        // Preserve level-1 balance, then add +2 damage for each earned level.
+        uint32 damage = GaleArcDamageByRank[it->second.galeArcRank] + LevelDamageBonus * (it->second.level - 1);
         Unit::DealDamage(player, bot, damage, nullptr, DIRECT_DAMAGE, SPELL_SCHOOL_MASK_NATURE);
         float angle = player->GetAngle(bot);
         bot->GetMotionMaster()->MovePoint(0, bot->GetPositionX() + GaleArcKnockback * std::cos(angle),
             bot->GetPositionY() + GaleArcKnockback * std::sin(angle), bot->GetPositionZ());
         handler->PSendSysMessage("Stormbreak: Gale Arc (rank {}) hit for {}! Rival knocked back.",
             it->second.galeArcRank + 1, damage);
+        return true;
+    }
+
+    static bool HandleXp(ChatHandler* handler, uint32 amount)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+        if (amount == 0)
+        {
+            handler->PSendSysMessage("Stormbreak: xp amount must be greater than zero.");
+            return true;
+        }
+        auto it = Sessions.find(player->GetGUID());
+        if (it == Sessions.end())
+        {
+            handler->PSendSysMessage("Stormbreak: not inside.");
+            return true;
+        }
+        if (it->second.radius <= 0.0f || it->second.ended)
+        {
+            handler->PSendSysMessage(it->second.ended ? "Stormbreak: match finished." : "Stormbreak: fight has not started.");
+            return true;
+        }
+
+        GrantExperience(player, it->second, amount);
+        handler->PSendSysMessage("Stormbreak: granted {} xp — level {} xp {} hp {}/{}.",
+            amount, it->second.level, it->second.xp, it->second.hp, it->second.maxHp);
         return true;
     }
 };
