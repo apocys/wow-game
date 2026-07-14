@@ -98,7 +98,10 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
     it->second.radius = InitialRadius;
     if (Creature* bot = player->SummonCreature(BotEntry, player->GetPositionX() + 5.0f,
         player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN))
+    {
         it->second.bot = bot->GetGUID();
+        bot->AI()->AttackStart(player);
+    }
     player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
     player->m_Events.AddEventAtOffset([guid, generation] { ShrinkOnce(guid, generation); }, 15s);
 }
@@ -152,6 +155,13 @@ public:
                 me->GetMotionMaster()->MoveChase(who);
         }
 
+        void MovementInform(uint32 type, uint32 id) override
+        {
+            if (type == POINT_MOTION_TYPE && id == 1)
+                if (Unit* victim = me->GetVictim())
+                    me->GetMotionMaster()->MoveChase(victim);
+        }
+
         void UpdateAI(uint32 diff) override
         {
             if (!UpdateVictim())
@@ -159,7 +169,7 @@ public:
 
             if (dodgeTimer <= diff)
             {
-                float angle = me->GetAngle(me->GetVictim()) + M_PI_2;
+                float angle = me->GetAngle(me->GetVictim()) + static_cast<float>(M_PI / 2.0);
                 me->GetMotionMaster()->MovePoint(1, me->GetPositionX() + DodgeDistance * std::cos(angle),
                     me->GetPositionY() + DodgeDistance * std::sin(angle), me->GetPositionZ());
                 dodgeTimer = DodgeIntervalMs;
