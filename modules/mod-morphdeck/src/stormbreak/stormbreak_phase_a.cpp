@@ -10,6 +10,7 @@
 
 #include <chrono>
 #include <cmath>
+#include <array>
 #include <unordered_map>
 #include <vector>
 
@@ -23,7 +24,16 @@ constexpr float ArenaX = 0.0f, ArenaY = 0.0f, ArenaZ = 20.0f, ArenaO = 0.0f;
 constexpr uint32 BotEntry = 900100;
 constexpr uint32 BoundaryEntry = 900101;
 constexpr uint32 BoundaryMarkerCount = 24;
+constexpr uint32 RivalCount = 5;
 constexpr uint32 ProtocolVersion = 1;
+constexpr std::array<std::array<float, 2>, RivalCount> RivalOffsets =
+{{
+    {{ 5.0f, 0.0f }},
+    {{ -5.0f, 0.0f }},
+    {{ 0.0f, 5.0f }},
+    {{ 0.0f, -5.0f }},
+    {{ 4.0f, 4.0f }}
+}};
 constexpr float InitialRadius = 30.0f;
 constexpr float ShrunkRadius = 20.0f;
 constexpr uint32 GaleArcDamage = 24;
@@ -37,7 +47,7 @@ struct State
 {
     uint32 map;
     float x, y, z, o;
-    ObjectGuid bot;
+    std::array<ObjectGuid, RivalCount> bots{};
     std::vector<ObjectGuid> boundary;
     float radius = 0.0f;
     uint32 generation = 1;
@@ -131,11 +141,15 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
     it->second.radius = InitialRadius;
     RenderBoundary(player, it->second);
     SendRecord(player, it->second, "FIGHT");
-    if (Creature* bot = player->SummonCreature(BotEntry, player->GetPositionX() + 5.0f,
-        player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN))
+    for (uint32 i = 0; i < RivalCount; ++i)
     {
-        it->second.bot = bot->GetGUID();
-        bot->AI()->AttackStart(player);
+        if (Creature* bot = player->SummonCreature(BotEntry, player->GetPositionX() + RivalOffsets[i][0],
+            player->GetPositionY() + RivalOffsets[i][1], player->GetPositionZ(), player->GetOrientation(),
+            TEMPSUMMON_MANUAL_DESPAWN))
+        {
+            it->second.bots[i] = bot->GetGUID();
+            bot->AI()->AttackStart(player);
+        }
     }
     player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
     player->m_Events.AddEventAtOffset([guid, generation] { ShrinkOnce(guid, generation); }, 15s);
@@ -160,8 +174,9 @@ static void Cleanup(Player* player, bool restore)
         return;
 
     State state = it->second;
-    if (Creature* bot = ObjectAccessor::GetCreature(*player, state.bot))
-        bot->DespawnOrUnsummon();
+    for (ObjectGuid botGuid : state.bots)
+        if (Creature* bot = ObjectAccessor::GetCreature(*player, botGuid))
+            bot->DespawnOrUnsummon();
     ClearBoundary(player, state);
     Sessions.erase(it);
 
@@ -255,8 +270,8 @@ public:
 
         uint32 generation = NextGeneration++;
         Sessions.emplace(player->GetGUID(), State{ player->GetMapId(), player->GetPositionX(),
-            player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), ObjectGuid::Empty,
-            {}, 0.0f, generation, {} });
+            player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, 0.0f,
+            generation, {} });
         player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
 
         ObjectGuid guid = player->GetGUID();
@@ -299,10 +314,11 @@ public:
             return true;
         }
 
-        if (Creature* bot = ObjectAccessor::GetCreature(*player, it->second.bot))
-            bot->DespawnOrUnsummon();
+        for (ObjectGuid botGuid : it->second.bots)
+            if (Creature* bot = ObjectAccessor::GetCreature(*player, botGuid))
+                bot->DespawnOrUnsummon();
         ClearBoundary(player, it->second);
-        it->second.bot = ObjectGuid::Empty;
+        it->second.bots.fill(ObjectGuid::Empty);
         it->second.radius = 0.0f;
         it->second.lastAbility = {};
         uint32 generation = NextGeneration++;
@@ -337,17 +353,23 @@ public:
             handler->PSendSysMessage("Stormbreak: Gale Arc on cooldown.");
             return true;
         }
-        Creature* bot = ObjectAccessor::GetCreature(*player, it->second.bot);
-        if (!bot || !bot->IsAlive())
+        Creature* bot = nullptr;
+        float distance = GaleArcRange;
+        for (ObjectGuid botGuid : it->second.bots)
         {
-            handler->PSendSysMessage("Stormbreak: no rival.");
-            return true;
+            if (Creature* candidate = ObjectAccessor::GetCreature(*player, botGuid))
+            {
+                float candidateDistance = player->GetDistance(candidate);
+                if (candidate->IsAlive() && candidateDistance <= distance)
+                {
+                    bot = candidate;
+                    distance = candidateDistance;
+                }
+            }
         }
-
-        float distance = player->GetDistance(bot);
-        if (distance > GaleArcRange)
+        if (!bot)
         {
-            handler->PSendSysMessage("Stormbreak: Gale Arc out of range ({:.0f}/{:.0f} yd).", distance, GaleArcRange);
+            handler->PSendSysMessage("Stormbreak: no rival in range.");
             return true;
         }
 
