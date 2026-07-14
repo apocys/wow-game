@@ -5,6 +5,7 @@
 #include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "ScriptedCreature.h"
 #include "WorldSession.h"
 
 #include <chrono>
@@ -25,6 +26,8 @@ constexpr uint32 GaleArcDamage = 24;
 constexpr float GaleArcRange = 8.0f;
 constexpr float GaleArcKnockback = 4.0f;
 constexpr uint32 BoundaryDamage = 200;
+constexpr float DodgeDistance = 5.0f;
+constexpr uint32 DodgeIntervalMs = 10000;
 
 struct State
 {
@@ -126,6 +129,53 @@ static void Cleanup(Player* player, bool restore)
     if (restore)
         player->TeleportTo(state.map, state.x, state.y, state.z, state.o);
 }
+
+class Rival final : public CreatureScript
+{
+public:
+    Rival() : CreatureScript("stormbreak_rival") { }
+
+    struct RivalAI final : public ScriptedAI
+    {
+        explicit RivalAI(Creature* creature) : ScriptedAI(creature) { }
+
+        uint32 dodgeTimer = DodgeIntervalMs;
+
+        void Reset() override
+        {
+            dodgeTimer = DodgeIntervalMs;
+        }
+
+        void JustEngagedWith(Unit* who) override
+        {
+            if (who)
+                me->GetMotionMaster()->MoveChase(who);
+        }
+
+        void UpdateAI(uint32 diff) override
+        {
+            if (!UpdateVictim())
+                return;
+
+            if (dodgeTimer <= diff)
+            {
+                float angle = me->GetAngle(me->GetVictim()) + M_PI_2;
+                me->GetMotionMaster()->MovePoint(1, me->GetPositionX() + DodgeDistance * std::cos(angle),
+                    me->GetPositionY() + DodgeDistance * std::sin(angle), me->GetPositionZ());
+                dodgeTimer = DodgeIntervalMs;
+            }
+            else
+                dodgeTimer -= diff;
+
+            DoMeleeAttackIfReady();
+        }
+    };
+
+    CreatureAI* GetAI(Creature* creature) const override
+    {
+        return new RivalAI(creature);
+    }
+};
 
 class Commands final : public CommandScript
 {
@@ -274,6 +324,7 @@ public:
 
 void AddStormbreakPhaseAScripts()
 {
+    new Stormbreak::Rival();
     new Stormbreak::Commands();
     new Stormbreak::Logout();
 }

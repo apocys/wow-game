@@ -16,8 +16,8 @@ INSERT INTO `creature_template` (
 ) VALUES (
   @ENTRY, 0, 0, 0, 0, 0, 'Brin', 'Stormbreak Rival', NULL, 0, 80, 80, 2, 14, 0,
   1.0, 1.14286, 1.0, 1.0, 30, 1, 0, 1.0, 2000, 2000, 1, 1, 1,
-  0, 2048, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'AggressorAI', 0, 1,
-  3.0, 1, 1, 1, 0, 0, 1, 0, 0, '', 12340
+  0, 2048, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, 1,
+  3.0, 1, 1, 1, 0, 0, 1, 0, 0, 'stormbreak_rival', 12340
 );
 
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`)
