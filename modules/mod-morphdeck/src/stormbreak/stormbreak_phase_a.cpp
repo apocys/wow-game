@@ -8,6 +8,7 @@
 #include "WorldSession.h"
 
 #include <chrono>
+#include <cmath>
 #include <unordered_map>
 
 using namespace Acore::ChatCommands;
@@ -20,7 +21,9 @@ constexpr float ArenaX = 0.0f, ArenaY = 0.0f, ArenaZ = 20.0f, ArenaO = 0.0f;
 constexpr uint32 BotEntry = 900100;
 constexpr float InitialRadius = 30.0f;
 constexpr float ShrunkRadius = 20.0f;
-constexpr uint32 AbilityDamage = 500;
+constexpr uint32 GaleArcDamage = 24;
+constexpr float GaleArcRange = 8.0f;
+constexpr float GaleArcKnockback = 4.0f;
 constexpr uint32 BoundaryDamage = 200;
 
 struct State
@@ -38,7 +41,12 @@ static void Countdown(ObjectGuid guid, uint32 number)
 {
     if (Player* player = ObjectAccessor::FindPlayer(guid))
         if (Sessions.contains(guid))
-            player->GetSession()->SendAreaTriggerMessage(number ? "Stormbreak — {}" : "FIGHT!", number);
+        {
+            if (number)
+                player->GetSession()->SendAreaTriggerMessage("Stormbreak — {}", number);
+            else
+                player->GetSession()->SendAreaTriggerMessage("FIGHT!");
+        }
 }
 
 static void BoundaryTick(ObjectGuid guid)
@@ -183,7 +191,7 @@ public:
         auto now = std::chrono::steady_clock::now();
         if (now - it->second.lastAbility < 5s)
         {
-            handler->PSendSysMessage("Stormbreak: ability on cooldown.");
+            handler->PSendSysMessage("Stormbreak: Gale Arc on cooldown.");
             return true;
         }
         Creature* bot = ObjectAccessor::GetCreature(*player, it->second.bot);
@@ -193,9 +201,19 @@ public:
             return true;
         }
 
+        float distance = player->GetDistance(bot);
+        if (distance > GaleArcRange)
+        {
+            handler->PSendSysMessage("Stormbreak: Gale Arc out of range ({:.0f}/{:.0f} yd).", distance, GaleArcRange);
+            return true;
+        }
+
         it->second.lastAbility = now;
-        Unit::DealDamage(player, bot, AbilityDamage, nullptr, DIRECT_DAMAGE, SPELL_SCHOOL_MASK_FIRE);
-        handler->PSendSysMessage("Stormbreak: ability hit for {}!", AbilityDamage);
+        Unit::DealDamage(player, bot, GaleArcDamage, nullptr, DIRECT_DAMAGE, SPELL_SCHOOL_MASK_NATURE);
+        float angle = player->GetAngle(bot);
+        bot->GetMotionMaster()->MovePoint(0, bot->GetPositionX() + GaleArcKnockback * std::cos(angle),
+            bot->GetPositionY() + GaleArcKnockback * std::sin(angle), bot->GetPositionZ());
+        handler->PSendSysMessage("Stormbreak: Gale Arc hit for {}! Rival knocked back.", GaleArcDamage);
         return true;
     }
 };
