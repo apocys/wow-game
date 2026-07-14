@@ -120,15 +120,7 @@ public:
         ObjectGuid guid = player->GetGUID();
         player->m_Events.AddEventAtOffset([guid] { Countdown(guid, 3); }, 1s);
         player->m_Events.AddEventAtOffset([guid] { Countdown(guid, 2); }, 2s);
-        player->m_Events.AddEventAtOffset([guid]
-        {
-            Countdown(guid, 1);
-            if (Player* active = ObjectAccessor::FindPlayer(guid))
-                if (auto it = Sessions.find(guid); it != Sessions.end())
-                    if (Creature* bot = active->SummonCreature(BotEntry, active->GetPositionX() + 5.0f,
-                        active->GetPositionY(), active->GetPositionZ(), active->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN))
-                        it->second.bot = bot->GetGUID();
-        }, 3s);
+        player->m_Events.AddEventAtOffset([guid] { Countdown(guid, 1); }, 3s);
         player->m_Events.AddEventAtOffset([guid]
         {
             Countdown(guid, 0);
@@ -137,6 +129,9 @@ public:
                 it->second.radius = InitialRadius;
                 if (Player* active = ObjectAccessor::FindPlayer(guid))
                 {
+                    if (Creature* bot = active->SummonCreature(BotEntry, active->GetPositionX() + 5.0f,
+                        active->GetPositionY(), active->GetPositionZ(), active->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN))
+                        it->second.bot = bot->GetGUID();
                     active->m_Events.AddEventAtOffset([guid] { BoundaryTick(guid); }, 2s);
                     active->m_Events.AddEventAtOffset([guid] { ShrinkOnce(guid); }, 15s);
                 }
