@@ -32,7 +32,7 @@ static void Countdown(ObjectGuid guid, uint32 number)
 {
     if (Player* player = ObjectAccessor::FindPlayer(guid))
         if (Sessions.contains(guid))
-            player->GetSession()->SendAreaTriggerMessage(number ? "Stormbreak — %u" : "FIGHT!", number);
+            player->GetSession()->SendAreaTriggerMessage(number ? "Stormbreak — {}" : "FIGHT!", number);
 }
 
 static void Cleanup(Player* player, bool restore)
