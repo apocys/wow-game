@@ -82,7 +82,8 @@ static void BoundaryTick(ObjectGuid guid, uint32 generation)
 {
     Player* player = ObjectAccessor::FindPlayer(guid);
     auto it = Sessions.find(guid);
-    if (!player || it == Sessions.end() || it->second.generation != generation || it->second.radius <= 0.0f)
+    if (!player || it == Sessions.end() || it->second.generation != generation || it->second.radius <= 0.0f ||
+        it->second.ended)
         return;
 
     float dx = player->GetPositionX() - ArenaX;
@@ -125,7 +126,7 @@ static void ShrinkOnce(ObjectGuid guid, uint32 generation)
 {
     Player* player = ObjectAccessor::FindPlayer(guid);
     auto it = Sessions.find(guid);
-    if (!player || it == Sessions.end() || it->second.generation != generation)
+    if (!player || it == Sessions.end() || it->second.generation != generation || it->second.ended)
         return;
     it->second.radius = ShrunkRadius;
     RenderBoundary(player, it->second);
@@ -186,6 +187,7 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
     it->second.radius = InitialRadius;
     RenderBoundary(player, it->second);
     SendRecord(player, it->second, "FIGHT");
+    uint32 spawnedCount = 0;
     for (uint32 i = 0; i < RivalCount; ++i)
     {
         if (Creature* bot = player->SummonCreature(BotEntry, player->GetPositionX() + RivalOffsets[i][0],
@@ -194,7 +196,14 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
         {
             it->second.bots[i] = bot->GetGUID();
             bot->AI()->AttackStart(player);
+            ++spawnedCount;
         }
+    }
+    if (!spawnedCount)
+    {
+        player->GetSession()->SendAreaTriggerMessage("Stormbreak failed to summon rivals.");
+        Cleanup(player, true);
+        return;
     }
     player->m_Events.AddEventAtOffset([guid, generation] { ResultTick(guid, generation); }, 1s);
     player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
