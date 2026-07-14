@@ -23,6 +23,7 @@ constexpr float ArenaX = 0.0f, ArenaY = 0.0f, ArenaZ = 20.0f, ArenaO = 0.0f;
 constexpr uint32 BotEntry = 900100;
 constexpr uint32 BoundaryEntry = 900101;
 constexpr uint32 BoundaryMarkerCount = 24;
+constexpr uint32 ProtocolVersion = 1;
 constexpr float InitialRadius = 30.0f;
 constexpr float ShrunkRadius = 20.0f;
 constexpr uint32 GaleArcDamage = 24;
@@ -82,6 +83,12 @@ static void BoundaryTick(ObjectGuid guid, uint32 generation)
     player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
 }
 
+static void SendRecord(Player* player, State const& state, char const* phase)
+{
+    ChatHandler(player->GetSession()).PSendSysMessage(
+        "SBREC|v={}|phase={}|radius={:.0f}", ProtocolVersion, phase, state.radius);
+}
+
 static void ClearBoundary(Player* player, State& state)
 {
     for (ObjectGuid markerGuid : state.boundary)
@@ -110,6 +117,7 @@ static void ShrinkOnce(ObjectGuid guid, uint32 generation)
         return;
     it->second.radius = ShrunkRadius;
     RenderBoundary(player, it->second);
+    SendRecord(player, it->second, "SHRINK");
     player->GetSession()->SendAreaTriggerMessage("The storm shrinks!");
 }
 
@@ -122,6 +130,7 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
 
     it->second.radius = InitialRadius;
     RenderBoundary(player, it->second);
+    SendRecord(player, it->second, "FIGHT");
     if (Creature* bot = player->SummonCreature(BotEntry, player->GetPositionX() + 5.0f,
         player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN))
     {
