@@ -11,6 +11,7 @@
 #include <chrono>
 #include <cmath>
 #include <unordered_map>
+#include <vector>
 
 using namespace Acore::ChatCommands;
 using namespace std::chrono_literals;
@@ -20,6 +21,8 @@ namespace Stormbreak
 constexpr uint32 ArenaMap = 44;
 constexpr float ArenaX = 0.0f, ArenaY = 0.0f, ArenaZ = 20.0f, ArenaO = 0.0f;
 constexpr uint32 BotEntry = 900100;
+constexpr uint32 BoundaryEntry = 900101;
+constexpr uint32 BoundaryMarkerCount = 24;
 constexpr float InitialRadius = 30.0f;
 constexpr float ShrunkRadius = 20.0f;
 constexpr uint32 GaleArcDamage = 24;
@@ -34,6 +37,7 @@ struct State
     uint32 map;
     float x, y, z, o;
     ObjectGuid bot;
+    std::vector<ObjectGuid> boundary;
     float radius = 0.0f;
     uint32 generation = 1;
     std::chrono::steady_clock::time_point lastAbility{};
@@ -78,6 +82,26 @@ static void BoundaryTick(ObjectGuid guid, uint32 generation)
     player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
 }
 
+static void ClearBoundary(Player* player, State& state)
+{
+    for (ObjectGuid markerGuid : state.boundary)
+        if (Creature* marker = ObjectAccessor::GetCreature(*player, markerGuid))
+            marker->DespawnOrUnsummon();
+    state.boundary.clear();
+}
+
+static void RenderBoundary(Player* player, State& state)
+{
+    ClearBoundary(player, state);
+    for (uint32 i = 0; i < BoundaryMarkerCount; ++i)
+    {
+        float angle = static_cast<float>(2.0 * M_PI * i / BoundaryMarkerCount);
+        if (Creature* marker = player->SummonCreature(BoundaryEntry, ArenaX + state.radius * std::cos(angle),
+            ArenaY + state.radius * std::sin(angle), ArenaZ, angle, TEMPSUMMON_MANUAL_DESPAWN))
+            state.boundary.push_back(marker->GetGUID());
+    }
+}
+
 static void ShrinkOnce(ObjectGuid guid, uint32 generation)
 {
     Player* player = ObjectAccessor::FindPlayer(guid);
@@ -85,6 +109,7 @@ static void ShrinkOnce(ObjectGuid guid, uint32 generation)
     if (!player || it == Sessions.end() || it->second.generation != generation)
         return;
     it->second.radius = ShrunkRadius;
+    RenderBoundary(player, it->second);
     player->GetSession()->SendAreaTriggerMessage("The storm shrinks!");
 }
 
@@ -96,6 +121,7 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
         return;
 
     it->second.radius = InitialRadius;
+    RenderBoundary(player, it->second);
     if (Creature* bot = player->SummonCreature(BotEntry, player->GetPositionX() + 5.0f,
         player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN))
     {
@@ -127,6 +153,7 @@ static void Cleanup(Player* player, bool restore)
     State state = it->second;
     if (Creature* bot = ObjectAccessor::GetCreature(*player, state.bot))
         bot->DespawnOrUnsummon();
+    ClearBoundary(player, state);
     Sessions.erase(it);
 
     if (restore)
@@ -220,7 +247,7 @@ public:
         uint32 generation = NextGeneration++;
         Sessions.emplace(player->GetGUID(), State{ player->GetMapId(), player->GetPositionX(),
             player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), ObjectGuid::Empty,
-            0.0f, generation, {} });
+            {}, 0.0f, generation, {} });
         player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
 
         ObjectGuid guid = player->GetGUID();
@@ -265,6 +292,7 @@ public:
 
         if (Creature* bot = ObjectAccessor::GetCreature(*player, it->second.bot))
             bot->DespawnOrUnsummon();
+        ClearBoundary(player, it->second);
         it->second.bot = ObjectGuid::Empty;
         it->second.radius = 0.0f;
         it->second.lastAbility = {};
