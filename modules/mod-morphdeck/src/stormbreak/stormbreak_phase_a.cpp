@@ -32,28 +32,36 @@ struct State
     float x, y, z, o;
     ObjectGuid bot;
     float radius = 0.0f;
+    uint32 generation = 1;
     std::chrono::steady_clock::time_point lastAbility{};
 };
 
 static std::unordered_map<ObjectGuid, State> Sessions;
 
-static void Countdown(ObjectGuid guid, uint32 number)
+static bool IsCurrent(ObjectGuid guid, uint32 generation)
 {
-    if (Player* player = ObjectAccessor::FindPlayer(guid))
-        if (Sessions.contains(guid))
-        {
-            if (number)
-                player->GetSession()->SendAreaTriggerMessage("Stormbreak — {}", number);
-            else
-                player->GetSession()->SendAreaTriggerMessage("FIGHT!");
-        }
+    auto it = Sessions.find(guid);
+    return it != Sessions.end() && it->second.generation == generation;
 }
 
-static void BoundaryTick(ObjectGuid guid)
+static void Countdown(ObjectGuid guid, uint32 generation, uint32 number)
+{
+    if (!IsCurrent(guid, generation))
+        return;
+    if (Player* player = ObjectAccessor::FindPlayer(guid))
+    {
+        if (number)
+            player->GetSession()->SendAreaTriggerMessage("Stormbreak — {}", number);
+        else
+            player->GetSession()->SendAreaTriggerMessage("FIGHT!");
+    }
+}
+
+static void BoundaryTick(ObjectGuid guid, uint32 generation)
 {
     Player* player = ObjectAccessor::FindPlayer(guid);
     auto it = Sessions.find(guid);
-    if (!player || it == Sessions.end() || it->second.radius <= 0.0f)
+    if (!player || it == Sessions.end() || it->second.generation != generation || it->second.radius <= 0.0f)
         return;
 
     float dx = player->GetPositionX() - ArenaX;
@@ -63,17 +71,44 @@ static void BoundaryTick(ObjectGuid guid)
         player->GetSession()->SendAreaTriggerMessage("The storm burns!");
         player->EnvironmentalDamage(DAMAGE_FIRE, BoundaryDamage);
     }
-    player->m_Events.AddEventAtOffset([guid] { BoundaryTick(guid); }, 2s);
+    player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
 }
 
-static void ShrinkOnce(ObjectGuid guid)
+static void ShrinkOnce(ObjectGuid guid, uint32 generation)
 {
     Player* player = ObjectAccessor::FindPlayer(guid);
     auto it = Sessions.find(guid);
-    if (!player || it == Sessions.end())
+    if (!player || it == Sessions.end() || it->second.generation != generation)
         return;
     it->second.radius = ShrunkRadius;
     player->GetSession()->SendAreaTriggerMessage("The storm shrinks!");
+}
+
+static void StartMatch(ObjectGuid guid, uint32 generation)
+{
+    Player* player = ObjectAccessor::FindPlayer(guid);
+    auto it = Sessions.find(guid);
+    if (!player || it == Sessions.end() || it->second.generation != generation)
+        return;
+
+    it->second.radius = InitialRadius;
+    if (Creature* bot = player->SummonCreature(BotEntry, player->GetPositionX() + 5.0f,
+        player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN))
+        it->second.bot = bot->GetGUID();
+    player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
+    player->m_Events.AddEventAtOffset([guid, generation] { ShrinkOnce(guid, generation); }, 15s);
+}
+
+static void ScheduleCountdown(Player* player, ObjectGuid guid, uint32 generation)
+{
+    player->m_Events.AddEventAtOffset([guid, generation] { Countdown(guid, generation, 3); }, 1s);
+    player->m_Events.AddEventAtOffset([guid, generation] { Countdown(guid, generation, 2); }, 2s);
+    player->m_Events.AddEventAtOffset([guid, generation] { Countdown(guid, generation, 1); }, 3s);
+    player->m_Events.AddEventAtOffset([guid, generation]
+    {
+        Countdown(guid, generation, 0);
+        StartMatch(guid, generation);
+    }, 4s);
 }
 
 static void Cleanup(Player* player, bool restore)
@@ -103,7 +138,8 @@ public:
             { "enter", HandleEnter, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "leave", HandleLeave, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "status", HandleStatus, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
-            { "ability", HandleAbility, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No }
+            { "ability", HandleAbility, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
+            { "replay", HandleReplay, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No }
         };
         static ChatCommandTable root = { { "stormbreak", sub } };
         return root;
@@ -122,29 +158,11 @@ public:
 
         Sessions.emplace(player->GetGUID(), State{ player->GetMapId(), player->GetPositionX(),
             player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), ObjectGuid::Empty,
-            0.0f, {} });
+            0.0f, 1, {} });
         player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
 
         ObjectGuid guid = player->GetGUID();
-        player->m_Events.AddEventAtOffset([guid] { Countdown(guid, 3); }, 1s);
-        player->m_Events.AddEventAtOffset([guid] { Countdown(guid, 2); }, 2s);
-        player->m_Events.AddEventAtOffset([guid] { Countdown(guid, 1); }, 3s);
-        player->m_Events.AddEventAtOffset([guid]
-        {
-            Countdown(guid, 0);
-            if (auto it = Sessions.find(guid); it != Sessions.end())
-            {
-                it->second.radius = InitialRadius;
-                if (Player* active = ObjectAccessor::FindPlayer(guid))
-                {
-                    if (Creature* bot = active->SummonCreature(BotEntry, active->GetPositionX() + 5.0f,
-                        active->GetPositionY(), active->GetPositionZ(), active->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN))
-                        it->second.bot = bot->GetGUID();
-                    active->m_Events.AddEventAtOffset([guid] { BoundaryTick(guid); }, 2s);
-                    active->m_Events.AddEventAtOffset([guid] { ShrinkOnce(guid); }, 15s);
-                }
-            }
-        }, 4s);
+        ScheduleCountdown(player, guid, 1);
         handler->PSendSysMessage("Stormbreak: entering arena.");
         return true;
     }
@@ -168,6 +186,31 @@ public:
     {
         Player* player = handler->GetPlayer();
         handler->PSendSysMessage("Stormbreak: {}.", player && Sessions.contains(player->GetGUID()) ? "inside" : "outside");
+        return true;
+    }
+
+    static bool HandleReplay(ChatHandler* handler)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+        auto it = Sessions.find(player->GetGUID());
+        if (it == Sessions.end())
+        {
+            handler->PSendSysMessage("Stormbreak: not inside.");
+            return true;
+        }
+
+        if (Creature* bot = ObjectAccessor::GetCreature(*player, it->second.bot))
+            bot->DespawnOrUnsummon();
+        it->second.bot = ObjectGuid::Empty;
+        it->second.radius = 0.0f;
+        it->second.lastAbility = {};
+        uint32 generation = ++it->second.generation;
+
+        player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
+        ScheduleCountdown(player, player->GetGUID(), generation);
+        handler->PSendSysMessage("Stormbreak: replaying — fresh match.");
         return true;
     }
 
