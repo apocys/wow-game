@@ -1,0 +1,236 @@
+# Stormbreak C10 — Ember Bloom (AoE burst + 3-tick burn) on the two-slot loadout board: RUNTIME EVIDENCE
+# Captured: 2026-07-15 (relative-time inline, +ss.mmm from each probe's first in-world verify)
+# Repo: /Users/apocys/.openclaw/workspace/tmp/wow-game
+# Branch: apomac/stormbreak-arena  Commit: 7d70c4a0225d3e4f8c2be6e60218dcbe91b42bcc
+#   (Stormbreak C10: Ember Bloom ability (AoE burst + burn) on two-slot loadout board)
+# Runtime: docker ac-worldserver (acore/ac-wotlk-worldserver:master, image ee094d83914f,
+#          REBUILT from this commit at 2026-07-15 22:11 +0200), ac-authserver, mysql 8.4.
+# Probe: ../wowee-mac/WoWee/build/bin/world_entry_probe — the same harness the C7/C8 gates used
+#        (--chat-seq / --no-swing / SBREC + system-chat capture; run from its bin/ dir so the
+#        relative Data/expansions/wotlk/opcodes.json table resolves). Each probe was run under
+#        `script -q /dev/null <probe>` so the probe's stdout line-buffers and each SBREC record is
+#        flushed AS IT ARRIVES, then prefixed with a monotonic wall-clock stamp
+#        (perl Time::HiRes) — this is what lets the 1 s burn cadence be read directly off the log.
+# Account WOWEEPROBE (gmlevel 3), character Morphhero (guid 1), homebind = map 0
+#   (Northshire, -8949.95,-132.493,83.5312).
+#
+# GOAL: prove AC-07 Ember Bloom end-to-end in-world on the two-slot ranked board — an equipped
+#       Ember Bloom (granted into slot 1 alongside the seeded Gale Arc in slot 0) casts an
+#       instantaneous AoE burst to every living rival inside the 6 f radius, kindles a three-tick
+#       burn on each rival hit (4 damage/tick at 1 s cadence, 12 total per victim, ticks_left 2/1/0),
+#       and that burn is a guarded closure that silently drops in-flight ticks when the match ends
+#       (player leaves) — no tick fires after the session is gone. Gale Arc must still cast
+#       byte-for-byte unchanged in the same session (its own 5 s cooldown, separate from Ember's 7 s).
+#
+# ============================================================================
+# RESULT: PASS — Ember Bloom fires exactly as designed.
+#   Equipped into slot 1, `.stormbreak ability 1` bursts every rival inside 6 f for the rank-1
+#   value 18, emits one SBREC EMBER record (targets = the count actually struck), then kindles a
+#   flat three-tick burn on each victim: SBREC BURN dmg=4 with ticks_left 2 → 1 → 0, one wave per
+#   second, and nothing after ticks_left=0. A recast inside 7 s reports "Ember Bloom on cooldown."
+#   Leaving mid-burn tears the session down and the burn chain silently stops — no ticks after the
+#   leave (guarded closure). Gale Arc still hits for 24 with knockback and reports its own cooldown,
+#   unchanged from C9. ctest 52/52 green (45 pre-existing + 7 new StormbreakAbility). No code change
+#   was required — nothing misbehaved at runtime.
+# ============================================================================
+#
+# ==========================================================================
+# STEP 1 — REBUILD + REDEPLOY the worldserver at commit 7d70c4a; verify the C10 strings are baked in
+# ==========================================================================
+# The running container before this gate was the C8 build — its binary did NOT contain the Ember
+# strings (verified: `grep -a -c 'phase=EMBER' worldserver` = 0; banner was rev 34bc9e6). A genuine
+# rebuild was required.
+#
+#   $ docker compose build ac-worldserver            # baked-binary image, COPY src + modules
+#     ... [100%] Built target worldserver
+#     ... Image acore/ac-wotlk-worldserver:master Built   (exit 0)
+#   $ docker compose up -d --force-recreate ac-worldserver
+#     ... Container ac-worldserver Started            (exit 0)
+#
+# Post-rebuild binary now contains every C10 Ember string (grep -a -o on the in-container
+# /azerothcore/env/dist/bin/worldserver):
+#     phase=EMBER|rank=
+#     phase=BURN|dmg=
+#     Ember Bloom (rank {}) burst
+#     grant expects gale|ember|dew|root
+#     AzerothCore rev. 7d70c4a0225d           <== HEAD; the pre-rebuild binary was rev 34bc9e6
+#
+# Worldserver banner from the freshly-recreated container (env/dist/logs/Server.log):
+AzerothCore rev. 7d70c4a0225d+ 2026-07-15 21:47:27 +0200 (apomac/stormbreak-arena branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon) ready...
+#   WORLD: World Initialized In 0 Minutes 3 Seconds
+#   docker image: acore/ac-wotlk-worldserver:master  id ee094d83914f  (created 2026-07-15 22:11 +0200)
+#   Errors.log after boot: only the pre-existing, C10-unrelated asset placeholders
+#     ("Creature (Entry: 900000) does not have any existing display id ...";
+#      "creature (SpawnId: 9000010) ... not existed map (Id: 9000), skipped.") — no C10 errors.
+#
+# ==========================================================================
+# STEP 2 — ctest after the rebuild: 52/52 green (45 pre-existing + 7 new StormbreakAbility)
+# ==========================================================================
+# The six module test sources (Progression 11 + Ledger 12 + Attribution 9 + Reconnect 2 + Loadout 11
+# + Ability 7 = 52) are dependency-free beyond Define.h, so they build via the same standalone
+# GoogleTest harness the C7/C8/C9 gates used (Homebrew googletest, clang -std=c++20, -I src/common
+# for Define.h) — the identical sources the module registers into unit_tests via
+# ACORE_MODULE_TEST_SOURCES. The 7 new AC-07 spec tests are #46-52; tail of the run:
+#
+#   46/52 Test #46: StormbreakAbility.CooldownMsPerFamily .............   Passed  0.00 sec
+#   47/52 Test #47: StormbreakAbility.EmberBurstRankTable .............   Passed  0.00 sec
+#   48/52 Test #48: StormbreakAbility.OffCooldownBoundary .............   Passed  0.00 sec
+#   49/52 Test #49: StormbreakAbility.CooldownIndexMapping ............   Passed  0.00 sec
+#   50/52 Test #50: StormbreakAbility.BurnTotalsMatchAc07 ............    Passed  0.00 sec
+#   51/52 Test #51: StormbreakAbility.EmberIntoSecondSlotRanksUp ......   Passed  0.00 sec
+#   52/52 Test #52: StormbreakAbility.EmberReplacesWeakestNotGaleArc ..   Passed  0.00 sec
+#   100% tests passed, 0 tests failed out of 52
+#   Total Test time (real) = 0.11 sec
+#
+#   codestyle-cpp.py: Everything looks good (no C++ changes in this slice; verification-only).
+#
+# ==========================================================================
+# STEP 3 — the RUNTIME MECHANIC (three fresh-login probes against the rebuilt worldserver)
+# ==========================================================================
+# Reproduction note on timing (no shortcuts): `.stormbreak enter` starts a 4 s countdown, then
+# StartMatch seeds Gale Arc into slot 0 (SeedGaleArc does `state.loadout = {}` first, so a grant
+# BEFORE StartMatch is intentionally wiped) and summons the five rivals at fixed offsets of 5.0 f
+# (and one at 5.66 f) around the caster. The rivals cannot attack the GM caster, so for the first
+# ~2 s (EngageScanIntervalMs) they idle at their spawn offsets before peeling off to the PvE pack —
+# that ~2 s window is when every rival is inside the 6 f Ember radius. So each probe grants Ember
+# AFTER StartMatch (slot 1) and casts within that window. All times below are +ss.mmm from the
+# probe's first in-world verify; enter is sent at +1.5 s, so StartMatch/FIGHT lands at ~+4.0 s
+# (visible below), confirming the 4 s countdown.
+#
+# --------------------------------------------------------------------------
+# 3a. PROBE #1 — the AC-07 gate: equip Ember in slot 1, cast, watch the 3-tick burn, hit the cooldown
+#     probe: world_entry_probe 127.0.0.1 3724 WOWEEPROBE STORM123 Morphhero --observe-ms 14000 \
+#       --chat-seq "1500=.stormbreak enter;6000=.stormbreak grant ember;6300=.stormbreak ability 1;\
+#                   10500=.stormbreak ability 1;11500=.stormbreak status;12800=.stormbreak leave" --no-swing
+# --------------------------------------------------------------------------
++00.000  SEQ[1500ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
++00.032  STORMBREAK CHAT: Stormbreak: entering arena.
++04.065  SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30                          # <- StartMatch, ~4 s after enter
++04.065  SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0     # <- Gale Arc seeded slot 0
++04.486  SEQ[6000ms] CMSG_MESSAGECHAT sent text='.stormbreak grant ember'
++04.527  SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=ember:1    # <- C9 board: Ember into slot 1, rank 1
++04.527  STORMBREAK CHAT: Stormbreak: granted ember — Equipped.
++04.817  SEQ[6300ms] CMSG_MESSAGECHAT sent text='.stormbreak ability 1'
++04.856  SBREC CHAT: SBREC|v=1|phase=EMBER|rank=1|burst=18|targets=4|radius=30 # <- AoE burst: 4 rivals in 6 f, 18 each
++04.856  STORMBREAK CHAT: Stormbreak: Ember Bloom (rank 1) burst 4 rivals for 18! Burn kindled.
++05.052  SBREC CHAT: SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=2      # <- (C5 mending mote, unrelated)
++05.052  SBREC CHAT: SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=1
++05.860  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=2                  # <- burn wave 1 (t+1.00 s), one per victim
++05.860  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
++05.860  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
++05.860  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
++06.859  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=1                  # <- burn wave 2 (+1.00 s)
++06.859  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=1
++06.859  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=1
++06.859  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=1
++07.845  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=0                  # <- burn wave 3 (+0.99 s), LAST tick
++07.845  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=0
++07.845  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=0
++07.845  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=0
++09.024  SEQ[10500ms] CMSG_MESSAGECHAT sent text='.stormbreak ability 1'     # <- recast 4.2 s after cast (< 7 s)
++09.040  STORMBREAK CHAT: Stormbreak: Ember Bloom on cooldown.               # <- per-family 7 s cooldown gate
++09.995  SEQ[11500ms] CMSG_MESSAGECHAT sent text='.stormbreak status'
++10.016  STORMBREAK CHAT: Stormbreak: inside — level 1 xp 0 hp 100/100 sg 0.
++10.016  SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=ember:1    # <- board still Gale+Ember
++11.290  SEQ[12800ms] CMSG_MESSAGECHAT sent text='.stormbreak leave'
++14.104  VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=NOT-SEEN
+#
+#  Observations from PROBE #1:
+#   * ONE EMBER record, targets=4, burst=18 = EmberBurstForRank(1) + LevelDamageBonus*(level-1) = 18+0.
+#   * Exactly 12 BURN records = 4 victims x 3 ticks, dmg=4 each (12 damage/victim), ticks_left 2/1/0.
+#   * Cadence: cast +04.856 → waves at +05.860 / +06.859 / +07.845 = 1.004 s / 0.999 s / 0.986 s ≈ 1 s.
+#   * NOTHING after ticks_left=0 — the chain self-terminates at the 3rd tick (EmberBloomBurnTicks=3).
+#   * Recast at +09.024 (4.2 s after the cast) → "Ember Bloom on cooldown." (7 s per-family gate).
+#
+# --------------------------------------------------------------------------
+# 3b. PROBE #2 — Gale Arc byte-parity in the same session (unchanged from C9)
+#     probe: world_entry_probe ... --observe-ms 11000 \
+#       --chat-seq "1500=.stormbreak enter;6300=.stormbreak ability 0;8000=.stormbreak ability 0;\
+#                   9200=.stormbreak leave" --no-swing
+# --------------------------------------------------------------------------
++00.000  SEQ[1500ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
++04.060  SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30
++04.060  SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
++04.815  SEQ[6300ms] CMSG_MESSAGECHAT sent text='.stormbreak ability 0'
++04.850  STORMBREAK CHAT: Stormbreak: Gale Arc (rank 1) hit for 24! Rival knocked back.  # <- 24 = C9 value, byte-parity
++06.504  SEQ[8000ms] CMSG_MESSAGECHAT sent text='.stormbreak ability 0'
++06.540  STORMBREAK CHAT: Stormbreak: Gale Arc on cooldown.                   # <- Gale's OWN 5 s cooldown (recast +1.7 s)
++07.695  SEQ[9200ms] CMSG_MESSAGECHAT sent text='.stormbreak leave'
++11.117  VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=NOT-SEEN
+#
+#  Observation: slot-0 Gale Arc casts identically to C9 — single-target nearest rival, 24 damage,
+#  knockback, its own 5 s cooldown that is entirely independent of Ember Bloom's 7 s. No regression.
+#
+# --------------------------------------------------------------------------
+# 3c. PROBE #3 — GUARDED CLOSURE: cast Ember, leave mid-burn, prove the burn chain silently stops
+#     probe: world_entry_probe ... --observe-ms 18000 \
+#       --chat-seq "1500=.stormbreak enter;6000=.stormbreak grant ember;6300=.stormbreak ability 1;\
+#                   7700=.stormbreak leave;12000=.stormbreak status" --no-swing
+# --------------------------------------------------------------------------
++00.000  SEQ[1500ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
++04.068  SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30
++04.068  SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
++04.480  SEQ[6000ms] CMSG_MESSAGECHAT sent text='.stormbreak grant ember'
++04.523  SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=ember:1
++04.523  STORMBREAK CHAT: Stormbreak: granted ember — Equipped.
++04.772  SEQ[6300ms] CMSG_MESSAGECHAT sent text='.stormbreak ability 1'
++04.787  SBREC CHAT: SBREC|v=1|phase=EMBER|rank=1|burst=18|targets=5|radius=30  # <- all 5 rivals in 6 f this time
++04.787  STORMBREAK CHAT: Stormbreak: Ember Bloom (rank 1) burst 5 rivals for 18! Burn kindled.
++05.059  SBREC CHAT: SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=2
++05.059  SBREC CHAT: SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=1
++05.795  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=2                  # <- burn wave 1: 5 ticks (one/victim)
++05.795  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
++05.795  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
++05.795  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
++05.795  SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
++06.177  SEQ[7700ms] CMSG_MESSAGECHAT sent text='.stormbreak leave'           # <- leave AFTER wave 1, BEFORE wave 2
+#  ... 14x SMSG_ATTACKSTOP (Cleanup despawns every summon) ... and then NOTHING:
+#      NO ticks_left=1, NO ticks_left=0 — the two remaining burn ticks per victim never fire.
++18.097  VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=NOT-SEEN
+#
+#  Grep proof on the PROBE #3 capture:  grep -c 'phase=BURN' = 5   (only the pre-leave wave)
+#                                       grep -c 'ticks_left=1' = 0 ;  grep -c 'ticks_left=0' = 0
+#  The burn is a guarded closure: EmberBurnTick resolves the caster + session each tick and bails
+#  when `Sessions.find(host) == end` (the leave erased it) — so the in-flight chain silently drops
+#  its remaining ticks. This is the runtime witness of the same guard the unit spec exercises for
+#  replay/leave/victim-death (StormbreakAbility + the generation guard).
+#
+#  Post-leave DB poll (acore_characters.characters guid=1) — the leave PERSISTED to homebind:
+#    online=0  map=0  pos=-8949.95,-132.493   <== back on map 0 (Northshire homebind), off arena.
+#
+#  CONTROL — a fresh login after the leave confirms the session is truly gone (no ghost, no strand):
+#    CHAR name='Morphhero' guid=1 map=0 pos=-8949.95,-132.493,83.5312
+#    VERIFY_WORLD PASS map=0 ...
+#    SEQ[6000ms] CMSG_MESSAGECHAT sent text='.stormbreak status'
+#    STORMBREAK CHAT: Stormbreak: outside.                    # <- session gone; and NO FORFEIT (clean leave, not a strand)
+#    VERDICT realm=PASS ... verify-world=PASS bonus-entity=PASS
+#
+# ==========================================================================
+# ACCEPTANCE CRITERIA — AC-07 Ember Bloom, all satisfied in-world
+# ==========================================================================
+#  E1  Ember Bloom equips into the two-slot board (slot 1) next to seeded Gale Arc (slot 0) via
+#        `.stormbreak grant ember` — LOADOUT slot0=galearc:1|slot1=ember:1 (PROBE#1/#3).       PASS
+#  E2  `.stormbreak ability 1` casts an AoE burst to every living rival inside the 6 f radius —
+#        ONE EMBER record, burst=18 (rank-1), targets=4 (PROBE#1) and targets=5 (PROBE#3).      PASS
+#  E3  Each rival hit takes a three-tick burn: BURN dmg=4, ticks_left 2 → 1 → 0, 12 damage total
+#        per victim — 12 BURN records for 4 victims in PROBE#1.                                 PASS
+#  E4  Burn cadence is 1 s: waves at +05.860 / +06.859 / +07.845 (Δ ≈ 1.00 s) in PROBE#1.       PASS
+#  E5  The burn stops at the 3rd tick — no BURN record after ticks_left=0 (PROBE#1).            PASS
+#  E6  Per-family 7 s cooldown: a recast 4.2 s after the cast → "Ember Bloom on cooldown."      PASS
+#  E7  Guarded closure — leaving mid-burn silently drops the in-flight ticks: PROBE#3 emits the
+#        pre-leave wave (5x ticks_left=2) then ZERO ticks after leave (ticks_left=1/0 count = 0);
+#        DB persists map 0; a fresh login reports "outside" (no ghost session).                 PASS
+#  E8  Gale Arc byte-parity in the same session: hit for 24 + knockback, its OWN 5 s cooldown,
+#        unchanged from C9 (PROBE#2).                                                           PASS
+#  ctest  Progression 11 + Ledger 12 + Attribution 9 + Reconnect 2 + Loadout 11 + Ability 7 = 52/52. PASS
+#
+# ==========================================================================
+# VERDICT: PASS. AC-07 Ember Bloom verified end-to-end in-world on a worldserver rebuilt from commit
+#   7d70c4a. Equipped into slot 1 of the C9 two-slot board, it bursts every rival inside 6 f for the
+#   rank-1 value 18 (one SBREC EMBER record with the real hit count), kindles a flat three-tick burn
+#   on each victim (SBREC BURN dmg=4, ticks_left 2/1/0, one wave per second, 12 damage total), stops
+#   cleanly at the third tick, and gates recasts on its own 7 s cooldown. Leaving mid-burn tears down
+#   the session and the burn chain silently drops its remaining ticks — the guarded closure, witnessed
+#   at runtime. Gale Arc still casts byte-for-byte as in C9 on its independent 5 s cooldown. No code
+#   change was needed. ctest 52/52.
+# ==========================================================================
