@@ -10,6 +10,7 @@
 #include "WorldSession.h"
 #include "stormbreak_attribution.h"
 #include "stormbreak_ledger.h"
+#include "stormbreak_loadout.h"
 #include "stormbreak_progression.h"
 #include "stormbreak_reconnect.h"
 
@@ -46,7 +47,6 @@ constexpr std::array<std::array<float, 2>, RivalCount> RivalOffsets =
 constexpr float InitialRadius = 30.0f;
 constexpr float ShrunkRadius = 20.0f;
 constexpr std::array<uint32, 3> GaleArcDamageByRank = {{ 24, 36, 48 }};
-constexpr uint32 GaleArcMaxRank = 2;
 constexpr float GaleArcRange = 8.0f;
 constexpr float GaleArcKnockback = 4.0f;
 constexpr uint32 BoundaryDamage = 200;
@@ -118,7 +118,11 @@ struct State
     float radius = 0.0f;
     uint32 generation = 1;
     bool ended = false;
-    uint32 galeArcRank = 0;
+    // Two-slot ranked ability loadout (Phase 4 Gate C9). Gale Arc lives in slot 0,
+    // seeded to rank 1 on every StartMatch/replay so it is castable from t=0; wisp
+    // shards rank it up via the pure Loadout model. Positioned here so HandleEnter's
+    // aggregate initializer sets it with a `{}` element before lastAbility.
+    Loadout::Board loadout{};
     std::chrono::steady_clock::time_point lastAbility{};
     // Progression trailer — kept last so HandleEnter's positional aggregate
     // initializer leaves these at their fresh defaults. Do not insert members
@@ -188,6 +192,38 @@ static void SendRecord(Player* player, State const& state, char const* phase)
 {
     ChatHandler(player->GetSession()).PSendSysMessage(
         "SBREC|v={}|phase={}|radius={:.0f}", ProtocolVersion, phase, state.radius);
+}
+
+static char const* AbilityTag(Loadout::Ability ability)
+{
+    switch (ability)
+    {
+        case Loadout::Ability::GaleArc:    return "galearc";
+        case Loadout::Ability::EmberBloom: return "ember";
+        case Loadout::Ability::Dewguard:   return "dew";
+        case Loadout::Ability::Rootsnare:  return "root";
+        default:                           return "none";
+    }
+}
+
+// Additive client feedback (Phase 4 Gate C9): expose both loadout slots and their ranks
+// as a versioned record. A new phase at v=1, consistent with the KILL/CACHE/MOTE additions;
+// existing records are unchanged and unknown-phase records are ignored by older parsers.
+static void SendLoadoutRecord(Player* player, State const& state)
+{
+    Loadout::Slot const& slot0 = Loadout::SlotAt(state.loadout, 0);
+    Loadout::Slot const& slot1 = Loadout::SlotAt(state.loadout, 1);
+    ChatHandler(player->GetSession()).PSendSysMessage(
+        "SBREC|v={}|phase=LOADOUT|slot0={}:{}|slot1={}:{}", ProtocolVersion,
+        AbilityTag(slot0.ability), slot0.rank, AbilityTag(slot1.ability), slot1.rank);
+}
+
+// Seed a fresh loadout for the match: Gale Arc takes slot 0 at rank 1, so it is castable
+// from t=0 before any shard is earned — byte-parity with the old galeArcRank=0 start.
+static void SeedGaleArc(State& state)
+{
+    state.loadout = {};
+    Loadout::ApplyShard(state.loadout, Loadout::Ability::GaleArc);
 }
 
 static void SendLevelUpRecord(Player* player, State const& state)
@@ -290,10 +326,11 @@ static void ConsumeDeadWisps(Player* player, State& state)
             wisp->DespawnOrUnsummon();
         state.wisps.erase(state.wisps.begin() + i);
 
-        if (state.galeArcRank < GaleArcMaxRank)
+        Loadout::ShardResult const result = Loadout::ApplyShard(state.loadout, Loadout::Ability::GaleArc);
+        if (result == Loadout::ShardResult::RankedUp || result == Loadout::ShardResult::Equipped)
         {
-            ++state.galeArcRank;
             SendRecord(player, state, "RANKUP");
+            SendLoadoutRecord(player, state);
             player->GetSession()->SendAreaTriggerMessage("Gale Arc empowered!");
         }
     }
@@ -540,8 +577,10 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
         return;
 
     it->second.radius = InitialRadius;
+    SeedGaleArc(it->second);
     RenderBoundary(player, it->second);
     SendRecord(player, it->second, "FIGHT");
+    SendLoadoutRecord(player, it->second);
     uint32 spawnedCount = 0;
     for (uint32 i = 0; i < RivalCount; ++i)
     {
@@ -814,7 +853,7 @@ public:
         uint32 generation = NextGeneration++;
         Sessions.emplace(player->GetGUID(), State{ player->GetMapId(), player->GetPositionX(),
             player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, {}, {}, {}, {}, 0.0f,
-            generation, false, 0, {} });
+            generation, false, {}, {} });
         player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
 
         ObjectGuid guid = player->GetGUID();
@@ -852,6 +891,7 @@ public:
         State const& state = it->second;
         handler->PSendSysMessage("Stormbreak: inside — level {} xp {} hp {}/{} sg {}.",
             state.level, state.xp, state.hp, state.maxHp, state.stormglass);
+        SendLoadoutRecord(player, state);
         return true;
     }
 
@@ -891,7 +931,7 @@ public:
         it->second.motes.clear();
         it->second.radius = 0.0f;
         it->second.ended = false;
-        it->second.galeArcRank = 0;
+        SeedGaleArc(it->second);
         it->second.lastAbility = {};
         it->second.level = 1;
         it->second.xp = 0;
@@ -955,14 +995,16 @@ public:
         }
 
         it->second.lastAbility = now;
+        // Gale Arc lives in slot 0, seeded at rank 1 while a match is castable (rank is 1..3).
+        uint32 const rank = Loadout::SlotAt(it->second.loadout, 0).rank;
         // Preserve level-1 balance, then add +2 damage for each earned level.
-        uint32 damage = GaleArcDamageByRank[it->second.galeArcRank] + LevelDamageBonus * (it->second.level - 1);
+        uint32 damage = GaleArcDamageByRank[rank - 1] + LevelDamageBonus * (it->second.level - 1);
         Unit::DealDamage(player, bot, damage, nullptr, DIRECT_DAMAGE, SPELL_SCHOOL_MASK_NATURE);
         float angle = player->GetAngle(bot);
         bot->GetMotionMaster()->MovePoint(0, bot->GetPositionX() + GaleArcKnockback * std::cos(angle),
             bot->GetPositionY() + GaleArcKnockback * std::sin(angle), bot->GetPositionZ());
         handler->PSendSysMessage("Stormbreak: Gale Arc (rank {}) hit for {}! Rival knocked back.",
-            it->second.galeArcRank + 1, damage);
+            rank, damage);
         return true;
     }
 
