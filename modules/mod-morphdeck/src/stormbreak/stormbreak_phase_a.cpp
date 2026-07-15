@@ -8,6 +8,7 @@
 #include "ScriptedCreature.h"
 #include "TemporarySummon.h"
 #include "WorldSession.h"
+#include "stormbreak_ability.h"
 #include "stormbreak_attribution.h"
 #include "stormbreak_ledger.h"
 #include "stormbreak_loadout.h"
@@ -121,9 +122,13 @@ struct State
     // Two-slot ranked ability loadout (Phase 4 Gate C9). Gale Arc lives in slot 0,
     // seeded to rank 1 on every StartMatch/replay so it is castable from t=0; wisp
     // shards rank it up via the pure Loadout model. Positioned here so HandleEnter's
-    // aggregate initializer sets it with a `{}` element before lastAbility.
+    // aggregate initializer sets it with a `{}` element before lastCast.
     Loadout::Board loadout{};
-    std::chrono::steady_clock::time_point lastAbility{};
+    // Per-family last-cast timestamps (Phase 4 Gate C10), indexed by AbilitySpec::CooldownIndex
+    // (GaleArc..Rootsnare -> 0..3). Each castable ability gates on its own cooldown, so Gale Arc's
+    // 5 s and Ember Bloom's 7 s never share a timer. The `{}` element in HandleEnter's positional
+    // aggregate still zero-inits every slot (epoch), exactly as the old single timestamp did.
+    std::array<std::chrono::steady_clock::time_point, 4> lastCast{};
     // Progression trailer — kept last so HandleEnter's positional aggregate
     // initializer leaves these at their fresh defaults. Do not insert members
     // above this line without updating that initializer.
@@ -818,6 +823,143 @@ public:
     }
 };
 
+// Additive cast record (Phase 4 Gate C10): the Ember Bloom burst, at v=1 like KILL/CACHE/MOTE.
+// `targets` is the count of rivals the burst actually hit; older parsers ignore unknown phases.
+static void SendEmberRecord(Player* player, State const& state, uint32 rank, uint32 burst, uint32 targets)
+{
+    ChatHandler(player->GetSession()).PSendSysMessage(
+        "SBREC|v={}|phase=EMBER|rank={}|burst={}|targets={}|radius={:.0f}", ProtocolVersion,
+        rank, burst, targets, state.radius);
+}
+
+// One Ember Bloom burn tick, following BoundaryTick's guarded-closure idiom verbatim: it resolves the
+// caster (closure host) and session, bails when the player is gone, the session is missing, the match
+// generation has moved on (a replay/leave silently drops the chain), or the match has ended. It stores
+// GUIDs only — never a raw Creature*/Player* across the tick — and self-reschedules until the last tick.
+static void EmberBurnTick(ObjectGuid hostGuid, uint32 generation, ObjectGuid victimGuid, uint32 ticksLeft)
+{
+    Player* player = ObjectAccessor::FindPlayer(hostGuid);
+    auto it = Sessions.find(hostGuid);
+    if (!player || it == Sessions.end() || it->second.generation != generation || it->second.ended)
+        return;
+
+    if (Creature* victim = ObjectAccessor::GetCreature(*player, victimGuid))
+    {
+        if (victim->IsAlive())
+        {
+            Unit::DealDamage(player, victim, AbilitySpec::EmberBloomBurnPerTick, nullptr, DIRECT_DAMAGE,
+                SPELL_SCHOOL_MASK_NATURE);
+            ChatHandler(player->GetSession()).PSendSysMessage(
+                "SBREC|v={}|phase=BURN|dmg={}|ticks_left={}", ProtocolVersion,
+                AbilitySpec::EmberBloomBurnPerTick, ticksLeft - 1);
+        }
+    }
+
+    if (ticksLeft - 1 > 0)
+        player->m_Events.AddEventAtOffset(
+            [hostGuid, generation, victimGuid, ticksLeft]
+            { EmberBurnTick(hostGuid, generation, victimGuid, ticksLeft - 1); },
+            std::chrono::milliseconds(AbilitySpec::EmberBloomBurnTickMs));
+}
+
+// Gale Arc cast (Phase 4 Gate C10 extracted from HandleAbility, byte-frozen): single-target nearest-rival
+// nature hit plus knockback. The only change from C9 is the cooldown authority — now AbilitySpec::CooldownMs
+// (value-identical 5000 ms) against the per-family lastCast slot — so damage, knockback, records, and the
+// message string are unchanged. Cooldown is checked first, then target selection, then the timestamp is
+// consumed only once a rival is confirmed in range (no-target early-out spends nothing).
+static bool CastGaleArc(ChatHandler* handler, Player* player, State& state, uint32 rank)
+{
+    uint32 const idx = AbilitySpec::CooldownIndex(Loadout::Ability::GaleArc);
+    auto now = std::chrono::steady_clock::now();
+    uint32 const elapsed = static_cast<uint32>(
+        std::chrono::duration_cast<std::chrono::milliseconds>(now - state.lastCast[idx]).count());
+    if (!AbilitySpec::OffCooldown(elapsed, AbilitySpec::CooldownMs(Loadout::Ability::GaleArc)))
+    {
+        handler->PSendSysMessage("Stormbreak: Gale Arc on cooldown.");
+        return true;
+    }
+
+    Creature* bot = nullptr;
+    float distance = GaleArcRange;
+    for (ObjectGuid botGuid : state.bots)
+    {
+        if (Creature* candidate = ObjectAccessor::GetCreature(*player, botGuid))
+        {
+            float candidateDistance = player->GetDistance(candidate);
+            if (candidate->IsAlive() && candidateDistance <= distance)
+            {
+                bot = candidate;
+                distance = candidateDistance;
+            }
+        }
+    }
+    if (!bot)
+    {
+        handler->PSendSysMessage("Stormbreak: no rival in range.");
+        return true;
+    }
+
+    state.lastCast[idx] = now;
+    // Preserve level-1 balance, then add +2 damage for each earned level.
+    uint32 damage = GaleArcDamageByRank[rank - 1] + LevelDamageBonus * (state.level - 1);
+    Unit::DealDamage(player, bot, damage, nullptr, DIRECT_DAMAGE, SPELL_SCHOOL_MASK_NATURE);
+    float angle = player->GetAngle(bot);
+    bot->GetMotionMaster()->MovePoint(0, bot->GetPositionX() + GaleArcKnockback * std::cos(angle),
+        bot->GetPositionY() + GaleArcKnockback * std::sin(angle), bot->GetPositionZ());
+    handler->PSendSysMessage("Stormbreak: Gale Arc (rank {}) hit for {}! Rival knocked back.",
+        rank, damage);
+    return true;
+}
+
+// Ember Bloom cast (Phase 4 Gate C10): an instantaneous AoE burst to every living rival within
+// EmberBloomRadius of the caster, then a three-tick burn kindled on each rival hit. The burst is the
+// ranked primary effect (level-scaled exactly like Gale Arc); the burn is a flat AC-07 constant. Like
+// Gale Arc, the cooldown is consumed only when at least one rival is struck. Caster-parameterised so a
+// future rival AI reuses it unchanged.
+static bool CastEmberBloom(ChatHandler* handler, Player* player, State& state, uint32 rank)
+{
+    uint32 const idx = AbilitySpec::CooldownIndex(Loadout::Ability::EmberBloom);
+    auto now = std::chrono::steady_clock::now();
+    uint32 const elapsed = static_cast<uint32>(
+        std::chrono::duration_cast<std::chrono::milliseconds>(now - state.lastCast[idx]).count());
+    if (!AbilitySpec::OffCooldown(elapsed, AbilitySpec::CooldownMs(Loadout::Ability::EmberBloom)))
+    {
+        handler->PSendSysMessage("Stormbreak: Ember Bloom on cooldown.");
+        return true;
+    }
+
+    uint32 const burst = AbilitySpec::EmberBurstForRank(rank) + LevelDamageBonus * (state.level - 1);
+    uint32 targets = 0;
+    for (ObjectGuid botGuid : state.bots)
+    {
+        Creature* bot = ObjectAccessor::GetCreature(*player, botGuid);
+        if (!bot || !bot->IsAlive() || player->GetDistance(bot) > AbilitySpec::EmberBloomRadius)
+            continue;
+
+        Unit::DealDamage(player, bot, burst, nullptr, DIRECT_DAMAGE, SPELL_SCHOOL_MASK_NATURE);
+        ObjectGuid const hostGuid = player->GetGUID();
+        ObjectGuid const victimGuid = bot->GetGUID();
+        uint32 const generation = state.generation;
+        player->m_Events.AddEventAtOffset(
+            [hostGuid, generation, victimGuid]
+            { EmberBurnTick(hostGuid, generation, victimGuid, AbilitySpec::EmberBloomBurnTicks); },
+            std::chrono::milliseconds(AbilitySpec::EmberBloomBurnTickMs));
+        ++targets;
+    }
+
+    if (targets == 0)
+    {
+        handler->PSendSysMessage("Stormbreak: no rival in range.");
+        return true;
+    }
+
+    state.lastCast[idx] = now;
+    SendEmberRecord(player, state, rank, burst, targets);
+    handler->PSendSysMessage("Stormbreak: Ember Bloom (rank {}) burst {} rivals for {}! Burn kindled.",
+        rank, targets, burst);
+    return true;
+}
+
 class Commands final : public CommandScript
 {
 public:
@@ -833,6 +975,7 @@ public:
             { "ability", HandleAbility, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "cache", HandleCache, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "replay", HandleReplay, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
+            { "grant", HandleGrant, rbac::RBAC_PERM_COMMAND_DEV, Console::No },
             { "xp", HandleXp, rbac::RBAC_PERM_COMMAND_DEV, Console::No }
         };
         static ChatCommandTable root = { { "stormbreak", sub } };
@@ -932,7 +1075,7 @@ public:
         it->second.radius = 0.0f;
         it->second.ended = false;
         SeedGaleArc(it->second);
-        it->second.lastAbility = {};
+        it->second.lastCast = {};
         it->second.level = 1;
         it->second.xp = 0;
         it->second.hp = Progression::BaseMaxHp;
@@ -951,7 +1094,11 @@ public:
         return true;
     }
 
-    static bool HandleAbility(ChatHandler* handler)
+    // Cast the ability equipped in `slot` (optional, default 0). The two-slot board (C9) dispatches
+    // by slot: Gale Arc and Ember Bloom each cast through their own byte-frozen helper on their own
+    // per-family cooldown; an empty slot and the not-yet-shipped families are guarded, never cast.
+    // `.stormbreak ability` with no argument still casts slot 0 (Gale Arc), byte-identical to C9.
+    static bool HandleAbility(ChatHandler* handler, Optional<uint32> slotArg)
     {
         Player* player = handler->GetPlayer();
         if (!player)
@@ -968,43 +1115,72 @@ public:
             return true;
         }
 
-        auto now = std::chrono::steady_clock::now();
-        if (now - it->second.lastAbility < 5s)
+        uint32 const slotIndex = slotArg.value_or(0);
+        if (slotIndex >= Loadout::SlotCount)
         {
-            handler->PSendSysMessage("Stormbreak: Gale Arc on cooldown.");
-            return true;
-        }
-        Creature* bot = nullptr;
-        float distance = GaleArcRange;
-        for (ObjectGuid botGuid : it->second.bots)
-        {
-            if (Creature* candidate = ObjectAccessor::GetCreature(*player, botGuid))
-            {
-                float candidateDistance = player->GetDistance(candidate);
-                if (candidate->IsAlive() && candidateDistance <= distance)
-                {
-                    bot = candidate;
-                    distance = candidateDistance;
-                }
-            }
-        }
-        if (!bot)
-        {
-            handler->PSendSysMessage("Stormbreak: no rival in range.");
+            handler->PSendSysMessage("Stormbreak: slot must be 0 or 1.");
             return true;
         }
 
-        it->second.lastAbility = now;
-        // Gale Arc lives in slot 0, seeded at rank 1 while a match is castable (rank is 1..3).
-        uint32 const rank = Loadout::SlotAt(it->second.loadout, 0).rank;
-        // Preserve level-1 balance, then add +2 damage for each earned level.
-        uint32 damage = GaleArcDamageByRank[rank - 1] + LevelDamageBonus * (it->second.level - 1);
-        Unit::DealDamage(player, bot, damage, nullptr, DIRECT_DAMAGE, SPELL_SCHOOL_MASK_NATURE);
-        float angle = player->GetAngle(bot);
-        bot->GetMotionMaster()->MovePoint(0, bot->GetPositionX() + GaleArcKnockback * std::cos(angle),
-            bot->GetPositionY() + GaleArcKnockback * std::sin(angle), bot->GetPositionZ());
-        handler->PSendSysMessage("Stormbreak: Gale Arc (rank {}) hit for {}! Rival knocked back.",
-            rank, damage);
+        State& state = it->second;
+        Loadout::Slot const& slot = Loadout::SlotAt(state.loadout, slotIndex);
+        switch (slot.ability)
+        {
+            case Loadout::Ability::None:
+                handler->PSendSysMessage("Stormbreak: that slot is empty.");
+                return true;
+            case Loadout::Ability::GaleArc:
+                return CastGaleArc(handler, player, state, slot.rank);
+            case Loadout::Ability::EmberBloom:
+                return CastEmberBloom(handler, player, state, slot.rank);
+            default:
+                handler->PSendSysMessage("Stormbreak: that ability is not ready yet.");
+                return true;
+        }
+    }
+
+    // Dev acquisition hook (Phase 4 Gate C10): funnel an ability shard into the board through the
+    // pure Loadout::ApplyShard — the single seam every future shard source (world drops, AI) reuses.
+    // It drives the C9 slot-1 rank-up and slot-0-weaker replacement paths at runtime.
+    static bool HandleGrant(ChatHandler* handler, std::string abilityToken)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+        auto it = Sessions.find(player->GetGUID());
+        if (it == Sessions.end())
+        {
+            handler->PSendSysMessage("Stormbreak: not inside.");
+            return true;
+        }
+
+        Loadout::Ability family = Loadout::Ability::None;
+        if (abilityToken == "gale")
+            family = Loadout::Ability::GaleArc;
+        else if (abilityToken == "ember")
+            family = Loadout::Ability::EmberBloom;
+        else if (abilityToken == "dew")
+            family = Loadout::Ability::Dewguard;
+        else if (abilityToken == "root")
+            family = Loadout::Ability::Rootsnare;
+        else
+        {
+            handler->PSendSysMessage("Stormbreak: grant expects gale|ember|dew|root.");
+            return true;
+        }
+
+        State& state = it->second;
+        Loadout::ShardResult const result = Loadout::ApplyShard(state.loadout, family);
+        char const* outcome = "Equipped";
+        switch (result)
+        {
+            case Loadout::ShardResult::Equipped:       outcome = "Equipped";      break;
+            case Loadout::ShardResult::RankedUp:       outcome = "RankedUp";      break;
+            case Loadout::ShardResult::AlreadyMaxRank: outcome = "AlreadyMaxRank"; break;
+            case Loadout::ShardResult::Replaced:       outcome = "Replaced";      break;
+        }
+        SendLoadoutRecord(player, state);
+        handler->PSendSysMessage("Stormbreak: granted {} — {}.", AbilityTag(family), outcome);
         return true;
     }
 

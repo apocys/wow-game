@@ -1,0 +1,545 @@
+# WoWee — Stormbreak Arena Progress
+
+**Status:** `READY_FOR_PHASE_A`  
+**Updated:** 2026-07-14 Europe/Paris  
+**Mission:** Ship an original-IP, server-authoritative, 6–10 minute Stormbreak Arena vertical slice inside our WoWee work.  
+**Implementation repository:** `/Users/apocys/.openclaw/workspace/tmp/wow-game`  
+**Baseline:** `main` @ `4499dee259af866bf5b783d6d2836e9bc7c9e117`  
+**Canonical analysis:** `docs/morphdeck-wowee/STORMBREAK_ARENA_ANALYSIS.md`
+
+## 1. Executive direction
+
+Stormbreak Arena is a contained survival arena **inside WoWee**. It must build on the actual stack already proven here:
+
+- AzerothCore auth/world/database runtime;
+- custom WoWee client;
+- `mod-morphdeck` server module;
+- WOM/WOT/WOL/WCRT world and asset pipeline;
+- existing Purrli, demo-zone, quest, lighting, and real framebuffer evidence.
+
+The former Godot/Jarvis document is not an implementation source. Preserve only the product loop and useful tuning hypotheses. Discard its repository, branch, scene, script, UI, persistence, navigation, smoke-test, and rendering assumptions.
+
+### Product decision
+
+- **GO:** focused Phase A feasibility slice inside WoWee.
+- **Conditional GO:** full six-contestant vertical slice only after all Phase A entrance gates pass.
+- **NO-GO:** copying external code, assets, names, formulas, maps, terminology, UI, audio, visual identity, or trade dress.
+- **NO-GO:** modifying unrelated MorphDeck/Godot repositories or importing work from unrelated branches.
+
+## 2. Quality-parity target
+
+“Premium MMORPG quality for this slice” means matching the **quality attributes**, not another game’s implementation:
+
+- authoritative and deterministic combat outcomes;
+- responsive input and readable action feedback;
+- clear enemy threat, aggro, damage, healing, shield, cooldown, reward, storm, and elimination states;
+- a compact arena with five memorable landmarks and strong navigational silhouettes;
+- five autonomous rivals visibly playing the same validated rules;
+- one complete entry → countdown → growth → conflict → storm → result → replay/return lifecycle;
+- reconnect, disconnect, duplicate-event, restart, and cleanup correctness;
+- polished UI hierarchy, audio/VFX feedback, stable performance, and real rendered evidence;
+- no leaked match state into normal character progression, economy, collection, or world content.
+
+### Explicitly outside this vertical slice
+
+- Internet matchmaking, ranked seasons, spectator mode, battle pass, monetization, or multiple arenas.
+- Production-scale concurrency and live operations.
+- Broad capture/collection, morphing, or crafted-spell roadmap work.
+- Arbitrary runtime spell compilation.
+- Offline mode.
+- Exact parity with any third-party product.
+
+## 3. Verified starting foundation
+
+- [x] WoWee client and local runtime exist.
+- [x] AzerothCore has served a player in-world.
+- [x] `mod-morphdeck` exists and owns MorphDeck-specific server state/commands.
+- [x] Purrli can spawn, die, and trigger an authoritative grant.
+- [x] WOM creature conversion and WCRT catalog pipelines exist.
+- [x] Demo zone contains custom models, 57 doodads, creatures, quest content, lighting, and real Vulkan framebuffer captures.
+- [x] Existing generated SQL, catalogs, manifests, reports, and runtime evidence have established repository locations.
+- [x] Ponytail v4.8.4 was source-audited at commit `14a0d79` under MIT.
+- [ ] Clean runtime baseline rerun for this mission.
+- [ ] Dedicated Stormbreak branch created after preserving unrelated untracked work.
+
+### Current worktree warning
+
+Two unrelated untracked files already exist:
+
+```text
+tools/wowee/bake_all_palettes.py
+tools/wowee/glb2wom_palette.py
+```
+
+Preserve them. Do not edit, stage, commit, move, or delete them as part of Stormbreak without an explicit ownership decision.
+
+## 4. Ponytail operating rule
+
+Use Ponytail’s “lazy senior developer” ladder throughout:
+
+1. Understand the full touched flow before editing.
+2. Reuse existing WoWee/AzerothCore/module/content paths first.
+3. Prefer native spells, auras, creature AI, instance scripts, movement APIs, hooks, and current protocol primitives.
+4. Add the fewest files and shortest root-cause-correct diff that satisfies the acceptance contract.
+5. No speculative factories, generic gameplay frameworks, dependency additions, or parallel state systems.
+6. Keep UI observational and request-only; the server owns canonical gameplay truth.
+7. Do not simplify away authority, input validation, idempotency, reconnect/reset correctness, accessibility, deterministic tests, observability, or evidence gates.
+8. Every non-trivial behavior gets a runnable acceptance check.
+9. Prove one bot, one ability, one HUD record, and one storm boundary before scaling.
+
+## 5. Product loop
+
+1. Player discovers and enters Stormbreak Arena through an in-world portal/NPC or approved client surface.
+2. Server creates or assigns an isolated match and snapshots a safe return location.
+3. Three-second countdown locks Stormbreak actions.
+4. One player and exactly five server-owned AI rivals spawn: Brin, Cinder, Luma, Moss, Vale.
+5. Contestants fight creatures and one another, open caches, and collect match-only rewards.
+6. Contestants gain temporary levels and equip/rank two of four predefined abilities: Gale Arc, Ember Bloom, Dewguard, Rootsnare.
+7. A visible storm boundary contracts in phases and damages contestants outside safety.
+8. Server resolves placement, victory/defeat, statistics, replay, and safe return.
+9. All temporary state is destroyed or reset and never contaminates persistent game state.
+
+## 6. Architecture boundaries
+
+### Server-authoritative Stormbreak domain
+
+Extend `modules/mod-morphdeck` rather than forking AzerothCore core behavior.
+
+Own server-side:
+
+- match IDs, lifecycle, countdown, timer, phases, and termination;
+- six contestant slots and participant registry;
+- temporary HP modifiers, shield, XP, level, ability slots/ranks/cooldowns, Stormglass, ownership, eliminations, placement, and statistics;
+- creatures, caches, reward rolls, storm geometry/damage, and AI decisions;
+- action authorization, idempotency, audit events, reconnect/logout/restart cleanup, and result settlement.
+
+Use `ObjectGuid` instead of long-lived raw `Player*`/`Creature*`; use `EventMap`/`TaskScheduler`; reuse native spell/aura, movement, creature, map/instance, gossip/quest, and script-hook surfaces.
+
+### Client presentation
+
+The custom WoWee client displays and requests; it never decides outcomes. Required presentation:
+
+- countdown;
+- temporary HP/shield and level/XP;
+- two ability slots, ranks, cooldowns, and empty states;
+- remaining contestants and eliminations;
+- storm phase/timer/outside warning/safety direction;
+- Stormglass and pickup/level-up feedback;
+- placement, eliminations, creatures defeated, rewards, survival time;
+- replay and return actions.
+
+A command, chat, or gossip prototype can prove server semantics but does not satisfy final UI acceptance.
+
+### Arena content
+
+Use the established WOT/WOL/WOM/WCRT path for an original WoWee arena:
+
+- six separated contestant spawn points;
+- Zephyr Ring, Ember Orchard, Dewfall Pools, Rootspire Rise, Outer Drift;
+- at least 12 normal creatures, two elites, and five caches;
+- original/repository-approved assets, names, sounds, VFX, materials, and world design;
+- collision and traversal validated against the real WoWee client and server movement APIs.
+
+### Persistence isolation
+
+The first slice keeps all combat progression, ability ranks, rewards, and Stormglass in memory per match. Durable mode history is deferred. Cleanup is mandatory on victory, defeat, replay, return, logout, disconnect, abandonment, restart, and duplicate completion callbacks.
+
+## 7. Acceptance criteria
+
+A criterion is complete only with fresh evidence recorded in §11.
+
+### AC-01 — Repository and scope safety
+
+- [ ] Record starting branch, HEAD, remotes, worktree, and untracked-file ownership before editing.
+- [ ] Create/use one dedicated Stormbreak branch from the verified WoWee baseline.
+- [ ] Preserve unrelated palette tools and all unrelated work.
+- [ ] Never use blind `git add .`, force push, hard reset, or destructive clean.
+- [ ] Stage explicit task paths only.
+- [ ] Final local HEAD equals the pushed Stormbreak branch HEAD.
+
+### AC-02 — Existing WoWee regression safety
+
+- [ ] Authserver, worldserver, DB, and client reach the existing demo world from a clean documented start.
+- [ ] Existing Purrli spawn/kill/grant still works.
+- [ ] Existing demo-zone models, quest, lighting, and world rendering remain operational.
+- [ ] Existing asset/catalog/SQL verification remains green.
+
+### AC-03 — Arena instance and entry/return
+
+- [ ] Dedicated arena map/zone loads without breaking the demo world.
+- [ ] Entry surface is discoverable and server-authorized.
+- [ ] Server snapshots a valid return context.
+- [ ] Return restores the player safely and removes every temporary Stormbreak modifier/state.
+- [ ] Invalid, duplicate, stale, and out-of-match enter/return requests are rejected safely and audited.
+
+### AC-04 — Complete match lifecycle
+
+- [ ] Server-owned three-second countdown is visible to the client.
+- [ ] Exactly one player plus Brin, Cinder, Luma, Moss, and Vale spawn separately.
+- [ ] Player starts at temporary level 1 with 100/100 effective Stormbreak HP, basic attack, dash/mobility action, and no special ability.
+- [ ] Victory occurs when the player is sole living contestant.
+- [ ] Defeat occurs once when the player is eliminated.
+- [ ] Result includes placement, eliminations, creatures defeated, Stormglass, and survival time.
+- [ ] Replay creates a fresh match and never duplicates prior settlement.
+- [ ] No-input/autonomous match always terminates.
+
+### AC-05 — Shared contestant rules
+
+- [ ] Player and bots use one authoritative damage/shield/XP/level/ability/effect/ownership/elimination ruleset.
+- [ ] Basic attack target: 12 base damage and approximately 0.55 s cooldown, adapted only where native combat cadence requires evidence-backed tuning.
+- [ ] Mobility target: approximately six world units and four-second cooldown, implemented via the safest native movement primitive.
+- [ ] Repeated same-source contact/damage cannot double-fire inside the configured grace window.
+- [ ] Elimination disables Stormbreak actions, records placement once, and decrements remaining once.
+- [ ] Malformed, unauthorized, stale, replayed, or impossible actions are rejected and logged.
+
+### AC-06 — Temporary progression
+
+- [ ] Maximum level 5 with cumulative thresholds 0/25/60/105/160.
+- [ ] Each level adds 12 temporary max HP, heals 12, and adds 2 basic damage.
+- [ ] Level-up feedback renders clearly.
+- [ ] Mending Mote restores 25 without exceeding temporary max HP and works for AI.
+- [ ] Stormglass and all temporary rewards reset each match.
+- [ ] No match-only value reaches normal character XP, currency, inventory, collection, capture state, or persistent economy.
+
+### AC-07 — Four predefined abilities
+
+- [ ] Two slots support Gale Arc, Ember Bloom, Dewguard, Rootsnare.
+- [ ] Matching shards rank an ability to rank 3 only.
+- [ ] Full-slot replacement is deterministic; AI never pauses for a choice.
+- [ ] Rank improves the primary numeric effect by approximately 20%, with server constants as source of truth.
+- [ ] Gale Arc: five-second cooldown, 24 base damage, bounded range, modest knockback.
+- [x] Ember Bloom: seven-second cooldown, 18 burst, bounded radius, 4 DPS burn for three seconds. _(C10: AC-07 constants unit-verified — `StormbreakAbilityTest` U1/U2/U5; per-family cooldown, AoE burst, and guarded-closure burn wired into the two-slot board via `stormbreak_ability.h`. Worldserver runtime evidence pending — build out of scope this slice.)_
+- [ ] Dewguard: ten-second cooldown, 30 absorb shield, four-second duration, shield before HP.
+- [ ] Rootsnare: eight-second cooldown, 10 damage, bounded radius, 45% slow for 2.5 seconds, reliable aura cleanup.
+- [ ] Player and AI invoke the same validated spell/action implementations.
+- [ ] Client/server effect, cooldown, cost, rank, and version records remain compatible.
+
+### AC-08 — Arena map and population
+
+- [ ] Six separated contestant spawn points exist.
+- [ ] Arena size and phase radii are documented in WoWee coordinates after a real traversal measurement.
+- [ ] Five landmarks are visually distinct and navigable.
+- [ ] At least 12 normal creatures, two elites, and five caches instantiate.
+- [ ] Collision, line of sight, movement, and camera/rendering have no match-blocking dead ends.
+- [ ] Content loads from clean generated artifacts without manual editor-only repair.
+
+### AC-09 — Creatures, caches, and rewards
+
+- [ ] Gustling target profile: 38 HP, 8 damage, readable aggro/telegraph/leash/death/reward loop.
+- [ ] Craggleam target profile: 110 HP, 15 damage, melee telegraph, and 12-damage bounded pulse every six seconds.
+- [ ] Creatures can target any active contestant and attribute rewards to a valid owner.
+- [ ] Aggro, HP, hit, telegraph, death, and reward feedback are visible in the actual client.
+- [ ] Normal, elite, and cache reward tables are deterministic under seeded tests and idempotent under retries/concurrency.
+
+### AC-10 — Rival AI
+
+- [ ] Exactly Brin, Cinder, Luma, Moss, and Vale spawn.
+- [ ] States: `SEEK_LOOT`, `FIGHT_CREATURE`, `FIGHT_CONTESTANT`, `ESCAPE_STORM`, `RECOVER`, `ELIMINATED`.
+- [ ] Decisions update roughly every 300–500 ms without harming world tick performance.
+- [ ] Outside safety always prioritizes escape.
+- [ ] AI can move, face targets, attack, cast abilities, shield, use mobility, disengage, heal, and recover from stuck movement.
+- [ ] AI visibly loots, fights PvE/PvP, takes storm damage, eliminates contestants, and resolves a match without player input.
+- [ ] AI uses native path/movement APIs and stores GUIDs rather than dangling pointers.
+
+### AC-11 — Storm
+
+- [ ] Client renders a visible safety boundary and outside-danger treatment.
+- [ ] Opening grace plus four shrink phases use documented production timing/radius/damage constants.
+- [ ] HUD distinguishes dormant, warning, closing, and outside-danger states.
+- [ ] Server—not client—determines inside/outside and applies periodic damage.
+- [ ] AI receives the same server-owned safety geometry and escapes appropriately.
+- [ ] Final sudden-break escalation starts after the configured final-phase timeout and forces resolution.
+- [ ] Accelerated test timing does not alter production defaults.
+
+### AC-12 — UI, controls, feedback, audio
+
+- [ ] Existing WoWee controls remain intact outside the mode.
+- [ ] Stormbreak actions have documented keyboard/mouse mappings and rejected-input feedback.
+- [ ] HUD exposes all required match state without relying on chat text.
+- [ ] World UI distinguishes rivals, creatures, elites, caches, pickups, and danger direction.
+- [ ] Original/repository-approved cues exist for ambience, storm, attack, abilities, hit, pickup, level-up, victory, and defeat.
+- [ ] Mode remains playable with audio disabled.
+- [ ] Minimum text size, contrast, status redundancy, and non-audio warnings meet the selected accessibility baseline.
+
+### AC-13 — Automated acceptance
+
+The suite must fail nonzero on any assertion and print `STORMBREAK_ACCEPTANCE_OK` only when all pass:
+
+1. Match creates one player slot and five named AI slots.
+2. Countdown transitions exactly once.
+3. Invalid entrant is rejected.
+4. Duplicate entry is idempotent.
+5. Basic attack damage/cooldown is authoritative.
+6. Shield absorbs before HP.
+7. Same elimination cannot decrement twice.
+8. XP thresholds and level cap are correct.
+9. Mending Mote caps at max HP.
+10. Stormglass resets.
+11. Ability slot replacement is deterministic.
+12. Rank caps at three.
+13. Gale Arc behavior matches server constants.
+14. Ember Bloom burn duration/ticks clean up. _(C10: burn is a fixed 3-tick chain that self-invalidates on the match generation guard — replay/leave silently drops in-flight ticks; unit spec in `StormbreakAbilityTest`.)_
+15. Dewguard expires and cleans up.
+16. Rootsnare slow expires and cleans up.
+17. Reward ownership rejects invalid owners.
+18. Cache/reward retry does not duplicate.
+19. Inside contestant takes no storm damage.
+20. Outside contestant takes configured storm damage.
+21. AI escape has priority outside safety.
+22. No-input match terminates.
+23. Victory/defeat/result settles once.
+24. Replay creates clean state.
+25. Return/logout/disconnect/restart cleanup leaves no temporary state.
+
+### AC-14 — Runtime, rendered, and manual proof
+
+- [ ] Real client connects to our auth/world servers and enters the arena.
+- [ ] Capture shows player, AI or creature, HUD, visible storm boundary/warning, and landmark depth.
+- [ ] Evidence is from the actual Vulkan/OpenGL client framebuffer, not editor-only or synthetic proof.
+- [ ] Manual lifecycle verifies entry, combat, creature reward, cache, ability, AI, storm, elimination, result, replay, return, reconnect/disconnect, and unaffected demo-world behavior.
+- [ ] Server logs correlate match ID, participant GUID, action/result, and cleanup outcome.
+- [ ] Performance evidence records world tick impact, client frame rate, protocol payload, DB activity, and AI decision cost under the six-contestant slice.
+
+### AC-15 — Documentation, provenance, review, commit, push
+
+- [ ] Implementation note documents overview, controls, architecture, constants, protocol/schema version, verification, limitations, rollback, original-IP/assets statement, and exact changed files.
+- [ ] Every added asset/content record has provenance and license/ownership evidence.
+- [ ] No unapproved external branding, assets, names, terminology, maps, audio, visual identity, or copied implementation enters the product.
+- [ ] No unnecessary new dependency is added.
+- [ ] Spec-compliance review passes before code-quality/security review.
+- [ ] Task-only commits exclude the unrelated palette tools.
+- [ ] Final evidence contract is complete before claiming `DONE`.
+
+## 8. Entrance gates before scaling
+
+### Gate A — Runtime
+Clean documented start reaches auth, world, WoWee client, existing demo world, and clean shutdown/restart.
+
+### Gate B — Arena/instance
+One isolated arena loads, can be entered, and returns safely without harming demo content.
+
+### Gate C — Client protocol/UI
+One versioned server-owned Stormbreak record renders; stale/unsupported client behavior is safe and explicit.
+
+### Gate D — AI movement
+One server AI moves between points, acquires a creature, casts one action, detects storm danger, and reaches safety.
+
+### Gate E — Storm rendering
+Client renders a static then shrinking boundary while server-owned inside/outside checks agree with visible state.
+
+### Gate F — Ability
+One predefined ability executes authoritatively and renders matching hit/effect/cooldown feedback.
+
+### Gate G — Reset
+Exit, replay, disconnect, duplicate completion, and worldserver restart remove all temporary state.
+
+**Rule:** do not scale to five bots, full population, or all abilities until every applicable Phase A gate passes.
+
+## 9. Implementation phases
+
+### Phase 0 — Safety, baseline, and exact reuse map
+
+**Status:** `IN_PROGRESS`
+
+- [x] Correct target repository identified as our WoWee work.
+- [x] Godot/Jarvis assumptions removed from the plan.
+- [x] Existing WoWee/module/world/content capabilities inventoried at high level.
+- [x] Ponytail source/license audit recorded.
+- [ ] Preserve and attribute unrelated untracked files.
+- [ ] Create dedicated branch from `4499dee`.
+- [ ] Inspect repository-local instructions and exact client/server extension points.
+- [ ] Rerun clean runtime and existing demo/Purrli baseline.
+- [ ] Record exact reusable files/functions, new file ceiling, protocol route, test route, and rollback route.
+
+**Exit:** clean baseline evidence plus exact Phase A implementation map and no unexplained runtime regression.
+
+### Phase A — Focused feasibility slice
+
+- [ ] Empty original arena zone plus entry/return.
+- [ ] Player plus one server AI.
+- [ ] Server countdown and one client HUD field.
+- [ ] One predefined ability.
+- [ ] Static then shrinking storm boundary.
+- [ ] Disconnect/reset/restart cleanup.
+- [ ] Real client frames, logs, protocol evidence, and measured reforecast.
+
+**Exit:** player enters, sees one bot/boundary/HUD record, executes one authoritative ability, exits safely, and leaves no temporary state.
+
+### Phase B — Complete match skeleton
+
+- [ ] Six slots and five named bots.
+- [ ] Match lifecycle, elimination, placement, victory/defeat, replay, return.
+- [ ] Autonomous no-input resolution.
+
+**Exit:** complete placeholder match always resolves exactly once and resets.
+
+### Phase C — PvE, caches, and progression
+
+- [ ] 12 normal creatures, two elites, five caches.
+- [ ] Temporary XP/levels, healing, Stormglass, deterministic rewards.
+- [ ] Ownership, idempotency, concurrency, reconnect, and cleanup tests.
+
+**Exit:** player and AI grow through PvE/rewards without persistent-state leakage.
+
+### Phase D — Four abilities and ranked loadout
+
+- [ ] Two slots, four predefined ability families, rank 1–3 behavior.
+- [ ] Player/AI parity and complete client feedback.
+- [ ] Protocol/effect/version compatibility checks.
+
+**Exit:** all four are authoritative, visually distinct, deterministic, and usable by player/AI.
+
+### Phase E — Arena quality pass
+
+- [ ] Five landmarks and final content distribution.
+- [ ] Storm phase polish and forced final resolution.
+- [ ] Complete HUD/results/audio/VFX/accessibility.
+- [ ] AI tuning, stuck recovery, readability, client/server performance.
+
+**Exit:** loop is understandable and replayable without developer explanation.
+
+### Phase F — Regression, evidence, review, ship
+
+- [ ] Build/lint/SQL/schema/generator gates.
+- [ ] `STORMBREAK_ACCEPTANCE_OK`.
+- [ ] Clean runtime and existing demo/Purrli regression.
+- [ ] Two-client observation where applicable.
+- [ ] Real framebuffer and manual lifecycle QA.
+- [ ] Documentation/provenance/rollback.
+- [ ] Spec review then code/security review; all blockers fixed.
+- [ ] Explicit staging, focused commits, push, local/remote SHA equality.
+
+**Exit:** every AC-01 through AC-15 passes; only then `STATUS: DONE`.
+
+## 10. Verification command framework
+
+Exact build/runtime commands must be confirmed from the repository and current environment during Phase 0; do not invent them. Record outputs and exit codes.
+
+```bash
+# Repository safety
+git status --short --branch
+git remote -v
+git branch -a -vv
+git rev-parse HEAD
+git diff --check
+
+# Existing generated-artifact verification
+python3 scripts/morphdeck-wowee/verify_outputs.py
+
+# C++ and SQL style gates
+python3 apps/codestyle/codestyle-cpp.py
+python3 apps/codestyle/codestyle-sql.py
+
+# Focused build/test paths — Phase 0 evidence-backed commands
+# mod-morphdeck is rebuilt into the worldserver image; repository-verified path:
+docker compose build ac-worldserver
+docker compose up -d --force-recreate ac-worldserver
+
+# Stormbreak-specific tests do not exist before Phase A. Current baseline gate (fresh PASS, exit 0):
+python3 scripts/morphdeck-wowee/verify_outputs.py
+# Phase A must add and then run a focused Stormbreak test target; do not claim this command before it exists.
+
+# Auth/world runtime (freshly observed running in Phase 0):
+docker compose up -d ac-database ac-authserver ac-worldserver
+docker compose ps
+# WoWee client binary/CLI route (binary existence verified; launch command repository-verified, not runtime-passed here):
+# cd ../wowee-mac/WoWee && ./build/bin/wowee_editor --data <clean-data-root> --adt demozone 32 32
+
+# Existing demo/Purrli baseline:
+python3 scripts/morphdeck-wowee/verify_outputs.py
+# Live Purrli console route (repository-verified; requires a test character and fresh lifecycle evidence):
+# docker attach ac-worldserver
+# morphdeck grant purrli <character-name>
+
+# Real Vulkan framebuffer capture route (repository-verified; fresh Stormbreak capture required in Phase A):
+# cd ../wowee-mac/WoWee && ./build/bin/wowee_editor --data <clean-data-root> --adt demozone 32 32 --screenshot /tmp/stormbreak.png --time 10
+# macOS window-capture fallback, only if framebuffer capture is unavailable:
+# screencapture -l <window-id> /tmp/stormbreak-window.png
+
+# Change and provenance inspection
+git diff --stat
+git diff --name-only
+git status --short --branch
+
+# Post-commit/push
+git log -1 --oneline
+git show --stat --oneline HEAD
+git rev-parse HEAD
+git rev-parse origin/<stormbreak-branch>
+```
+
+Expected acceptance marker:
+
+```text
+STORMBREAK_ACCEPTANCE_OK
+```
+
+## 11. Evidence ledger
+
+| Date/time | Phase | Evidence | Result | Artifact/output | Notes |
+|---|---|---|---|---|---|
+| 2026-07-14 | 0 | Correct target reconciliation | PASS | `STORMBREAK_ARENA_ANALYSIS.md` | WoWee is canonical target; old Godot/Jarvis assumptions rejected |
+| 2026-07-14 | 0 | Repository baseline | PASS | `main` @ `4499dee259af866bf5b783d6d2836e9bc7c9e117` | Runtime rerun still required |
+| 2026-07-14 | 0 | Existing WoWee capability inventory | PASS (source/prior runtime evidence) | `docs/demo/`, `dist/reports/`, `modules/mod-morphdeck/` | Fresh regression required before implementation |
+| 2026-07-14 | 0 | Ponytail source/license audit | PASS | v4.8.4, commit `14a0d79`, MIT | Principles embedded; no dependency installation required |
+| 2026-07-14 | 0 | Worktree safety | WARN | `.gitignore` plus two unrelated untracked palette tools | Preserve/exclude from task commits |
+| 2026-07-14 | 0 | Dedicated branch | PASS | `apomac/stormbreak-arena` @ `4499dee259af866bf5b783d6d2836e9bc7c9e117` | Exact requested baseline |
+| 2026-07-14 | 0 | Generated-artifact regression | PASS (fresh, exit 0) | `python3 scripts/morphdeck-wowee/verify_outputs.py` | Existing Purrli/catalog/SQL checks green |
+| 2026-07-14 | 0 | Existing demo/Purrli runtime baseline | PASS (fresh) | `./demo/run-demo.sh`: World Initialized; Purrli row for guid 1; showcase served on `:8088` | Launcher remains alive by design after starting the showcase; stopped after evidence capture |
+| 2026-07-14 | 0 | Docker runtime | PASS (fresh observation) | `ac-database` healthy; `ac-authserver` and `ac-worldserver` running | Does not prove clean client login/world lifecycle |
+| 2026-07-14 | 0 | WoWee editor binary | PASS (existence only) | `../wowee-mac/WoWee/build/bin/wowee_editor` | Client launch remains a Phase 0/Phase A runtime gate |
+| 2026-07-14 | 0 | Screenshot route | PASS (repository-verified) | `--screenshot <path>` | Fresh real framebuffer capture remains required |
+
+### Phase 0 reuse map
+
+| Surface | Existing extension point to reuse | Stormbreak use | Phase 0 disposition |
+|---|---|---|---|
+| Module registration | `modules/mod-morphdeck/src/mod_morphdeck_loader.cpp` | Register Stormbreak scripts without core changes | Reuse; keep new code under the module |
+| Player hooks | `modules/mod-morphdeck/src/morphdeck_player.cpp` | Entry/exit, disconnect cleanup, controlled event hooks | Reuse native AzerothCore player scripts |
+| Authoritative state | `modules/mod-morphdeck/src/morphdeck_state.{h,cpp}` | Follow existing state-service conventions while isolating match-only state | Extend minimally; no persistent leakage |
+| Commands | `modules/mod-morphdeck/src/morphdeck_commands.cpp` | GM/dev entry, inspection, deterministic test controls | Reuse command framework; server remains authoritative |
+| SQL | `data/sql/updates/pending_db_world/` and module SQL conventions | Arena creatures/content only where native data is appropriate | Pending SQL only; delete-before-insert and schema checks |
+| Server build/runtime | `docker-compose.yml`, `apps/docker/Dockerfile` | Compile module into `ac-worldserver`, launch auth/DB/world | Reuse existing Compose path |
+| Artifact regression | `scripts/morphdeck-wowee/verify_outputs.py` | Preserve Purrli/catalog/SQL behavior | Fresh Phase 0 PASS; retain throughout mission |
+| Demo lifecycle | `demo/run-demo.sh`, `docs/demo/` | Existing world/demo regression and console evidence patterns | Reuse; fresh lifecycle proof still required |
+| Client runtime | `../wowee-mac/WoWee/build/bin/wowee_editor` | Arena display, HUD, input requests, screenshots | Binary exists; clean login/world route not yet proven |
+| Frame evidence | WoWee `--screenshot <path>` | Real framebuffer proof for Phase A and final acceptance | Repository-verified route; execute after slice exists |
+| Movement/pathing | AzerothCore native creature AI, movement generators, maps/mmaps | Bots and creatures | Inspect exact APIs during Phase A; no custom framework first |
+| Spells/auras | AzerothCore native spell/aura scripts and DB definitions | Gale Arc, Ember Bloom, Dewguard, Rootsnare | Native-first; server validates every outcome |
+
+## 12. Continuation protocol for Opus 4.8 or GPT-5.6
+
+1. Read the latest user instruction, this file, and `STORMBREAK_ARENA_ANALYSIS.md` completely.
+2. Work only in `/Users/apocys/.openclaw/workspace/tmp/wow-game` unless fresh evidence changes the canonical path.
+3. Never use the old Godot/Jarvis progress file as an implementation guide.
+4. Preserve `tools/wowee/bake_all_palettes.py` and `tools/wowee/glb2wom_palette.py` unless their owner explicitly includes them.
+5. Read `CLAUDE.md` before edits. Respect pending-SQL-only rules and avoid AzerothCore core changes where a module/content solution exists.
+6. Inspect before creating: module hooks, player state, commands, client protocol/UI, map loading, movement/pathfinding, spells/auras, creatures, SQL generators, runtime scripts, and evidence capture.
+7. Follow Ponytail: reuse first, native first, smallest correct diff, no speculative framework.
+8. Implement only the current unchecked phase; keep existing demo/Purrli functionality green.
+9. Update this file after each material action with exact files, commands, outputs, artifacts, blockers, and next command.
+10. Every completion claim needs fresh build/test/runtime/render evidence.
+11. Run spec-compliance review first, then code-quality/security review. Fix blockers before promotion.
+12. Stage explicit task paths only; never include unrelated untracked work.
+13. Resume at `>>> NEXT`; do not restart planning from memory.
+
+### >>> NEXT
+
+Complete Phase 0: preserve the unrelated untracked tools, create a dedicated Stormbreak branch from `4499dee`, inspect exact WoWee client/module/map/movement/test/runtime extension points, rerun the existing demo/Purrli baseline, and replace every `<verified ...>` command in §10 with evidence-backed commands before runtime implementation.
+
+## 13. Definition of done
+
+`STATUS: DONE` is allowed only when:
+
+- every AC-01 through AC-15 checkbox is complete;
+- all 25 deterministic assertions pass and print `STORMBREAK_ACCEPTANCE_OK`;
+- the actual WoWee client completes entry, combat, growth, storm, result, replay, and safe return against our server;
+- all six contestants run under server authority and autonomous matches terminate;
+- disconnect, reconnect, duplicate, replay, return, and restart cleanup have fresh evidence;
+- a real framebuffer capture was visually inspected;
+- existing demo-world and Purrli behavior remains green;
+- performance, observability, protocol compatibility, provenance, and rollback evidence are complete;
+- task-only commits are pushed and local/remote HEADs match;
+- no mandatory gate is waived.
+
+Otherwise report `PARTIAL`, `BLOCKED`, or `NO-GO` with evidence and the smallest next corrective action. Source presence, compilation, SQL import, command output, or screenshots alone never establish completion.

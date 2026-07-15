@@ -18,7 +18,8 @@ if (BUILD_TESTING)
     "${CMAKE_CURRENT_LIST_DIR}/tests/StormbreakLedgerTest.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/tests/StormbreakAttributionTest.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/tests/StormbreakReconnectTest.cpp"
-    "${CMAKE_CURRENT_LIST_DIR}/tests/StormbreakLoadoutTest.cpp")
+    "${CMAKE_CURRENT_LIST_DIR}/tests/StormbreakLoadoutTest.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/tests/StormbreakAbilityTest.cpp")
   set_property(GLOBAL APPEND PROPERTY ACORE_MODULE_TEST_INCLUDES
     "${CMAKE_CURRENT_LIST_DIR}/src/stormbreak")
 endif()
