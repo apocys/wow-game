@@ -11,6 +11,7 @@
 #include "stormbreak_attribution.h"
 #include "stormbreak_ledger.h"
 #include "stormbreak_progression.h"
+#include "stormbreak_reconnect.h"
 
 #include <algorithm>
 #include <chrono>
@@ -1066,11 +1067,53 @@ public:
     }
 };
 
-class Logout final : public PlayerScript
+class Lifecycle final : public PlayerScript
 {
 public:
-    Logout() : PlayerScript("StormbreakLogout", { PLAYERHOOK_ON_LOGOUT }) { }
+    Lifecycle() : PlayerScript("StormbreakLifecycle", { PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_LOGOUT }) { }
+
+    // Logout is unchanged: the player is still on the arena map here, so Cleanup
+    // despawns every summon and erases the memory session. It does NOT teleport —
+    // SaveToDB already ran, so the saved position stays on the arena map. The relog
+    // eject below corrects that on the next login.
     void OnPlayerLogout(Player* player) override { Cleanup(player, false); }
+
+    // Reconnect handling (C8): a player who materialises on the arena map has no live
+    // match to resume — sessions are memory-only and were torn down on logout, or
+    // wiped by a restart. Eject to homebind (match forfeit) and emit a fresh FORFEIT
+    // snapshot record. Any lingering/stale session entry is cleaned up first so no
+    // orphan summon or stale slot survives. Normal (off-arena) logins are a single
+    // integer compare and no-op.
+    void OnPlayerLogin(Player* player) override
+    {
+        if (!Reconnect::IsStrandedInArena(player->GetMapId(), ArenaMap))
+            return;
+
+        // Defensive: drop any stale in-memory session (despawns orphaned summons,
+        // no teleport) before ejecting. Absent after a restart; present only in the
+        // rare same-process reconnect race.
+        if (Sessions.contains(player->GetGUID()))
+            Cleanup(player, false);
+
+        // Fresh snapshot, not a replay: the disconnected match's records are gone.
+        ChatHandler(player->GetSession()).PSendSysMessage(
+            "SBREC|v={}|phase=FORFEIT|reason=reconnect", ProtocolVersion);
+        player->GetSession()->SendAreaTriggerMessage("Stormbreak — match forfeit (reconnect).");
+
+        // Homebind is a per-character, always-valid, restart-proof safe location.
+        // Fall back to the race/class start only if homebind is (impossibly) the arena.
+        if (Reconnect::IsStrandedInArena(player->m_homebindMapId, ArenaMap))
+        {
+            WorldLocation const start = player->GetStartPosition();
+            player->TeleportTo(start.GetMapId(), start.GetPositionX(), start.GetPositionY(),
+                start.GetPositionZ(), player->GetOrientation());
+        }
+        else
+        {
+            player->TeleportTo(player->m_homebindMapId, player->m_homebindX, player->m_homebindY,
+                player->m_homebindZ, player->GetOrientation());
+        }
+    }
 };
 }
 
@@ -1078,5 +1121,5 @@ void AddStormbreakPhaseAScripts()
 {
     new Stormbreak::Rival();
     new Stormbreak::Commands();
-    new Stormbreak::Logout();
+    new Stormbreak::Lifecycle();
 }
