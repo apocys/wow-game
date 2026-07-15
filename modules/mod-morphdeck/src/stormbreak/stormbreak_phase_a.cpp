@@ -7,6 +7,7 @@
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
 #include "WorldSession.h"
+#include "stormbreak_progression.h"
 
 #include <algorithm>
 #include <chrono>
@@ -70,14 +71,16 @@ constexpr float CacheSpawnRadius = 8.0f;
 constexpr float CacheOpenRadius = 5.0f;
 constexpr uint32 CacheXp = 15;
 constexpr uint32 CacheStormglass = 20;
-// Match-only temporary contestant progression (Phase 3 Gate C1). All values are
-// session-scoped model numbers, not the player's persisted level/health.
-constexpr uint32 LevelCap = 5;
-// Cumulative XP required to have reached each level, indexed by (level - 1).
-// XpThresholds[level] is therefore the bar to advance from `level` to `level + 1`.
-constexpr std::array<uint32, LevelCap> XpThresholds = {{ 0, 25, 60, 105, 160 }};
-constexpr uint32 BaseMaxHp = 100;
-constexpr uint32 HpPerLevel = 12;
+// Phase C Gate C5: summon-only passive Mending Motes. Three motes ring the centre; each
+// is picked up exactly once by the nearest wounded target (player or rival bot) within
+// reach and heals real Unit health, capped by GetMaxHealth — it never touches the model.
+constexpr uint32 MoteEntry = 900106;
+constexpr uint32 MoteCount = 3;
+constexpr float MoteSpawnRadius = 6.0f;
+constexpr float MotePickupRadius = 5.0f;
+constexpr uint32 MoteHeal = 40;
+// Match-only temporary contestant progression (Phase 3 Gate C1). Model numbers live in
+// Stormbreak::Progression; they are session-scoped, not the player's persisted level/health.
 constexpr uint32 LevelDamageBonus = 2;
 
 struct PveMob
@@ -95,6 +98,7 @@ struct State
     std::vector<ObjectGuid> wisps;
     std::vector<PveMob> pveMobs;
     std::vector<ObjectGuid> caches;
+    std::vector<ObjectGuid> motes;
     float radius = 0.0f;
     uint32 generation = 1;
     bool ended = false;
@@ -105,8 +109,8 @@ struct State
     // above this line without updating that initializer.
     uint32 level = 1;
     uint32 xp = 0;
-    uint32 hp = BaseMaxHp;
-    uint32 maxHp = BaseMaxHp;
+    uint32 hp = Progression::BaseMaxHp;
+    uint32 maxHp = Progression::BaseMaxHp;
     uint32 stormglass = 0;
 };
 
@@ -165,23 +169,25 @@ static void SendLevelUpRecord(Player* player, State const& state)
 
 static void GrantExperience(Player* player, State& state, uint32 amount)
 {
-    if (amount == 0 || state.level >= LevelCap)
+    if (amount == 0 || state.level >= Progression::LevelCap)
         return;
 
-    // Saturating add so the cumulative XP counter can never wrap around.
-    if (state.xp > std::numeric_limits<uint32>::max() - amount)
-        state.xp = std::numeric_limits<uint32>::max();
-    else
-        state.xp += amount;
-
-    while (state.level < LevelCap && state.xp >= XpThresholds[state.level])
+    // Drive the pure progression math on a model view of the state's numbers, resolving
+    // one level-up at a time so each LEVELUP record reflects that level's HP snapshot.
+    Progression::Model model{ state.level, state.xp, state.hp, state.maxHp };
+    model.xp = Progression::SaturatingAdd(model.xp, amount);
+    while (Progression::CanAdvance(model))
     {
-        ++state.level;
-        state.maxHp += HpPerLevel;
-        state.hp = std::min(state.hp + HpPerLevel, state.maxHp);
+        Progression::AdvanceOnce(model);
+        state.level = model.level;
+        state.xp = model.xp;
+        state.hp = model.hp;
+        state.maxHp = model.maxHp;
         SendLevelUpRecord(player, state);
         player->GetSession()->SendAreaTriggerMessage("Stormbreak — level {}!", state.level);
     }
+    // Persist the accumulated XP even when no level-up occurred.
+    state.xp = model.xp;
 }
 
 static void GrantStormglass(State& state, uint32 amount)
@@ -322,6 +328,81 @@ static void SummonCaches(Player* player, State& state)
     }
 }
 
+static void SummonMotes(Player* player, State& state)
+{
+    // Summon-only passive Mending Mote ring at the fixed spawn radius. A failed summon
+    // simply leaves the ring short for this match; it never aborts the fight.
+    for (uint32 i = 0; i < MoteCount; ++i)
+    {
+        float angle = static_cast<float>(2.0 * M_PI * i / MoteCount);
+        if (Creature* mote = player->SummonCreature(MoteEntry, ArenaX + MoteSpawnRadius * std::cos(angle),
+            ArenaY + MoteSpawnRadius * std::sin(angle), ArenaZ, angle, TEMPSUMMON_MANUAL_DESPAWN))
+            state.motes.push_back(mote->GetGUID());
+    }
+}
+
+static void ConsumeMotes(Player* player, State& state)
+{
+    // Each Mending Mote is picked up exactly once by the nearest wounded target (the
+    // player or a rival bot) within reach, healing that target's real Unit health capped
+    // by GetMaxHealth. Full-health fields leave the mote untouched; a vanished (null) GUID
+    // is pruned silently and heals no one. The mote is erased and despawned before the heal
+    // is applied, so it can never heal twice.
+    for (std::size_t i = 0; i < state.motes.size();)
+    {
+        Creature* mote = ObjectAccessor::GetCreature(*player, state.motes[i]);
+        if (!mote || !mote->IsAlive())
+        {
+            if (mote)
+                mote->DespawnOrUnsummon();
+            state.motes.erase(state.motes.begin() + i);
+            continue;
+        }
+
+        Unit* target = nullptr;
+        float distance = MotePickupRadius;
+        auto consider = [&](Unit* candidate)
+        {
+            if (!candidate || !candidate->IsAlive() || candidate->GetHealth() >= candidate->GetMaxHealth())
+                return;
+            float candidateDistance = mote->GetDistance(candidate);
+            if (candidateDistance <= distance)
+            {
+                target = candidate;
+                distance = candidateDistance;
+            }
+        };
+        consider(player);
+        for (ObjectGuid botGuid : state.bots)
+            consider(ObjectAccessor::GetCreature(*player, botGuid));
+
+        if (!target)
+        {
+            // No wounded target in reach — leave the mote for a later pass.
+            ++i;
+            continue;
+        }
+
+        bool const targetIsPlayer = target == player;
+        mote->DespawnOrUnsummon();
+        state.motes.erase(state.motes.begin() + i);
+
+        // Heal real Unit health with the shared capped-heal arithmetic; the model's
+        // hp/maxHp are deliberately left untouched — they do not track live health.
+        target->SetHealth(Progression::CappedHeal(target->GetHealth(), target->GetMaxHealth(), MoteHeal));
+        // remaining reflects the post-erase count so consumers can track the ring draining.
+        // The player record reports real_hp/real_maxhp — the live Unit values, not the model.
+        if (targetIsPlayer)
+            ChatHandler(player->GetSession()).PSendSysMessage(
+                "SBREC|v={}|phase=MOTE|target=player|heal={}|real_hp={}|real_maxhp={}|remaining={}",
+                ProtocolVersion, MoteHeal, player->GetHealth(), player->GetMaxHealth(), state.motes.size());
+        else
+            ChatHandler(player->GetSession()).PSendSysMessage(
+                "SBREC|v={}|phase=MOTE|target=bot|heal={}|remaining={}",
+                ProtocolVersion, MoteHeal, state.motes.size());
+    }
+}
+
 static void ShrinkOnce(ObjectGuid guid, uint32 generation)
 {
     Player* player = ObjectAccessor::FindPlayer(guid);
@@ -363,6 +444,7 @@ static void ResultTick(ObjectGuid guid, uint32 generation)
 
     ConsumeDeadWisps(player, it->second);
     ConsumeDeadPveMobs(player, it->second);
+    ConsumeMotes(player, it->second);
 
     bool rivalAlive = false;
     for (ObjectGuid botGuid : it->second.bots)
@@ -411,6 +493,7 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
     EnsureWisps(player, it->second);
     SummonPveMobs(player, it->second);
     SummonCaches(player, it->second);
+    SummonMotes(player, it->second);
     player->m_Events.AddEventAtOffset([guid, generation] { ResultTick(guid, generation); }, 1s);
     player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
     player->m_Events.AddEventAtOffset([guid, generation] { ShrinkOnce(guid, generation); }, 15s);
@@ -447,6 +530,9 @@ static void Cleanup(Player* player, bool restore)
     for (ObjectGuid cacheGuid : state.caches)
         if (Creature* cache = ObjectAccessor::GetCreature(*player, cacheGuid))
             cache->DespawnOrUnsummon();
+    for (ObjectGuid moteGuid : state.motes)
+        if (Creature* mote = ObjectAccessor::GetCreature(*player, moteGuid))
+            mote->DespawnOrUnsummon();
     ClearBoundary(player, state);
     Sessions.erase(it);
 
@@ -542,7 +628,7 @@ public:
 
         uint32 generation = NextGeneration++;
         Sessions.emplace(player->GetGUID(), State{ player->GetMapId(), player->GetPositionX(),
-            player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, {}, {}, {}, 0.0f,
+            player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, {}, {}, {}, {}, 0.0f,
             generation, false, 0, {} });
         player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
 
@@ -608,19 +694,23 @@ public:
         for (ObjectGuid cacheGuid : it->second.caches)
             if (Creature* cache = ObjectAccessor::GetCreature(*player, cacheGuid))
                 cache->DespawnOrUnsummon();
+        for (ObjectGuid moteGuid : it->second.motes)
+            if (Creature* mote = ObjectAccessor::GetCreature(*player, moteGuid))
+                mote->DespawnOrUnsummon();
         ClearBoundary(player, it->second);
         it->second.bots.fill(ObjectGuid::Empty);
         it->second.wisps.clear();
         it->second.pveMobs.clear();
         it->second.caches.clear();
+        it->second.motes.clear();
         it->second.radius = 0.0f;
         it->second.ended = false;
         it->second.galeArcRank = 0;
         it->second.lastAbility = {};
         it->second.level = 1;
         it->second.xp = 0;
-        it->second.hp = BaseMaxHp;
-        it->second.maxHp = BaseMaxHp;
+        it->second.hp = Progression::BaseMaxHp;
+        it->second.maxHp = Progression::BaseMaxHp;
         it->second.stormglass = 0;
         uint32 generation = NextGeneration++;
         it->second.generation = generation;
