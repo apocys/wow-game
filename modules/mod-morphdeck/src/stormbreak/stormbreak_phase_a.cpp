@@ -6,7 +6,9 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
+#include "TemporarySummon.h"
 #include "WorldSession.h"
+#include "stormbreak_attribution.h"
 #include "stormbreak_ledger.h"
 #include "stormbreak_progression.h"
 
@@ -83,6 +85,18 @@ constexpr uint32 MoteHeal = 40;
 // Match-only temporary contestant progression (Phase 3 Gate C1). Model numbers live in
 // Stormbreak::Progression; they are session-scoped, not the player's persisted level/health.
 constexpr uint32 LevelDamageBonus = 2;
+// Phase C Gate C7: rival PvE combat enabler. A rival bot that has no current victim may,
+// at a bounded cadence (never every tick), engage the nearest living PvE mob within
+// EngageRange — but only while inside the storm's safe radius, so it never abandons player
+// combat or chases a mob into the boundary. PvE mobs never scan; only rival bots (BotEntry)
+// run the enabler, so pack neutrality is preserved.
+constexpr float EngageRange = 8.0f;
+constexpr uint32 EngageScanIntervalMs = 2000;
+
+static bool IsPveMobEntry(uint32 entry)
+{
+    return entry == MarauderEntry || entry == WardenEntry;
+}
 
 struct PveMob
 {
@@ -121,6 +135,12 @@ struct State
     // rival bot owner. Default-initialised, so HandleEnter's positional aggregate
     // leaves it fresh — keep it in the trailer with the mirror fields.
     Ledger::Session ledger{};
+    // Phase C Gate C7: PvE kill ownership captured at death time. RivalAI::JustDied resolves
+    // the real killer to an owner slot and records mob GUID -> slot here; ConsumeDeadPveMobs
+    // reads and erases it to credit that owner, then falls back to "no reward" when a mob
+    // died with no recorded killer (unknown/environment). Default-initialised (empty), so
+    // HandleEnter's positional aggregate leaves it fresh; replay/cleanup clear it.
+    std::unordered_map<ObjectGuid, uint32> pveKillers{};
 };
 
 static std::unordered_map<ObjectGuid, State> Sessions;
@@ -303,9 +323,10 @@ static void SummonPveMobs(Player* player, State& state)
 
 static void ConsumeDeadPveMobs(Player* player, State& state)
 {
-    // Each dead PvE mob is rewarded exactly once: it is erased here and can never be
-    // counted again. Only a creature we can resolve as dead grants its reward — a
-    // vanished (null) GUID is erased silently and yields nothing.
+    // Each dead PvE mob is rewarded exactly once, to its real killer. Ownership is captured
+    // at death time by RivalAI::JustDied into state.pveKillers; here we read and erase that
+    // record. A mob with no recorded killer — a vanished (null) GUID, or an unknown/
+    // environment death (the storm, a fall) — is erased silently and pays out nothing.
     for (std::size_t i = 0; i < state.pveMobs.size();)
     {
         Creature* mob = ObjectAccessor::GetCreature(*player, state.pveMobs[i].guid);
@@ -316,30 +337,50 @@ static void ConsumeDeadPveMobs(Player* player, State& state)
         }
 
         bool const elite = state.pveMobs[i].elite;
-        bool const resolved = mob != nullptr;
-        uint64 const token = state.pveMobs[i].guid.GetCounter();
+        ObjectGuid const guid = state.pveMobs[i].guid;
+        uint64 const token = guid.GetCounter();
         if (mob)
             mob->DespawnOrUnsummon();
         state.pveMobs.erase(state.pveMobs.begin() + i);
 
-        if (!resolved)
+        // No captured killer -> unknown/environment death (or a vanished mob): no reward.
+        auto killerIt = state.pveKillers.find(guid);
+        if (killerIt == state.pveKillers.end())
             continue;
+        uint32 const owner = killerIt->second;
+        state.pveKillers.erase(killerIt);
 
         uint32 const xp = elite ? PveEliteXp : PveNormalXp;
         uint32 const stormglass = elite ? PveEliteStormglass : PveNormalStormglass;
         // Route the kill reward through the six-slot ledger keyed by the mob's GUID so a
-        // re-delivered death can never pay out twice. Arena kills belong to the player
-        // (slot 0); only a fresh, valid claim tallies the ledger and drives the player's
-        // record mirror and KILL record below.
-        if (!ClaimReward(state, token, Ledger::PlayerSlot, xp, stormglass))
+        // re-delivered death can never pay out twice. The owner is the real killer — the
+        // player (slot 0) or a rival bot (slots 1..RivalCount). A stale generation or an
+        // invalid/unregistered owner grants nothing.
+        if (!ClaimReward(state, token, owner, xp, stormglass))
             continue;
-        // Apply both rewards before GrantExperience can emit a LEVELUP record, so its
-        // Stormglass field reflects the complete reward from this kill.
-        GrantStormglass(state, stormglass);
-        GrantExperience(player, state, xp);
-        // remaining reflects the post-erase count so consumers can track the pack draining.
-        ChatHandler(player->GetSession()).PSendSysMessage("SBREC|v={}|phase=KILL|kind={}|xp={}|sg={}|remaining={}",
-            ProtocolVersion, elite ? "elite" : "normal", xp, stormglass, state.pveMobs.size());
+
+        if (owner == Ledger::PlayerSlot)
+        {
+            // Player kill — semantics unchanged. Apply both rewards before GrantExperience
+            // can emit a LEVELUP record, so its Stormglass field reflects the whole kill,
+            // then emit the original player KILL record byte-for-byte.
+            GrantStormglass(state, stormglass);
+            GrantExperience(player, state, xp);
+            // remaining reflects the post-erase count so consumers can track the pack draining.
+            ChatHandler(player->GetSession()).PSendSysMessage("SBREC|v={}|phase=KILL|kind={}|xp={}|sg={}|remaining={}",
+                ProtocolVersion, elite ? "elite" : "normal", xp, stormglass, state.pveMobs.size());
+        }
+        else
+        {
+            // Bot kill — the rival's ledger slot already grew inside ClaimReward above. The
+            // player's mirror and progression are untouched. Emit an honest additive record
+            // reporting the owning bot's post-reward model level/xp and Stormglass.
+            Ledger::Slot const& slot = state.ledger.slots[owner];
+            ChatHandler(player->GetSession()).PSendSysMessage(
+                "SBREC|v={}|phase=KILL|owner=bot|slot={}|kind={}|level={}|xp={}|sg={}|remaining={}",
+                ProtocolVersion, owner, elite ? "elite" : "normal", slot.model.level, slot.model.xp,
+                slot.stormglass, state.pveMobs.size());
+        }
     }
 }
 
@@ -585,10 +626,12 @@ public:
         explicit RivalAI(Creature* creature) : ScriptedAI(creature) { }
 
         uint32 dodgeTimer = DodgeIntervalMs;
+        uint32 engageTimer = EngageScanIntervalMs;
 
         void Reset() override
         {
             dodgeTimer = DodgeIntervalMs;
+            engageTimer = EngageScanIntervalMs;
         }
 
         void JustEngagedWith(Unit* who) override
@@ -604,10 +647,116 @@ public:
                     me->GetMotionMaster()->MoveChase(victim);
         }
 
+        // Resolve the session that summoned this creature (player = the summoner). Returns a
+        // pointer into the Sessions map, valid only for the current tick — never stored.
+        State* OwningState() const
+        {
+            TempSummon const* summon = me->ToTempSummon();
+            if (!summon)
+                return nullptr;
+            auto it = Sessions.find(summon->GetSummonerGUID());
+            return it != Sessions.end() ? &it->second : nullptr;
+        }
+
+        // Capture PvE kill ownership at death time. Only PvE-pack deaths carry a reward
+        // owner; a rival-bot death records nothing (ResultTick's VICTORY check handles it).
+        // The killer is resolved to an owner slot and stored for ConsumeDeadPveMobs to
+        // credit; an unknown/environment death (no killer, or a killer owned by neither the
+        // player nor a rival) records nothing, so it pays out nothing.
+        void JustDied(Unit* killer) override
+        {
+            if (!IsPveMobEntry(me->GetEntry()))
+                return;
+            TempSummon const* summon = me->ToTempSummon();
+            if (!summon)
+                return;
+            auto it = Sessions.find(summon->GetSummonerGUID());
+            if (it == Sessions.end())
+                return;
+            State& state = it->second;
+
+            // A mob no longer tracked in the pack (a despawn from cleanup/replay) is not a
+            // rewardable kill.
+            ObjectGuid const guid = me->GetGUID();
+            bool tracked = false;
+            for (PveMob const& mob : state.pveMobs)
+                if (mob.guid == guid)
+                {
+                    tracked = true;
+                    break;
+                }
+            if (!tracked)
+                return;
+
+            // Pet/charm kills credit the owning player; a rival bot credits its own slot.
+            ObjectGuid killerGuid = ObjectGuid::Empty;
+            if (killer)
+            {
+                Unit* attributed = killer;
+                if (Player* owner = killer->GetCharmerOrOwnerPlayerOrPlayerItself())
+                    attributed = owner;
+                killerGuid = attributed->GetGUID();
+            }
+            uint32 const owner = Attribution::ResolveOwnerSlot(killerGuid, ObjectGuid::Empty,
+                summon->GetSummonerGUID(), state.bots);
+            if (owner != Attribution::UnownedSlot)
+                state.pveKillers[guid] = owner;
+        }
+
+        // Combat enabler: only a rival bot with no current victim, at a bounded cadence and
+        // only inside the storm's safe radius, engages the nearest living PvE mob within
+        // reach. It never fires while the bot has a victim, so it can never make a rival
+        // abandon player combat, and PvE mobs never run it, so pack neutrality is preserved.
+        void MaybeEngagePveMob(uint32 diff)
+        {
+            if (me->GetEntry() != BotEntry)
+                return;
+            if (engageTimer > diff)
+            {
+                engageTimer -= diff;
+                return;
+            }
+            engageTimer = EngageScanIntervalMs;
+
+            State const* state = OwningState();
+            if (!state || state->ended || state->radius <= 0.0f)
+                return;
+
+            // Safety: never chase a mob out past the boundary into the storm.
+            float const dx = me->GetPositionX() - ArenaX;
+            float const dy = me->GetPositionY() - ArenaY;
+            if (dx * dx + dy * dy > state->radius * state->radius)
+                return;
+
+            // Nearest living mob within reach; ties broken deterministically by GUID order.
+            Creature* best = nullptr;
+            float bestDistance = 0.0f;
+            for (PveMob const& mob : state->pveMobs)
+            {
+                Creature* creature = ObjectAccessor::GetCreature(*me, mob.guid);
+                if (!creature || !creature->IsAlive())
+                    continue;
+                float const distance = me->GetDistance(creature);
+                if (distance > EngageRange)
+                    continue;
+                if (!best || distance < bestDistance ||
+                    (distance == bestDistance && creature->GetGUID() < best->GetGUID()))
+                {
+                    best = creature;
+                    bestDistance = distance;
+                }
+            }
+            if (best)
+                AttackStart(best);
+        }
+
         void UpdateAI(uint32 diff) override
         {
             if (!UpdateVictim())
+            {
+                MaybeEngagePveMob(diff);
                 return;
+            }
 
             if (dodgeTimer <= diff)
             {
@@ -736,6 +885,7 @@ public:
         it->second.bots.fill(ObjectGuid::Empty);
         it->second.wisps.clear();
         it->second.pveMobs.clear();
+        it->second.pveKillers.clear();
         it->second.caches.clear();
         it->second.motes.clear();
         it->second.radius = 0.0f;
