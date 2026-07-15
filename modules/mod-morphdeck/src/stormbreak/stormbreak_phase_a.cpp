@@ -49,12 +49,14 @@ constexpr float DodgeDistance = 5.0f;
 constexpr uint32 DodgeIntervalMs = 10000;
 constexpr uint32 WispCap = 3;
 constexpr float WispSpawnRadius = 10.0f;
-// Phase C Gate C2: summon-only hostile PvE pack. Normals ring the arena, the lone
-// elite anchors nearer the centre — every spawn sits inside the 14-yard combat ring.
+// Phase C Gate C4: summon-only neutral PvE pack. Twelve normals ring the arena at the
+// outer radius; two elites sit opposite each other nearer the centre. Mobs are reactive —
+// they engage only once the player attacks, so they never proximity-aggro on summon.
 constexpr uint32 MarauderEntry = 900103;
 constexpr uint32 WardenEntry = 900104;
-constexpr uint32 PveNormalCount = 4;
-constexpr float PveNormalRadius = 12.0f;
+constexpr uint32 PveNormalCount = 12;
+constexpr float PveNormalRadius = 18.0f;
+constexpr uint32 PveEliteCount = 2;
 constexpr float PveEliteRadius = 6.0f;
 constexpr uint32 PveNormalXp = 10;
 constexpr uint32 PveNormalStormglass = 5;
@@ -252,23 +254,23 @@ static void ConsumeDeadWisps(Player* player, State& state)
 
 static void SummonPveMobs(Player* player, State& state)
 {
-    // Summon-only PvE pack, all inside the combat ring. A failed summon simply leaves
-    // the pack short for this match; it never aborts the fight.
+    // Summon-only PvE pack: normals evenly ring the outer radius, elites sit opposite each
+    // other nearer the centre. Mobs are reactive — no AttackStart here, so they engage only
+    // when the player strikes. A failed summon simply leaves the pack short for this match;
+    // it never aborts the fight.
     for (uint32 i = 0; i < PveNormalCount; ++i)
     {
         float angle = static_cast<float>(2.0 * M_PI * i / PveNormalCount);
         if (Creature* mob = player->SummonCreature(MarauderEntry, ArenaX + PveNormalRadius * std::cos(angle),
             ArenaY + PveNormalRadius * std::sin(angle), ArenaZ, angle, TEMPSUMMON_MANUAL_DESPAWN))
-        {
             state.pveMobs.push_back({ mob->GetGUID(), false });
-            mob->AI()->AttackStart(player);
-        }
     }
-    if (Creature* elite = player->SummonCreature(WardenEntry, ArenaX + PveEliteRadius, ArenaY, ArenaZ, 0.0f,
-        TEMPSUMMON_MANUAL_DESPAWN))
+    for (uint32 i = 0; i < PveEliteCount; ++i)
     {
-        state.pveMobs.push_back({ elite->GetGUID(), true });
-        elite->AI()->AttackStart(player);
+        float angle = static_cast<float>(2.0 * M_PI * i / PveEliteCount);
+        if (Creature* elite = player->SummonCreature(WardenEntry, ArenaX + PveEliteRadius * std::cos(angle),
+            ArenaY + PveEliteRadius * std::sin(angle), ArenaZ, angle, TEMPSUMMON_MANUAL_DESPAWN))
+            state.pveMobs.push_back({ elite->GetGUID(), true });
     }
 }
 
