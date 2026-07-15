@@ -7,6 +7,7 @@
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
 #include "WorldSession.h"
+#include "stormbreak_ledger.h"
 #include "stormbreak_progression.h"
 
 #include <algorithm>
@@ -112,6 +113,14 @@ struct State
     uint32 hp = Progression::BaseMaxHp;
     uint32 maxHp = Progression::BaseMaxHp;
     uint32 stormglass = 0;
+    // Six-slot owner-aware reward ledger (player = slot 0, rivals = slots 1..5). It
+    // centralises owner validation, exact-once reward-token claims, and generation
+    // invalidation. The player's fields above are retained as the record/HP mirror so
+    // the existing SBREC output and Gale Arc damage bonus are preserved byte-for-byte;
+    // the ledger is the additive authority that gates every reward and can credit a
+    // rival bot owner. Default-initialised, so HandleEnter's positional aggregate
+    // leaves it fresh — keep it in the trailer with the mirror fields.
+    Ledger::Session ledger{};
 };
 
 static std::unordered_map<ObjectGuid, State> Sessions;
@@ -197,6 +206,18 @@ static void GrantStormglass(State& state, uint32 amount)
         state.stormglass = std::numeric_limits<uint32>::max();
     else
         state.stormglass += amount;
+}
+
+// Gate a reward event through the six-slot ledger: validate the owner, claim the
+// per-event token exactly once for the current generation, and tally the reward on
+// the owner's ledger slot. Returns true only on a fresh, valid claim so callers
+// apply their side effects (the player's record mirror and HUD output) exactly once.
+// A stale generation, invalid owner, or already-claimed token returns false and
+// mutates nothing.
+static bool ClaimReward(State& state, uint64 tokenId, uint32 owner, uint32 xp, uint32 stormglass)
+{
+    Ledger::Token const token{ state.ledger.generation, tokenId };
+    return Ledger::Claim(state.ledger, token, owner, Ledger::Reward{ xp, stormglass }) == Ledger::ClaimStatus::Granted;
 }
 
 static void ClearBoundary(Player* player, State& state)
@@ -296,6 +317,7 @@ static void ConsumeDeadPveMobs(Player* player, State& state)
 
         bool const elite = state.pveMobs[i].elite;
         bool const resolved = mob != nullptr;
+        uint64 const token = state.pveMobs[i].guid.GetCounter();
         if (mob)
             mob->DespawnOrUnsummon();
         state.pveMobs.erase(state.pveMobs.begin() + i);
@@ -305,6 +327,12 @@ static void ConsumeDeadPveMobs(Player* player, State& state)
 
         uint32 const xp = elite ? PveEliteXp : PveNormalXp;
         uint32 const stormglass = elite ? PveEliteStormglass : PveNormalStormglass;
+        // Route the kill reward through the six-slot ledger keyed by the mob's GUID so a
+        // re-delivered death can never pay out twice. Arena kills belong to the player
+        // (slot 0); only a fresh, valid claim tallies the ledger and drives the player's
+        // record mirror and KILL record below.
+        if (!ClaimReward(state, token, Ledger::PlayerSlot, xp, stormglass))
+            continue;
         // Apply both rewards before GrantExperience can emit a LEVELUP record, so its
         // Stormglass field reflects the complete reward from this kill.
         GrantStormglass(state, stormglass);
@@ -490,6 +518,13 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
         Cleanup(player, true);
         return;
     }
+    // Register the reward-ledger owners for this match: the player is slot 0, each
+    // summoned rival takes slots 1..RivalCount. Only registered slots are valid reward
+    // recipients, so an unsummoned rival's slot stays an invalid owner.
+    Ledger::Occupy(it->second.ledger, Ledger::PlayerSlot);
+    for (uint32 i = 0; i < RivalCount; ++i)
+        if (it->second.bots[i])
+            Ledger::Occupy(it->second.ledger, i + 1);
     EnsureWisps(player, it->second);
     SummonPveMobs(player, it->second);
     SummonCaches(player, it->second);
@@ -712,6 +747,10 @@ public:
         it->second.hp = Progression::BaseMaxHp;
         it->second.maxHp = Progression::BaseMaxHp;
         it->second.stormglass = 0;
+        // Same pure reset the ledger takes on teardown: bump its generation (stale
+        // reward tokens from the finished match are now rejected), forget claimed ids,
+        // and clear every slot. StartMatch re-registers the owners for the fresh match.
+        Ledger::Reset(it->second.ledger);
         uint32 generation = NextGeneration++;
         it->second.generation = generation;
 
@@ -825,9 +864,18 @@ public:
 
         // A vanished cache never becomes the target, so it earns no reward. The chosen
         // cache is erased and despawned exactly once here — it can never be opened again.
+        uint64 const token = target->GetGUID().GetCounter();
         target->DespawnOrUnsummon();
         state.caches.erase(state.caches.begin() + nearest);
 
+        // Route the reward through the six-slot ledger keyed by the cache GUID so a
+        // re-processed open can never pay out twice. The player (slot 0) owns caches;
+        // only a fresh, valid claim credits the player and emits the CACHE record.
+        if (!ClaimReward(state, token, Ledger::PlayerSlot, CacheXp, CacheStormglass))
+        {
+            handler->PSendSysMessage("Stormbreak: cache already credited.");
+            return true;
+        }
         // Apply Stormglass before GrantExperience can emit a LEVELUP record, so its
         // Stormglass field reflects this cache's full reward.
         GrantStormglass(state, CacheStormglass);
