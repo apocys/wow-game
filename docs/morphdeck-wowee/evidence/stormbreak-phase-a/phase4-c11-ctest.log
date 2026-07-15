@@ -1,0 +1,70 @@
+# Stormbreak C11 (Dewguard + Rootsnare) — unit-test evidence
+# Commit under test: HEAD 7f5228ade7d84f13a0f46c1a2d21499427701ee2 + working tree (C11 Dewguard/Rootsnare)
+# Toolchain: Homebrew googletest, C++20, standalone pure-header harness (-I src/common for Define.h; no MySQL/core)
+# Sources = modules/mod-morphdeck/tests/Stormbreak*Test.cpp (the ACORE_MODULE_TEST_SOURCES set)
+#
+# === codestyle-cpp.py ===
+Starting AzerothCore CPP Codestyle check...
+ 
+Please read the C++ Code Standards for AzerothCore:
+https://www.azerothcore.org/wiki/cpp-code-standards
+ 
+
+Multiple blank lines check : Passed
+Trailing whitespace check : Passed
+GetCounter() check : Passed
+Misc codestyle check : Passed
+GetTypeId() check : Passed
+NpcFlagHelpers check : Passed
+ItemFlagHelpers check : Passed
+ItemTemplateFlagHelpers check : Passed
+
+Everything looks good
+#
+# === git diff --check (whitespace/conflict markers) ===
+clean (exit 0)
+#
+# === ctest --output-on-failure (StormbreakAbility focused) ===
+Test project /private/tmp/claude-501/-Users-apocys--openclaw-workspace-tmp-wow-game/f10992b9-571a-4884-90e8-aa01de645dbb/scratchpad/sb-tests/build
+      Start 46: StormbreakAbility.CooldownMsPerFamily
+ 1/12 Test #46: StormbreakAbility.CooldownMsPerFamily ..............   Passed    0.01 sec
+      Start 47: StormbreakAbility.EmberBurstRankTable
+ 2/12 Test #47: StormbreakAbility.EmberBurstRankTable ..............   Passed    0.00 sec
+      Start 48: StormbreakAbility.OffCooldownBoundary
+ 3/12 Test #48: StormbreakAbility.OffCooldownBoundary ..............   Passed    0.00 sec
+      Start 49: StormbreakAbility.CooldownIndexMapping
+ 4/12 Test #49: StormbreakAbility.CooldownIndexMapping .............   Passed    0.00 sec
+      Start 50: StormbreakAbility.BurnTotalsMatchAc07
+ 5/12 Test #50: StormbreakAbility.BurnTotalsMatchAc07 ..............   Passed    0.00 sec
+      Start 51: StormbreakAbility.EmberIntoSecondSlotRanksUp
+ 6/12 Test #51: StormbreakAbility.EmberIntoSecondSlotRanksUp .......   Passed    0.00 sec
+      Start 52: StormbreakAbility.EmberReplacesWeakestNotGaleArc
+ 7/12 Test #52: StormbreakAbility.EmberReplacesWeakestNotGaleArc ...   Passed    0.00 sec
+      Start 53: StormbreakAbility.DewguardAbsorbRankTable
+ 8/12 Test #53: StormbreakAbility.DewguardAbsorbRankTable ..........   Passed    0.00 sec
+      Start 54: StormbreakAbility.RootsnareDurationRankTable
+ 9/12 Test #54: StormbreakAbility.RootsnareDurationRankTable .......   Passed    0.00 sec
+      Start 55: StormbreakAbility.ShieldAbsorbArithmetic
+10/12 Test #55: StormbreakAbility.ShieldAbsorbArithmetic ...........   Passed    0.00 sec
+      Start 56: StormbreakAbility.EffectFitsInsideCooldown
+11/12 Test #56: StormbreakAbility.EffectFitsInsideCooldown .........   Passed    0.00 sec
+      Start 57: StormbreakAbility.RootAndDewRankUpInSecondSlot
+12/12 Test #57: StormbreakAbility.RootAndDewRankUpInSecondSlot .....   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 12
+
+Total Test time (real) =   0.04 sec
+#
+# === ctest --output-on-failure (full Stormbreak module suite) ===
+      Start 54: StormbreakAbility.RootsnareDurationRankTable
+54/57 Test #54: StormbreakAbility.RootsnareDurationRankTable ...............................   Passed    0.00 sec
+      Start 55: StormbreakAbility.ShieldAbsorbArithmetic
+55/57 Test #55: StormbreakAbility.ShieldAbsorbArithmetic ...................................   Passed    0.00 sec
+      Start 56: StormbreakAbility.EffectFitsInsideCooldown
+56/57 Test #56: StormbreakAbility.EffectFitsInsideCooldown .................................   Passed    0.00 sec
+      Start 57: StormbreakAbility.RootAndDewRankUpInSecondSlot
+57/57 Test #57: StormbreakAbility.RootAndDewRankUpInSecondSlot .............................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 57
+
+Total Test time (real) =   0.13 sec

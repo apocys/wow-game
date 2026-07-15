@@ -34,15 +34,29 @@ constexpr uint32 EmberBloomBurnTicks = 3;                        //         ... 
 // routing the Gale Arc gate through here keeps its cast byte-for-byte unchanged.
 constexpr uint32 GaleArcCooldownMs = 5000;
 
-// Per-family cooldown in milliseconds. Deferred families (Dewguard, Rootsnare)
-// have no cast yet, so they report 0 — never gated, never dispatched.
+// --- AC-07 Dewguard constants (defensive absorb) ---
+constexpr uint32 DewguardCooldownMs = 10000;                             // AC-07: ten-second cooldown
+constexpr uint32 DewguardDurationMs = 4000;                              // AC-07: four-second shield window
+constexpr std::array<uint32, 3> DewguardAbsorbByRank = {{ 30, 36, 43 }}; // AC-07 base 30, ~+20%/rank
+
+// --- AC-07 Rootsnare constants (control snare) ---
+constexpr uint32 RootsnareCooldownMs = 8000;                                     // AC-07: eight-second cooldown
+constexpr uint32 RootsnareDamage = 10;                                           // AC-07: 10 damage on application
+constexpr float  RootsnareSlowRate = 0.55f;                                      // AC-07 45% slow -> move at 55%
+constexpr float  RootsnareRadius = 8.0f;                                         // AC-07 "bounded radius" (< storm)
+constexpr std::array<uint32, 3> RootsnareDurationByRank = {{ 2500, 3000, 3600 }}; // AC-07 base 2.5s, ~+20%/rank
+
+// Per-family cooldown in milliseconds. All four families now cast, so each reports its own
+// gate; only `Ability::None` falls through to 0 (never dispatched).
 constexpr uint32 CooldownMs(Loadout::Ability ability)
 {
     switch (ability)
     {
         case Loadout::Ability::GaleArc:    return GaleArcCooldownMs;
         case Loadout::Ability::EmberBloom: return EmberBloomCooldownMs;
-        default:                           return 0;
+        case Loadout::Ability::Dewguard:   return DewguardCooldownMs;
+        case Loadout::Ability::Rootsnare:  return RootsnareCooldownMs;
+        default:                           return 0; // Ability::None only
     }
 }
 
@@ -53,6 +67,30 @@ constexpr uint32 EmberBurstForRank(uint32 rank1to3)
 {
     uint32 const index = (rank1to3 == 0 ? 0 : rank1to3 - 1);
     return EmberBloomBurstByRank[index < EmberBloomBurstByRank.size() ? index : EmberBloomBurstByRank.size() - 1];
+}
+
+// Dewguard absorb for a 1..3 rank. The array is authoritative; the rationale is
+// round(30 * 1.2^(n-1)) → 30, 36, 43.2→43. Out-of-range ranks clamp to the nearest
+// bound so a caller can never index past the table (same shape as EmberBurstForRank).
+constexpr uint32 DewguardAbsorbForRank(uint32 rank1to3)
+{
+    uint32 const index = (rank1to3 == 0 ? 0 : rank1to3 - 1);
+    return DewguardAbsorbByRank[index < DewguardAbsorbByRank.size() ? index : DewguardAbsorbByRank.size() - 1];
+}
+
+// Rootsnare slow duration (ms) for a 1..3 rank. The array is authoritative; the rationale
+// is round(2500 * 1.2^(n-1)) → 2500, 3000, 3600. Ranks clamp to the nearest bound.
+constexpr uint32 RootsnareDurationForRank(uint32 rank1to3)
+{
+    uint32 const index = (rank1to3 == 0 ? 0 : rank1to3 - 1);
+    return RootsnareDurationByRank[index < RootsnareDurationByRank.size() ? index : RootsnareDurationByRank.size() - 1];
+}
+
+// Pure shield-before-HP arithmetic shared by the Dewguard OnDamage hook and the unit test:
+// an incoming hit is soaked up to the remaining shield, never more.
+constexpr uint32 AbsorbAmount(uint32 incoming, uint32 shield)
+{
+    return incoming < shield ? incoming : shield;
 }
 
 // The pure off-cooldown gate shared by the runtime and the tests: an ability is

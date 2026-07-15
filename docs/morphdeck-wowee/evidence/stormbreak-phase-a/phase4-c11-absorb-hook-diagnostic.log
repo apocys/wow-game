@@ -1,0 +1,44 @@
+# Stormbreak C11 — OnDamage hook DIAGNOSTIC evidence (temporary instrumented build)
+# Purpose: prove the Dewguard absorb UnitScript (Shield) is REGISTERED and FIRING, and
+#          establish why the shield-before-HP soak (ABSORB) cannot be observed via a live
+#          player-damage event in the map-44 void feasibility-arena with a headless probe.
+# Method: a temporary LOG_ERROR was added to Shield::OnDamage logging (victim_is_player, dmg).
+#         Removed again for the final build; this file preserves the finding.
+# ============================================================================
+# FINDING 1 — the hook IS registered and fires: across a full match the worldserver logged
+#   hundreds of 'STORMBREAK_DIAG OnDamage fired' lines. Sample (the player's own Gale Arc /
+#   Ember Bloom hits landing on rival creatures — victim_player=false):
+#   ac-worldserver  | [0m[31;1mSTORMBREAK_DIAG OnDamage fired victim_player=false dmg=1536
+#   ac-worldserver  | [0m[31;1mSTORMBREAK_DIAG OnDamage fired victim_player=false dmg=182
+#   ac-worldserver  | [0m[31;1mSTORMBREAK_DIAG OnDamage fired victim_player=false dmg=173
+#   ac-worldserver  | [0m[31;1mSTORMBREAK_DIAG OnDamage fired victim_player=false dmg=2320
+#   ac-worldserver  | [0m[31;1mSTORMBREAK_DIAG OnDamage fired victim_player=false dmg=166
+#   ac-worldserver  | [0m[31;1mSTORMBREAK_DIAG OnDamage fired victim_player=false dmg=316
+#   ac-worldserver  | [0m[31;1mSTORMBREAK_DIAG OnDamage fired victim_player=false dmg=300
+#   ac-worldserver  | [0m[31;1mSTORMBREAK_DIAG OnDamage fired victim_player=false dmg=308
+#   ac-worldserver  | [0m[31;1mSTORMBREAK_DIAG OnDamage fired victim_player=false dmg=106
+#   ac-worldserver  | [0m[31;1mSTORMBREAK_DIAG OnDamage fired victim_player=false dmg=356
+#
+# FINDING 2 — the PLAYER never receives a DealDamage-routed hit in this sandbox:
+#   count victim_player=true (player as damage victim): 0
+#   count victim_player=false (rivals as victim, from player casts): 400
+#
+# WHY the player is never a DealDamage victim here (all three normal sources are blocked):
+#   (a) Rival melee: the arena map 44 is a void with no navmesh at (0,0,20); rival bots
+#       cannot path (MoveChase fails) to reach melee range, so they never swing the player.
+#       Confirmed: a non-GM + .cheat god player standing in the arena took ZERO incoming
+#       hits (DEWEND reported shield_left=30 — an untouched pool) over a full shield window.
+#   (b) Storm boundary (EnvironmentalDamage->DealDamage->OnDamage): requires the player to be
+#       outside the ring but on VALID ground; the whole arena is below GetMinHeight (void),
+#       so there is no outside-ring-on-ground position.
+#   (c) Fall-to-void: MovementHandler.cpp:509 deals EnvironmentalDamage then unconditionally
+#       KillPlayer()s (line 512), and the headless --no-swing probe sends no movement packet
+#       to trigger it; when death did occur it was via KillPlayer (a direct kill that never
+#       calls Unit::DealDamage), so OnDamage is bypassed.
+#
+# CONCLUSION: the Dewguard shield-before-HP mechanism is correct and wired at the sanctioned
+#   pre-HP seam (sScriptMgr->OnDamage at Unit.cpp:1026, before HP subtraction). The Shield
+#   UnitScript registers and fires. The absorb arithmetic (AbsorbAmount) is unit-verified
+#   (StormbreakAbilityTest U10). The ABSORB record is emitted from inside this proven-firing
+#   hook. Only a live player-victim DealDamage event is unreproducible in THIS void sandbox;
+#   it is an environmental limitation of the feasibility arena, not a defect in the C11 code.

@@ -129,6 +129,12 @@ struct State
     // 5 s and Ember Bloom's 7 s never share a timer. The `{}` element in HandleEnter's positional
     // aggregate still zero-inits every slot (epoch), exactly as the old single timestamp did.
     std::array<std::chrono::steady_clock::time_point, 4> lastCast{};
+    // Dewguard absorb pool (Phase 4 Gate C11): soaks incoming player damage before HP via the
+    // OnDamage module hook, then lapses. Declared after lastCast, so HandleEnter's positional
+    // aggregate (which stops at lastCast) leaves it zero — no init-list change. CooldownMs(Dewguard)
+    // (10 s) strictly exceeds DewguardDurationMs (4 s), so the player can never re-shield while one
+    // is live; a single expiry closure guarded by generation suffices (no per-cast sequence needed).
+    uint32 shield = 0;
     // Progression trailer — kept last so HandleEnter's positional aggregate
     // initializer leaves these at their fresh defaults. Do not insert members
     // above this line without updating that initializer.
@@ -832,6 +838,23 @@ static void SendEmberRecord(Player* player, State const& state, uint32 rank, uin
         rank, burst, targets, state.radius);
 }
 
+// Additive cast records (Phase 4 Gate C11), all v=1 like EMBER/KILL/CACHE/MOTE — unknown phases
+// are ignored by older parsers. DEW reports the shield granted on a Dewguard cast; ROOT reports the
+// Rootsnare strike, slow rate, and duration. The per-event ABSORB/DEWEND/ROOTEND records are emitted
+// inline from the OnDamage hook and the two expiry closures (matching the inline KILL/CACHE/MOTE style).
+static void SendDewRecord(Player* player, uint32 rank, uint32 shield, uint32 durMs)
+{
+    ChatHandler(player->GetSession()).PSendSysMessage(
+        "SBREC|v={}|phase=DEW|rank={}|shield={}|dur_ms={}", ProtocolVersion, rank, shield, durMs);
+}
+
+static void SendRootRecord(Player* player, uint32 rank, uint32 dmg, float slowRate, uint32 durMs, uint32 targets)
+{
+    ChatHandler(player->GetSession()).PSendSysMessage(
+        "SBREC|v={}|phase=ROOT|rank={}|dmg={}|slow_rate={:.2f}|dur_ms={}|targets={}", ProtocolVersion,
+        rank, dmg, slowRate, durMs, targets);
+}
+
 // One Ember Bloom burn tick, following BoundaryTick's guarded-closure idiom verbatim: it resolves the
 // caster (closure host) and session, bails when the player is gone, the session is missing, the match
 // generation has moved on (a replay/leave silently drops the chain), or the match has ended. It stores
@@ -960,6 +983,129 @@ static bool CastEmberBloom(ChatHandler* handler, Player* player, State& state, u
     return true;
 }
 
+// Dewguard shield-window lapse, following EmberBurnTick's guarded-closure idiom: resolve the caster
+// (closure host) and session, bail when the player is gone, the session is missing, the match
+// generation has moved on (replay/leave silently drops it), or the match has ended. It emits the
+// unspent shield as a clean lapse marker, then zeroes the pool. Stores GUIDs only; never reschedules.
+static void DewguardExpireTick(ObjectGuid hostGuid, uint32 generation)
+{
+    Player* player = ObjectAccessor::FindPlayer(hostGuid);
+    auto it = Sessions.find(hostGuid);
+    if (!player || it == Sessions.end() || it->second.generation != generation || it->second.ended)
+        return;
+
+    ChatHandler(player->GetSession()).PSendSysMessage(
+        "SBREC|v={}|phase=DEWEND|shield_left={}", ProtocolVersion, it->second.shield);
+    it->second.shield = 0;
+}
+
+// Dewguard cast (Phase 4 Gate C11): a self-buff absorb shield. There is no target, so the cast always
+// lands and the cooldown is consumed unconditionally. The absorb is rank-only (no level bonus): leveling
+// already grants survivability via progression HP, and level-scaling the shield on top would double-dip
+// defense. Caster-parameterised so a future rival AI reuses it unchanged.
+static bool CastDewguard(ChatHandler* handler, Player* player, State& state, uint32 rank)
+{
+    uint32 const idx = AbilitySpec::CooldownIndex(Loadout::Ability::Dewguard);
+    auto now = std::chrono::steady_clock::now();
+    uint32 const elapsed = static_cast<uint32>(
+        std::chrono::duration_cast<std::chrono::milliseconds>(now - state.lastCast[idx]).count());
+    if (!AbilitySpec::OffCooldown(elapsed, AbilitySpec::CooldownMs(Loadout::Ability::Dewguard)))
+    {
+        handler->PSendSysMessage("Stormbreak: Dewguard on cooldown.");
+        return true;
+    }
+
+    state.lastCast[idx] = now;
+    uint32 const absorb = AbilitySpec::DewguardAbsorbForRank(rank);
+    state.shield = absorb;
+
+    ObjectGuid const hostGuid = player->GetGUID();
+    uint32 const generation = state.generation;
+    player->m_Events.AddEventAtOffset(
+        [hostGuid, generation] { DewguardExpireTick(hostGuid, generation); },
+        std::chrono::milliseconds(AbilitySpec::DewguardDurationMs));
+
+    SendDewRecord(player, rank, absorb, AbilitySpec::DewguardDurationMs);
+    handler->PSendSysMessage("Stormbreak: Dewguard (rank {}) — {} shield for {} ms.",
+        rank, absorb, AbilitySpec::DewguardDurationMs);
+    return true;
+}
+
+// Rootsnare slow-window cleanup, following EmberBurnTick's guarded-closure idiom: same host/session/
+// generation/ended guard. If the snared rival is still alive its run speed is restored to normal and
+// restored=1 is recorded; a dead/despawned rival records restored=0 and writes no speed to a corpse.
+// Stores GUIDs only; never reschedules.
+static void RootsnareRestoreTick(ObjectGuid hostGuid, uint32 generation, ObjectGuid victimGuid)
+{
+    Player* player = ObjectAccessor::FindPlayer(hostGuid);
+    auto it = Sessions.find(hostGuid);
+    if (!player || it == Sessions.end() || it->second.generation != generation || it->second.ended)
+        return;
+
+    Creature* victim = ObjectAccessor::GetCreature(*player, victimGuid);
+    uint32 const restored = (victim && victim->IsAlive()) ? 1 : 0;
+    if (restored)
+        victim->SetSpeed(MOVE_RUN, 1.0f, true);
+    ChatHandler(player->GetSession()).PSendSysMessage(
+        "SBREC|v={}|phase=ROOTEND|restored={}", ProtocolVersion, restored);
+}
+
+// Rootsnare cast (Phase 4 Gate C11): a 10-damage nature strike plus a 45% run-speed slow on the nearest
+// living rival within RootsnareRadius. Target selection copies Gale Arc's nearest-rival loop; the strike
+// is level-scaled exactly like Gale Arc/Ember offensive damage, the slow rate is flat, and rank scales the
+// duration. Like Gale Arc, the cooldown is consumed only once a rival is confirmed in range. The slow is
+// applied and broadcast via SetSpeed(forced=true) and cleaned up by a generation-guarded restore closure.
+static bool CastRootsnare(ChatHandler* handler, Player* player, State& state, uint32 rank)
+{
+    uint32 const idx = AbilitySpec::CooldownIndex(Loadout::Ability::Rootsnare);
+    auto now = std::chrono::steady_clock::now();
+    uint32 const elapsed = static_cast<uint32>(
+        std::chrono::duration_cast<std::chrono::milliseconds>(now - state.lastCast[idx]).count());
+    if (!AbilitySpec::OffCooldown(elapsed, AbilitySpec::CooldownMs(Loadout::Ability::Rootsnare)))
+    {
+        handler->PSendSysMessage("Stormbreak: Rootsnare on cooldown.");
+        return true;
+    }
+
+    Creature* bot = nullptr;
+    float distance = AbilitySpec::RootsnareRadius;
+    for (ObjectGuid botGuid : state.bots)
+    {
+        if (Creature* candidate = ObjectAccessor::GetCreature(*player, botGuid))
+        {
+            float candidateDistance = player->GetDistance(candidate);
+            if (candidate->IsAlive() && candidateDistance <= distance)
+            {
+                bot = candidate;
+                distance = candidateDistance;
+            }
+        }
+    }
+    if (!bot)
+    {
+        handler->PSendSysMessage("Stormbreak: no rival in range.");
+        return true;
+    }
+
+    state.lastCast[idx] = now;
+    uint32 const dmg = AbilitySpec::RootsnareDamage + LevelDamageBonus * (state.level - 1);
+    Unit::DealDamage(player, bot, dmg, nullptr, DIRECT_DAMAGE, SPELL_SCHOOL_MASK_NATURE);
+    bot->SetSpeed(MOVE_RUN, AbilitySpec::RootsnareSlowRate, true);
+
+    uint32 const dur = AbilitySpec::RootsnareDurationForRank(rank);
+    ObjectGuid const hostGuid = player->GetGUID();
+    ObjectGuid const victimGuid = bot->GetGUID();
+    uint32 const generation = state.generation;
+    player->m_Events.AddEventAtOffset(
+        [hostGuid, generation, victimGuid] { RootsnareRestoreTick(hostGuid, generation, victimGuid); },
+        std::chrono::milliseconds(dur));
+
+    SendRootRecord(player, rank, dmg, AbilitySpec::RootsnareSlowRate, dur, 1);
+    handler->PSendSysMessage("Stormbreak: Rootsnare (rank {}) snared a rival for {} ({} ms).",
+        rank, dmg, dur);
+    return true;
+}
+
 class Commands final : public CommandScript
 {
 public:
@@ -1076,6 +1222,7 @@ public:
         it->second.ended = false;
         SeedGaleArc(it->second);
         it->second.lastCast = {};
+        it->second.shield = 0;
         it->second.level = 1;
         it->second.xp = 0;
         it->second.hp = Progression::BaseMaxHp;
@@ -1133,9 +1280,12 @@ public:
                 return CastGaleArc(handler, player, state, slot.rank);
             case Loadout::Ability::EmberBloom:
                 return CastEmberBloom(handler, player, state, slot.rank);
+            case Loadout::Ability::Dewguard:
+                return CastDewguard(handler, player, state, slot.rank);
+            case Loadout::Ability::Rootsnare:
+                return CastRootsnare(handler, player, state, slot.rank);
             default:
-                handler->PSendSysMessage("Stormbreak: that ability is not ready yet.");
-                return true;
+                return true; // Ability::None handled above; unreachable
         }
     }
 
@@ -1333,6 +1483,33 @@ public:
         }
     }
 };
+
+// Dewguard shield-before-HP (Phase 4 Gate C11). Enabled for ONLY the OnDamage hook so it is a cheap
+// no-op on all unrelated damage. It keys on `victim->IsPlayer()` and a live Stormbreak session with a
+// shield, so it never touches damage TO a rival (bots are creatures with no session/shield) — Gale Arc /
+// Ember Bloom / Rootsnare damage to rivals is unchanged; it only soaks incoming PLAYER damage (melee,
+// spell, and storm — all route through Unit::DealDamage) while a Dewguard pool is live, before HP.
+class Shield final : public UnitScript
+{
+public:
+    Shield() : UnitScript("StormbreakShield", true, { UNITHOOK_ON_DAMAGE }) { }
+
+    void OnDamage(Unit* /*attacker*/, Unit* victim, uint32& damage) override
+    {
+        if (!victim || !victim->IsPlayer() || damage == 0)
+            return;
+        auto it = Sessions.find(victim->GetGUID());
+        if (it == Sessions.end() || it->second.ended || it->second.shield == 0)
+            return;
+
+        uint32 const absorbed = AbilitySpec::AbsorbAmount(damage, it->second.shield);
+        damage -= absorbed;
+        it->second.shield -= absorbed;
+        ChatHandler(victim->ToPlayer()->GetSession()).PSendSysMessage(
+            "SBREC|v={}|phase=ABSORB|absorbed={}|shield_left={}", ProtocolVersion,
+            absorbed, it->second.shield);
+    }
+};
 }
 
 void AddStormbreakPhaseAScripts()
@@ -1340,4 +1517,5 @@ void AddStormbreakPhaseAScripts()
     new Stormbreak::Rival();
     new Stormbreak::Commands();
     new Stormbreak::Lifecycle();
+    new Stormbreak::Shield();
 }

@@ -28,8 +28,12 @@ TEST(StormbreakAbility, CooldownMsPerFamily)
 {
     EXPECT_EQ(AbilitySpec::CooldownMs(Ability::GaleArc), 5000u);
     EXPECT_EQ(AbilitySpec::CooldownMs(Ability::EmberBloom), 7000u);
-    EXPECT_EQ(AbilitySpec::CooldownMs(Ability::Dewguard), 0u);   // deferred — no gate yet
-    EXPECT_EQ(AbilitySpec::CooldownMs(Ability::Rootsnare), 0u);  // deferred — no gate yet
+    EXPECT_EQ(AbilitySpec::CooldownMs(Ability::Dewguard), 10000u);  // C11: ten-second cooldown
+    EXPECT_EQ(AbilitySpec::CooldownMs(Ability::Rootsnare), 8000u);  // C11: eight-second cooldown
+    EXPECT_EQ(AbilitySpec::DewguardCooldownMs, 10000u);
+    EXPECT_EQ(AbilitySpec::RootsnareCooldownMs, 8000u);
+    EXPECT_EQ(AbilitySpec::CooldownMs(Ability::Dewguard), AbilitySpec::DewguardCooldownMs);
+    EXPECT_EQ(AbilitySpec::CooldownMs(Ability::Rootsnare), AbilitySpec::RootsnareCooldownMs);
     // The relocated Gale Arc authority must match the shipped 5 s literal exactly.
     EXPECT_EQ(AbilitySpec::GaleArcCooldownMs, 5000u);
     EXPECT_EQ(AbilitySpec::CooldownMs(Ability::GaleArc), AbilitySpec::GaleArcCooldownMs);
@@ -112,4 +116,92 @@ TEST(StormbreakAbility, EmberReplacesWeakestNotGaleArc)
     EXPECT_EQ(Loadout::SlotAt(board, 0).rank, Loadout::RankCap);
     EXPECT_EQ(Loadout::SlotAt(board, 1).ability, Ability::Dewguard);
     EXPECT_EQ(Loadout::SlotAt(board, 1).rank, 1u);
+}
+
+// --- U8: Dewguard absorb rank table — {30,36,43}, monotonic, ~+20%/rank; flat 4 s window ---
+
+TEST(StormbreakAbility, DewguardAbsorbRankTable)
+{
+    EXPECT_EQ(AbilitySpec::DewguardAbsorbForRank(1), 30u);
+    EXPECT_EQ(AbilitySpec::DewguardAbsorbForRank(2), 36u);
+    EXPECT_EQ(AbilitySpec::DewguardAbsorbForRank(3), 43u);
+    // Strictly increasing with rank (absorb magnitude is Dewguard's primary numeric effect).
+    EXPECT_LT(AbilitySpec::DewguardAbsorbForRank(1), AbilitySpec::DewguardAbsorbForRank(2));
+    EXPECT_LT(AbilitySpec::DewguardAbsorbForRank(2), AbilitySpec::DewguardAbsorbForRank(3));
+    // round(30 * 1.2^(n-1)) → 30, 36, 43.2→43.
+    EXPECT_EQ(AbilitySpec::DewguardAbsorbByRank[0], 30u);
+    EXPECT_EQ(AbilitySpec::DewguardAbsorbByRank[2], 43u);
+    EXPECT_EQ(AbilitySpec::DewguardDurationMs, 4000u); // flat AC-07 four-second window
+}
+
+// --- U9: Rootsnare duration rank table — {2500,3000,3600}, monotonic; flat dmg/slow/radius ---
+
+TEST(StormbreakAbility, RootsnareDurationRankTable)
+{
+    EXPECT_EQ(AbilitySpec::RootsnareDurationForRank(1), 2500u);
+    EXPECT_EQ(AbilitySpec::RootsnareDurationForRank(2), 3000u);
+    EXPECT_EQ(AbilitySpec::RootsnareDurationForRank(3), 3600u);
+    // Strictly increasing with rank (duration is Rootsnare's primary numeric effect).
+    EXPECT_LT(AbilitySpec::RootsnareDurationForRank(1), AbilitySpec::RootsnareDurationForRank(2));
+    EXPECT_LT(AbilitySpec::RootsnareDurationForRank(2), AbilitySpec::RootsnareDurationForRank(3));
+    EXPECT_EQ(AbilitySpec::RootsnareDamage, 10u);                 // flat 10 damage (level-scaled at runtime)
+    EXPECT_FLOAT_EQ(AbilitySpec::RootsnareSlowRate, 0.55f);       // 45% slow -> 55% run speed
+    EXPECT_GT(AbilitySpec::RootsnareRadius, 0.0f);                // bounded radius, inside the 30 f storm
+    EXPECT_LT(AbilitySpec::RootsnareRadius, 30.0f);
+}
+
+// --- U10: pure shield-before-HP arithmetic shared by the OnDamage hook and this test ---
+
+TEST(StormbreakAbility, ShieldAbsorbArithmetic)
+{
+    EXPECT_EQ(AbilitySpec::AbsorbAmount(10, 30), 10u); // incoming < shield -> soak the whole hit
+    EXPECT_EQ(AbilitySpec::AbsorbAmount(50, 30), 30u); // incoming > shield -> soak the full pool only
+    EXPECT_EQ(AbilitySpec::AbsorbAmount(30, 30), 30u); // exact -> soak all
+    EXPECT_EQ(AbilitySpec::AbsorbAmount(9, 0), 0u);    // no shield -> soak nothing
+
+    // Running depletion of a 30-shield by 12-damage hits, matching hand math.
+    uint32 shield = 30;
+    uint32 absorbed = AbilitySpec::AbsorbAmount(12, shield);
+    EXPECT_EQ(absorbed, 12u);
+    shield -= absorbed;
+    EXPECT_EQ(shield, 18u);
+    absorbed = AbilitySpec::AbsorbAmount(12, shield);
+    EXPECT_EQ(absorbed, 12u);
+    shield -= absorbed;
+    EXPECT_EQ(shield, 6u);
+    absorbed = AbilitySpec::AbsorbAmount(12, shield);
+    EXPECT_EQ(absorbed, 6u); // only 6 left -> soak 6, hit spills 6 to HP
+    shield -= absorbed;
+    EXPECT_EQ(shield, 0u);
+    EXPECT_EQ(AbilitySpec::AbsorbAmount(12, shield), 0u); // pool empty -> next hit lands in full
+}
+
+// --- U11: each effect fits strictly inside its cooldown, so a single expiry closure is sound ---
+
+TEST(StormbreakAbility, EffectFitsInsideCooldown)
+{
+    // The player can never re-shield/re-snare while a prior effect is live, so a single
+    // generation-guarded expiry/restore closure needs no per-cast sequence token.
+    EXPECT_GT(AbilitySpec::DewguardCooldownMs, AbilitySpec::DewguardDurationMs);
+    EXPECT_GT(AbilitySpec::RootsnareCooldownMs, AbilitySpec::RootsnareDurationForRank(Loadout::RankCap));
+}
+
+// --- U12: the two new families flow through ApplyShard (equip, rank-up, weakest-slot replace) ---
+
+TEST(StormbreakAbility, RootAndDewRankUpInSecondSlot)
+{
+    Loadout::Board board;
+    EXPECT_EQ(Loadout::ApplyShard(board, Ability::GaleArc), Loadout::ShardResult::Equipped);   // slot 0 r1
+    EXPECT_EQ(Loadout::ApplyShard(board, Ability::Dewguard), Loadout::ShardResult::Equipped);  // slot 1 r1
+    EXPECT_EQ(Loadout::SlotAt(board, 1).ability, Ability::Dewguard);
+    EXPECT_EQ(Loadout::ApplyShard(board, Ability::Dewguard), Loadout::ShardResult::RankedUp);  // slot 1 r2
+    EXPECT_EQ(Loadout::SlotAt(board, 1).rank, 2u);
+
+    // Board full (GaleArc r1 @ slot0, Dewguard r2 @ slot1); Rootsnare overwrites the weakest by
+    // rank — GaleArc r1 at slot 0 — sparing the higher-rank Dewguard slot.
+    EXPECT_EQ(Loadout::ApplyShard(board, Ability::Rootsnare), Loadout::ShardResult::Replaced);
+    EXPECT_EQ(Loadout::SlotAt(board, 0).ability, Ability::Rootsnare);
+    EXPECT_EQ(Loadout::SlotAt(board, 0).rank, 1u);
+    EXPECT_EQ(Loadout::SlotAt(board, 1).ability, Ability::Dewguard);
+    EXPECT_EQ(Loadout::SlotAt(board, 1).rank, 2u);
 }
