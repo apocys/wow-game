@@ -60,6 +60,14 @@ constexpr uint32 PveNormalXp = 10;
 constexpr uint32 PveNormalStormglass = 5;
 constexpr uint32 PveEliteXp = 30;
 constexpr uint32 PveEliteStormglass = 25;
+// Phase C Gate C3: summon-only passive Stormglass caches arranged in a pentagon.
+// Each is opened exactly once by a player standing within reach for its full reward.
+constexpr uint32 CacheEntry = 900105;
+constexpr uint32 CacheCount = 5;
+constexpr float CacheSpawnRadius = 8.0f;
+constexpr float CacheOpenRadius = 5.0f;
+constexpr uint32 CacheXp = 15;
+constexpr uint32 CacheStormglass = 20;
 // Match-only temporary contestant progression (Phase 3 Gate C1). All values are
 // session-scoped model numbers, not the player's persisted level/health.
 constexpr uint32 LevelCap = 5;
@@ -84,6 +92,7 @@ struct State
     std::vector<ObjectGuid> boundary;
     std::vector<ObjectGuid> wisps;
     std::vector<PveMob> pveMobs;
+    std::vector<ObjectGuid> caches;
     float radius = 0.0f;
     uint32 generation = 1;
     bool ended = false;
@@ -298,6 +307,19 @@ static void ConsumeDeadPveMobs(Player* player, State& state)
     }
 }
 
+static void SummonCaches(Player* player, State& state)
+{
+    // Summon-only passive cache pentagon at the fixed spawn radius. A failed summon simply
+    // leaves the ring short for this match; it never aborts the fight.
+    for (uint32 i = 0; i < CacheCount; ++i)
+    {
+        float angle = static_cast<float>(2.0 * M_PI * i / CacheCount);
+        if (Creature* cache = player->SummonCreature(CacheEntry, ArenaX + CacheSpawnRadius * std::cos(angle),
+            ArenaY + CacheSpawnRadius * std::sin(angle), ArenaZ, angle, TEMPSUMMON_MANUAL_DESPAWN))
+            state.caches.push_back(cache->GetGUID());
+    }
+}
+
 static void ShrinkOnce(ObjectGuid guid, uint32 generation)
 {
     Player* player = ObjectAccessor::FindPlayer(guid);
@@ -386,6 +408,7 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
     }
     EnsureWisps(player, it->second);
     SummonPveMobs(player, it->second);
+    SummonCaches(player, it->second);
     player->m_Events.AddEventAtOffset([guid, generation] { ResultTick(guid, generation); }, 1s);
     player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
     player->m_Events.AddEventAtOffset([guid, generation] { ShrinkOnce(guid, generation); }, 15s);
@@ -419,6 +442,9 @@ static void Cleanup(Player* player, bool restore)
     for (PveMob const& mob : state.pveMobs)
         if (Creature* creature = ObjectAccessor::GetCreature(*player, mob.guid))
             creature->DespawnOrUnsummon();
+    for (ObjectGuid cacheGuid : state.caches)
+        if (Creature* cache = ObjectAccessor::GetCreature(*player, cacheGuid))
+            cache->DespawnOrUnsummon();
     ClearBoundary(player, state);
     Sessions.erase(it);
 
@@ -493,6 +519,7 @@ public:
             { "leave", HandleLeave, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "status", HandleStatus, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "ability", HandleAbility, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
+            { "cache", HandleCache, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "replay", HandleReplay, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "xp", HandleXp, rbac::RBAC_PERM_COMMAND_DEV, Console::No }
         };
@@ -513,7 +540,7 @@ public:
 
         uint32 generation = NextGeneration++;
         Sessions.emplace(player->GetGUID(), State{ player->GetMapId(), player->GetPositionX(),
-            player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, {}, {}, 0.0f,
+            player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, {}, {}, {}, 0.0f,
             generation, false, 0, {} });
         player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
 
@@ -576,10 +603,14 @@ public:
         for (PveMob const& mob : it->second.pveMobs)
             if (Creature* creature = ObjectAccessor::GetCreature(*player, mob.guid))
                 creature->DespawnOrUnsummon();
+        for (ObjectGuid cacheGuid : it->second.caches)
+            if (Creature* cache = ObjectAccessor::GetCreature(*player, cacheGuid))
+                cache->DespawnOrUnsummon();
         ClearBoundary(player, it->second);
         it->second.bots.fill(ObjectGuid::Empty);
         it->second.wisps.clear();
         it->second.pveMobs.clear();
+        it->second.caches.clear();
         it->second.radius = 0.0f;
         it->second.ended = false;
         it->second.galeArcRank = 0;
@@ -650,6 +681,69 @@ public:
             bot->GetPositionY() + GaleArcKnockback * std::sin(angle), bot->GetPositionZ());
         handler->PSendSysMessage("Stormbreak: Gale Arc (rank {}) hit for {}! Rival knocked back.",
             it->second.galeArcRank + 1, damage);
+        return true;
+    }
+
+    static bool HandleCache(ChatHandler* handler)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+        auto it = Sessions.find(player->GetGUID());
+        if (it == Sessions.end())
+        {
+            handler->PSendSysMessage("Stormbreak: not inside.");
+            return true;
+        }
+        if (it->second.radius <= 0.0f || it->second.ended)
+        {
+            handler->PSendSysMessage(it->second.ended ? "Stormbreak: match finished." : "Stormbreak: fight has not started.");
+            return true;
+        }
+
+        State& state = it->second;
+        Creature* target = nullptr;
+        std::size_t nearest = state.caches.size();
+        float distance = CacheOpenRadius;
+        for (std::size_t i = 0; i < state.caches.size();)
+        {
+            Creature* cache = ObjectAccessor::GetCreature(*player, state.caches[i]);
+            if (!cache || !cache->IsAlive())
+            {
+                // Vanished caches are forgotten without reward and cannot inflate the
+                // remaining count reported by a later successful open.
+                state.caches.erase(state.caches.begin() + i);
+                continue;
+            }
+
+            float candidateDistance = player->GetDistance(cache);
+            if (candidateDistance <= distance)
+            {
+                target = cache;
+                nearest = i;
+                distance = candidateDistance;
+            }
+            ++i;
+        }
+        if (!target)
+        {
+            handler->PSendSysMessage("Stormbreak: no cache in reach.");
+            return true;
+        }
+
+        // A vanished cache never becomes the target, so it earns no reward. The chosen
+        // cache is erased and despawned exactly once here — it can never be opened again.
+        target->DespawnOrUnsummon();
+        state.caches.erase(state.caches.begin() + nearest);
+
+        // Apply Stormglass before GrantExperience can emit a LEVELUP record, so its
+        // Stormglass field reflects this cache's full reward.
+        GrantStormglass(state, CacheStormglass);
+        GrantExperience(player, state, CacheXp);
+        // remaining reflects the post-erase count so consumers can track the ring draining.
+        ChatHandler(player->GetSession()).PSendSysMessage("SBREC|v={}|phase=CACHE|xp={}|sg={}|remaining={}",
+            ProtocolVersion, CacheXp, CacheStormglass, state.caches.size());
+        handler->PSendSysMessage("Stormbreak: cache opened — {} xp, {} sg.", CacheXp, CacheStormglass);
         return true;
     }
 
