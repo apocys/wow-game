@@ -1,0 +1,544 @@
+[21:38:09.269] AUTH Proof SUCCESS session_key_bytes=40
+[21:38:09.279] REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+[21:38:09.329] WORLD CHALLENGE server_seed=0xb14b63ec
+[21:38:09.374] WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+[21:38:09.424] CHAR name='Morphhero' guid=1 map=0 pos=-8949.95,-132.493,83.5312
+[21:38:09.424] CHARENUM PASS found='Morphhero' guid=1
+[21:38:09.424] LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+[21:38:09.453] VERIFY_WORLD PASS map=0 pos=-8949.95,-132.493,83.5312 orientation=1.5708
+[21:38:09.479] IN-WORLD, observing update stream for 220000 ms...
+[21:38:09.479] MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+[21:38:09.602] BONUS entry 900001 guid=0xf1300dbba103fbfb low=261115 seen in update stream
+[21:38:09.602] BONUS entry 900001 guid=0xf1300dbba10003fb low=1019 seen in update stream
+[21:38:09.602] BONUS entry 900001 guid=0xf1300dbba103fafb low=260859 seen in update stream
+[21:38:09.602] BONUS entry 900001 guid=0xf1300dbba10003fa low=1018 seen in update stream
+[21:38:09.602] BONUS entry 900001 guid=0xf1300dbba103fcfb low=261371 seen in update stream
+[21:38:09.602] BONUS entry 900001 guid=0xf1300dbba10003fc low=1020 seen in update stream
+[21:38:11.505] SEQ[2000ms] CMSG_MESSAGECHAT sent text='.revive'
+[21:38:12.689] SEQ[3200ms] CMSG_MESSAGECHAT sent text='.cheat god on'
+[21:38:13.694] SEQ[4200ms] CMSG_MESSAGECHAT sent text='.modify hp 8000'
+[21:38:14.982] SEQ[5500ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
+[21:38:15.002] NEW_WORLD PASS map=44 pos=-266.667,-266.667,101 orientation=1.5708; WORLDPORT_ACK sent
+[21:38:15.003] STORMBREAK CHAT: Stormbreak: entering arena.
+[21:38:15.017] TELEPORT observation window reset for 220000 ms
+[21:38:19.015] SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30|grace_ms=30000
+[21:38:19.015] SBREC CHAT: SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+[21:38:19.015] SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+[21:38:19.049] SMSG_ATTACKSTART received
+[21:38:19.049] SMSG_ATTACKSTART received
+[21:38:19.049] SMSG_ATTACKSTART received
+[21:38:19.049] SMSG_ATTACKSTART received
+[21:38:19.049] SMSG_ATTACKSTART received
+[21:38:19.049] SMSG_ATTACKSTART received
+[21:38:19.049] SMSG_ATTACKSTART received
+[21:38:19.049] SBREC CHAT: SBREC|v=1|phase=POPULATION|rivals=5|normals=12|elites=2|caches=5|motes=3|wisps=3
+[21:38:19.049] ATTACKERSTATEUPDATE attacker=0xf1300dbc08000129 target=0xf1300dbc0600011a dmg=0 overkill=0
+[21:38:19.049] SMSG_ATTACKSTART received
+[21:38:19.049] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc08000129 dmg=433 overkill=0
+[21:38:19.336] SMSG_ATTACKSTART received
+[21:38:19.336] SMSG_ATTACKSTART received
+[21:38:19.336] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000128 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:19.336] SMSG_ATTACKSTART received
+[21:38:19.342] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000123 target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:38:19.637] SMSG_ATTACKSTART received
+[21:38:19.638] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000126 target=0xf1300dbc04000117 dmg=0 overkill=0
+[21:38:19.638] SMSG_ATTACKSTART received
+[21:38:19.646] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000121 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:19.657] SMSG_ATTACKSTART received
+[21:38:19.671] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011e target=0xf1300dbc04000119 dmg=0 overkill=0
+[21:38:19.944] SMSG_ATTACKSTART received
+[21:38:19.944] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000120 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:20.285] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc08000129 dmg=697 overkill=0
+[21:38:20.561] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc08000129 dmg=351 overkill=0
+[21:38:20.561] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011b target=0xf1300dbc08000129 dmg=423 overkill=0
+[21:38:21.046] SMSG_ATTACKSTART received
+[21:38:21.046] ATTACKERSTATEUPDATE attacker=0xf1300dbc08000129 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:21.046] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc08000129 dmg=423 overkill=0
+[21:38:21.142] SMSG_ATTACKSTART received
+[21:38:21.142] ATTACKERSTATEUPDATE attacker=0xf1300dbc0800012a target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:38:21.282] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000119 target=0xf1300dbc08000129 dmg=637 overkill=0
+[21:38:21.350] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000128 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:21.350] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000123 target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:38:21.659] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000117 target=0xf1300dbc08000129 dmg=783 overkill=0
+[21:38:21.660] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000126 target=0xf1300dbc04000117 dmg=0 overkill=0
+[21:38:21.660] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000121 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:21.670] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011e target=0xf1300dbc04000119 dmg=0 overkill=0
+[21:38:21.952] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000120 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:22.006] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+[21:38:22.006] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+[21:38:22.006] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=1|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+[21:38:22.280] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc08000129 dmg=742 overkill=0
+[21:38:22.382] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000115 target=0xf1300dbc08000129 dmg=826 overkill=0
+[21:38:22.553] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc08000129 dmg=414 overkill=0
+[21:38:22.575] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011b target=0xf1300dbc08000129 dmg=331 overkill=0
+[21:38:22.697] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc08000129 dmg=709 overkill=0
+[21:38:23.058] ATTACKERSTATEUPDATE attacker=0xf1300dbc08000129 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:23.058] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc08000129 dmg=435 overkill=0
+[21:38:23.129] ATTACKERSTATEUPDATE attacker=0xf1300dbc0800012a target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:38:23.290] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000119 target=0xf1300dbc08000129 dmg=670 overkill=0
+[21:38:23.369] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000128 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:23.369] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000123 target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:38:23.517] SBREC CHAT: SBREC|v=1|phase=EMBER|owner=bot|slot=2|rank=1|burst=18|targets=1|radius=30
+[21:38:23.667] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000117 target=0xf1300dbc08000129 dmg=736 overkill=0
+[21:38:23.668] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000126 target=0xf1300dbc04000117 dmg=0 overkill=0
+[21:38:23.668] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000121 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:23.668] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011e target=0xf1300dbc04000119 dmg=2 overkill=0
+[21:38:23.951] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000120 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:24.281] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc08000129 dmg=823 overkill=0
+[21:38:24.343] SMSG_ATTACKSTART received
+[21:38:24.370] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000115 target=0xf1300dbc08000129 dmg=631 overkill=0
+[21:38:24.524] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+[21:38:24.524] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+[21:38:24.524] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=1|restored=1
+[21:38:24.524] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=2
+[21:38:24.579] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc08000129 dmg=427 overkill=0
+[21:38:24.579] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011b target=0xf1300dbc08000129 dmg=394 overkill=0
+[21:38:24.672] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc08000129 dmg=835 overkill=500
+[21:38:24.672] SMSG_ATTACKSTOP received
+[21:38:24.672] SMSG_ATTACKSTOP received
+[21:38:24.672] SMSG_ATTACKSTOP received
+[21:38:24.672] SMSG_ATTACKSTOP received
+[21:38:24.672] SMSG_ATTACKSTOP received
+[21:38:24.672] SMSG_ATTACKSTOP received
+[21:38:24.672] SMSG_ATTACKSTOP received
+[21:38:24.672] SMSG_ATTACKSTOP received
+[21:38:24.672] SMSG_ATTACKSTART received
+[21:38:24.690] SMSG_ATTACKSTART received
+[21:38:24.690] SMSG_ATTACKSTART received
+[21:38:24.690] SMSG_ATTACKSTART received
+[21:38:25.022] SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=2|kind=elite|level=2|xp=30|sg=25|remaining=13
+[21:38:25.155] ATTACKERSTATEUPDATE attacker=0xf1300dbc0800012a target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:38:25.265] SMSG_ATTACKSTART received
+[21:38:25.265] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc0800012a dmg=420 overkill=0
+[21:38:25.310] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000119 target=0xf1300dbc0700011e dmg=771 overkill=0
+[21:38:25.355] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000128 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:25.355] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000123 target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:38:25.513] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=1
+[21:38:25.639] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000117 target=0xf1300dbc07000126 dmg=645 overkill=0
+[21:38:25.649] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000126 target=0xf1300dbc04000117 dmg=0 overkill=0
+[21:38:25.694] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000121 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:25.694] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011e target=0xf1300dbc04000119 dmg=0 overkill=0
+[21:38:25.973] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000120 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:26.159] SMSG_ATTACKSTART received
+[21:38:26.294] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc07000128 dmg=739 overkill=0
+[21:38:26.404] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000115 target=0xf1300dbc07000121 dmg=643 overkill=0
+[21:38:26.516] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=0
+[21:38:26.555] SBREC CHAT: SBREC|v=1|phase=EMBER|owner=bot|slot=1|rank=1|burst=18|targets=1|radius=30
+[21:38:26.696] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc07000123 dmg=858 overkill=0
+[21:38:26.797] SMSG_ATTACKSTART received
+[21:38:26.797] SMSG_ATTACKSTART received
+[21:38:27.168] ATTACKERSTATEUPDATE attacker=0xf1300dbc0800012a target=0xf1300dbc0600011a dmg=0 overkill=0
+[21:38:27.280] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc0800012a dmg=420 overkill=0
+[21:38:27.295] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000119 target=0xf1300dbc0700011e dmg=637 overkill=0
+[21:38:27.373] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000128 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:27.373] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000123 target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:38:27.530] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=2
+[21:38:27.649] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000117 target=0xf1300dbc07000126 dmg=819 overkill=0
+[21:38:27.650] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000126 target=0xf1300dbc04000117 dmg=0 overkill=0
+[21:38:27.680] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000121 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:27.680] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011e target=0xf1300dbc04000119 dmg=0 overkill=0
+[21:38:27.887] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011b target=0xf1300dbc0800012a dmg=427 overkill=0
+[21:38:27.901] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc0800012a dmg=378 overkill=0
+[21:38:27.986] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000120 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:28.314] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc07000128 dmg=787 overkill=0
+[21:38:28.404] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000115 target=0xf1300dbc07000121 dmg=699 overkill=0
+[21:38:28.532] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=1
+[21:38:28.686] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc07000123 dmg=718 overkill=0
+[21:38:29.028] SBREC CHAT: SBREC|v=1|phase=AIDODGE|slot=4
+[21:38:29.028] SBREC CHAT: SBREC|v=1|phase=AIDODGE|slot=3
+[21:38:29.028] SBREC CHAT: SBREC|v=1|phase=AIDODGE|slot=2
+[21:38:29.028] SBREC CHAT: SBREC|v=1|phase=AIDODGE|slot=1
+[21:38:29.184] ATTACKERSTATEUPDATE attacker=0xf1300dbc0800012a target=0xf1300dbc0600011a dmg=0 overkill=0
+[21:38:29.271] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc0800012a dmg=409 overkill=0
+[21:38:29.304] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000119 target=0xf1300dbc0700011e dmg=774 overkill=0
+[21:38:29.349] SBREC CHAT: SBREC|v=1|phase=AIDODGE|slot=5
+[21:38:29.349] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000128 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:29.380] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000123 target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:38:29.560] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=0
+[21:38:29.657] SMSG_ATTACKSTART received
+[21:38:29.657] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011d target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:29.657] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000117 target=0xf1300dbc07000126 dmg=831 overkill=0
+[21:38:29.657] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000126 target=0xf1300dbc04000117 dmg=0 overkill=0
+[21:38:29.696] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000121 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:29.696] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011e target=0xf1300dbc04000119 dmg=0 overkill=0
+[21:38:29.858] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=5|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+[21:38:29.876] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011b target=0xf1300dbc0800012a dmg=432 overkill=0
+[21:38:29.905] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc0800012a dmg=393 overkill=0
+[21:38:29.966] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000120 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:30.306] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc07000128 dmg=709 overkill=0
+[21:38:30.402] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000115 target=0xf1300dbc07000121 dmg=631 overkill=0
+[21:38:30.700] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc07000123 dmg=709 overkill=0
+[21:38:31.068] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=4|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+[21:38:31.068] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=12|slow_rate=0.55|dur_ms=2500|targets=1
+[21:38:31.068] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=1|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+[21:38:31.150] ATTACKERSTATEUPDATE attacker=0xf1300dbc0800012a target=0xf1300dbc0600011a dmg=0 overkill=0
+[21:38:31.257] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc0800012a dmg=412 overkill=0
+[21:38:31.336] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000119 target=0xf1300dbc0700011e dmg=639 overkill=0
+[21:38:31.375] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000128 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:31.375] SBREC CHAT: SBREC|v=1|phase=EMBER|owner=bot|slot=5|rank=1|burst=18|targets=1|radius=30
+[21:38:31.375] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000123 target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:38:31.684] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011d target=0xf1300dbc04000118 dmg=2 overkill=0
+[21:38:31.685] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000117 target=0xf1300dbc07000126 dmg=721 overkill=0
+[21:38:31.685] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000126 target=0xf1300dbc04000117 dmg=0 overkill=0
+[21:38:31.685] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000121 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:31.730] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011e target=0xf1300dbc04000119 dmg=0 overkill=0
+[21:38:31.906] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011b target=0xf1300dbc0800012a dmg=435 overkill=0
+[21:38:31.906] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc0800012a dmg=354 overkill=0
+[21:38:31.992] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000120 target=0xf1300dbc04000115 dmg=2 overkill=0
+[21:38:32.074] SMSG_ATTACKSTART received
+[21:38:32.074] SMSG_ATTACKSTART received
+[21:38:32.307] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc0700011d dmg=819 overkill=0
+[21:38:32.396] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=5|restored=1
+[21:38:32.396] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=5|dmg=4|ticks_left=2
+[21:38:32.396] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000115 target=0xf1300dbc07000120 dmg=667 overkill=0
+[21:38:32.735] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc07000123 dmg=856 overkill=0
+[21:38:33.154] ATTACKERSTATEUPDATE attacker=0xf1300dbc0800012a target=0xf1300dbc0600011a dmg=0 overkill=0
+[21:38:33.312] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc0800012a dmg=351 overkill=0
+[21:38:33.312] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000119 target=0xf1300dbc0700011e dmg=751 overkill=0
+[21:38:33.377] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=5|dmg=4|ticks_left=1
+[21:38:33.378] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000128 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:33.378] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000123 target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:38:33.563] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=4|restored=1
+[21:38:33.564] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+[21:38:33.564] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=1|restored=1
+[21:38:33.644] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011d target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:33.671] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000117 target=0xf1300dbc07000126 dmg=799 overkill=0
+[21:38:33.672] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000126 target=0xf1300dbc04000117 dmg=0 overkill=0
+[21:38:33.709] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000121 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:33.720] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011e target=0xf1300dbc04000119 dmg=0 overkill=0
+[21:38:33.900] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011b target=0xf1300dbc0800012a dmg=408 overkill=0
+[21:38:33.912] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc0800012a dmg=385 overkill=0
+[21:38:34.009] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000120 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:34.318] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc0700011d dmg=688 overkill=0
+[21:38:34.389] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=5|dmg=4|ticks_left=0
+[21:38:34.389] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000115 target=0xf1300dbc07000120 dmg=742 overkill=0
+[21:38:34.711] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc07000123 dmg=862 overkill=127
+[21:38:34.711] SMSG_ATTACKSTOP received
+[21:38:34.711] SMSG_ATTACKSTOP received
+[21:38:34.731] SMSG_ATTACKSTART received
+[21:38:35.029] SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=2|kind=normal|level=2|xp=40|sg=30|remaining=12
+[21:38:35.184] ATTACKERSTATEUPDATE attacker=0xf1300dbc0800012a target=0xf1300dbc0600011a dmg=0 overkill=0
+[21:38:35.283] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc0800012a dmg=381 overkill=0
+[21:38:35.324] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000119 target=0xf1300dbc0700011e dmg=715 overkill=411
+[21:38:35.324] SMSG_ATTACKSTOP received
+[21:38:35.324] SMSG_ATTACKSTOP received
+[21:38:35.376] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000128 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:35.585] SBREC CHAT: SBREC|v=1|phase=EMBER|owner=bot|slot=2|rank=1|burst=20|targets=1|radius=30
+[21:38:35.662] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011d target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:35.662] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000117 target=0xf1300dbc07000126 dmg=682 overkill=621
+[21:38:35.662] SMSG_ATTACKSTOP received
+[21:38:35.662] SMSG_ATTACKSTOP received
+[21:38:35.692] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000121 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:35.905] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011b target=0xf1300dbc0800012a dmg=379 overkill=0
+[21:38:35.922] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc0800012a dmg=418 overkill=0
+[21:38:35.982] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000120 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:36.046] SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=5|kind=normal|level=1|xp=10|sg=5|remaining=11
+[21:38:36.046] SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=3|kind=normal|level=1|xp=10|sg=5|remaining=10
+[21:38:36.323] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc0700011d dmg=660 overkill=0
+[21:38:36.397] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000115 target=0xf1300dbc07000120 dmg=777 overkill=0
+[21:38:36.558] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=2
+[21:38:36.744] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc0800012a dmg=657 overkill=0
+[21:38:37.179] ATTACKERSTATEUPDATE attacker=0xf1300dbc0800012a target=0xf1300dbc0600011a dmg=0 overkill=0
+[21:38:37.281] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc0800012a dmg=370 overkill=0
+[21:38:37.379] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000128 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:37.593] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=1
+[21:38:37.655] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011d target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:37.731] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000121 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:37.923] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011b target=0xf1300dbc0800012a dmg=364 overkill=0
+[21:38:37.923] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc0800012a dmg=334 overkill=0
+[21:38:37.998] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000120 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:38.041] SMSG_ATTACKSTART received
+[21:38:38.332] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc0700011d dmg=0 overkill=0
+[21:38:38.422] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000115 target=0xf1300dbc07000120 dmg=739 overkill=0
+[21:38:38.560] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=0
+[21:38:38.725] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc0800012a dmg=841 overkill=0
+[21:38:39.183] ATTACKERSTATEUPDATE attacker=0xf1300dbc0800012a target=0xf1300dbc0600011a dmg=0 overkill=0
+[21:38:39.298] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc0800012a dmg=366 overkill=0
+[21:38:39.406] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000128 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:39.587] SMSG_ATTACKSTART received
+[21:38:39.662] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011d target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:39.726] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000121 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:39.918] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011b target=0xf1300dbc0800012a dmg=328 overkill=0
+[21:38:39.918] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc0800012a dmg=433 overkill=0
+[21:38:39.982] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000120 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:40.110] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=4|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+[21:38:40.110] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=12|slow_rate=0.55|dur_ms=2500|targets=1
+[21:38:40.110] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=1|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+[21:38:40.182] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000119 target=0xf1300dbc07000128 dmg=663 overkill=0
+[21:38:40.343] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc0700011d dmg=801 overkill=0
+[21:38:40.433] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000115 target=0xf1300dbc07000120 dmg=630 overkill=0
+[21:38:40.736] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc0800012a dmg=823 overkill=0
+[21:38:41.038] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=5|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+[21:38:41.187] ATTACKERSTATEUPDATE attacker=0xf1300dbc0800012a target=0xf1300dbc0600011a dmg=0 overkill=0
+[21:38:41.305] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc0800012a dmg=394 overkill=92
+[21:38:41.305] SMSG_ATTACKSTOP received
+[21:38:41.305] SMSG_ATTACKSTOP received
+[21:38:41.305] SMSG_ATTACKSTOP received
+[21:38:41.305] SMSG_ATTACKSTOP received
+[21:38:41.305] SMSG_ATTACKSTOP received
+[21:38:41.305] SMSG_ATTACKSTOP received
+[21:38:41.385] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000128 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:41.627] SBREC CHAT: SBREC|v=1|phase=EMBER|owner=bot|slot=4|rank=1|burst=18|targets=1|radius=30
+[21:38:41.667] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011d target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:41.745] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000121 target=0xf1300dbc04000115 dmg=2 overkill=0
+[21:38:42.031] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000120 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:42.199] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000119 target=0xf1300dbc07000128 dmg=861 overkill=0
+[21:38:42.244] SMSG_ATTACKSTART received
+[21:38:42.349] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc0700011d dmg=627 overkill=0
+[21:38:42.434] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000115 target=0xf1300dbc07000120 dmg=774 overkill=453
+[21:38:42.434] SMSG_ATTACKSTOP received
+[21:38:42.434] SMSG_ATTACKSTOP received
+[21:38:42.469] SMSG_ATTACKSTART received
+[21:38:42.542] SBREC CHAT: SBREC|v=1|phase=EMBER|owner=bot|slot=5|rank=1|burst=18|targets=1|radius=30
+[21:38:42.619] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=4|restored=1
+[21:38:42.619] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+[21:38:42.619] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=1|restored=1
+[21:38:42.619] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=4|dmg=4|ticks_left=2
+[21:38:42.806] SMSG_ATTACKSTART received
+[21:38:43.077] SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=1|kind=normal|level=1|xp=10|sg=5|remaining=8
+[21:38:43.217] SMSG_ATTACKSTART received
+[21:38:43.307] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc0700011d dmg=370 overkill=89
+[21:38:43.307] SMSG_ATTACKSTOP received
+[21:38:43.307] SMSG_ATTACKSTOP received
+[21:38:43.307] SMSG_ATTACKSTOP received
+[21:38:43.307] SMSG_ATTACKSTOP received
+[21:38:43.307] SMSG_ATTACKSTOP received
+[21:38:43.307] SMSG_ATTACKSTART received
+[21:38:43.405] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000128 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:38:43.427] SMSG_ATTACKSTART received
+[21:38:43.557] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=5|restored=1
+[21:38:43.557] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=5|dmg=4|ticks_left=2
+[21:38:43.598] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=4|dmg=4|ticks_left=1
+[21:38:43.726] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000121 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:43.913] SMSG_ATTACKSTART received
+[21:38:44.027] SMSG_ATTACKSTART received
+[21:38:44.191] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000119 target=0xf1300dbc07000128 dmg=787 overkill=670
+[21:38:44.191] SMSG_ATTACKSTOP received
+[21:38:44.191] SMSG_ATTACKSTOP received
+[21:38:44.191] SMSG_ATTACKSTOP received
+[21:38:44.191] SMSG_ATTACKSTOP received
+[21:38:44.191] SMSG_ATTACKSTOP received
+[21:38:44.191] SMSG_ATTACKSTOP received
+[21:38:44.427] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000115 target=0xf1300dbc07000121 dmg=651 overkill=0
+[21:38:44.558] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=5|dmg=4|ticks_left=1
+[21:38:44.599] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=4|dmg=4|ticks_left=0
+[21:38:44.655] SMSG_ATTACKSTART received
+[21:38:44.857] SMSG_ATTACKSTART received
+[21:38:44.857] SMSG_ATTACKSTART received
+[21:38:45.042] SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=5|kind=normal|level=1|xp=20|sg=10|remaining=6
+[21:38:45.042] SMSG_ATTACKSTART received
+[21:38:45.244] SMSG_ATTACKSTART received
+[21:38:45.313] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc07000121 dmg=427 overkill=0
+[21:38:45.544] SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=5|dmg=4|ticks_left=0
+[21:38:45.707] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000121 target=0xf1300dbc04000115 dmg=0 overkill=0
+[21:38:46.405] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc07000121 dmg=418 overkill=0
+[21:38:46.450] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000115 target=0xf1300dbc07000121 dmg=649 overkill=242
+[21:38:46.450] SMSG_ATTACKSTOP received
+[21:38:46.450] SMSG_ATTACKSTOP received
+[21:38:46.450] SMSG_ATTACKSTOP received
+[21:38:46.450] SMSG_ATTACKSTOP received
+[21:38:46.450] SMSG_ATTACKSTOP received
+[21:38:46.450] SMSG_ATTACKSTOP received
+[21:38:46.450] SMSG_ATTACKSTOP received
+[21:38:47.040] SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=1|kind=normal|level=1|xp=20|sg=10|remaining=5
+[21:38:48.587] SMSG_ATTACKSTART received
+[21:38:49.030] SBREC CHAT: SBREC|v=1|phase=SHRINK|radius=24|phase_n=1|dmg_pct=2
+[21:38:49.031] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=4|dmg=756|hp=37044
+[21:38:49.168] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000119 target=0xf1300dbc0700011f dmg=775 overkill=0
+[21:38:49.168] SMSG_ATTACKSTART received
+[21:38:49.169] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011f target=0xf1300dbc04000119 dmg=0 overkill=0
+[21:38:49.510] SMSG_ATTACKSTART received
+[21:38:49.510] SMSG_ATTACKSTART received
+[21:38:49.510] SMSG_ATTACKSTART received
+[21:38:49.510] SMSG_ATTACKSTART received
+[21:38:49.510] SMSG_ATTACKSTART received
+[21:38:49.511] SMSG_ATTACKSTART received
+[21:38:50.733] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011b target=0xf1300dbc0700011f dmg=412 overkill=0
+[21:38:51.049] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=1|dmg=756|hp=37044
+[21:38:51.151] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc0700011f dmg=333 overkill=0
+[21:38:51.173] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000119 target=0xf1300dbc0700011f dmg=826 overkill=0
+[21:38:51.174] ATTACKERSTATEUPDATE attacker=0xf1300dbc0700011f target=0xf1300dbc04000119 dmg=0 overkill=0
+[21:38:51.279] SMSG_ATTACKSTART received
+[21:38:52.495] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc0700011f dmg=391 overkill=0
+[21:38:52.540] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+[21:38:52.540] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=12|slow_rate=0.55|dur_ms=2500|targets=1
+[21:38:52.659] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc0700011f dmg=753 overkill=0
+[21:38:52.716] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011b target=0xf1300dbc0700011f dmg=339 overkill=0
+[21:38:53.157] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc0700011f dmg=358 overkill=311
+[21:38:53.157] SMSG_ATTACKSTOP received
+[21:38:53.157] SMSG_ATTACKSTOP received
+[21:38:53.157] SMSG_ATTACKSTOP received
+[21:38:53.157] SMSG_ATTACKSTOP received
+[21:38:53.157] SMSG_ATTACKSTOP received
+[21:38:53.157] SMSG_ATTACKSTOP received
+[21:38:53.157] SMSG_ATTACKSTOP received
+[21:38:53.157] SMSG_ATTACKSTOP received
+[21:38:53.157] SMSG_ATTACKSTOP received
+[21:38:55.007] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+[21:38:55.007] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+[21:38:55.025] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=5|dmg=756|hp=37044
+[21:38:56.823] SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=5|radius=24
+[21:38:57.039] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=1|dmg=756|hp=37044
+[21:38:57.040] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=4|dmg=756|hp=37044
+[21:38:58.064] SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=1|radius=24
+[21:38:58.823] SMSG_ATTACKSTART received
+[21:38:59.049] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=4|dmg=756|hp=37044
+[21:38:59.207] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000117 target=0xf1300dbc07000125 dmg=642 overkill=0
+[21:38:59.245] SMSG_ATTACKSTART received
+[21:38:59.245] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000125 target=0xf1300dbc04000117 dmg=0 overkill=0
+[21:38:59.279] SMSG_ATTACKSTART received
+[21:38:59.549] SMSG_ATTACKSTART received
+[21:38:59.549] SMSG_ATTACKSTART received
+[21:38:59.549] SMSG_ATTACKSTART received
+[21:38:59.549] SMSG_ATTACKSTART received
+[21:38:59.549] SMSG_ATTACKSTART received
+[21:38:59.549] SMSG_ATTACKSTART received
+[21:39:00.245] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc07000125 dmg=385 overkill=0
+[21:39:00.454] SMSG_ATTACKSTART received
+[21:39:00.454] SMSG_ATTACKSTART received
+[21:39:00.454] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000127 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:39:00.480] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000124 target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:39:01.043] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=5|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+[21:39:01.218] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000117 target=0xf1300dbc07000125 dmg=864 overkill=0
+[21:39:01.218] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000125 target=0xf1300dbc04000117 dmg=0 overkill=0
+[21:39:01.779] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc07000125 dmg=865 overkill=0
+[21:39:01.836] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011a target=0xf1300dbc07000125 dmg=324 overkill=0
+[21:39:02.228] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc07000125 dmg=322 overkill=0
+[21:39:02.288] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011b target=0xf1300dbc07000125 dmg=406 overkill=0
+[21:39:02.393] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000115 target=0xf1300dbc07000125 dmg=627 overkill=559
+[21:39:02.393] SMSG_ATTACKSTOP received
+[21:39:02.393] SMSG_ATTACKSTOP received
+[21:39:02.393] SMSG_ATTACKSTOP received
+[21:39:02.393] SMSG_ATTACKSTOP received
+[21:39:02.393] SMSG_ATTACKSTOP received
+[21:39:02.393] SMSG_ATTACKSTOP received
+[21:39:02.393] SMSG_ATTACKSTOP received
+[21:39:02.393] SMSG_ATTACKSTOP received
+[21:39:02.393] SMSG_ATTACKSTOP received
+[21:39:02.406] SMSG_ATTACKSTART received
+[21:39:02.406] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc07000127 dmg=801 overkill=0
+[21:39:02.406] SMSG_ATTACKSTART received
+[21:39:02.467] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000127 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:39:02.498] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000124 target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:39:03.066] SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=1|kind=normal|level=2|xp=30|sg=15|remaining=3
+[21:39:03.319] SMSG_ATTACKSTART received
+[21:39:03.541] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=5|restored=1
+[21:39:03.591] SMSG_ATTACKSTART received
+[21:39:03.749] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc07000124 dmg=807 overkill=0
+[21:39:03.869] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000117 target=0xf1300dbc07000127 dmg=694 overkill=0
+[21:39:04.346] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc07000127 dmg=358 overkill=0
+[21:39:04.406] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc07000127 dmg=649 overkill=0
+[21:39:04.492] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000127 target=0xf1300dbc04000118 dmg=0 overkill=0
+[21:39:04.492] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000124 target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:39:05.278] SMSG_ATTACKSTART received
+[21:39:05.278] SMSG_ATTACKSTART received
+[21:39:05.787] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc07000124 dmg=837 overkill=0
+[21:39:05.885] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000117 target=0xf1300dbc07000127 dmg=703 overkill=0
+[21:39:06.365] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc07000127 dmg=315 overkill=0
+[21:39:06.429] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000118 target=0xf1300dbc07000127 dmg=762 overkill=406
+[21:39:06.429] SMSG_ATTACKSTOP received
+[21:39:06.429] SMSG_ATTACKSTOP received
+[21:39:06.429] SMSG_ATTACKSTOP received
+[21:39:06.429] SMSG_ATTACKSTOP received
+[21:39:06.429] SMSG_ATTACKSTOP received
+[21:39:06.429] SMSG_ATTACKSTOP received
+[21:39:06.509] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000124 target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:39:06.751] SMSG_ATTACKSTART received
+[21:39:07.074] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=5|dmg=756|hp=37044
+[21:39:07.074] SMSG_ATTACKSTART received
+[21:39:07.074] SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=4|kind=normal|level=1|xp=10|sg=5|remaining=2
+[21:39:07.623] SMSG_ATTACKSTART received
+[21:39:07.661] SMSG_ATTACKSTART received
+[21:39:07.661] SMSG_ATTACKSTART received
+[21:39:07.751] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc07000124 dmg=687 overkill=0
+[21:39:07.932] SMSG_ATTACKSTART received
+[21:39:08.157] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000117 target=0xf1300dbc07000124 dmg=753 overkill=0
+[21:39:08.396] ATTACKERSTATEUPDATE attacker=0xf1300dbc0600011c target=0xf1300dbc07000124 dmg=400 overkill=0
+[21:39:08.506] ATTACKERSTATEUPDATE attacker=0xf1300dbc07000124 target=0xf1300dbc04000116 dmg=0 overkill=0
+[21:39:09.036] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=4|dmg=756|hp=37044
+[21:39:09.113] SMSG_ATTACKSTART received
+[21:39:09.574] SBREC CHAT: SBREC|v=1|phase=AIDODGE|slot=2
+[21:39:09.751] SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=1|rank=1|dmg=12|slow_rate=0.55|dur_ms=2500|targets=1
+[21:39:09.765] ATTACKERSTATEUPDATE attacker=0xf1300dbc04000116 target=0xf1300dbc07000124 dmg=850 overkill=458
+[21:39:09.765] SMSG_ATTACKSTOP received
+[21:39:09.765] SMSG_ATTACKSTOP received
+[21:39:09.765] SMSG_ATTACKSTOP received
+[21:39:09.765] SMSG_ATTACKSTOP received
+[21:39:09.765] SMSG_ATTACKSTOP received
+[21:39:09.765] SMSG_ATTACKSTOP received
+[21:39:09.765] SMSG_ATTACKSTOP received
+[21:39:09.765] SMSG_ATTACKSTOP received
+[21:39:09.765] SMSG_ATTACKSTOP received
+[21:39:10.063] SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=2|kind=normal|level=2|xp=50|sg=35|remaining=1
+[21:39:11.048] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=4|dmg=756|hp=37044
+[21:39:12.273] SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=1|restored=1
+[21:39:13.051] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=1|dmg=756|hp=37044
+[21:39:13.051] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=4|dmg=756|hp=37044
+[21:39:13.051] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=5|dmg=756|hp=37044
+[21:39:13.451] SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=4|radius=24
+[21:39:15.065] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=1|dmg=756|hp=37044
+[21:39:15.065] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=5|dmg=756|hp=37044
+[21:39:15.561] SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=5|radius=24
+[21:39:15.762] SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=1|radius=24
+[21:39:34.082] SBREC CHAT: SBREC|v=1|phase=SHRINK|radius=16|phase_n=2|dmg_pct=4
+[21:39:34.666] SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=3|radius=16
+[21:39:35.041] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=2|dmg=1512|hp=36288
+[21:39:35.042] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=3|dmg=1512|hp=36288
+[21:39:36.500] SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=2|radius=16
+[21:39:37.076] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=2|dmg=1512|hp=36288
+[21:40:14.031] SBREC CHAT: SBREC|v=1|phase=SHRINK|radius=10|phase_n=3|dmg_pct=8
+[21:40:15.071] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=1|dmg=3024|hp=34776
+[21:40:15.071] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=4|dmg=3024|hp=34776
+[21:40:15.071] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=5|dmg=3024|hp=34776
+[21:40:15.663] SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=5|radius=10
+[21:40:15.868] SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=1|radius=10
+[21:40:16.558] SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=4|radius=10
+[21:40:49.060] SBREC CHAT: SBREC|v=1|phase=SHRINK|radius=5|phase_n=4|dmg_pct=16
+[21:40:49.075] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=2|dmg=6048|hp=31752
+[21:40:49.075] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=3|dmg=6048|hp=31752
+[21:40:49.768] SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=3|radius=5
+[21:40:51.085] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=2|dmg=6048|hp=31752
+[21:40:51.597] SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=2|radius=5
+[21:41:19.025] SBREC CHAT: SBREC|v=1|phase=BREAK|dmg_pct=24|step_pct=8
+[21:41:19.103] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=1|dmg=9072|hp=28728
+[21:41:19.103] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=2|dmg=9072|hp=28728
+[21:41:19.103] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=3|dmg=9072|hp=28728
+[21:41:19.103] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=4|dmg=9072|hp=28728
+[21:41:19.103] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=5|dmg=9072|hp=28728
+[21:41:21.087] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=1|dmg=12096|hp=25704
+[21:41:21.087] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=2|dmg=12096|hp=25704
+[21:41:21.087] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=3|dmg=12096|hp=25704
+[21:41:21.087] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=4|dmg=12096|hp=25704
+[21:41:21.087] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=5|dmg=12096|hp=25704
+[21:41:23.111] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=1|dmg=15120|hp=22680
+[21:41:23.111] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=2|dmg=15120|hp=22680
+[21:41:23.111] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=3|dmg=15120|hp=22680
+[21:41:23.111] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=4|dmg=15120|hp=22680
+[21:41:23.111] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=5|dmg=15120|hp=22680
+[21:41:25.098] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=1|dmg=18144|hp=17136
+[21:41:25.098] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=2|dmg=18144|hp=17136
+[21:41:25.098] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=3|dmg=18144|hp=17136
+[21:41:25.098] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=4|dmg=18144|hp=17136
+[21:41:25.098] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=5|dmg=18144|hp=17136
+[21:41:27.100] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=1|dmg=21168|hp=8568
+[21:41:27.100] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=2|dmg=21168|hp=8568
+[21:41:27.100] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=3|dmg=21168|hp=8568
+[21:41:27.100] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=4|dmg=21168|hp=8568
+[21:41:27.100] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=5|dmg=21168|hp=8568
+[21:41:27.180] SBREC CHAT: SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=2
+[21:41:27.180] SBREC CHAT: SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=1
+[21:41:27.180] SBREC CHAT: SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=0
+[21:41:29.117] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=1|dmg=24192|hp=0
+[21:41:29.117] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=2|dmg=24192|hp=0
+[21:41:29.117] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=3|dmg=24192|hp=0
+[21:41:29.117] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=4|dmg=24192|hp=0
+[21:41:29.117] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=5|dmg=24192|hp=0
+[21:41:29.174] SBREC CHAT: SBREC|v=1|phase=VICTORY|radius=5
+[21:41:32.178] NEW_WORLD PASS map=0 pos=-8949.95,-132.493,83.5312 orientation=1.5708; WORLDPORT_ACK sent
+[21:41:32.216] TELEPORT observation window reset for 220000 ms
+[21:41:32.355] BONUS entry 900001 guid=0xf1300dbba103fbfb low=261115 seen in update stream
+[21:41:32.355] BONUS entry 900001 guid=0xf1300dbba10003fb low=1019 seen in update stream
+[21:41:32.355] BONUS entry 900001 guid=0xf1300dbba103fafb low=260859 seen in update stream
+[21:41:32.355] BONUS entry 900001 guid=0xf1300dbba10003fa low=1018 seen in update stream
+[21:41:32.355] BONUS entry 900001 guid=0xf1300dbba103fcfb low=261371 seen in update stream
+[21:41:32.355] BONUS entry 900001 guid=0xf1300dbba10003fc low=1020 seen in update stream

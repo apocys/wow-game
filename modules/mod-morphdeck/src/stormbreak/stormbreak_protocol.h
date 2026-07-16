@@ -35,12 +35,14 @@ constexpr uint32 AbilityCostStormglass = 0;
 // version bump. Every tag the runtime emits appears here — HELLO is the new C12 handshake;
 // RANKUP is the loadout rank-up record; the C7–C11 lifecycle/ability records follow; the
 // C18 additions are POPULATION (the match-start instantiation census, AC-08) and the three
-// rival-AI sub-capability observations AIDODGE / AIDISENGAGE / AISTUCK (AC-10). All are
+// rival-AI sub-capability observations AIDODGE / AIDISENGAGE / AISTUCK (AC-10); the C19
+// storm-production additions (AC-11) are BREAK (the sudden-break announcement), AISTORM
+// (a rival burned by the storm), and AIESCAPE (a rival's ESCAPE_STORM run). All are
 // additive at v=1 — an older parser ignores an unknown phase.
-constexpr std::array<std::string_view, 23> RecordPhases = {{
+constexpr std::array<std::string_view, 26> RecordPhases = {{
     "HELLO", "LOADOUT", "RANKUP", "FIGHT", "SHRINK", "EMBER", "BURN", "DEW", "DEWEND",
     "ROOT", "ROOTEND", "ABSORB", "KILL", "CACHE", "MOTE", "LEVELUP", "VICTORY", "DEFEAT",
-    "FORFEIT", "POPULATION", "AIDODGE", "AIDISENGAGE", "AISTUCK"
+    "FORFEIT", "POPULATION", "AIDODGE", "AIDISENGAGE", "AISTUCK", "BREAK", "AISTORM", "AIESCAPE"
 }};
 
 // Pure remaining-cooldown arithmetic shared by the "on cooldown — N.N s" HUD line and its

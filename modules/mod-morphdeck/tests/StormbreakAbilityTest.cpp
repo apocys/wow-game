@@ -232,11 +232,12 @@ TEST(StormbreakAbility, ProtocolVersionContract)
 
     // Full wire surface pinned both ways: every emitted tag is present and the array holds exactly
     // these — so an added/removed/renamed record phase forces a conscious update here. C18 adds
-    // the POPULATION census (AC-08) and the AIDODGE/AIDISENGAGE/AISTUCK observations (AC-10).
-    static constexpr std::array<std::string_view, 23> expected = {{
+    // the POPULATION census (AC-08) and the AIDODGE/AIDISENGAGE/AISTUCK observations (AC-10);
+    // C19 adds the storm-production trio BREAK/AISTORM/AIESCAPE (AC-11).
+    static constexpr std::array<std::string_view, 26> expected = {{
         "HELLO", "LOADOUT", "RANKUP", "FIGHT", "SHRINK", "EMBER", "BURN", "DEW", "DEWEND",
         "ROOT", "ROOTEND", "ABSORB", "KILL", "CACHE", "MOTE", "LEVELUP", "VICTORY", "DEFEAT",
-        "FORFEIT", "POPULATION", "AIDODGE", "AIDISENGAGE", "AISTUCK"
+        "FORFEIT", "POPULATION", "AIDODGE", "AIDISENGAGE", "AISTUCK", "BREAK", "AISTORM", "AIESCAPE"
     }};
     EXPECT_EQ(Protocol::RecordPhases.size(), expected.size());
     for (std::string_view phase : expected)

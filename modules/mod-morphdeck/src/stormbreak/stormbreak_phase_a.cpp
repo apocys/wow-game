@@ -15,6 +15,7 @@
 #include "stormbreak_progression.h"
 #include "stormbreak_protocol.h"
 #include "stormbreak_reconnect.h"
+#include "stormbreak_storm.h"
 
 #include <algorithm>
 #include <chrono>
@@ -50,12 +51,12 @@ constexpr uint32 RivalCount = 5;
 // at the azimuth midpoints between the four point-landmarks — six separated spawn points total.
 constexpr float RivalSpawnRadius = 24.0f;
 constexpr std::array<float, RivalCount> RivalSpawnAzimuthDeg = {{ 126.0f, 198.0f, 270.0f, 342.0f, 54.0f }};
-constexpr float InitialRadius = 30.0f;
-constexpr float ShrunkRadius = 20.0f;
+// C19 (AC-11): the storm timeline, radii, and damage table moved to stormbreak_storm.h — the
+// pure, unit-pinned production authority (grace, four shrink phases, sudden break). The former
+// InitialRadius/ShrunkRadius/BoundaryDamage locals are gone; every storm number reads Storm::.
 constexpr std::array<uint32, 3> GaleArcDamageByRank = {{ 24, 36, 48 }};
 constexpr float GaleArcRange = 8.0f;
 constexpr float GaleArcKnockback = 4.0f;
-constexpr uint32 BoundaryDamage = 200;
 constexpr float DodgeDistance = 5.0f;
 constexpr uint32 DodgeIntervalMs = 10000;
 constexpr uint32 WispCap = 3;
@@ -83,7 +84,8 @@ constexpr uint32 CacheCount = 5;
 // C17 (AC-08 useful navigation): one cache per landmark instead of the void-era tight pentagon.
 // Azimuth/radius pairs place each cache in a landmark footprint, clear of its props/water:
 // Zephyr Ring centre, Rootspire mound foot, Dewfall pool shore, Ember Orchard heart, and the
-// Outer Drift cache past the shrunk-storm ring (r 27 > ShrunkRadius) so late navigation matters.
+// Outer Drift cache past every shrink phase (r 27 > Storm phase-1 radius 24, inside only the
+// opening radius 30) so late navigation matters.
 constexpr std::array<float, CacheCount> CacheAzimuthDeg = {{ 90.0f, 162.0f, 234.0f, 306.0f, 18.0f }};
 constexpr std::array<float, CacheCount> CacheRadius = {{ 20.0f, 15.5f, 13.5f, 20.0f, 27.0f }};
 constexpr float CacheOpenRadius = 5.0f;
@@ -121,9 +123,9 @@ static bool IsPveMobEntry(uint32 entry)
 // terrain (maps/0443232.map), so GetHeight resolves the ground under (x, y); summons
 // stand on the mound/bowls instead of hovering at a fixed void height. The fallback
 // (ArenaZ) only fires if the grid file is absent — the pre-C17 void behaviour.
-static float ArenaGroundZ(Player* player, float x, float y)
+static float ArenaGroundZ(WorldObject* ref, float x, float y)
 {
-    float const z = player->GetMap()->GetHeight(x, y, ArenaZ + 20.0f, true);
+    float const z = ref->GetMap()->GetHeight(x, y, ArenaZ + 20.0f, true);
     return z > INVALID_HEIGHT ? z + 0.05f : ArenaZ;
 }
 
@@ -202,6 +204,12 @@ struct State
     // per-family cooldowns, and shield. Kept in the trailer (after lastCast), so HandleEnter's positional
     // aggregate initializer leaves it fresh; replay/cleanup clear it exactly like pveKillers.
     std::unordered_map<ObjectGuid, AbilityState> botAbilities{};
+    // C19 storm production state (AC-11): the current storm phase (Storm::GracePhase until the
+    // first scheduled shrink, then 1..Storm::PhaseCount, then Storm::SuddenBreakPhase) and how
+    // many sudden-break ticks have already burned (drives the escalation). Trailer members —
+    // default-initialised, reset on replay.
+    uint32 stormPhase = Storm::GracePhase;
+    uint32 breakTicks = 0;
 };
 
 static std::unordered_map<ObjectGuid, State> Sessions;
@@ -237,22 +245,56 @@ static void Countdown(ObjectGuid guid, uint32 generation, uint32 number)
     }
 }
 
-static void BoundaryTick(ObjectGuid guid, uint32 generation)
+// C19 (AC-11): the server-owned storm damage tick — ONE authority for the player AND the rival
+// bots. Every Storm::TickIntervalMs it applies the current phase's percent-of-max-health burn to
+// each contestant the storm bites: nobody during the opening grace, only contestants outside the
+// safe radius during the four shrink phases, and EVERYONE once the sudden break starts (with the
+// per-tick escalation Storm::DamagePctAt drives off breakTicks). The player keeps the pre-C19
+// surface — "The storm burns!" + environmental fire damage — so the client's outside-danger HUD
+// state is untouched; a burned rival additionally emits an additive AISTORM record so AI storm
+// damage is observable from the same record stream every other proof uses.
+static void StormTick(ObjectGuid guid, uint32 generation)
 {
     Player* player = ObjectAccessor::FindPlayer(guid);
     auto it = Sessions.find(guid);
     if (!player || it == Sessions.end() || it->second.generation != generation || it->second.radius <= 0.0f ||
         it->second.ended)
         return;
+    State& state = it->second;
 
-    float dx = player->GetPositionX() - ArenaX;
-    float dy = player->GetPositionY() - ArenaY;
-    if (dx * dx + dy * dy > it->second.radius * it->second.radius)
+    if (state.stormPhase != Storm::GracePhase)
     {
-        player->GetSession()->SendAreaTriggerMessage("The storm burns!");
-        player->EnvironmentalDamage(DAMAGE_FIRE, BoundaryDamage);
+        uint32 const pct = Storm::DamagePctAt(state.stormPhase, state.breakTicks);
+        if (state.stormPhase >= Storm::SuddenBreakPhase)
+            ++state.breakTicks;
+
+        float const dx = player->GetPositionX() - ArenaX;
+        float const dy = player->GetPositionY() - ArenaY;
+        if (Storm::StormBites(state.stormPhase, Storm::OutsideSafety(dx * dx + dy * dy, state.radius)))
+        {
+            player->GetSession()->SendAreaTriggerMessage("The storm burns!");
+            player->EnvironmentalDamage(DAMAGE_FIRE, Storm::TickDamage(pct, player->GetMaxHealth()));
+        }
+
+        for (ObjectGuid botGuid : state.bots)
+        {
+            Creature* bot = ObjectAccessor::GetCreature(*player, botGuid);
+            if (!bot || !bot->IsAlive())
+                continue;
+            float const bx = bot->GetPositionX() - ArenaX;
+            float const by = bot->GetPositionY() - ArenaY;
+            if (!Storm::StormBites(state.stormPhase, Storm::OutsideSafety(bx * bx + by * by, state.radius)))
+                continue;
+            uint32 const damage = Storm::TickDamage(pct, bot->GetMaxHealth());
+            Unit::DealDamage(bot, bot, damage, nullptr, DIRECT_DAMAGE, SPELL_SCHOOL_MASK_FIRE);
+            ChatHandler(player->GetSession()).PSendSysMessage(
+                "SBREC|v={}|phase=AISTORM|slot={}|dmg={}|hp={}", Protocol::ProtocolVersion,
+                OwnerSlotOf(state, botGuid), damage, bot->IsAlive() ? bot->GetHealth() : 0);
+        }
     }
-    player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
+
+    player->m_Events.AddEventAtOffset([guid, generation] { StormTick(guid, generation); },
+        std::chrono::milliseconds(Storm::TickIntervalMs));
 }
 
 static void SendRecord(Player* player, State const& state, char const* phase)
@@ -672,15 +714,32 @@ static void ConsumeMotes(Player* player, State& state)
     }
 }
 
-static void ShrinkOnce(ObjectGuid guid, uint32 generation)
+// C19 (AC-11): one scheduled storm phase transition. Phases 1..Storm::PhaseCount contract the
+// boundary to the documented radius and re-render it; the SHRINK record keeps its frozen
+// `radius` field (the client HUD keys on it) and additively gains `phase_n`/`dmg_pct` so the
+// documented phase constants are visible on the wire. Storm::SuddenBreakPhase does NOT move
+// the boundary — the safe zone FAILS: a BREAK record announces the escalation and StormTick
+// burns every contestant from the next tick on, forcing the match to resolve.
+static void StormPhaseAdvance(ObjectGuid guid, uint32 generation, uint32 phase)
 {
     Player* player = ObjectAccessor::FindPlayer(guid);
     auto it = Sessions.find(guid);
     if (!player || it == Sessions.end() || it->second.generation != generation || it->second.ended)
         return;
-    it->second.radius = ShrunkRadius;
+    it->second.stormPhase = phase;
+    if (phase >= Storm::SuddenBreakPhase)
+    {
+        ChatHandler(player->GetSession()).PSendSysMessage(
+            "SBREC|v={}|phase=BREAK|dmg_pct={}|step_pct={}", Protocol::ProtocolVersion,
+            Storm::DamagePctAt(phase, 0), Storm::SuddenBreakStepPct);
+        player->GetSession()->SendAreaTriggerMessage("The storm breaks!");
+        return;
+    }
+    it->second.radius = Storm::RadiusForPhase(phase);
     RenderBoundary(player, it->second);
-    SendRecord(player, it->second, "SHRINK");
+    ChatHandler(player->GetSession()).PSendSysMessage(
+        "SBREC|v={}|phase=SHRINK|radius={:.0f}|phase_n={}|dmg_pct={}", Protocol::ProtocolVersion,
+        it->second.radius, phase, Storm::DamagePctAt(phase, 0));
     player->GetSession()->SendAreaTriggerMessage("The storm shrinks!");
 }
 
@@ -738,10 +797,14 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
     if (!player || it == Sessions.end() || it->second.generation != generation)
         return;
 
-    it->second.radius = InitialRadius;
+    it->second.radius = Storm::InitialRadius;
     SeedGaleArc(it->second);
     RenderBoundary(player, it->second);
-    SendRecord(player, it->second, "FIGHT");
+    // FIGHT keeps its frozen `radius` field and additively declares the opening grace (C19),
+    // so the no-damage window is server-stated on the wire, not client-guessed.
+    ChatHandler(player->GetSession()).PSendSysMessage(
+        "SBREC|v={}|phase=FIGHT|radius={:.0f}|grace_ms={}", Protocol::ProtocolVersion,
+        it->second.radius, Storm::GraceMs);
     SendHandshake(player);
     SendLoadoutRecord(player, it->second);
     uint32 spawnedCount = 0;
@@ -806,8 +869,18 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
             it->second.motes.size(), it->second.wisps.size());
     }
     player->m_Events.AddEventAtOffset([guid, generation] { ResultTick(guid, generation); }, 1s);
-    player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
-    player->m_Events.AddEventAtOffset([guid, generation] { ShrinkOnce(guid, generation); }, 15s);
+    // C19 (AC-11): the production storm schedule, all offsets from the pure Storm timeline —
+    // the damage tick chain (a no-op through the grace window), the four documented shrink
+    // phases, and the final sudden break. Accelerating a test can never touch these defaults:
+    // there is no override; the runtime and the unit tests read the same constants.
+    player->m_Events.AddEventAtOffset([guid, generation] { StormTick(guid, generation); },
+        std::chrono::milliseconds(Storm::TickIntervalMs));
+    for (uint32 phase = 1; phase <= Storm::PhaseCount; ++phase)
+        player->m_Events.AddEventAtOffset([guid, generation, phase] { StormPhaseAdvance(guid, generation, phase); },
+            std::chrono::milliseconds(Storm::PhaseStartMs(phase)));
+    player->m_Events.AddEventAtOffset(
+        [guid, generation] { StormPhaseAdvance(guid, generation, Storm::SuddenBreakPhase); },
+        std::chrono::milliseconds(Storm::SuddenBreakStartMs()));
 }
 
 static void ScheduleCountdown(Player* player, ObjectGuid guid, uint32 generation)
@@ -893,6 +966,9 @@ public:
         float lastScanY = 0.0f;
         bool haveLastScan = false;
         bool disengaging = false;
+        // C19 (AC-10 ESCAPE_STORM): an in-flight run back inside the safe radius (point id 3).
+        // While set, every other behaviour (engage, dodge, casts, disengage, stuck) yields.
+        bool escaping = false;
         bool dodgeReported = false;
 
         void Reset() override
@@ -903,6 +979,7 @@ public:
             recoveryTimer = Protocol::AiRecoveryScanIntervalMs;
             haveLastScan = false;
             disengaging = false;
+            escaping = false;
             dodgeReported = false;
         }
 
@@ -917,10 +994,13 @@ public:
             if (type != POINT_MOTION_TYPE)
                 return;
             // Point 2 = the disengage run reached its Mending Mote (or its last known spot —
-            // ConsumeMotes may already have granted the heal en route). Resume the fight.
+            // ConsumeMotes may already have granted the heal en route). Point 3 = the escape
+            // run crossed back inside the safe radius. Either way, resume the fight.
             if (id == 2)
                 disengaging = false;
-            if (id == 1 || id == 2)
+            if (id == 3)
+                escaping = false;
+            if (id == 1 || id == 2 || id == 3)
                 if (Unit* victim = me->GetVictim())
                     me->GetMotionMaster()->MoveChase(victim);
         }
@@ -989,8 +1069,9 @@ public:
         {
             if (me->GetEntry() != BotEntry)
                 return;
-            // Never pick a new fight while running to a Mending Mote — recovery first.
-            if (disengaging)
+            // Never pick a new fight while running to a Mending Mote or escaping the
+            // storm — recovery first.
+            if (disengaging || escaping)
                 return;
             if (engageTimer > diff)
             {
@@ -1075,44 +1156,76 @@ public:
             lastScanY = y;
             haveLastScan = true;
 
-            if (!disengaging && Protocol::ShouldDisengage(me->GetHealth(), me->GetMaxHealth()))
-            {
-                // Nearest living mote; ties broken by scan order (the fixed motes ring).
-                Creature* mote = nullptr;
-                float best = std::numeric_limits<float>::max();
-                for (ObjectGuid moteGuid : state.motes)
-                    if (Creature* candidate = ObjectAccessor::GetCreature(*me, moteGuid))
-                        if (candidate->IsAlive())
-                        {
-                            float const distance = me->GetDistance(candidate);
-                            if (distance < best)
-                            {
-                                best = distance;
-                                mote = candidate;
-                            }
-                        }
-                if (mote)
-                {
-                    disengaging = true;
-                    me->GetMotionMaster()->MovePoint(2, mote->GetPositionX(), mote->GetPositionY(),
-                        mote->GetPositionZ());
-                    ChatHandler(player->GetSession()).PSendSysMessage(
-                        "SBREC|v={}|phase=AIDISENGAGE|slot={}|hp={}|maxhp={}", Protocol::ProtocolVersion,
-                        slot, me->GetHealth(), me->GetMaxHealth());
-                    return;
-                }
-                // No mote left to run to: keep fighting — RECOVER has nothing to offer.
-            }
+            // C19 (AC-11/AC-10 ESCAPE_STORM): the three recovery predicates, ranked by the pure,
+            // unit-pinned Storm::ChooseAiPriority seam — escaping the burn outranks a heal run,
+            // which outranks a wedged-chase re-issue. Escape only makes sense while a shrink
+            // phase is live: during grace there is no burn yet, and during the sudden break
+            // there is no safe zone to escape to.
+            float const cx = x - ArenaX;
+            float const cy = y - ArenaY;
+            bool const outside = !escaping &&
+                state.stormPhase != Storm::GracePhase && state.stormPhase <= Storm::PhaseCount &&
+                Storm::OutsideSafety(cx * cx + cy * cy, state.radius);
+            bool const wounded = !disengaging && !escaping &&
+                Protocol::ShouldDisengage(me->GetHealth(), me->GetMaxHealth());
+            Unit* victim = me->GetVictim();
+            bool const stuck = !disengaging && !escaping && hadScan && victim &&
+                Protocol::IsStuckChase(movedSq, me->GetDistance(victim));
 
-            if (!disengaging && hadScan)
-                if (Unit* victim = me->GetVictim())
-                    if (Protocol::IsStuckChase(movedSq, me->GetDistance(victim)))
+            switch (Storm::ChooseAiPriority(outside, wounded, stuck))
+            {
+                case Storm::AiPriority::EscapeStorm:
+                {
+                    // The burn outranks a heal run: an in-flight disengage is abandoned here.
+                    disengaging = false;
+                    escaping = true;
+                    Storm::EscapePoint const target = Storm::EscapeTarget(x, y, ArenaX, ArenaY, state.radius);
+                    me->GetMotionMaster()->Clear();
+                    me->GetMotionMaster()->MovePoint(3, target.x, target.y, ArenaGroundZ(me, target.x, target.y));
+                    ChatHandler(player->GetSession()).PSendSysMessage(
+                        "SBREC|v={}|phase=AIESCAPE|slot={}|radius={:.0f}", Protocol::ProtocolVersion,
+                        slot, state.radius);
+                    break;
+                }
+                case Storm::AiPriority::DisengageHeal:
+                {
+                    // Nearest living mote; ties broken by scan order (the fixed motes ring).
+                    Creature* mote = nullptr;
+                    float best = std::numeric_limits<float>::max();
+                    for (ObjectGuid moteGuid : state.motes)
+                        if (Creature* candidate = ObjectAccessor::GetCreature(*me, moteGuid))
+                            if (candidate->IsAlive())
+                            {
+                                float const distance = me->GetDistance(candidate);
+                                if (distance < best)
+                                {
+                                    best = distance;
+                                    mote = candidate;
+                                }
+                            }
+                    if (mote)
                     {
-                        me->GetMotionMaster()->Clear();
-                        me->GetMotionMaster()->MoveChase(victim);
+                        disengaging = true;
+                        me->GetMotionMaster()->MovePoint(2, mote->GetPositionX(), mote->GetPositionY(),
+                            mote->GetPositionZ());
                         ChatHandler(player->GetSession()).PSendSysMessage(
-                            "SBREC|v={}|phase=AISTUCK|slot={}", Protocol::ProtocolVersion, slot);
+                            "SBREC|v={}|phase=AIDISENGAGE|slot={}|hp={}|maxhp={}", Protocol::ProtocolVersion,
+                            slot, me->GetHealth(), me->GetMaxHealth());
                     }
+                    // No mote left to run to: keep fighting — RECOVER has nothing to offer.
+                    break;
+                }
+                case Storm::AiPriority::RecoverStuck:
+                {
+                    me->GetMotionMaster()->Clear();
+                    me->GetMotionMaster()->MoveChase(victim);
+                    ChatHandler(player->GetSession()).PSendSysMessage(
+                        "SBREC|v={}|phase=AISTUCK|slot={}", Protocol::ProtocolVersion, slot);
+                    break;
+                }
+                case Storm::AiPriority::None:
+                    break;
+            }
         }
 
         // Bounded ability decision: a rival bot in combat considers one cast per AbilityDecisionIntervalMs
@@ -1144,13 +1257,17 @@ public:
                 return;
             }
 
-            MaybeCastAbility(diff);
+            // ESCAPE_STORM priority (C19): while running back inside the safe radius, the
+            // rival neither casts nor dodges — escaping the burn outranks every other
+            // in-combat behaviour, exactly as the pure priority seam ranks it.
+            if (!escaping)
+                MaybeCastAbility(diff);
 
             if (dodgeTimer <= diff)
             {
-                // Never dodge while running to a mote — the sidestep would cancel the
-                // disengage point movement mid-route.
-                if (!disengaging)
+                // Never dodge while running to a mote or escaping the storm — the sidestep
+                // would cancel the recovery point movement mid-route.
+                if (!disengaging && !escaping)
                 {
                     float angle = me->GetAngle(me->GetVictim()) + static_cast<float>(M_PI / 2.0);
                     me->GetMotionMaster()->MovePoint(1, me->GetPositionX() + DodgeDistance * std::cos(angle),
@@ -1290,7 +1407,7 @@ static void SendRootRecord(Player* reporter, uint32 botSlot, uint32 rank, uint32
             Protocol::ProtocolVersion, botSlot, rank, dmg, slowRate, durMs, targets);
 }
 
-// One Ember Bloom burn tick, following BoundaryTick's guarded-closure idiom verbatim: it resolves the
+// One Ember Bloom burn tick, following StormTick's guarded-closure idiom verbatim: it resolves the
 // caster (closure host) and session, bails when the player is gone, the session is missing, the match
 // generation has moved on (a replay/leave silently drops the chain), or the match has ended. It stores
 // GUIDs only — never a raw Creature*/Player* across the tick — and self-reschedules until the last tick.
@@ -1812,6 +1929,8 @@ public:
         it->second.motes.clear();
         it->second.radius = 0.0f;
         it->second.ended = false;
+        it->second.stormPhase = Storm::GracePhase;
+        it->second.breakTicks = 0;
         SeedGaleArc(it->second);
         it->second.lastCast = {};
         it->second.shield = 0;
