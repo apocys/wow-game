@@ -16,7 +16,9 @@
 #include "stormbreak_protocol.h"
 #include "stormbreak_reconnect.h"
 #include "stormbreak_resolution.h"
+#include "stormbreak_reward.h"
 #include "stormbreak_storm.h"
+#include "stormbreak_warden.h"
 
 #include <algorithm>
 #include <chrono>
@@ -74,10 +76,10 @@ constexpr float PveNormalRadius = 18.0f;
 constexpr float PveRingOffsetDeg = 15.0f;
 constexpr uint32 PveEliteCount = 2;
 constexpr float PveEliteRadius = 6.0f;
-constexpr uint32 PveNormalXp = 10;
-constexpr uint32 PveNormalStormglass = 5;
-constexpr uint32 PveEliteXp = 30;
-constexpr uint32 PveEliteStormglass = 25;
+// C21 (AC-09): kill and cache payouts roll from the pure seeded reward tables in
+// stormbreak_reward.h (RewardTable::Normal/Elite/Cache) — deterministic per
+// (match seed, reward token), so a re-delivered event can never re-roll. The former
+// fixed Xp/Stormglass constants live on as the tables' exact weighted means.
 // Phase C Gate C3: summon-only passive Stormglass caches arranged in a pentagon.
 // Each is opened exactly once by a player standing within reach for its full reward.
 constexpr uint32 CacheEntry = 900105;
@@ -90,8 +92,6 @@ constexpr uint32 CacheCount = 5;
 constexpr std::array<float, CacheCount> CacheAzimuthDeg = {{ 90.0f, 162.0f, 234.0f, 306.0f, 18.0f }};
 constexpr std::array<float, CacheCount> CacheRadius = {{ 20.0f, 15.5f, 13.5f, 20.0f, 27.0f }};
 constexpr float CacheOpenRadius = 5.0f;
-constexpr uint32 CacheXp = 15;
-constexpr uint32 CacheStormglass = 20;
 // Phase C Gate C5: summon-only passive Mending Motes. Three motes ring the centre; each
 // is picked up exactly once by the nearest wounded target (player or rival bot) within
 // reach and heals real Unit health, capped by GetMaxHealth — it never touches the model.
@@ -220,6 +220,12 @@ struct State
     std::unordered_map<ObjectGuid, uint32> rivalKillers{};
     uint32 creaturesDefeated = 0;
     std::chrono::steady_clock::time_point fightStart{};
+    // C21 (AC-09): the match's reward seed. Every kill/cache payout is
+    // RewardTable::Roll(table, rewardSeed, token) — a pure function, so a re-delivered
+    // event re-rolls the identical reward and the ledger's exact-once claim does the
+    // rest. Minted per match in StartMatch (guid + generation, so replays re-seed) and
+    // stated on the FIGHT record. Trailer member — default-initialised, reset on replay.
+    uint64 rewardSeed = 0;
 };
 
 static std::unordered_map<ObjectGuid, State> Sessions;
@@ -588,8 +594,12 @@ static void ConsumeDeadPveMobs(Player* player, State& state)
         uint32 const owner = killerIt->second;
         state.pveKillers.erase(killerIt);
 
-        uint32 const xp = elite ? PveEliteXp : PveNormalXp;
-        uint32 const stormglass = elite ? PveEliteStormglass : PveNormalStormglass;
+        // C21 (AC-09): the payout rolls from the kind's seeded table — pure in
+        // (rewardSeed, token), so this exact mob's death always rolls this exact reward.
+        Ledger::Reward const rolled = RewardTable::Roll(elite ? RewardTable::Elite : RewardTable::Normal,
+            state.rewardSeed, token);
+        uint32 const xp = rolled.xp;
+        uint32 const stormglass = rolled.stormglass;
         // Route the kill reward through the six-slot ledger keyed by the mob's GUID so a
         // re-delivered death can never pay out twice. The owner is the real killer — the
         // player (slot 0) or a rival bot (slots 1..RivalCount). A stale generation or an
@@ -607,8 +617,11 @@ static void ConsumeDeadPveMobs(Player* player, State& state)
             GrantStormglass(state, stormglass);
             GrantExperience(player, state, xp);
             // remaining reflects the post-erase count so consumers can track the pack draining.
-            ChatHandler(player->GetSession()).PSendSysMessage("SBREC|v={}|phase=KILL|kind={}|xp={}|sg={}|remaining={}",
-                Protocol::ProtocolVersion, elite ? "elite" : "normal", xp, stormglass, state.pveMobs.size());
+            // token (C21, additive) names the roll input, so the payout is recomputable
+            // offline from the FIGHT record's reward_seed alone.
+            ChatHandler(player->GetSession()).PSendSysMessage(
+                "SBREC|v={}|phase=KILL|kind={}|xp={}|sg={}|remaining={}|token={}",
+                Protocol::ProtocolVersion, elite ? "elite" : "normal", xp, stormglass, state.pveMobs.size(), token);
         }
         else
         {
@@ -630,9 +643,9 @@ static void ConsumeDeadPveMobs(Player* player, State& state)
                     rival->SetHealth(Progression::CappedHeal(rival->GetHealth(), slot.model.maxHp, growth));
                 }
             ChatHandler(player->GetSession()).PSendSysMessage(
-                "SBREC|v={}|phase=KILL|owner=bot|slot={}|kind={}|level={}|xp={}|sg={}|remaining={}",
+                "SBREC|v={}|phase=KILL|owner=bot|slot={}|kind={}|level={}|xp={}|sg={}|remaining={}|token={}",
                 Protocol::ProtocolVersion, owner, elite ? "elite" : "normal", slot.model.level, slot.model.xp,
-                slot.stormglass, state.pveMobs.size());
+                slot.stormglass, state.pveMobs.size(), token);
         }
     }
 }
@@ -891,12 +904,17 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
 
     it->second.radius = Storm::InitialRadius;
     SeedGaleArc(it->second);
+    // C21 (AC-09): mint this match's reward seed — reproducible from (player, generation),
+    // fresh per replay because Cleanup bumps the generation. Every reward roll this match
+    // reads it, so the whole payout stream is replayable from the FIGHT record alone.
+    it->second.rewardSeed = (static_cast<uint64>(guid.GetCounter()) << 32) ^ generation;
     RenderBoundary(player, it->second);
-    // FIGHT keeps its frozen `radius` field and additively declares the opening grace (C19),
-    // so the no-damage window is server-stated on the wire, not client-guessed.
+    // FIGHT keeps its frozen `radius` field and additively declares the opening grace (C19)
+    // and the match reward seed (C21), so the no-damage window and the payout stream are
+    // server-stated on the wire, not client-guessed.
     ChatHandler(player->GetSession()).PSendSysMessage(
-        "SBREC|v={}|phase=FIGHT|radius={:.0f}|grace_ms={}", Protocol::ProtocolVersion,
-        it->second.radius, Storm::GraceMs);
+        "SBREC|v={}|phase=FIGHT|radius={:.0f}|grace_ms={}|reward_seed={}", Protocol::ProtocolVersion,
+        it->second.radius, Storm::GraceMs, it->second.rewardSeed);
     SendHandshake(player);
     SendLoadoutRecord(player, it->second);
     uint32 spawnedCount = 0;
@@ -1069,6 +1087,10 @@ public:
         // While set, every other behaviour (engage, dodge, casts, disengage, stuck) yields.
         bool escaping = false;
         bool dodgeReported = false;
+        // C21 (AC-09 Craggleam profile): the warden's telegraph/pulse cycle position —
+        // pure model state (stormbreak_warden.h), advanced only while a WardenEntry
+        // elite is in combat. Non-warden entries never touch it.
+        Warden::Cycle wardenCycle{};
 
         void Reset() override
         {
@@ -1080,12 +1102,37 @@ public:
             disengaging = false;
             escaping = false;
             dodgeReported = false;
+            Warden::Reset(wardenCycle);
         }
 
         void JustEngagedWith(Unit* who) override
         {
             if (who)
                 me->GetMotionMaster()->MoveChase(who);
+            // C21 (AC-09 "creatures can target any active contestant"): a PvE-pack mob
+            // entering combat names the contestant it targets on the wire — slot 0 is the
+            // player (retaliation: the pack never proximity-aggros players, so a player
+            // target proves the strike-back path), 1..RivalCount a rival. One record per
+            // engagement; a non-contestant target (unowned) records nothing.
+            if (!who || !IsPveMobEntry(me->GetEntry()))
+                return;
+            TempSummon const* summon = me->ToTempSummon();
+            if (!summon)
+                return;
+            Player* player = ObjectAccessor::FindPlayer(summon->GetSummonerGUID());
+            auto it = Sessions.find(summon->GetSummonerGUID());
+            if (!player || it == Sessions.end() || it->second.ended)
+                return;
+            ObjectGuid targetGuid = who->GetGUID();
+            if (Player* owner = who->GetCharmerOrOwnerPlayerOrPlayerItself())
+                targetGuid = owner->GetGUID();
+            uint32 const slot = Attribution::ResolveOwnerSlot(targetGuid, ObjectGuid::Empty,
+                summon->GetSummonerGUID(), it->second.bots);
+            if (slot == Attribution::UnownedSlot)
+                return;
+            ChatHandler(player->GetSession()).PSendSysMessage(
+                "SBREC|v={}|phase=AGGRO|kind={}|target={}", Protocol::ProtocolVersion,
+                me->GetEntry() == WardenEntry ? "elite" : "normal", slot);
         }
 
         void MovementInform(uint32 type, uint32 id) override
@@ -1102,6 +1149,35 @@ public:
             if (id == 1 || id == 2 || id == 3)
                 if (Unit* victim = me->GetVictim())
                     me->GetMotionMaster()->MoveChase(victim);
+        }
+
+        // C21 (AC-09 "player-side retaliation targeting"): a PvE-pack mob that takes damage
+        // while it has no victim strikes back at the contestant who dealt it — the player or
+        // a rival. Threat-driven retaliation already covers native melee; this seam makes the
+        // strike-back deterministic for EVERY attributed damage path that resolves to
+        // Unit::DealDamage (abilities, GM blows), because the pack is neutral to players and
+        // would otherwise soak player damage passively. A non-contestant source (the storm,
+        // environment) never triggers it, and a mob already fighting keeps its victim — the
+        // threat list, not the last hit, owns that decision. The engagement this starts emits
+        // the AGGRO record via JustEngagedWith.
+        void DamageTaken(Unit* attacker, uint32& /*damage*/, DamageEffectType /*damagetype*/,
+            SpellSchoolMask /*damageSchoolMask*/) override
+        {
+            if (!attacker || !IsPveMobEntry(me->GetEntry()) || me->GetVictim())
+                return;
+            TempSummon const* summon = me->ToTempSummon();
+            if (!summon)
+                return;
+            auto it = Sessions.find(summon->GetSummonerGUID());
+            if (it == Sessions.end() || it->second.ended)
+                return;
+            ObjectGuid attackerGuid = attacker->GetGUID();
+            if (Player* owner = attacker->GetCharmerOrOwnerPlayerOrPlayerItself())
+                attackerGuid = owner->GetGUID();
+            if (Attribution::ResolveOwnerSlot(attackerGuid, ObjectGuid::Empty,
+                summon->GetSummonerGUID(), it->second.bots) == Attribution::UnownedSlot)
+                return;
+            AttackStart(attacker);
         }
 
         // Resolve the session that summoned this creature (player = the summoner). Returns a
@@ -1339,6 +1415,75 @@ public:
             }
         }
 
+        // C21 (AC-09 Craggleam profile): the warden's telegraphed pulse, driven by the pure
+        // cadence model — a readable windup (range-limited emote + additive WARDEN record)
+        // TelegraphLeadMs ahead, then exactly Warden::PulseDamage (12, flat) to every
+        // contestant within Warden::PulseRange of the warden. Runs only for WardenEntry and
+        // only while in combat (the caller sits behind UpdateVictim), and the model bounds
+        // it to at most one cue per tick, so a stall can never burst pulses.
+        void MaybeWardenPulse(uint32 diff)
+        {
+            if (me->GetEntry() != WardenEntry)
+                return;
+            Warden::Cue const cue = Warden::Advance(wardenCycle, diff);
+            if (cue == Warden::Cue::None)
+                return;
+
+            TempSummon const* summon = me->ToTempSummon();
+            if (!summon)
+                return;
+            Player* player = ObjectAccessor::FindPlayer(summon->GetSummonerGUID());
+            auto it = Sessions.find(summon->GetSummonerGUID());
+            if (!player || it == Sessions.end() || it->second.ended)
+                return;
+            State& state = it->second;
+
+            if (cue == Warden::Cue::Telegraph)
+            {
+                // The client-visible windup (a range-limited emote) plus the machine record,
+                // both carrying nothing the pulse doesn't honour: the pulse lands in
+                // TelegraphLeadMs, within PulseRange — step out and it misses.
+                me->TextEmote("gathers the storm — PULSE incoming!");
+                ChatHandler(player->GetSession()).PSendSysMessage(
+                    "SBREC|v={}|phase=WARDEN|cue=telegraph|id={}", Protocol::ProtocolVersion,
+                    me->GetGUID().GetCounter());
+                return;
+            }
+
+            // Pulse: strike every contestant in reach — the player and any rival bot — for
+            // exactly the flat, bounded damage. The squared-distance check is the same
+            // authority the unit tests pin (InPulseRange), on 2D distance like the storm.
+            uint32 hits = 0;
+            bool playerHit = false;
+            auto const strike = [&](Unit* target)
+            {
+                if (!target || !target->IsAlive())
+                    return;
+                if (!Warden::InPulseRange(static_cast<float>(me->GetExactDist2dSq(target))))
+                    return;
+                Unit::DealDamage(me, target, Warden::PulseDamage, nullptr, DIRECT_DAMAGE);
+                ++hits;
+            };
+            if (player->IsAlive() && Warden::InPulseRange(static_cast<float>(me->GetExactDist2dSq(player))))
+            {
+                playerHit = true;
+                SendHud(player, "Warden pulse — {}!", Warden::PulseDamage);
+            }
+            strike(player);
+            for (ObjectGuid botGuid : state.bots)
+                strike(ObjectAccessor::GetCreature(*me, botGuid));
+
+            if (playerHit)
+                ChatHandler(player->GetSession()).PSendSysMessage(
+                    "SBREC|v={}|phase=WARDEN|cue=pulse|id={}|dmg={}|hits={}|player_hp={}",
+                    Protocol::ProtocolVersion, me->GetGUID().GetCounter(), Warden::PulseDamage, hits,
+                    player->GetHealth());
+            else
+                ChatHandler(player->GetSession()).PSendSysMessage(
+                    "SBREC|v={}|phase=WARDEN|cue=pulse|id={}|dmg={}|hits={}",
+                    Protocol::ProtocolVersion, me->GetGUID().GetCounter(), Warden::PulseDamage, hits);
+        }
+
         // Bounded ability decision: a rival bot in combat considers one cast per AbilityDecisionIntervalMs
         // through the shared Cast* seam. Only BotEntry rivals run it; the cast itself self-gates on the
         // family cooldown and target range, so this can never out-cast a player or fire every tick.
@@ -1373,6 +1518,10 @@ public:
             // in-combat behaviour, exactly as the pure priority seam ranks it.
             if (!escaping)
                 MaybeCastAbility(diff);
+
+            // C21 (AC-09): the warden's telegraphed pulse advances only while in combat —
+            // self-guarded to WardenEntry, so bots and normals never run it.
+            MaybeWardenPulse(diff);
 
             if (dodgeTimer <= diff)
             {
@@ -2213,22 +2362,27 @@ public:
         target->DespawnOrUnsummon();
         state.caches.erase(state.caches.begin() + nearest);
 
+        // C21 (AC-09): the payout rolls from the seeded cache table — pure in
+        // (rewardSeed, token), so re-processing this open always rolls this exact reward.
+        Ledger::Reward const rolled = RewardTable::Roll(RewardTable::Cache, state.rewardSeed, token);
         // Route the reward through the six-slot ledger keyed by the cache GUID so a
         // re-processed open can never pay out twice. The player (slot 0) owns caches;
         // only a fresh, valid claim credits the player and emits the CACHE record.
-        if (!ClaimReward(state, token, Ledger::PlayerSlot, CacheXp, CacheStormglass))
+        if (!ClaimReward(state, token, Ledger::PlayerSlot, rolled.xp, rolled.stormglass))
         {
             handler->PSendSysMessage("Stormbreak: cache already credited.");
             return true;
         }
         // Apply Stormglass before GrantExperience can emit a LEVELUP record, so its
         // Stormglass field reflects this cache's full reward.
-        GrantStormglass(state, CacheStormglass);
-        GrantExperience(player, state, CacheXp);
+        GrantStormglass(state, rolled.stormglass);
+        GrantExperience(player, state, rolled.xp);
         // remaining reflects the post-erase count so consumers can track the ring draining.
-        ChatHandler(player->GetSession()).PSendSysMessage("SBREC|v={}|phase=CACHE|xp={}|sg={}|remaining={}",
-            Protocol::ProtocolVersion, CacheXp, CacheStormglass, state.caches.size());
-        handler->PSendSysMessage("Stormbreak: cache opened — {} xp, {} sg.", CacheXp, CacheStormglass);
+        // token (C21, additive) names the roll input, so the payout is recomputable
+        // offline from the FIGHT record's reward_seed alone.
+        ChatHandler(player->GetSession()).PSendSysMessage("SBREC|v={}|phase=CACHE|xp={}|sg={}|remaining={}|token={}",
+            Protocol::ProtocolVersion, rolled.xp, rolled.stormglass, state.caches.size(), token);
+        handler->PSendSysMessage("Stormbreak: cache opened — {} xp, {} sg.", rolled.xp, rolled.stormglass);
         return true;
     }
 
