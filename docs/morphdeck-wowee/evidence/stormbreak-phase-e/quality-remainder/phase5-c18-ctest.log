@@ -1,0 +1,188 @@
+== 2026-07-16 18:32:59 CEST C18 deterministic gate (final tree) ==
+--- unit_tests --gtest_filter=Stormbreak* ---
+Running main() from /Users/apocys/.openclaw/workspace/tmp/wow-game/build/googletest/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Stormbreak*
+[==========] Running 64 tests from 10 test suites.
+[----------] Global test environment set-up.
+[----------] 3 tests from StormbreakCappedHeal
+[ RUN      ] StormbreakCappedHeal.HealBelowMaxAddsAmount
+[       OK ] StormbreakCappedHeal.HealBelowMaxAddsAmount (0 ms)
+[ RUN      ] StormbreakCappedHeal.HealClampsToMax
+[       OK ] StormbreakCappedHeal.HealClampsToMax (0 ms)
+[ RUN      ] StormbreakCappedHeal.HealNeverWrapsPastCeiling
+[       OK ] StormbreakCappedHeal.HealNeverWrapsPastCeiling (0 ms)
+[----------] 3 tests from StormbreakCappedHeal (0 ms total)
+
+[----------] 1 test from StormbreakSaturatingAdd
+[ RUN      ] StormbreakSaturatingAdd.AddsNormallyAndSaturates
+[       OK ] StormbreakSaturatingAdd.AddsNormallyAndSaturates (0 ms)
+[----------] 1 test from StormbreakSaturatingAdd (0 ms total)
+
+[----------] 7 tests from StormbreakProgression
+[ RUN      ] StormbreakProgression.XpBelowThresholdDoesNotLevel
+[       OK ] StormbreakProgression.XpBelowThresholdDoesNotLevel (0 ms)
+[ RUN      ] StormbreakProgression.XpThresholdsAdvanceOneLevelAtATime
+[       OK ] StormbreakProgression.XpThresholdsAdvanceOneLevelAtATime (0 ms)
+[ RUN      ] StormbreakProgression.LargeGrantStopsAtLevelCap
+[       OK ] StormbreakProgression.LargeGrantStopsAtLevelCap (0 ms)
+[ RUN      ] StormbreakProgression.FullHealthModelTopsOffEachLevel
+[       OK ] StormbreakProgression.FullHealthModelTopsOffEachLevel (0 ms)
+[ RUN      ] StormbreakProgression.WoundedModelHealsByHpPerLevelNotToFull
+[       OK ] StormbreakProgression.WoundedModelHealsByHpPerLevelNotToFull (0 ms)
+[ RUN      ] StormbreakProgression.HpNeverExceedsGrownMaxAcrossManyLevels
+[       OK ] StormbreakProgression.HpNeverExceedsGrownMaxAcrossManyLevels (0 ms)
+[ RUN      ] StormbreakProgression.XpSaturatesAtCeiling
+[       OK ] StormbreakProgression.XpSaturatesAtCeiling (0 ms)
+[----------] 7 tests from StormbreakProgression (0 ms total)
+
+[----------] 2 tests from StormbreakLedgerOwner
+[ RUN      ] StormbreakLedgerOwner.RegistrationMarksValidOwners
+[       OK ] StormbreakLedgerOwner.RegistrationMarksValidOwners (0 ms)
+[ RUN      ] StormbreakLedgerOwner.OutOfRangeSlotIsNeverValidOrRegistrable
+[       OK ] StormbreakLedgerOwner.OutOfRangeSlotIsNeverValidOrRegistrable (0 ms)
+[----------] 2 tests from StormbreakLedgerOwner (0 ms total)
+
+[----------] 9 tests from StormbreakLedgerClaim
+[ RUN      ] StormbreakLedgerClaim.InvalidOwnerRejectedWithNoMutation
+[       OK ] StormbreakLedgerClaim.InvalidOwnerRejectedWithNoMutation (0 ms)
+[ RUN      ] StormbreakLedgerClaim.EverySlotCanBeCreditedIndependently
+[       OK ] StormbreakLedgerClaim.EverySlotCanBeCreditedIndependently (0 ms)
+[ RUN      ] StormbreakLedgerClaim.DuplicateTokenNeverPaysTwice
+[       OK ] StormbreakLedgerClaim.DuplicateTokenNeverPaysTwice (0 ms)
+[ RUN      ] StormbreakLedgerClaim.RepeatedClaimsOfSameTokenGrantOnlyOnce
+[       OK ] StormbreakLedgerClaim.RepeatedClaimsOfSameTokenGrantOnlyOnce (0 ms)
+[ RUN      ] StormbreakLedgerClaim.InterleavedOwnerClaimsStayIsolatedAndExactOnce
+[       OK ] StormbreakLedgerClaim.InterleavedOwnerClaimsStayIsolatedAndExactOnce (0 ms)
+[ RUN      ] StormbreakLedgerClaim.ValidBotOwnerGainsModelXpAndLevels
+[       OK ] StormbreakLedgerClaim.ValidBotOwnerGainsModelXpAndLevels (0 ms)
+[ RUN      ] StormbreakLedgerClaim.StaleGenerationTokenRejected
+[       OK ] StormbreakLedgerClaim.StaleGenerationTokenRejected (0 ms)
+[ RUN      ] StormbreakLedgerClaim.StormglassSaturatesAtCeiling
+[       OK ] StormbreakLedgerClaim.StormglassSaturatesAtCeiling (0 ms)
+[ RUN      ] StormbreakLedgerClaim.XpSaturatesAtCeilingWhenCapped
+[       OK ] StormbreakLedgerClaim.XpSaturatesAtCeilingWhenCapped (0 ms)
+[----------] 9 tests from StormbreakLedgerClaim (0 ms total)
+
+[----------] 1 test from StormbreakLedgerReset
+[ RUN      ] StormbreakLedgerReset.ResetInvalidatesOutstandingTokensAndClearsTallies
+[       OK ] StormbreakLedgerReset.ResetInvalidatesOutstandingTokensAndClearsTallies (0 ms)
+[----------] 1 test from StormbreakLedgerReset (0 ms total)
+
+[----------] 9 tests from StormbreakAttribution
+[ RUN      ] StormbreakAttribution.PlayerKillerResolvesToPlayerSlot
+[       OK ] StormbreakAttribution.PlayerKillerResolvesToPlayerSlot (0 ms)
+[ RUN      ] StormbreakAttribution.EachRivalKillerResolvesToItsOwnSlot
+[       OK ] StormbreakAttribution.EachRivalKillerResolvesToItsOwnSlot (0 ms)
+[ RUN      ] StormbreakAttribution.UnknownKillerIsUnowned
+[       OK ] StormbreakAttribution.UnknownKillerIsUnowned (0 ms)
+[ RUN      ] StormbreakAttribution.NoKillerSentinelIsUnowned
+[       OK ] StormbreakAttribution.NoKillerSentinelIsUnowned (0 ms)
+[ RUN      ] StormbreakAttribution.EmptyRivalSlotsAreNeverMatched
+[       OK ] StormbreakAttribution.EmptyRivalSlotsAreNeverMatched (0 ms)
+[ RUN      ] StormbreakAttribution.UnownedSlotIsRejectedByLedgerAsInvalidOwner
+[       OK ] StormbreakAttribution.UnownedSlotIsRejectedByLedgerAsInvalidOwner (0 ms)
+[ RUN      ] StormbreakAttribution.AttributedBotOwnerIsCreditedThroughTheLedger
+[       OK ] StormbreakAttribution.AttributedBotOwnerIsCreditedThroughTheLedger (0 ms)
+[ RUN      ] StormbreakAttribution.FutureGenerationClaimForAttributedOwnerPaysNothing
+[       OK ] StormbreakAttribution.FutureGenerationClaimForAttributedOwnerPaysNothing (0 ms)
+[ RUN      ] StormbreakAttribution.ReplayInvalidatesPreReplayKillAttribution
+[       OK ] StormbreakAttribution.ReplayInvalidatesPreReplayKillAttribution (0 ms)
+[----------] 9 tests from StormbreakAttribution (0 ms total)
+
+[----------] 2 tests from StormbreakReconnect
+[ RUN      ] StormbreakReconnect.OnArenaMapIsStranded
+[       OK ] StormbreakReconnect.OnArenaMapIsStranded (0 ms)
+[ RUN      ] StormbreakReconnect.OffArenaMapIsNotStranded
+[       OK ] StormbreakReconnect.OffArenaMapIsNotStranded (0 ms)
+[----------] 2 tests from StormbreakReconnect (0 ms total)
+
+[----------] 11 tests from StormbreakLoadout
+[ RUN      ] StormbreakLoadout.FreshBoardIsEmpty
+[       OK ] StormbreakLoadout.FreshBoardIsEmpty (0 ms)
+[ RUN      ] StormbreakLoadout.ShardEquipsEmptyLowestSlot
+[       OK ] StormbreakLoadout.ShardEquipsEmptyLowestSlot (0 ms)
+[ RUN      ] StormbreakLoadout.SameFamilyShardRanksUp
+[       OK ] StormbreakLoadout.SameFamilyShardRanksUp (0 ms)
+[ RUN      ] StormbreakLoadout.RankCapsAtThree
+[       OK ] StormbreakLoadout.RankCapsAtThree (0 ms)
+[ RUN      ] StormbreakLoadout.SecondFamilyTakesSecondSlot
+[       OK ] StormbreakLoadout.SecondFamilyTakesSecondSlot (0 ms)
+[ RUN      ] StormbreakLoadout.FullBoardNewFamilyReplacesLowestRank
+[       OK ] StormbreakLoadout.FullBoardNewFamilyReplacesLowestRank (0 ms)
+[ RUN      ] StormbreakLoadout.ReplacementTieBreaksByLowestIndex
+[       OK ] StormbreakLoadout.ReplacementTieBreaksByLowestIndex (0 ms)
+[ RUN      ] StormbreakLoadout.ReplacementIsDeterministicAcrossRuns
+[       OK ] StormbreakLoadout.ReplacementIsDeterministicAcrossRuns (0 ms)
+[ RUN      ] StormbreakLoadout.FindSlotLocatesAndMisses
+[       OK ] StormbreakLoadout.FindSlotLocatesAndMisses (0 ms)
+[ RUN      ] StormbreakLoadout.AllFourFamiliesAreDistinctAndAssignable
+[       OK ] StormbreakLoadout.AllFourFamiliesAreDistinctAndAssignable (0 ms)
+[ RUN      ] StormbreakLoadout.GaleArcSeedMatchesRuntime
+[       OK ] StormbreakLoadout.GaleArcSeedMatchesRuntime (0 ms)
+[----------] 11 tests from StormbreakLoadout (0 ms total)
+
+[----------] 19 tests from StormbreakAbility
+[ RUN      ] StormbreakAbility.CooldownMsPerFamily
+[       OK ] StormbreakAbility.CooldownMsPerFamily (0 ms)
+[ RUN      ] StormbreakAbility.EmberBurstRankTable
+[       OK ] StormbreakAbility.EmberBurstRankTable (0 ms)
+[ RUN      ] StormbreakAbility.OffCooldownBoundary
+[       OK ] StormbreakAbility.OffCooldownBoundary (0 ms)
+[ RUN      ] StormbreakAbility.CooldownIndexMapping
+[       OK ] StormbreakAbility.CooldownIndexMapping (0 ms)
+[ RUN      ] StormbreakAbility.BurnTotalsMatchAc07
+[       OK ] StormbreakAbility.BurnTotalsMatchAc07 (0 ms)
+[ RUN      ] StormbreakAbility.EmberIntoSecondSlotRanksUp
+[       OK ] StormbreakAbility.EmberIntoSecondSlotRanksUp (0 ms)
+[ RUN      ] StormbreakAbility.EmberReplacesWeakestNotGaleArc
+[       OK ] StormbreakAbility.EmberReplacesWeakestNotGaleArc (0 ms)
+[ RUN      ] StormbreakAbility.DewguardAbsorbRankTable
+[       OK ] StormbreakAbility.DewguardAbsorbRankTable (0 ms)
+[ RUN      ] StormbreakAbility.RootsnareDurationRankTable
+[       OK ] StormbreakAbility.RootsnareDurationRankTable (0 ms)
+[ RUN      ] StormbreakAbility.ShieldAbsorbArithmetic
+[       OK ] StormbreakAbility.ShieldAbsorbArithmetic (0 ms)
+[ RUN      ] StormbreakAbility.EffectFitsInsideCooldown
+[       OK ] StormbreakAbility.EffectFitsInsideCooldown (0 ms)
+[ RUN      ] StormbreakAbility.RootAndDewRankUpInSecondSlot
+[       OK ] StormbreakAbility.RootAndDewRankUpInSecondSlot (0 ms)
+[ RUN      ] StormbreakAbility.ProtocolVersionContract
+[       OK ] StormbreakAbility.ProtocolVersionContract (0 ms)
+[ RUN      ] StormbreakAbility.CooldownRemainingMs
+[       OK ] StormbreakAbility.CooldownRemainingMs (0 ms)
+[ RUN      ] StormbreakAbility.RivalChooseCastSlot
+[       OK ] StormbreakAbility.RivalChooseCastSlot (0 ms)
+[ RUN      ] StormbreakAbility.RivalCastParityWithPlayerGate
+[       OK ] StormbreakAbility.RivalCastParityWithPlayerGate (0 ms)
+[ RUN      ] StormbreakAbility.TeardownRestoresNormalRunSpeedUnconditionally
+[       OK ] StormbreakAbility.TeardownRestoresNormalRunSpeedUnconditionally (0 ms)
+[ RUN      ] StormbreakAbility.RivalDisengageThreshold
+[       OK ] StormbreakAbility.RivalDisengageThreshold (0 ms)
+[ RUN      ] StormbreakAbility.RivalStuckChaseDetection
+[       OK ] StormbreakAbility.RivalStuckChaseDetection (0 ms)
+[----------] 19 tests from StormbreakAbility (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 64 tests from 10 test suites ran. (0 ms total)
+[  PASSED  ] 64 tests.
+exit=0
+--- codestyle-cpp ---
+Starting AzerothCore CPP Codestyle check...
+ 
+Please read the C++ Code Standards for AzerothCore:
+https://www.azerothcore.org/wiki/cpp-code-standards
+ 
+
+Multiple blank lines check : Passed
+Trailing whitespace check : Passed
+GetCounter() check : Passed
+Misc codestyle check : Passed
+GetTypeId() check : Passed
+NpcFlagHelpers check : Passed
+ItemFlagHelpers check : Passed
+ItemTemplateFlagHelpers check : Passed
+
+Everything looks good
+exit=0
+--- git diff --check ---
+exit=0

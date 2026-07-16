@@ -1,0 +1,29 @@
+[2026-07-16 18:25:05.421] [WARN ] Failed to set main thread affinity tag (error 46)
+[2026-07-16 18:25:05.500] [WARN ] Integrity hash not computed (missing: /Users/apocys/twmoa_1180/wow.exe). Server may reject classic clients without it. Set WOWEE_INTEGRITY_DIR to your client folder.
+[2026-07-16 18:25:05.667] [WARN ] DBC not found: CharTitles.dbc
+[2026-07-16 18:25:05.667] [WARN ] AnimationData.dbc validation: 244 animation constants are absent from this client DBC (first=208 EMOTE_STATE_WORK_NO_SHEATHE, last=451 FLY_GUILD_CHAMPION_2); suppressing per-ID warnings
+[2026-07-16 18:25:05.667] [WARN ] DBC not found: Achievement.dbc
+[2026-07-16 18:25:05.668] [WARN ] SLOW queued packet handling: 7.86375ms
+[2026-07-16 18:25:05.722] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-16 18:25:07.478] [WARN ] Main-loop stall detected (1819ms) — requesting mouse capture release
+[2026-07-16 18:25:11.855] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-16 18:25:11.855] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-16 18:25:11.856] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+[2026-07-16 18:25:17.692] [WARN ] Texture not found: interface\gossipframe\incompletequesticon.blp
+[2026-07-16 18:25:17.692] [WARN ] Failed to load quest marker texture: Interface\GossipFrame\IncompleteQuestIcon.blp
+[2026-07-16 18:25:18.017] [WARN ] Failed to load quest marker texture: Interface\GossipFrame\IncompleteQuestIcon.blp
+[2026-07-16 18:25:18.042] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-16 18:25:22.061] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-16 18:25:22.061] [WARN ] SLOW queued packet handling: 3.68792ms
+[2026-07-16 18:25:22.074] [WARN ] Map change: cleaning up old map 0 before loading map 44
+[2026-07-16 18:25:22.380] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-16 18:25:23.754] [WARN ] Main-loop stall detected (1696ms) — requesting mouse capture release
+[2026-07-16 18:25:25.028] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-16 18:26:03.060] [WARN ] MSG_MOVE_TELEPORT_ACK: guid=0x1 counter=8 pos=(-266.667, -266.667, 101) currentPos=(-266.667, -266.667, 99.6641)
+[2026-07-16 18:26:48.059] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-16 18:26:48.072] [WARN ] Map change: cleaning up old map 44 before loading map 0
+[2026-07-16 18:26:48.076] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-16 18:26:49.581] [WARN ] Main-loop stall detected (1521ms) — requesting mouse capture release
+[2026-07-16 18:26:54.399] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-16 18:26:57.288] [WARN ] sendMovement: BLOCKED near-origin heartbeat canonical=(-266.667, -266.667, 99.6641) onTransport=0 transportGuid=0x0 flags=0x0
+[2026-07-16 18:27:00.042] [WARN ] sendMovement: BLOCKED near-origin heartbeat canonical=(-266.667, -266.667, 99.6641) onTransport=0 transportGuid=0x0 flags=0x0

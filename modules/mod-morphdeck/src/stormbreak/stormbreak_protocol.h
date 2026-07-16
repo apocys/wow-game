@@ -33,11 +33,14 @@ constexpr uint32 AbilityCostStormglass = 0;
 // The full emitted SBREC phase vocabulary, pinned in one place so a reviewer sees the whole
 // wire surface at a glance and a test (U13) guards against accidental drift or a silent
 // version bump. Every tag the runtime emits appears here — HELLO is the new C12 handshake;
-// RANKUP is the loadout rank-up record; the rest are the C7–C11 lifecycle/ability records.
-constexpr std::array<std::string_view, 19> RecordPhases = {{
+// RANKUP is the loadout rank-up record; the C7–C11 lifecycle/ability records follow; the
+// C18 additions are POPULATION (the match-start instantiation census, AC-08) and the three
+// rival-AI sub-capability observations AIDODGE / AIDISENGAGE / AISTUCK (AC-10). All are
+// additive at v=1 — an older parser ignores an unknown phase.
+constexpr std::array<std::string_view, 23> RecordPhases = {{
     "HELLO", "LOADOUT", "RANKUP", "FIGHT", "SHRINK", "EMBER", "BURN", "DEW", "DEWEND",
     "ROOT", "ROOTEND", "ABSORB", "KILL", "CACHE", "MOTE", "LEVELUP", "VICTORY", "DEFEAT",
-    "FORFEIT"
+    "FORFEIT", "POPULATION", "AIDODGE", "AIDISENGAGE", "AISTUCK"
 }};
 
 // Pure remaining-cooldown arithmetic shared by the "on cooldown — N.N s" HUD line and its
@@ -71,6 +74,38 @@ constexpr uint32 ChooseCastSlot(Loadout::Board const& board, std::array<uint32, 
             return slot;
     }
     return NoCastSlot;
+}
+
+// --- Rival AI sub-capability decisions (Phase E C18): pure, clock-free predicates ---
+// AC-10 "AI can … use mobility, disengage, heal, and recover from stuck movement". The
+// runtime feeds these live Unit values at a bounded scan cadence; the predicates carry
+// no world/clock so the thresholds are unit-testable (U18/U19), exactly like ChooseCastSlot.
+
+// Disengage-to-heal: a rival below this percentage of its real max health leaves its current
+// fight and runs to a living Mending Mote — the same heal source ConsumeMotes already grants
+// to bots (MOTE|target=bot), so disengage reuses the existing recovery loop end to end.
+constexpr uint32 DisengageHealthPct = 35;
+
+// Both recovery scans (disengage + stuck-chase) run at this bounded cadence — never every tick.
+constexpr uint32 AiRecoveryScanIntervalMs = 3000;
+
+// Stuck-chase detection: a bot in combat whose victim is beyond StuckVictimReach yards and
+// that covered less than StuckMinProgress yards since the previous scan is wedged (crowded
+// summons, a terrain lip) and re-issues its chase. A bot standing still IN reach is meleeing,
+// which is correct behaviour, never "stuck".
+constexpr float StuckMinProgress = 1.0f;
+constexpr float StuckVictimReach = 5.0f;
+
+constexpr bool ShouldDisengage(uint32 health, uint32 maxHealth)
+{
+    // 64-bit products so a large live health pool can never overflow the comparison.
+    return maxHealth != 0 &&
+        static_cast<uint64>(health) * 100 < static_cast<uint64>(maxHealth) * DisengageHealthPct;
+}
+
+constexpr bool IsStuckChase(float movedSq, float victimDistance)
+{
+    return movedSq < StuckMinProgress * StuckMinProgress && victimDistance > StuckVictimReach;
 }
 }
 

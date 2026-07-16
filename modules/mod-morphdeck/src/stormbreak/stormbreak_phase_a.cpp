@@ -207,6 +207,17 @@ struct State
 static std::unordered_map<ObjectGuid, State> Sessions;
 static uint32 NextGeneration = 1;
 
+// Resolve a rival bot's ledger slot (1..RivalCount) from its GUID, or Ledger::InvalidSlot
+// when the GUID is not one of this match's rivals. Shared by the AI cast decision and the
+// C18 AI sub-capability records so slot attribution has one authority.
+static uint32 OwnerSlotOf(State const& state, ObjectGuid guid)
+{
+    for (uint32 i = 0; i < RivalCount; ++i)
+        if (state.bots[i] == guid)
+            return i + 1;
+    return Ledger::InvalidSlot;
+}
+
 static bool IsCurrent(ObjectGuid guid, uint32 generation)
 {
     auto it = Sessions.find(guid);
@@ -610,9 +621,18 @@ static void ConsumeMotes(Player* player, State& state)
 
         Unit* target = nullptr;
         float distance = MotePickupRadius;
-        auto consider = [&](Unit* candidate)
+        auto consider = [&](Unit* candidate, bool isBot)
         {
             if (!candidate || !candidate->IsAlive() || candidate->GetHealth() >= candidate->GetMaxHealth())
+                return;
+            // C18 (AC-10 recover tuning): a rival bot only claims a mote when it is wounded
+            // enough to NEED one — the same threshold its disengage decision uses — so a
+            // barely-scratched multi-thousand-HP bot brushing the ring cannot drain all
+            // three motes 40 points at a time in the opening scrum (observed in the C18
+            // probe: remaining 2->1->0 before any contestant meaningfully needed a heal).
+            // The player's gate is unchanged: on the 100-HP match scale any wound counts.
+            if (isBot && !Protocol::ShouldDisengage(static_cast<uint32>(candidate->GetHealth()),
+                static_cast<uint32>(candidate->GetMaxHealth())))
                 return;
             float candidateDistance = mote->GetDistance(candidate);
             if (candidateDistance <= distance)
@@ -621,9 +641,9 @@ static void ConsumeMotes(Player* player, State& state)
                 distance = candidateDistance;
             }
         };
-        consider(player);
+        consider(player, false);
         for (ObjectGuid botGuid : state.bots)
-            consider(ObjectAccessor::GetCreature(*player, botGuid));
+            consider(ObjectAccessor::GetCreature(*player, botGuid), true);
 
         if (!target)
         {
@@ -768,6 +788,23 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
     SummonPveMobs(player, it->second);
     SummonCaches(player, it->second);
     SummonMotes(player, it->second);
+    // C18 (AC-08 "≥12 normal creatures, two elites, and five caches instantiate"): an additive
+    // match-start census of what actually summoned, counted from the tracked GUID lists — not
+    // the requested constants — so a failed summon is visible in the record, never papered over.
+    {
+        uint32 normals = 0, elites = 0;
+        for (PveMob const& mob : it->second.pveMobs)
+        {
+            if (mob.elite)
+                ++elites;
+            else
+                ++normals;
+        }
+        ChatHandler(player->GetSession()).PSendSysMessage(
+            "SBREC|v={}|phase=POPULATION|rivals={}|normals={}|elites={}|caches={}|motes={}|wisps={}",
+            Protocol::ProtocolVersion, spawnedCount, normals, elites, it->second.caches.size(),
+            it->second.motes.size(), it->second.wisps.size());
+    }
     player->m_Events.AddEventAtOffset([guid, generation] { ResultTick(guid, generation); }, 1s);
     player->m_Events.AddEventAtOffset([guid, generation] { BoundaryTick(guid, generation); }, 2s);
     player->m_Events.AddEventAtOffset([guid, generation] { ShrinkOnce(guid, generation); }, 15s);
@@ -847,12 +884,26 @@ public:
         uint32 dodgeTimer = DodgeIntervalMs;
         uint32 engageTimer = EngageScanIntervalMs;
         uint32 abilityTimer = AbilityDecisionIntervalMs;
+        // C18 AI sub-capabilities (AC-10): bounded disengage/stuck scan state. `lastScan*`
+        // holds the bot's position at the previous scan so progress-since-last-scan is a
+        // pure local delta; `disengaging` marks an in-flight run to a Mending Mote (point
+        // id 2); `dodgeReported` bounds the AIDODGE observation record to once per match.
+        uint32 recoveryTimer = Protocol::AiRecoveryScanIntervalMs;
+        float lastScanX = 0.0f;
+        float lastScanY = 0.0f;
+        bool haveLastScan = false;
+        bool disengaging = false;
+        bool dodgeReported = false;
 
         void Reset() override
         {
             dodgeTimer = DodgeIntervalMs;
             engageTimer = EngageScanIntervalMs;
             abilityTimer = AbilityDecisionIntervalMs;
+            recoveryTimer = Protocol::AiRecoveryScanIntervalMs;
+            haveLastScan = false;
+            disengaging = false;
+            dodgeReported = false;
         }
 
         void JustEngagedWith(Unit* who) override
@@ -863,7 +914,13 @@ public:
 
         void MovementInform(uint32 type, uint32 id) override
         {
-            if (type == POINT_MOTION_TYPE && id == 1)
+            if (type != POINT_MOTION_TYPE)
+                return;
+            // Point 2 = the disengage run reached its Mending Mote (or its last known spot —
+            // ConsumeMotes may already have granted the heal en route). Resume the fight.
+            if (id == 2)
+                disengaging = false;
+            if (id == 1 || id == 2)
                 if (Unit* victim = me->GetVictim())
                     me->GetMotionMaster()->MoveChase(victim);
         }
@@ -932,6 +989,9 @@ public:
         {
             if (me->GetEntry() != BotEntry)
                 return;
+            // Never pick a new fight while running to a Mending Mote — recovery first.
+            if (disengaging)
+                return;
             if (engageTimer > diff)
             {
                 engageTimer -= diff;
@@ -971,6 +1031,90 @@ public:
                 AttackStart(best);
         }
 
+        // C18 AI sub-capabilities (AC-10 disengage/heal + stuck recovery), at a bounded scan
+        // cadence — never every tick. Two decisions per scan, both driven by the pure
+        // Protocol predicates so the thresholds are unit-tested:
+        //   1. Disengage-to-heal: below DisengageHealthPct of real max health, run to the
+        //      nearest living Mending Mote (point id 2). ConsumeMotes then heals the bot via
+        //      the existing MOTE|target=bot path — disengage reuses the recovery loop end to
+        //      end rather than inventing a parallel heal.
+        //   2. Stuck-chase recovery: a bot whose victim is beyond reach and that made no
+        //      progress since the previous scan re-issues its chase (wedged in crowded
+        //      summons or on a terrain lip).
+        // Each fires an additive SBREC observation (AIDISENGAGE / AISTUCK) so the behaviour
+        // is runtime-verifiable from the same record stream every other proof uses.
+        void MaybeRecover(uint32 diff)
+        {
+            if (me->GetEntry() != BotEntry)
+                return;
+            if (recoveryTimer > diff)
+            {
+                recoveryTimer -= diff;
+                return;
+            }
+            recoveryTimer = Protocol::AiRecoveryScanIntervalMs;
+
+            TempSummon const* summon = me->ToTempSummon();
+            if (!summon)
+                return;
+            Player* player = ObjectAccessor::FindPlayer(summon->GetSummonerGUID());
+            auto it = Sessions.find(summon->GetSummonerGUID());
+            if (!player || it == Sessions.end() || it->second.ended || it->second.radius <= 0.0f)
+                return;
+            State& state = it->second;
+            uint32 const slot = OwnerSlotOf(state, me->GetGUID());
+            if (slot == Ledger::InvalidSlot)
+                return;
+
+            // Progress since the previous scan, taken before this scan updates the anchor.
+            float const x = me->GetPositionX();
+            float const y = me->GetPositionY();
+            float const movedSq = (x - lastScanX) * (x - lastScanX) + (y - lastScanY) * (y - lastScanY);
+            bool const hadScan = haveLastScan;
+            lastScanX = x;
+            lastScanY = y;
+            haveLastScan = true;
+
+            if (!disengaging && Protocol::ShouldDisengage(me->GetHealth(), me->GetMaxHealth()))
+            {
+                // Nearest living mote; ties broken by scan order (the fixed motes ring).
+                Creature* mote = nullptr;
+                float best = std::numeric_limits<float>::max();
+                for (ObjectGuid moteGuid : state.motes)
+                    if (Creature* candidate = ObjectAccessor::GetCreature(*me, moteGuid))
+                        if (candidate->IsAlive())
+                        {
+                            float const distance = me->GetDistance(candidate);
+                            if (distance < best)
+                            {
+                                best = distance;
+                                mote = candidate;
+                            }
+                        }
+                if (mote)
+                {
+                    disengaging = true;
+                    me->GetMotionMaster()->MovePoint(2, mote->GetPositionX(), mote->GetPositionY(),
+                        mote->GetPositionZ());
+                    ChatHandler(player->GetSession()).PSendSysMessage(
+                        "SBREC|v={}|phase=AIDISENGAGE|slot={}|hp={}|maxhp={}", Protocol::ProtocolVersion,
+                        slot, me->GetHealth(), me->GetMaxHealth());
+                    return;
+                }
+                // No mote left to run to: keep fighting — RECOVER has nothing to offer.
+            }
+
+            if (!disengaging && hadScan)
+                if (Unit* victim = me->GetVictim())
+                    if (Protocol::IsStuckChase(movedSq, me->GetDistance(victim)))
+                    {
+                        me->GetMotionMaster()->Clear();
+                        me->GetMotionMaster()->MoveChase(victim);
+                        ChatHandler(player->GetSession()).PSendSysMessage(
+                            "SBREC|v={}|phase=AISTUCK|slot={}", Protocol::ProtocolVersion, slot);
+                    }
+        }
+
         // Bounded ability decision: a rival bot in combat considers one cast per AbilityDecisionIntervalMs
         // through the shared Cast* seam. Only BotEntry rivals run it; the cast itself self-gates on the
         // family cooldown and target range, so this can never out-cast a player or fire every tick.
@@ -989,6 +1133,11 @@ public:
 
         void UpdateAI(uint32 diff) override
         {
+            // The recover scan runs in AND out of combat: a wounded rival seeks a Mending
+            // Mote (AC-10 RECOVER) even once its fight has ended — health does not stop
+            // mattering when the victim drops. Stuck detection self-guards on GetVictim.
+            MaybeRecover(diff);
+
             if (!UpdateVictim())
             {
                 MaybeEngagePveMob(diff);
@@ -999,9 +1148,33 @@ public:
 
             if (dodgeTimer <= diff)
             {
-                float angle = me->GetAngle(me->GetVictim()) + static_cast<float>(M_PI / 2.0);
-                me->GetMotionMaster()->MovePoint(1, me->GetPositionX() + DodgeDistance * std::cos(angle),
-                    me->GetPositionY() + DodgeDistance * std::sin(angle), me->GetPositionZ());
+                // Never dodge while running to a mote — the sidestep would cancel the
+                // disengage point movement mid-route.
+                if (!disengaging)
+                {
+                    float angle = me->GetAngle(me->GetVictim()) + static_cast<float>(M_PI / 2.0);
+                    me->GetMotionMaster()->MovePoint(1, me->GetPositionX() + DodgeDistance * std::cos(angle),
+                        me->GetPositionY() + DodgeDistance * std::sin(angle), me->GetPositionZ());
+                    // AC-10 mobility observation, bounded to ONE record per bot per match so a
+                    // long fight never floods the stream: the first sidestep proves the
+                    // capability; later dodges are the same code path.
+                    if (!dodgeReported)
+                    {
+                        dodgeReported = true;
+                        if (TempSummon const* summon = me->ToTempSummon())
+                            if (Player* player = ObjectAccessor::FindPlayer(summon->GetSummonerGUID()))
+                            {
+                                auto it = Sessions.find(summon->GetSummonerGUID());
+                                if (it != Sessions.end() && !it->second.ended)
+                                {
+                                    uint32 const slot = OwnerSlotOf(it->second, me->GetGUID());
+                                    if (slot != Ledger::InvalidSlot)
+                                        ChatHandler(player->GetSession()).PSendSysMessage(
+                                            "SBREC|v={}|phase=AIDODGE|slot={}", Protocol::ProtocolVersion, slot);
+                                }
+                            }
+                    }
+                }
                 dodgeTimer = DodgeIntervalMs;
             }
             else
@@ -1485,13 +1658,7 @@ static void RivalCastDecision(Creature* bot)
         return;
 
     // This rival's ledger slot is its index in bots[] + 1 (the player is slot 0).
-    uint32 slot = Ledger::InvalidSlot;
-    for (uint32 i = 0; i < RivalCount; ++i)
-        if (state.bots[i] == bot->GetGUID())
-        {
-            slot = i + 1;
-            break;
-        }
+    uint32 const slot = OwnerSlotOf(state, bot->GetGUID());
     if (slot == Ledger::InvalidSlot)
         return;
 
@@ -1541,7 +1708,8 @@ public:
             { "cache", HandleCache, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "replay", HandleReplay, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "grant", HandleGrant, rbac::RBAC_PERM_COMMAND_DEV, Console::No },
-            { "xp", HandleXp, rbac::RBAC_PERM_COMMAND_DEV, Console::No }
+            { "xp", HandleXp, rbac::RBAC_PERM_COMMAND_DEV, Console::No },
+            { "wound", HandleWound, rbac::RBAC_PERM_COMMAND_DEV, Console::No }
         };
         static ChatCommandTable root = { { "stormbreak", sub } };
         return root;
@@ -1827,6 +1995,52 @@ public:
         ChatHandler(player->GetSession()).PSendSysMessage("SBREC|v={}|phase=CACHE|xp={}|sg={}|remaining={}",
             Protocol::ProtocolVersion, CacheXp, CacheStormglass, state.caches.size());
         handler->PSendSysMessage("Stormbreak: cache opened — {} xp, {} sg.", CacheXp, CacheStormglass);
+        return true;
+    }
+
+    // Dev diagnostic hook (Phase E C18), following HandleGrant/HandleXp's pattern: set a rival's
+    // live health to a percentage of its max so the AC-10 disengage-to-heal decision — which keys
+    // on the rival's REAL Unit health, far above any in-match damage source — is deterministically
+    // reproducible at runtime. Dev-only (RBAC_PERM_COMMAND_DEV); it mutates nothing but the one
+    // rival's current health and grants no reward, XP, or state.
+    static bool HandleWound(ChatHandler* handler, uint32 slot, uint32 healthPct)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+        auto it = Sessions.find(player->GetGUID());
+        if (it == Sessions.end())
+        {
+            handler->PSendSysMessage("Stormbreak: not inside.");
+            return true;
+        }
+        if (it->second.radius <= 0.0f || it->second.ended)
+        {
+            handler->PSendSysMessage(it->second.ended ? "Stormbreak: match finished." : "Stormbreak: fight has not started.");
+            return true;
+        }
+        if (slot < 1 || slot > RivalCount)
+        {
+            handler->PSendSysMessage("Stormbreak: wound expects a rival slot 1..{}.", RivalCount);
+            return true;
+        }
+        if (healthPct == 0 || healthPct > 100)
+        {
+            handler->PSendSysMessage("Stormbreak: wound expects a health percentage 1..100.");
+            return true;
+        }
+
+        Creature* bot = ObjectAccessor::GetCreature(*player, it->second.bots[slot - 1]);
+        if (!bot || !bot->IsAlive())
+        {
+            handler->PSendSysMessage("Stormbreak: rival {} is not available.", slot);
+            return true;
+        }
+
+        bot->SetHealth(std::max<uint32>(1, static_cast<uint32>(
+            static_cast<uint64>(bot->GetMaxHealth()) * healthPct / 100)));
+        handler->PSendSysMessage("Stormbreak: wounded rival {} to {}/{}.", slot, bot->GetHealth(),
+            bot->GetMaxHealth());
         return true;
     }
 

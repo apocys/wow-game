@@ -231,11 +231,12 @@ TEST(StormbreakAbility, ProtocolVersionContract)
     EXPECT_TRUE(contains("ROOT"));
 
     // Full wire surface pinned both ways: every emitted tag is present and the array holds exactly
-    // these — so an added/removed/renamed record phase forces a conscious update here.
-    static constexpr std::array<std::string_view, 19> expected = {{
+    // these — so an added/removed/renamed record phase forces a conscious update here. C18 adds
+    // the POPULATION census (AC-08) and the AIDODGE/AIDISENGAGE/AISTUCK observations (AC-10).
+    static constexpr std::array<std::string_view, 23> expected = {{
         "HELLO", "LOADOUT", "RANKUP", "FIGHT", "SHRINK", "EMBER", "BURN", "DEW", "DEWEND",
         "ROOT", "ROOTEND", "ABSORB", "KILL", "CACHE", "MOTE", "LEVELUP", "VICTORY", "DEFEAT",
-        "FORFEIT"
+        "FORFEIT", "POPULATION", "AIDODGE", "AIDISENGAGE", "AISTUCK"
     }};
     EXPECT_EQ(Protocol::RecordPhases.size(), expected.size());
     for (std::string_view phase : expected)
@@ -363,4 +364,50 @@ TEST(StormbreakAbility, TeardownRestoresNormalRunSpeedUnconditionally)
                 EXPECT_FLOAT_EQ(AbilitySpec::RunSpeedAfterTeardown(), AbilitySpec::NormalRunSpeed);
         }
     }
+}
+
+// --- U18: the rival disengage-to-heal threshold (Phase E C18, AC-10) ---
+
+TEST(StormbreakAbility, RivalDisengageThreshold)
+{
+    // The pinned decision constants: disengage strictly below 35% of max health, scanned at a
+    // bounded cadence (never every tick).
+    EXPECT_EQ(Protocol::DisengageHealthPct, 35u);
+    EXPECT_EQ(Protocol::AiRecoveryScanIntervalMs, 3000u);
+
+    // Boundary: exactly at the threshold is NOT below it — a bot at 35/100 keeps fighting.
+    EXPECT_FALSE(Protocol::ShouldDisengage(35, 100));
+    EXPECT_TRUE(Protocol::ShouldDisengage(34, 100));
+    EXPECT_FALSE(Protocol::ShouldDisengage(100, 100));
+    EXPECT_TRUE(Protocol::ShouldDisengage(1, 100));
+
+    // Degenerate max health never disengages (a zero-max unit is not a healable fighter).
+    EXPECT_FALSE(Protocol::ShouldDisengage(0, 0));
+
+    // Realistic live rival pool (level-80 summon, tens of thousands of health): the 64-bit
+    // products keep the comparison exact on both sides of the threshold.
+    EXPECT_TRUE(Protocol::ShouldDisengage(12999, 37143));   // 34.99% — below
+    EXPECT_FALSE(Protocol::ShouldDisengage(13001, 37143));  // 35.005% — not below
+}
+
+// --- U19: the rival stuck-chase detection predicate (Phase E C18, AC-10) ---
+
+TEST(StormbreakAbility, RivalStuckChaseDetection)
+{
+    // The pinned geometry: less than 1 yd of progress per scan while the victim is beyond
+    // 5 yd reach means the chase is wedged.
+    EXPECT_FLOAT_EQ(Protocol::StuckMinProgress, 1.0f);
+    EXPECT_FLOAT_EQ(Protocol::StuckVictimReach, 5.0f);
+
+    // Wedged: barely moved AND the victim is out of reach.
+    EXPECT_TRUE(Protocol::IsStuckChase(0.0f, 10.0f));
+    EXPECT_TRUE(Protocol::IsStuckChase(0.81f, 5.1f));    // 0.9 yd of progress, victim just out of reach
+
+    // Progressing: covered at least the minimum since the last scan — never "stuck".
+    EXPECT_FALSE(Protocol::IsStuckChase(1.0f, 10.0f));   // exactly 1 yd (squared) is progress
+    EXPECT_FALSE(Protocol::IsStuckChase(25.0f, 10.0f));
+
+    // In reach: a stationary bot next to its victim is meleeing — correct, not stuck.
+    EXPECT_FALSE(Protocol::IsStuckChase(0.0f, 5.0f));    // exactly at reach is not beyond it
+    EXPECT_FALSE(Protocol::IsStuckChase(0.0f, 2.0f));
 }
