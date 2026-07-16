@@ -1,0 +1,90 @@
+ Image acore/ac-wotlk-worldserver:master Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.00kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 8.58kB done
+#2 DONE 0.0s
+
+#3 [auth] library/ubuntu:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/ubuntu:24.04
+#4 DONE 0.8s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 261B done
+#5 DONE 0.0s
+
+#6 [skeleton 1/4] FROM docker.io/library/ubuntu:24.04@sha256:4fbb8e6a8395de5a7550b33509421a2bafbc0aab6c06ba2cef9ebffbc7092d90
+#6 resolve docker.io/library/ubuntu:24.04@sha256:4fbb8e6a8395de5a7550b33509421a2bafbc0aab6c06ba2cef9ebffbc7092d90 done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 403.27kB 0.1s done
+#7 DONE 0.1s
+
+#8 [runtime 1/4] RUN apt-get update     && apt-get install -y --no-install-recommends       libmysqlclient21 libreadline8 libicu74 libncurses5-dev       gettext-base default-mysql-client       adduser     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [runtime 4/4] COPY --chown=1000:1000      --chmod=755      apps/docker/entrypoint.sh /azerothcore/entrypoint.sh
+#9 CACHED
+
+#10 [skeleton 2/4] RUN mkdir -pv         /azerothcore/bin                           /azerothcore/data                          /azerothcore/deps                          /azerothcore/env/dist/bin                  /azerothcore/env/dist/data/Cameras         /azerothcore/env/dist/data/dbc             /azerothcore/env/dist/data/maps            /azerothcore/env/dist/data/mmaps           /azerothcore/env/dist/data/vmaps           /azerothcore/env/dist/logs                 /azerothcore/env/dist/temp                 /azerothcore/env/dist/etc                  /azerothcore/modules                       /azerothcore/src                           /azerothcore/build
+#10 CACHED
+
+#11 [runtime 2/4] COPY --from=build /azerothcore/env/dist/etc/ /azerothcore/env/ref/etc
+#11 CACHED
+
+#12 [build 4/8] COPY deps /azerothcore/deps
+#12 CACHED
+
+#13 [skeleton 3/4] RUN apt-get update                                                           && apt-get install -y --no-install-recommends tzdata ca-certificates     && ln -snf "/usr/share/zoneinfo/Etc/UTC" /etc/localtime                      && echo "Etc/UTC" > /etc/timezone                                              && dpkg-reconfigure --frontend noninteractive tzdata                     && rm -rf /var/lib/apt/lists/*
+#13 CACHED
+
+#14 [build 1/8] RUN apt-get update                                                         && apt-get install -y --no-install-recommends                                 build-essential ccache libtool cmake-data make cmake clang            git lsb-base curl unzip default-mysql-client openssl                          default-libmysqlclient-dev libboost-all-dev libssl-dev libmysql++-dev         libreadline-dev zlib1g-dev libbz2-dev libncurses5-dev liblzma-dev      && rm -rf /var/lib/apt/lists/*
+#14 CACHED
+
+#15 [build 6/8] COPY modules /azerothcore/modules
+#15 CACHED
+
+#16 [runtime 3/4] RUN userdel --remove ubuntu   && addgroup --gid "1000" "acore"   && adduser --disabled-password --gecos '' --uid "1000" --gid "1000" "acore"   && passwd -d "acore"   && chown -R "acore:acore" /azerothcore
+#16 CACHED
+
+#17 [skeleton 4/4] WORKDIR /azerothcore
+#17 CACHED
+
+#18 [build 3/8] COPY conf /azerothcore/conf
+#18 CACHED
+
+#19 [build 7/8] WORKDIR /azerothcore/build
+#19 CACHED
+
+#20 [build 8/8] RUN --mount=type=cache,target=/ccache,sharing=locked     --mount=type=bind,target=/azerothcore/.git,source=.git     git config --global --add safe.directory /azerothcore     && cmake /azerothcore        -DCMAKE_INSTALL_PREFIX="/azerothcore/env/dist"         -DAPPS_BUILD="all"                                     -DTOOLS_BUILD="all"                          -DSCRIPTS="static"                                  -DMODULES="static"                                  -DWITH_WARNINGS="ON"                      -DCMAKE_BUILD_TYPE="RelWithDebInfo"                            -DCMAKE_CXX_COMPILER="clang++"                         -DCMAKE_C_COMPILER="clang"                             -DCMAKE_CXX_COMPILER_LAUNCHER="ccache"                 -DCMAKE_C_COMPILER_LAUNCHER="ccache"                   -DBoost_USE_STATIC_LIBS="ON"                        && cmake --build . --config "RelWithDebInfo" -j $(($(nproc) + 1))     && cmake --install . --config "RelWithDebInfo"
+#20 CACHED
+
+#21 [build 5/8] COPY src /azerothcore/src
+#21 CACHED
+
+#22 [build 2/8] COPY CMakeLists.txt /azerothcore/CMakeLists.txt
+#22 CACHED
+
+#23 [worldserver 1/1] COPY --chown=acore:acore      --from=build      /azerothcore/env/dist/bin/worldserver /azerothcore/env/dist/bin/worldserver
+#23 CACHED
+
+#24 exporting to image
+#24 exporting layers done
+#24 exporting manifest sha256:197025b4253432bf43eb93b8a72f2481a68040abbfc54406279f608b0347005c done
+#24 exporting config sha256:368b9c8f813990690266b752e28b2b0c7fb21fa59740a075fd81a988a84b7b6f done
+#24 exporting attestation manifest sha256:b55eb551394abdacb251dce1d3020ba6d0769c24607d3aef277bb6d44cafcc4a done
+#24 exporting manifest list sha256:07dfea5ffabbddb379dcae40888c170d5a19eb8ad34e41beff38d77a7b462128 done
+#24 naming to docker.io/acore/ac-wotlk-worldserver:master done
+#24 unpacking to docker.io/acore/ac-wotlk-worldserver:master
+#24 unpacking to docker.io/acore/ac-wotlk-worldserver:master 0.9s done
+#24 DONE 0.9s
+
+#25 resolving provenance for metadata file
+#25 DONE 0.0s
+ Image acore/ac-wotlk-worldserver:master Built 
+BUILD EXIT: 0

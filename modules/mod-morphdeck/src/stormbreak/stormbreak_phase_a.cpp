@@ -15,6 +15,7 @@
 #include "stormbreak_progression.h"
 #include "stormbreak_protocol.h"
 #include "stormbreak_reconnect.h"
+#include "stormbreak_resolution.h"
 #include "stormbreak_storm.h"
 
 #include <algorithm>
@@ -210,6 +211,15 @@ struct State
     // default-initialised, reset on replay.
     uint32 stormPhase = Storm::GracePhase;
     uint32 breakTicks = 0;
+    // C20 match resolution (AC-04/AC-05): the pure placement/elimination model (slots mirror
+    // the ledger), rival-death killer capture (the pveKillers idiom — RivalAI::JustDied
+    // records, ConsumeEliminatedRivals reads and erases), the player's PvE kill tally for
+    // the RESULT record, and the FIGHT timestamp survival time is measured from. Trailer
+    // members — default-initialised, reset on replay.
+    Resolution::Match resolution{};
+    std::unordered_map<ObjectGuid, uint32> rivalKillers{};
+    uint32 creaturesDefeated = 0;
+    std::chrono::steady_clock::time_point fightStart{};
 };
 
 static std::unordered_map<ObjectGuid, State> Sessions;
@@ -591,7 +601,9 @@ static void ConsumeDeadPveMobs(Player* player, State& state)
         {
             // Player kill — semantics unchanged. Apply both rewards before GrantExperience
             // can emit a LEVELUP record, so its Stormglass field reflects the whole kill,
-            // then emit the original player KILL record byte-for-byte.
+            // then emit the original player KILL record byte-for-byte. The creatures-defeated
+            // tally feeds the C20 RESULT summary.
+            ++state.creaturesDefeated;
             GrantStormglass(state, stormglass);
             GrantExperience(player, state, xp);
             // remaining reflects the post-erase count so consumers can track the pack draining.
@@ -604,6 +616,19 @@ static void ConsumeDeadPveMobs(Player* player, State& state)
             // player's mirror and progression are untouched. Emit an honest additive record
             // reporting the owning bot's post-reward model level/xp and Stormglass.
             Ledger::Slot const& slot = state.ledger.slots[owner];
+            // C20 (AC-05 shared vitals): the progression model is now the rival's real-vitals
+            // authority — rivals spawn at the model's BaseMaxHp (100, via the retuned creature
+            // template) — so any level-up this claim resolved grows the LIVE creature to the
+            // model ceiling and heals it by the growth, exactly the player's +12/heal-12 rule.
+            // The `<` guard makes a stale-template (pre-retune) rival a no-op, never a nerf.
+            if (owner >= 1 && owner <= RivalCount)
+                if (Creature* rival = ObjectAccessor::GetCreature(*player, state.bots[owner - 1]);
+                    rival && rival->IsAlive() && rival->GetMaxHealth() < slot.model.maxHp)
+                {
+                    uint32 const growth = slot.model.maxHp - rival->GetMaxHealth();
+                    rival->SetMaxHealth(slot.model.maxHp);
+                    rival->SetHealth(Progression::CappedHeal(rival->GetHealth(), slot.model.maxHp, growth));
+                }
             ChatHandler(player->GetSession()).PSendSysMessage(
                 "SBREC|v={}|phase=KILL|owner=bot|slot={}|kind={}|level={}|xp={}|sg={}|remaining={}",
                 Protocol::ProtocolVersion, owner, elite ? "elite" : "normal", slot.model.level, slot.model.xp,
@@ -753,8 +778,23 @@ static void EndMatch(ObjectGuid guid, uint32 generation, char const* result)
         return;
 
     it->second.ended = true;
-    SendRecord(player, it->second, result);
+    State const& state = it->second;
+    SendRecord(player, state, result);
+    // C20 (AC-04): the settled result summary — the player's placement (crowned 1 on victory,
+    // the live count at the moment of death on defeat), eliminations credited to the player,
+    // creatures defeated, Stormglass, and survival time from FIGHT. Emitted exactly once,
+    // latched by the same `ended` flag as the frozen VICTORY/DEFEAT record above.
+    uint32 const timeMs = static_cast<uint32>(std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::steady_clock::now() - state.fightStart).count());
+    ChatHandler(player->GetSession()).PSendSysMessage(
+        "SBREC|v={}|phase=RESULT|placement={}|elims={}|kills={}|sg={}|time_ms={}",
+        Protocol::ProtocolVersion, state.resolution.placement[Resolution::PlayerSlot],
+        state.resolution.eliminations[Resolution::PlayerSlot], state.creaturesDefeated,
+        state.stormglass, timeMs);
     player->GetSession()->SendAreaTriggerMessage(std::string_view(result) == "VICTORY" ? "You win!" : "You fell!");
+    SendHud(player, "Placement {} — {} eliminations, {} creatures",
+        state.resolution.placement[Resolution::PlayerSlot],
+        state.resolution.eliminations[Resolution::PlayerSlot], state.creaturesDefeated);
     player->m_Events.AddEventAtOffset([guid, generation]
     {
         Player* current = ObjectAccessor::FindPlayer(guid);
@@ -763,29 +803,81 @@ static void EndMatch(ObjectGuid guid, uint32 generation, char const* result)
     }, 3s);
 }
 
+// C20 (AC-04/AC-05): settle rival eliminations exactly once through the pure resolution model.
+// A tracked rival that is dead — or vanished entirely — eliminates its slot: placement is the
+// live contestant count at that moment, remaining decrements exactly once (the model rejects a
+// re-delivered death), and the killer captured at death time is credited its elimination. An
+// unattributed death (the storm's self-attributed burn, a PvE mob, an unknown/environment kill)
+// places the victim but credits nobody. Each fresh elimination emits the additive ELIM record
+// plus a non-chat HUD line, so eliminations are legible with the chat window closed.
+static void ConsumeEliminatedRivals(Player* player, State& state)
+{
+    for (uint32 i = 0; i < RivalCount; ++i)
+    {
+        uint32 const slot = i + 1;
+        if (!state.bots[i] || !Resolution::IsAlive(state.resolution, slot))
+            continue;
+        Creature* bot = ObjectAccessor::GetCreature(*player, state.bots[i]);
+        if (bot && bot->IsAlive())
+            continue;
+
+        uint32 killer = Resolution::UnattributedSlot;
+        if (auto killerIt = state.rivalKillers.find(state.bots[i]); killerIt != state.rivalKillers.end())
+        {
+            killer = killerIt->second;
+            state.rivalKillers.erase(killerIt);
+        }
+        Resolution::Elimination const elim = Resolution::Eliminate(state.resolution, slot, killer);
+        if (!elim.fresh)
+            continue;
+
+        if (killer < Resolution::ContestantCount && killer != slot)
+            ChatHandler(player->GetSession()).PSendSysMessage(
+                "SBREC|v={}|phase=ELIM|slot={}|placement={}|remaining={}|by={}",
+                Protocol::ProtocolVersion, slot, elim.placement, elim.remaining, killer);
+        else
+            ChatHandler(player->GetSession()).PSendSysMessage(
+                "SBREC|v={}|phase=ELIM|slot={}|placement={}|remaining={}|by=none",
+                Protocol::ProtocolVersion, slot, elim.placement, elim.remaining);
+        SendHud(player, "Rival down — {} remain", elim.remaining);
+    }
+}
+
 static void ResultTick(ObjectGuid guid, uint32 generation)
 {
     Player* player = ObjectAccessor::FindPlayer(guid);
     auto it = Sessions.find(guid);
     if (!player || it == Sessions.end() || it->second.generation != generation || it->second.ended)
         return;
+    State& state = it->second;
 
-    ConsumeDeadWisps(player, it->second);
-    ConsumeDeadPveMobs(player, it->second);
-    ConsumeMotes(player, it->second);
+    ConsumeDeadWisps(player, state);
+    ConsumeDeadPveMobs(player, state);
+    ConsumeMotes(player, state);
+    ConsumeEliminatedRivals(player, state);
 
-    bool rivalAlive = false;
-    for (ObjectGuid botGuid : it->second.bots)
-        if (Creature* bot = ObjectAccessor::GetCreature(*player, botGuid); bot && bot->IsAlive())
-        {
-            rivalAlive = true;
-            break;
-        }
-
-    if (!rivalAlive)
-        EndMatch(guid, generation, "VICTORY");
-    else if (!player->IsAlive())
+    // The player's death is checked FIRST (C20): a dead player is never the sole survivor,
+    // so on the simultaneous-death tick the match settles DEFEAT — and without this branch
+    // leading, a match whose player AND rivals all fell could never settle at all. The
+    // player's elimination records their placement at the moment of death; the killing
+    // rival is not tracked (players have no JustDied seam here), so it is unattributed.
+    if (!player->IsAlive())
+    {
+        Resolution::Elimination const elim =
+            Resolution::Eliminate(state.resolution, Resolution::PlayerSlot, Resolution::UnattributedSlot);
+        if (elim.fresh)
+            ChatHandler(player->GetSession()).PSendSysMessage(
+                "SBREC|v={}|phase=ELIM|slot=0|placement={}|remaining={}|by=none",
+                Protocol::ProtocolVersion, elim.placement, elim.remaining);
         EndMatch(guid, generation, "DEFEAT");
+    }
+    else if (Resolution::SoleSurvivor(state.resolution, Resolution::PlayerSlot))
+    {
+        // Victory settles through the same model: the crown assigns placement 1 exactly
+        // once (a repeat returns NoPlacement, and EndMatch is latched by `ended` anyway).
+        Resolution::Crown(state.resolution, Resolution::PlayerSlot);
+        EndMatch(guid, generation, "VICTORY");
+    }
     else
         player->m_Events.AddEventAtOffset([guid, generation] { ResultTick(guid, generation); }, 1s);
 }
@@ -842,11 +934,18 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
     }
     // Register the reward-ledger owners for this match: the player is slot 0, each
     // summoned rival takes slots 1..RivalCount. Only registered slots are valid reward
-    // recipients, so an unsummoned rival's slot stays an invalid owner.
+    // recipients, so an unsummoned rival's slot stays an invalid owner. The resolution
+    // field mirrors the same slots (C20): placement counts down from the REAL field size,
+    // so an unsummoned rival never pads the placements. Survival time runs from here.
     Ledger::Occupy(it->second.ledger, Ledger::PlayerSlot);
+    Resolution::Register(it->second.resolution, Resolution::PlayerSlot);
     for (uint32 i = 0; i < RivalCount; ++i)
         if (it->second.bots[i])
+        {
             Ledger::Occupy(it->second.ledger, i + 1);
+            Resolution::Register(it->second.resolution, i + 1);
+        }
+    it->second.fightStart = std::chrono::steady_clock::now();
     EnsureWisps(player, it->second);
     SummonPveMobs(player, it->second);
     SummonCaches(player, it->second);
@@ -1023,7 +1122,8 @@ public:
         // player nor a rival) records nothing, so it pays out nothing.
         void JustDied(Unit* killer) override
         {
-            if (!IsPveMobEntry(me->GetEntry()))
+            bool const isRival = me->GetEntry() == BotEntry;
+            if (!isRival && !IsPveMobEntry(me->GetEntry()))
                 return;
             TempSummon const* summon = me->ToTempSummon();
             if (!summon)
@@ -1032,6 +1132,28 @@ public:
             if (it == Sessions.end())
                 return;
             State& state = it->second;
+
+            // Pet/charm kills credit the owning player; a rival bot credits its own slot.
+            ObjectGuid killerGuid = ObjectGuid::Empty;
+            if (killer)
+            {
+                Unit* attributed = killer;
+                if (Player* owner = killer->GetCharmerOrOwnerPlayerOrPlayerItself())
+                    attributed = owner;
+                killerGuid = attributed->GetGUID();
+            }
+            uint32 const owner = Attribution::ResolveOwnerSlot(killerGuid, ObjectGuid::Empty,
+                summon->GetSummonerGUID(), state.bots);
+
+            // C20 (AC-04): a rival bot's death captures its killer for ConsumeEliminatedRivals
+            // to attribute — the pveKillers idiom, one map per victim kind. A storm burn is
+            // dealt bot-to-self, so it resolves to the victim's own slot and the resolution
+            // model refuses the self-credit; a PvE mob or environment death stays unowned.
+            if (isRival)
+            {
+                state.rivalKillers[me->GetGUID()] = owner;
+                return;
+            }
 
             // A mob no longer tracked in the pack (a despawn from cleanup/replay) is not a
             // rewardable kill.
@@ -1046,17 +1168,6 @@ public:
             if (!tracked)
                 return;
 
-            // Pet/charm kills credit the owning player; a rival bot credits its own slot.
-            ObjectGuid killerGuid = ObjectGuid::Empty;
-            if (killer)
-            {
-                Unit* attributed = killer;
-                if (Player* owner = killer->GetCharmerOrOwnerPlayerOrPlayerItself())
-                    attributed = owner;
-                killerGuid = attributed->GetGUID();
-            }
-            uint32 const owner = Attribution::ResolveOwnerSlot(killerGuid, ObjectGuid::Empty,
-                summon->GetSummonerGUID(), state.bots);
             if (owner != Attribution::UnownedSlot)
                 state.pveKillers[guid] = owner;
         }
@@ -1931,6 +2042,10 @@ public:
         it->second.ended = false;
         it->second.stormPhase = Storm::GracePhase;
         it->second.breakTicks = 0;
+        it->second.resolution = {};
+        it->second.rivalKillers.clear();
+        it->second.creaturesDefeated = 0;
+        it->second.fightStart = {};
         SeedGaleArc(it->second);
         it->second.lastCast = {};
         it->second.shield = 0;

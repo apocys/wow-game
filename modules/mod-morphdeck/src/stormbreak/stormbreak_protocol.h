@@ -37,12 +37,16 @@ constexpr uint32 AbilityCostStormglass = 0;
 // C18 additions are POPULATION (the match-start instantiation census, AC-08) and the three
 // rival-AI sub-capability observations AIDODGE / AIDISENGAGE / AISTUCK (AC-10); the C19
 // storm-production additions (AC-11) are BREAK (the sudden-break announcement), AISTORM
-// (a rival burned by the storm), and AIESCAPE (a rival's ESCAPE_STORM run). All are
-// additive at v=1 — an older parser ignores an unknown phase.
-constexpr std::array<std::string_view, 26> RecordPhases = {{
+// (a rival burned by the storm), and AIESCAPE (a rival's ESCAPE_STORM run); the C20
+// match-resolution additions (AC-04/AC-05) are ELIM (a contestant's exactly-once
+// elimination with placement and remaining count) and RESULT (the settled placement/
+// eliminations/creatures-defeated/Stormglass/survival-time summary). All are additive
+// at v=1 — an older parser ignores an unknown phase.
+constexpr std::array<std::string_view, 28> RecordPhases = {{
     "HELLO", "LOADOUT", "RANKUP", "FIGHT", "SHRINK", "EMBER", "BURN", "DEW", "DEWEND",
     "ROOT", "ROOTEND", "ABSORB", "KILL", "CACHE", "MOTE", "LEVELUP", "VICTORY", "DEFEAT",
-    "FORFEIT", "POPULATION", "AIDODGE", "AIDISENGAGE", "AISTUCK", "BREAK", "AISTORM", "AIESCAPE"
+    "FORFEIT", "POPULATION", "AIDODGE", "AIDISENGAGE", "AISTUCK", "BREAK", "AISTORM", "AIESCAPE",
+    "ELIM", "RESULT"
 }};
 
 // Pure remaining-cooldown arithmetic shared by the "on cooldown — N.N s" HUD line and its
