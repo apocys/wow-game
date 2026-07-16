@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "files": [
+    {
+      "path": "assets/morphdeck-wowee/manifest/schema.json",
+      "exists": true,
+      "bytes": 947,
+      "sha256": "4009ed3d1d5188d2b65f135596e1f4c8cb6533690c7b6d8e9dd29e5560e4e036"
+    },
+    {
+      "path": "assets/morphdeck-wowee/manifest/assets.json",
+      "exists": true,
+      "bytes": 638,
+      "sha256": "9b0abbbf323f43a0e91879cf999e24866a85d615b52283b0e0a61f5e5a281b82"
+    },
+    {
+      "path": "dist/assets/purrli_clean_sample.glb",
+      "exists": true,
+      "bytes": 1072,
+      "sha256": "c07039e6433d79e0e5a77a5f7570175463a802220f457fdd7e9fa2028a6bd0cf"
+    },
+    {
+      "path": "dist/previews/purrli_clean_sample.svg",
+      "exists": true,
+      "bytes": 773,
+      "sha256": "2828639a826ef0e38839f29341d89b8862102fa5099838a16bc72578b8293da3"
+    },
+    {
+      "path": "dist/animations/purrli_clean_sample.actions.json",
+      "exists": true,
+      "bytes": 1130,
+      "sha256": "bfae5893f3f47eb81183cc4a50f2679f872ec7dd8e5ef3b7b9242c235e6d05a2"
+    },
+    {
+      "path": "dist/previews/purrli_clean_sample_animation.svg",
+      "exists": true,
+      "bytes": 672,
+      "sha256": "0a7e578c5d194f0aa689b9c56e15f7d288d06ac07d0143d3520784ba9ef5307e"
+    },
+    {
+      "path": "content/creatures/purrli.yaml",
+      "exists": true,
+      "bytes": 697,
+      "sha256": "94ab450acdb151703c214ac9dab8f4b4e9b4dd4b1a5abc62d1c95d9615862f56"
+    },
+    {
+      "path": "dist/wowee/catalogs/purrli.wcrt.json",
+      "exists": true,
+      "bytes": 1097,
+      "sha256": "a0cb309fbdaaffa89a7de38676d561087f67dfa6d24f7784cc4825a8607ec4bb"
+    },
+    {
+      "path": "dist/sql/world/2026_07_11_00_morphdeck_purrli.sql",
+      "exists": true,
+      "bytes": 2025,
+      "sha256": "3eed0e93b10b6395a459ce7fdaa48a78ba81b5c33a8948dc1c9badd367572694"
+    },
+    {
+      "path": "dist/sql/world/verify_morphdeck_purrli.sql",
+      "exists": true,
+      "bytes": 297,
+      "sha256": "aeb8e38497bf2e3e8be6ef6569e35958aa1fac30bb226708e809024e81624b05"
+    }
+  ],
+  "checks": {
+    "catalog_no_playability_claim": true,
+    "catalog_entry_910001": true,
+    "sql_delete_before_insert": true,
+    "sql_schema_drift_columns": true,
+    "sql_uses_prepare": true
+  }
+}
+exit=0

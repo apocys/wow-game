@@ -1,0 +1,342 @@
+# WoWee chat log started 2026-07-16 15:47:12.268
+# timestamp	source	type	sender	sender_guid	receiver	receiver_guid	channel	message
+2026-07-16 15:47:19.711	local	SYSTEM	System					MOTD: Welcome to an AzerothCore server.
+2026-07-16 15:47:19.711	local	SYSTEM	System					MOTD: |cffFF4A2DThis server runs on AzerothCore|r |cff3CE7FFwww.azerothcore.org|r
+2026-07-16 15:47:19.919	local	SYSTEM	System					GM mode is ON
+2026-07-16 15:47:19.972	server	SYSTEM	System					|cff66ccffMorphDeck|r: module loaded. Use .morphdeck status
+2026-07-16 15:47:19.972	local	SYSTEM	System					Joined channel: General
+2026-07-16 15:47:19.972	local	SYSTEM	System					Joined channel: Trade
+2026-07-16 15:47:19.972	local	SYSTEM	System					Joined channel: LocalDefense
+2026-07-16 15:47:19.972	local	SYSTEM	System					Joined channel: LookingForGroup
+2026-07-16 15:47:19.972	local	SYSTEM	System					Joined channel: Local
+2026-07-16 15:47:26.467	local	SAY	Morphhero	0x0000000000000001				.revive
+2026-07-16 15:47:26.474	local	SYSTEM	System					Joined channel: General - Elwynn Forest
+2026-07-16 15:47:26.474	local	SYSTEM	System					Joined channel: LocalDefense - Elwynn Forest
+2026-07-16 15:47:26.474	local	SYSTEM	System					Joined channel: WorldDefense
+2026-07-16 15:47:27.470	local	SAY	Morphhero	0x0000000000000001				.cheat god on
+2026-07-16 15:47:27.482	server	SYSTEM	System					Godmode is ON. You won't take damage.
+2026-07-16 15:47:28.967	local	SAY	Morphhero	0x0000000000000001				.stormbreak enter
+2026-07-16 15:47:30.063	server	SYSTEM	System					Stormbreak: entering arena.
+2026-07-16 15:47:30.063	local	SYSTEM	System					Stormbreak — 3
+2026-07-16 15:47:31.019	local	SYSTEM	System					Stormbreak — 2
+2026-07-16 15:47:32.065	local	SYSTEM	System					Stormbreak — 1
+2026-07-16 15:47:33.111	local	SYSTEM	System					FIGHT!
+2026-07-16 15:47:33.253	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30
+2026-07-16 15:47:33.253	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-16 15:47:33.253	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-16 15:47:33.253	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-16 15:47:40.457	local	SYSTEM	System					The storm burns!
+2026-07-16 15:47:40.458	local	SYSTEM	System					The storm burns!
+2026-07-16 15:47:40.458	local	SYSTEM	System					The storm burns!
+2026-07-16 15:47:41.058	local	SYSTEM	System					The storm burns!
+2026-07-16 15:47:43.068	local	SYSTEM	System					The storm burns!
+2026-07-16 15:47:44.022	server	SYSTEM	System					SBREC|v=1|phase=RANKUP|radius=30
+2026-07-16 15:47:44.022	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:2|slot1=none:0
+2026-07-16 15:47:44.022	local	SYSTEM	System					Loadout: Gale Arc R2 / None R0
+2026-07-16 15:47:44.022	local	SYSTEM	System					Gale Arc empowered!
+2026-07-16 15:47:45.035	local	SYSTEM	System					The storm burns!
+2026-07-16 15:47:46.997	local	SYSTEM	System					The storm burns!
+2026-07-16 15:47:48.107	server	SYSTEM	System					SBREC|v=1|phase=SHRINK|radius=20
+2026-07-16 15:47:48.107	local	SYSTEM	System					The storm shrinks!
+2026-07-16 15:47:48.996	local	SYSTEM	System					The storm burns!
+2026-07-16 15:47:51.036	local	SYSTEM	System					The storm burns!
+2026-07-16 15:47:53.022	local	SYSTEM	System					The storm burns!
+2026-07-16 15:47:55.073	local	SYSTEM	System					The storm burns!
+2026-07-16 15:48:04.015	server	SYSTEM	System					SBREC|v=1|phase=RANKUP|radius=20
+2026-07-16 15:48:04.015	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:3|slot1=none:0
+2026-07-16 15:48:04.015	local	SYSTEM	System					Loadout: Gale Arc R3 / None R0
+2026-07-16 15:48:04.015	local	SYSTEM	System					Gale Arc empowered!
+2026-07-16 15:48:10.013	server	SYSTEM	System					SBREC|v=1|phase=DEFEAT|radius=20
+2026-07-16 15:48:10.014	local	SYSTEM	System					You fell!
+2026-07-16 15:48:10.967	local	SAY	Morphhero	0x0000000000000001				.stormbreak replay
+2026-07-16 15:48:11.988	server	SYSTEM	System					Stormbreak: replaying — fresh match.
+2026-07-16 15:48:11.988	local	SYSTEM	System					Stormbreak — 3
+2026-07-16 15:48:12.987	local	SYSTEM	System					Stormbreak — 2
+2026-07-16 15:48:14.025	local	SYSTEM	System					Stormbreak — 1
+2026-07-16 15:48:15.095	local	SYSTEM	System					FIGHT!
+2026-07-16 15:48:15.227	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30
+2026-07-16 15:48:15.227	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-16 15:48:15.227	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-16 15:48:15.227	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-16 15:48:20.806	server	SYSTEM	System					SBREC|v=1|phase=DEFEAT|radius=30
+2026-07-16 15:48:20.806	local	SYSTEM	System					You fell!
+2026-07-16 15:48:37.183	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 15:48:37.183	local	SAY	Morphhero	0x0000000000000001				.stormbreak leave
+# WoWee chat log started 2026-07-16 15:53:31.823
+# timestamp	source	type	sender	sender_guid	receiver	receiver_guid	channel	message
+2026-07-16 15:53:38.535	local	SYSTEM	System					MOTD: Welcome to an AzerothCore server.
+2026-07-16 15:53:38.535	local	SYSTEM	System					MOTD: |cffFF4A2DThis server runs on AzerothCore|r |cff3CE7FFwww.azerothcore.org|r
+2026-07-16 15:53:38.615	local	SYSTEM	System					GM mode is ON
+2026-07-16 15:53:38.726	server	SYSTEM	System					|cff66ccffMorphDeck|r: module loaded. Use .morphdeck status
+2026-07-16 15:53:38.726	local	SYSTEM	System					Joined channel: General
+2026-07-16 15:53:38.726	local	SYSTEM	System					Joined channel: Trade
+2026-07-16 15:53:38.726	local	SYSTEM	System					Joined channel: LocalDefense
+2026-07-16 15:53:38.726	local	SYSTEM	System					Joined channel: LookingForGroup
+2026-07-16 15:53:38.726	local	SYSTEM	System					Joined channel: Local
+2026-07-16 15:53:50.109	local	SAY	Morphhero	0x0000000000000001				.revive
+2026-07-16 15:53:50.131	local	SYSTEM	System					Joined channel: General - Elwynn Forest
+2026-07-16 15:53:50.131	local	SYSTEM	System					Joined channel: LocalDefense - Elwynn Forest
+2026-07-16 15:53:50.131	local	SYSTEM	System					Joined channel: WorldDefense
+2026-07-16 15:53:51.112	local	SAY	Morphhero	0x0000000000000001				.cheat god on
+2026-07-16 15:53:51.121	server	SYSTEM	System					Godmode is ON. You won't take damage.
+2026-07-16 15:53:52.610	local	SAY	Morphhero	0x0000000000000001				.stormbreak enter
+2026-07-16 15:53:53.833	server	SYSTEM	System					Stormbreak: entering arena.
+2026-07-16 15:53:53.833	local	SYSTEM	System					Stormbreak — 3
+2026-07-16 15:53:54.702	local	SYSTEM	System					Stormbreak — 2
+2026-07-16 15:53:55.726	local	SYSTEM	System					Stormbreak — 1
+2026-07-16 15:53:56.634	local	SYSTEM	System					FIGHT!
+2026-07-16 15:53:56.644	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30
+2026-07-16 15:53:56.644	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-16 15:53:56.644	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-16 15:53:56.644	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-16 15:53:59.644	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 15:53:59.644	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 15:54:02.147	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+2026-07-16 15:54:02.147	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+2026-07-16 15:54:08.669	server	SYSTEM	System					SBREC|v=1|phase=RANKUP|radius=30
+2026-07-16 15:54:08.669	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:2|slot1=none:0
+2026-07-16 15:54:08.669	local	SYSTEM	System					Loadout: Gale Arc R2 / None R0
+2026-07-16 15:54:08.669	local	SYSTEM	System					Gale Arc empowered!
+2026-07-16 15:54:11.654	server	SYSTEM	System					SBREC|v=1|phase=SHRINK|radius=20
+2026-07-16 15:54:11.654	local	SYSTEM	System					The storm shrinks!
+2026-07-16 15:54:25.664	server	SYSTEM	System					SBREC|v=1|phase=RANKUP|radius=20
+2026-07-16 15:54:25.664	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:3|slot1=none:0
+2026-07-16 15:54:25.664	local	SYSTEM	System					Loadout: Gale Arc R3 / None R0
+2026-07-16 15:54:25.664	local	SYSTEM	System					Gale Arc empowered!
+2026-07-16 15:54:34.619	local	SAY	Morphhero	0x0000000000000001				.stormbreak replay
+2026-07-16 15:54:35.629	server	SYSTEM	System					Stormbreak: replaying — fresh match.
+2026-07-16 15:54:35.629	local	SYSTEM	System					Stormbreak — 3
+2026-07-16 15:54:36.734	local	SYSTEM	System					Stormbreak — 2
+2026-07-16 15:54:37.628	local	SYSTEM	System					Stormbreak — 1
+2026-07-16 15:54:38.629	local	SYSTEM	System					FIGHT!
+2026-07-16 15:54:38.632	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30
+2026-07-16 15:54:38.632	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-16 15:54:38.632	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-16 15:54:38.632	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-16 15:54:41.626	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 15:54:41.626	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 15:54:44.128	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+2026-07-16 15:54:44.128	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+2026-07-16 15:54:50.638	server	SYSTEM	System					SBREC|v=1|phase=RANKUP|radius=30
+2026-07-16 15:54:50.638	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:2|slot1=none:0
+2026-07-16 15:54:50.638	local	SYSTEM	System					Loadout: Gale Arc R2 / None R0
+2026-07-16 15:54:50.638	local	SYSTEM	System					Gale Arc empowered!
+2026-07-16 15:54:54.023	server	SYSTEM	System					SBREC|v=1|phase=SHRINK|radius=20
+2026-07-16 15:54:54.023	local	SYSTEM	System					The storm shrinks!
+2026-07-16 15:54:56.615	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 15:54:56.639	server	SYSTEM	System					You are outdoors
+2026-07-16 15:54:56.639	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 15:54:56.639	server	SYSTEM	System					X: -274.65405 Y: -257.16357 Z: 101.20835 Orientation: 2.443461
+2026-07-16 15:54:56.639	server	SYSTEM	System					grid[32,32]cell[4,3] InstanceID: 1
+2026-07-16 15:54:56.639	server	SYSTEM	System					 ZoneX: 53.372227 ZoneY: 91.83527
+2026-07-16 15:54:56.639	server	SYSTEM	System					GroundZ: -100000 FloorZ: -100000 Have height data (Map: 0 VMap: 1 MMap: 0)
+2026-07-16 15:54:59.114	local	SAY	Morphhero	0x0000000000000001				.stormbreak leave
+# WoWee chat log started 2026-07-16 15:59:48.776
+# timestamp	source	type	sender	sender_guid	receiver	receiver_guid	channel	message
+2026-07-16 15:59:56.652	local	SYSTEM	System					MOTD: Welcome to an AzerothCore server.
+2026-07-16 15:59:56.652	local	SYSTEM	System					MOTD: |cffFF4A2DThis server runs on AzerothCore|r |cff3CE7FFwww.azerothcore.org|r
+2026-07-16 15:59:56.951	local	SYSTEM	System					GM mode is ON
+2026-07-16 15:59:56.951	server	SYSTEM	System					|cff66ccffMorphDeck|r: module loaded. Use .morphdeck status
+2026-07-16 15:59:56.951	local	SYSTEM	System					Joined channel: General
+2026-07-16 15:59:56.951	local	SYSTEM	System					Joined channel: Trade
+2026-07-16 15:59:56.951	local	SYSTEM	System					Joined channel: LocalDefense
+2026-07-16 15:59:56.951	local	SYSTEM	System					Joined channel: LookingForGroup
+2026-07-16 15:59:56.951	local	SYSTEM	System					Joined channel: Local
+2026-07-16 16:00:05.451	local	SAY	Morphhero	0x0000000000000001				.revive
+2026-07-16 16:00:05.468	local	SYSTEM	System					Joined channel: General - Elwynn Forest
+2026-07-16 16:00:05.468	local	SYSTEM	System					Joined channel: LocalDefense - Elwynn Forest
+2026-07-16 16:00:05.468	local	SYSTEM	System					Joined channel: WorldDefense
+2026-07-16 16:00:06.449	local	SAY	Morphhero	0x0000000000000001				.cheat god on
+2026-07-16 16:00:06.474	server	SYSTEM	System					Godmode is ON. You won't take damage.
+2026-07-16 16:00:07.955	local	SAY	Morphhero	0x0000000000000001				.stormbreak enter
+2026-07-16 16:00:09.008	server	SYSTEM	System					Stormbreak: entering arena.
+2026-07-16 16:00:09.008	local	SYSTEM	System					Stormbreak — 3
+2026-07-16 16:00:10.004	local	SYSTEM	System					Stormbreak — 2
+2026-07-16 16:00:11.112	local	SYSTEM	System					Stormbreak — 1
+2026-07-16 16:00:11.995	local	SYSTEM	System					FIGHT!
+2026-07-16 16:00:11.997	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30
+2026-07-16 16:00:11.997	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-16 16:00:11.997	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-16 16:00:11.997	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-16 16:00:15.010	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 16:00:15.010	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 16:00:17.506	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+2026-07-16 16:00:17.506	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+2026-07-16 16:00:23.010	server	SYSTEM	System					SBREC|v=1|phase=RANKUP|radius=30
+2026-07-16 16:00:23.010	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:2|slot1=none:0
+2026-07-16 16:00:23.010	local	SYSTEM	System					Loadout: Gale Arc R2 / None R0
+2026-07-16 16:00:23.010	local	SYSTEM	System					Gale Arc empowered!
+2026-07-16 16:00:27.015	server	SYSTEM	System					SBREC|v=1|phase=SHRINK|radius=20
+2026-07-16 16:00:27.015	local	SYSTEM	System					The storm shrinks!
+2026-07-16 16:00:39.026	server	SYSTEM	System					SBREC|v=1|phase=RANKUP|radius=20
+2026-07-16 16:00:39.026	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:3|slot1=none:0
+2026-07-16 16:00:39.026	local	SYSTEM	System					Loadout: Gale Arc R3 / None R0
+2026-07-16 16:00:39.026	local	SYSTEM	System					Gale Arc empowered!
+2026-07-16 16:00:49.952	local	SAY	Morphhero	0x0000000000000001				.stormbreak replay
+2026-07-16 16:00:50.973	server	SYSTEM	System					Stormbreak: replaying — fresh match.
+2026-07-16 16:00:50.973	local	SYSTEM	System					Stormbreak — 3
+2026-07-16 16:00:51.956	local	SYSTEM	System					Stormbreak — 2
+2026-07-16 16:00:52.970	local	SYSTEM	System					Stormbreak — 1
+2026-07-16 16:00:53.969	local	SYSTEM	System					FIGHT!
+2026-07-16 16:00:53.972	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30
+2026-07-16 16:00:53.972	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-16 16:00:53.972	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-16 16:00:53.972	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-16 16:00:56.959	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 16:00:56.959	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 16:00:59.460	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+2026-07-16 16:00:59.460	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+2026-07-16 16:01:05.977	server	SYSTEM	System					SBREC|v=1|phase=RANKUP|radius=30
+2026-07-16 16:01:05.977	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:2|slot1=none:0
+2026-07-16 16:01:05.977	local	SYSTEM	System					Loadout: Gale Arc R2 / None R0
+2026-07-16 16:01:05.977	local	SYSTEM	System					Gale Arc empowered!
+2026-07-16 16:01:08.966	server	SYSTEM	System					SBREC|v=1|phase=SHRINK|radius=20
+2026-07-16 16:01:08.966	local	SYSTEM	System					The storm shrinks!
+2026-07-16 16:01:14.453	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 16:01:14.484	server	SYSTEM	System					You are outdoors
+2026-07-16 16:01:14.484	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 16:01:14.485	server	SYSTEM	System					X: -274.95264 Y: -256.8219 Z: 101.14254 Orientation: 2.443461
+2026-07-16 16:01:14.485	server	SYSTEM	System					grid[32,32]cell[4,3] InstanceID: 1
+2026-07-16 16:01:14.485	server	SYSTEM	System					 ZoneX: 53.370304 ZoneY: 91.8378
+2026-07-16 16:01:14.485	server	SYSTEM	System					GroundZ: 100.39623 FloorZ: 100.39623 Have height data (Map: 1 VMap: 1 MMap: 1)
+2026-07-16 16:01:16.962	local	SAY	Morphhero	0x0000000000000001				.stormbreak leave
+# WoWee chat log started 2026-07-16 16:03:20.201
+# timestamp	source	type	sender	sender_guid	receiver	receiver_guid	channel	message
+2026-07-16 16:03:29.480	local	SYSTEM	System					MOTD: Welcome to an AzerothCore server.
+2026-07-16 16:03:29.480	local	SYSTEM	System					MOTD: |cffFF4A2DThis server runs on AzerothCore|r |cff3CE7FFwww.azerothcore.org|r
+2026-07-16 16:03:29.773	local	SYSTEM	System					GM mode is ON
+2026-07-16 16:03:29.773	server	SYSTEM	System					|cff66ccffMorphDeck|r: module loaded. Use .morphdeck status
+2026-07-16 16:03:29.773	local	SYSTEM	System					Joined channel: General
+2026-07-16 16:03:29.858	local	SYSTEM	System					Joined channel: Trade
+2026-07-16 16:03:29.859	local	SYSTEM	System					Joined channel: LocalDefense
+2026-07-16 16:03:29.859	local	SYSTEM	System					Joined channel: LookingForGroup
+2026-07-16 16:03:29.859	local	SYSTEM	System					Joined channel: Local
+2026-07-16 16:03:38.107	local	SAY	Morphhero	0x0000000000000001				.revive
+2026-07-16 16:03:38.124	local	SYSTEM	System					Joined channel: General - Elwynn Forest
+2026-07-16 16:03:38.124	local	SYSTEM	System					Joined channel: LocalDefense - Elwynn Forest
+2026-07-16 16:03:38.124	local	SYSTEM	System					Joined channel: WorldDefense
+2026-07-16 16:03:39.107	local	SAY	Morphhero	0x0000000000000001				.cheat god on
+2026-07-16 16:03:39.115	server	SYSTEM	System					Godmode is ON. You won't take damage.
+2026-07-16 16:03:40.603	local	SAY	Morphhero	0x0000000000000001				.stormbreak enter
+2026-07-16 16:03:41.699	server	SYSTEM	System					Stormbreak: entering arena.
+2026-07-16 16:03:41.700	local	SYSTEM	System					Stormbreak — 3
+2026-07-16 16:03:42.773	local	SYSTEM	System					Stormbreak — 2
+2026-07-16 16:03:43.712	local	SYSTEM	System					Stormbreak — 1
+2026-07-16 16:03:44.651	local	SYSTEM	System					FIGHT!
+2026-07-16 16:03:44.656	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30
+2026-07-16 16:03:44.656	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-16 16:03:44.656	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-16 16:03:44.656	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-16 16:03:47.648	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 16:03:47.648	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 16:03:50.142	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+2026-07-16 16:03:50.142	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+2026-07-16 16:03:59.653	server	SYSTEM	System					SBREC|v=1|phase=SHRINK|radius=20
+2026-07-16 16:03:59.653	local	SYSTEM	System					The storm shrinks!
+2026-07-16 16:04:06.656	server	SYSTEM	System					SBREC|v=1|phase=RANKUP|radius=20
+2026-07-16 16:04:06.656	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:2|slot1=none:0
+2026-07-16 16:04:06.656	local	SYSTEM	System					Loadout: Gale Arc R2 / None R0
+2026-07-16 16:04:06.656	local	SYSTEM	System					Gale Arc empowered!
+2026-07-16 16:04:22.604	local	SAY	Morphhero	0x0000000000000001				.stormbreak replay
+2026-07-16 16:04:23.622	server	SYSTEM	System					Stormbreak: replaying — fresh match.
+2026-07-16 16:04:23.622	local	SYSTEM	System					Stormbreak — 3
+2026-07-16 16:04:24.621	local	SYSTEM	System					Stormbreak — 2
+2026-07-16 16:04:25.624	local	SYSTEM	System					Stormbreak — 1
+2026-07-16 16:04:26.623	local	SYSTEM	System					FIGHT!
+2026-07-16 16:04:26.626	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30
+2026-07-16 16:04:26.626	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-16 16:04:26.626	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-16 16:04:26.626	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-16 16:04:29.607	local	SAY	Morphhero	0x0000000000000001				.go xyz -289.9 -273.2
+2026-07-16 16:04:29.618	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 16:04:29.618	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 16:04:32.114	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+2026-07-16 16:04:32.114	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+2026-07-16 16:04:34.105	local	SAY	Morphhero	0x0000000000000001				.go xyz -266.4 -273.2
+2026-07-16 16:04:38.602	local	SAY	Morphhero	0x0000000000000001				.go xyz -266.7 -266.7
+2026-07-16 16:04:38.617	server	SYSTEM	System					SBREC|v=1|phase=RANKUP|radius=30
+2026-07-16 16:04:38.617	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:2|slot1=none:0
+2026-07-16 16:04:38.617	local	SYSTEM	System					Loadout: Gale Arc R2 / None R0
+2026-07-16 16:04:38.617	local	SYSTEM	System					Gale Arc empowered!
+2026-07-16 16:04:41.620	server	SYSTEM	System					SBREC|v=1|phase=SHRINK|radius=20
+2026-07-16 16:04:41.620	local	SYSTEM	System					The storm shrinks!
+2026-07-16 16:04:47.100	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 16:04:47.108	server	SYSTEM	System					You are outdoors
+2026-07-16 16:04:47.108	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 16:04:47.108	server	SYSTEM	System					X: -266.7 Y: -266.7 Z: 99.668945 Orientation: 0
+2026-07-16 16:04:47.108	server	SYSTEM	System					grid[32,32]cell[4,4] InstanceID: 1
+2026-07-16 16:04:47.108	server	SYSTEM	System					 ZoneX: 53.42595 ZoneY: 91.76807
+2026-07-16 16:04:47.108	server	SYSTEM	System					GroundZ: 99.66654 FloorZ: 99.66654 Have height data (Map: 1 VMap: 1 MMap: 1)
+2026-07-16 16:04:49.601	local	SAY	Morphhero	0x0000000000000001				.stormbreak leave
+# WoWee chat log started 2026-07-16 16:05:36.286
+# timestamp	source	type	sender	sender_guid	receiver	receiver_guid	channel	message
+2026-07-16 16:05:43.275	local	SYSTEM	System					MOTD: Welcome to an AzerothCore server.
+2026-07-16 16:05:43.276	local	SYSTEM	System					MOTD: |cffFF4A2DThis server runs on AzerothCore|r |cff3CE7FFwww.azerothcore.org|r
+2026-07-16 16:05:43.460	local	SYSTEM	System					GM mode is ON
+2026-07-16 16:05:43.460	server	SYSTEM	System					|cff66ccffMorphDeck|r: module loaded. Use .morphdeck status
+2026-07-16 16:05:43.460	local	SYSTEM	System					Joined channel: General
+2026-07-16 16:05:43.460	local	SYSTEM	System					Joined channel: Trade
+2026-07-16 16:05:43.460	local	SYSTEM	System					Joined channel: LocalDefense
+2026-07-16 16:05:43.460	local	SYSTEM	System					Joined channel: LookingForGroup
+2026-07-16 16:05:43.460	local	SYSTEM	System					Joined channel: Local
+2026-07-16 16:05:50.515	local	SAY	Morphhero	0x0000000000000001				.revive
+2026-07-16 16:05:50.523	local	SYSTEM	System					Joined channel: General - Elwynn Forest
+2026-07-16 16:05:50.523	local	SYSTEM	System					Joined channel: LocalDefense - Elwynn Forest
+2026-07-16 16:05:50.523	local	SYSTEM	System					Joined channel: WorldDefense
+2026-07-16 16:05:51.513	local	SAY	Morphhero	0x0000000000000001				.cheat god on
+2026-07-16 16:05:51.521	server	SYSTEM	System					Godmode is ON. You won't take damage.
+2026-07-16 16:05:53.010	local	SAY	Morphhero	0x0000000000000001				.stormbreak enter
+2026-07-16 16:05:54.035	server	SYSTEM	System					Stormbreak: entering arena.
+2026-07-16 16:05:54.035	local	SYSTEM	System					Stormbreak — 3
+2026-07-16 16:05:55.138	local	SYSTEM	System					Stormbreak — 2
+2026-07-16 16:05:56.078	local	SYSTEM	System					Stormbreak — 1
+2026-07-16 16:05:57.028	local	SYSTEM	System					FIGHT!
+2026-07-16 16:05:57.032	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30
+2026-07-16 16:05:57.032	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-16 16:05:57.032	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-16 16:05:57.032	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-16 16:06:00.055	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 16:06:00.055	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 16:06:02.540	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+2026-07-16 16:06:02.540	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+2026-07-16 16:06:09.031	server	SYSTEM	System					SBREC|v=1|phase=RANKUP|radius=30
+2026-07-16 16:06:09.031	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:2|slot1=none:0
+2026-07-16 16:06:09.031	local	SYSTEM	System					Loadout: Gale Arc R2 / None R0
+2026-07-16 16:06:09.031	local	SYSTEM	System					Gale Arc empowered!
+2026-07-16 16:06:12.044	server	SYSTEM	System					SBREC|v=1|phase=SHRINK|radius=20
+2026-07-16 16:06:12.044	local	SYSTEM	System					The storm shrinks!
+2026-07-16 16:06:32.060	server	SYSTEM	System					SBREC|v=1|phase=RANKUP|radius=20
+2026-07-16 16:06:32.060	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:3|slot1=none:0
+2026-07-16 16:06:32.060	local	SYSTEM	System					Loadout: Gale Arc R3 / None R0
+2026-07-16 16:06:32.060	local	SYSTEM	System					Gale Arc empowered!
+2026-07-16 16:06:35.008	local	SAY	Morphhero	0x0000000000000001				.stormbreak replay
+2026-07-16 16:06:36.021	server	SYSTEM	System					Stormbreak: replaying — fresh match.
+2026-07-16 16:06:36.021	local	SYSTEM	System					Stormbreak — 3
+2026-07-16 16:06:37.019	local	SYSTEM	System					Stormbreak — 2
+2026-07-16 16:06:38.037	local	SYSTEM	System					Stormbreak — 1
+2026-07-16 16:06:39.034	local	SYSTEM	System					FIGHT!
+2026-07-16 16:06:39.037	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30
+2026-07-16 16:06:39.037	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-16 16:06:39.037	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-16 16:06:39.037	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-16 16:06:42.018	local	SAY	Morphhero	0x0000000000000001				.go xyz -270.5 -271.5
+2026-07-16 16:06:42.031	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 16:06:42.031	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 16:06:44.534	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+2026-07-16 16:06:44.534	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+2026-07-16 16:06:46.512	local	SAY	Morphhero	0x0000000000000001				.go xyz -246.1 -270.7
+2026-07-16 16:06:50.128	server	SYSTEM	System					SBREC|v=1|phase=RANKUP|radius=30
+2026-07-16 16:06:50.128	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:2|slot1=none:0
+2026-07-16 16:06:50.128	local	SYSTEM	System					Loadout: Gale Arc R2 / None R0
+2026-07-16 16:06:50.128	local	SYSTEM	System					Gale Arc empowered!
+2026-07-16 16:06:51.013	local	SAY	Morphhero	0x0000000000000001				.go xyz -266.7 -266.7
+2026-07-16 16:06:54.036	server	SYSTEM	System					SBREC|v=1|phase=SHRINK|radius=20
+2026-07-16 16:06:54.036	local	SYSTEM	System					The storm shrinks!
+2026-07-16 16:06:59.513	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 16:06:59.526	server	SYSTEM	System					You are outdoors
+2026-07-16 16:06:59.526	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 16:06:59.527	server	SYSTEM	System					X: -266.7 Y: -266.7 Z: 99.668945 Orientation: 0
+2026-07-16 16:06:59.527	server	SYSTEM	System					grid[32,32]cell[4,4] InstanceID: 1
+2026-07-16 16:06:59.527	server	SYSTEM	System					 ZoneX: 53.42595 ZoneY: 91.76807
+2026-07-16 16:06:59.527	server	SYSTEM	System					GroundZ: 99.66654 FloorZ: 99.66654 Have height data (Map: 1 VMap: 1 MMap: 1)
+2026-07-16 16:07:02.013	local	SAY	Morphhero	0x0000000000000001				.stormbreak leave

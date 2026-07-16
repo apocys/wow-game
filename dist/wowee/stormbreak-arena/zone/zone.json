@@ -1,0 +1,24 @@
+{
+  "baseHeight": 100.0,
+  "biome": "",
+  "description": "Stormbreak Arena quality slice (C17): five landmarks on real terrain.",
+  "displayName": "Stormbreak Arena",
+  "editorVersion": "1.0.0",
+  "exportTime": "2026-07-16T00:00:00",
+  "files": {},
+  "flags": {
+    "allowFlying": false,
+    "isIndoor": false,
+    "isSanctuary": false,
+    "pvpEnabled": true
+  },
+  "hasCreatures": false,
+  "mapId": 44,
+  "mapName": "Monastery",
+  "tiles": [
+    [
+      32,
+      32
+    ]
+  ]
+}

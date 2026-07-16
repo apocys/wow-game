@@ -1,0 +1,11 @@
+== codestyle-cpp (tail)
+ItemTemplateFlagHelpers check : Passed
+
+Everything looks good
+== unit_tests --gtest_filter=Stormbreak*
+[----------] Global test environment tear-down
+[==========] 62 tests from 10 test suites ran. (1 ms total)
+[  PASSED  ] 62 tests.
+== git diff --check
+clean
+== codestyle-sql: NOT RUNNABLE on this host — the checker begins with 'git fetch origin master' and https://github.com/apocys/wow-game is not fetchable from this sandbox (exit 128). C17 SQL delta is a comment + displayid/scale value swap in an existing conforming pending file (delete-before-insert retained, 4-space, no tabs).

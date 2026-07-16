@@ -34,3 +34,10 @@ data/sql/*    linguist-documentation
 *.glb binary
 *.jpg binary
 *.blend binary
+# Stormbreak arena generated data (C17): WoWee heightmaps/collision and
+# AzerothCore map/navmesh grids are raw binary formats.
+*.whm binary
+*.woc binary
+*.mmap binary
+*.mmtile binary
+dist/wowee/stormbreak-arena/server/*.map binary

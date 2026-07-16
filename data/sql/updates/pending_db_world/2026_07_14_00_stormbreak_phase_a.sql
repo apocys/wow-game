@@ -23,7 +23,12 @@ INSERT INTO `creature_template` (
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`)
 VALUES (@ENTRY, 0, 1141, 1.0, 1.0, 12340);
 
--- Stormbreak boundary marker: visible, inert, untargetable summon-only flame pillars.
+-- Stormbreak boundary marker: visible, inert, untargetable summon-only storm pillars.
+-- C17 (AC-11): the original display 11686 is the invisible-trigger model (CreatureDisplayInfo
+-- row 11686 -> CreatureModelData 1731, empty texture) so the ring never actually rendered.
+-- Display 5187 is the air-elemental vortex (model 591, Creature\AirElemental\AirElemental.mdx,
+-- opacity 255) — a visible swirling wind pillar; DisplayScale 1.75 makes the ring readable
+-- from across the arena.
 SET @BOUNDARY := 900101;
 
 DELETE FROM `creature_template_model` WHERE `CreatureID` = @BOUNDARY;
@@ -46,7 +51,7 @@ INSERT INTO `creature_template` (
 );
 
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`)
-VALUES (@BOUNDARY, 0, 11686, 1.0, 1.0, 12340);
+VALUES (@BOUNDARY, 0, 5187, 1.75, 1.0, 12340);
 
 -- Stormbreak Storm Wisp: fragile summon-only elemental consumed to rank up Gale Arc.
 SET @WISP := 900102;

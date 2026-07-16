@@ -32,7 +32,12 @@ using namespace std::chrono_literals;
 namespace Stormbreak
 {
 constexpr uint32 ArenaMap = 44;
-constexpr float ArenaX = 0.0f, ArenaY = 0.0f, ArenaZ = 20.0f, ArenaO = 0.0f;
+// C17: the arena anchor moved from the map-44 void origin to the centre of grid/tile (32,32) —
+// the one grid with generated terrain (server maps/0443232.map + client custom_zones/Monastery,
+// both emitted from one height field by tools/wowee/build_stormbreak_arena.py). Ground at the
+// anchor is ~100.3; ArenaZ spawns just above it. ArenaO faces the Zephyr Ring (azimuth 90).
+constexpr float ArenaX = -266.66666f, ArenaY = -266.66666f, ArenaZ = 101.0f;
+constexpr float ArenaO = static_cast<float>(M_PI / 2.0);
 constexpr uint32 BotEntry = 900100;
 constexpr uint32 BoundaryEntry = 900101;
 constexpr uint32 WispEntry = 900102;
@@ -40,14 +45,11 @@ constexpr uint32 BoundaryMarkerCount = 24;
 constexpr uint32 RivalCount = 5;
 // Protocol::ProtocolVersion is single-sourced in stormbreak_protocol.h (Protocol::ProtocolVersion) so the
 // runtime and the unit tests read one wire version; the former local constant was relocated there.
-constexpr std::array<std::array<float, 2>, RivalCount> RivalOffsets =
-{{
-    {{ 5.0f, 0.0f }},
-    {{ -5.0f, 0.0f }},
-    {{ 0.0f, 5.0f }},
-    {{ 0.0f, -5.0f }},
-    {{ 4.0f, 4.0f }}
-}};
+// C17 contestant separation (AC-04/AC-08): the player holds the arena centre and the five rivals
+// spawn on a pentagon at RivalSpawnRadius around the ANCHOR (no longer stacked ±5 on the player),
+// at the azimuth midpoints between the four point-landmarks — six separated spawn points total.
+constexpr float RivalSpawnRadius = 24.0f;
+constexpr std::array<float, RivalCount> RivalSpawnAzimuthDeg = {{ 126.0f, 198.0f, 270.0f, 342.0f, 54.0f }};
 constexpr float InitialRadius = 30.0f;
 constexpr float ShrunkRadius = 20.0f;
 constexpr std::array<uint32, 3> GaleArcDamageByRank = {{ 24, 36, 48 }};
@@ -65,6 +67,9 @@ constexpr uint32 MarauderEntry = 900103;
 constexpr uint32 WardenEntry = 900104;
 constexpr uint32 PveNormalCount = 12;
 constexpr float PveNormalRadius = 18.0f;
+// C17: the normal ring is rotated 15 degrees off the landmark azimuths so no mob spawns
+// centred in a landmark footprint (in particular not in the Dewfall pool at azimuth 234).
+constexpr float PveRingOffsetDeg = 15.0f;
 constexpr uint32 PveEliteCount = 2;
 constexpr float PveEliteRadius = 6.0f;
 constexpr uint32 PveNormalXp = 10;
@@ -75,7 +80,12 @@ constexpr uint32 PveEliteStormglass = 25;
 // Each is opened exactly once by a player standing within reach for its full reward.
 constexpr uint32 CacheEntry = 900105;
 constexpr uint32 CacheCount = 5;
-constexpr float CacheSpawnRadius = 8.0f;
+// C17 (AC-08 useful navigation): one cache per landmark instead of the void-era tight pentagon.
+// Azimuth/radius pairs place each cache in a landmark footprint, clear of its props/water:
+// Zephyr Ring centre, Rootspire mound foot, Dewfall pool shore, Ember Orchard heart, and the
+// Outer Drift cache past the shrunk-storm ring (r 27 > ShrunkRadius) so late navigation matters.
+constexpr std::array<float, CacheCount> CacheAzimuthDeg = {{ 90.0f, 162.0f, 234.0f, 306.0f, 18.0f }};
+constexpr std::array<float, CacheCount> CacheRadius = {{ 20.0f, 15.5f, 13.5f, 20.0f, 27.0f }};
 constexpr float CacheOpenRadius = 5.0f;
 constexpr uint32 CacheXp = 15;
 constexpr uint32 CacheStormglass = 20;
@@ -105,6 +115,16 @@ constexpr uint32 AbilityDecisionIntervalMs = 1500;
 static bool IsPveMobEntry(uint32 entry)
 {
     return entry == MarauderEntry || entry == WardenEntry;
+}
+
+// C17: snap a summon position to the real arena floor. Map 44 now carries generated
+// terrain (maps/0443232.map), so GetHeight resolves the ground under (x, y); summons
+// stand on the mound/bowls instead of hovering at a fixed void height. The fallback
+// (ArenaZ) only fires if the grid file is absent — the pre-C17 void behaviour.
+static float ArenaGroundZ(Player* player, float x, float y)
+{
+    float const z = player->GetMap()->GetHeight(x, y, ArenaZ + 20.0f, true);
+    return z > INVALID_HEIGHT ? z + 0.05f : ArenaZ;
 }
 
 struct PveMob
@@ -400,8 +420,10 @@ static void RenderBoundary(Player* player, State& state)
     for (uint32 i = 0; i < BoundaryMarkerCount; ++i)
     {
         float angle = static_cast<float>(2.0 * M_PI * i / BoundaryMarkerCount);
-        if (Creature* marker = player->SummonCreature(BoundaryEntry, ArenaX + state.radius * std::cos(angle),
-            ArenaY + state.radius * std::sin(angle), ArenaZ, angle, TEMPSUMMON_MANUAL_DESPAWN))
+        float x = ArenaX + state.radius * std::cos(angle);
+        float y = ArenaY + state.radius * std::sin(angle);
+        if (Creature* marker = player->SummonCreature(BoundaryEntry, x, y, ArenaGroundZ(player, x, y),
+            angle, TEMPSUMMON_MANUAL_DESPAWN))
             state.boundary.push_back(marker->GetGUID());
     }
 }
@@ -412,8 +434,10 @@ static void EnsureWisps(Player* player, State& state)
     for (std::size_t i = state.wisps.size(); i < WispCap; ++i)
     {
         float angle = static_cast<float>(2.0 * M_PI * i / WispCap);
-        if (Creature* wisp = player->SummonCreature(WispEntry, ArenaX + WispSpawnRadius * std::cos(angle),
-            ArenaY + WispSpawnRadius * std::sin(angle), ArenaZ, angle, TEMPSUMMON_MANUAL_DESPAWN))
+        float x = ArenaX + WispSpawnRadius * std::cos(angle);
+        float y = ArenaY + WispSpawnRadius * std::sin(angle);
+        if (Creature* wisp = player->SummonCreature(WispEntry, x, y, ArenaGroundZ(player, x, y) + 1.5f,
+            angle, TEMPSUMMON_MANUAL_DESPAWN))
             state.wisps.push_back(wisp->GetGUID());
     }
 }
@@ -454,16 +478,20 @@ static void SummonPveMobs(Player* player, State& state)
     // it never aborts the fight.
     for (uint32 i = 0; i < PveNormalCount; ++i)
     {
-        float angle = static_cast<float>(2.0 * M_PI * i / PveNormalCount);
-        if (Creature* mob = player->SummonCreature(MarauderEntry, ArenaX + PveNormalRadius * std::cos(angle),
-            ArenaY + PveNormalRadius * std::sin(angle), ArenaZ, angle, TEMPSUMMON_MANUAL_DESPAWN))
+        float angle = static_cast<float>(2.0 * M_PI * i / PveNormalCount + PveRingOffsetDeg * M_PI / 180.0);
+        float x = ArenaX + PveNormalRadius * std::cos(angle);
+        float y = ArenaY + PveNormalRadius * std::sin(angle);
+        if (Creature* mob = player->SummonCreature(MarauderEntry, x, y, ArenaGroundZ(player, x, y),
+            angle, TEMPSUMMON_MANUAL_DESPAWN))
             state.pveMobs.push_back({ mob->GetGUID(), false });
     }
     for (uint32 i = 0; i < PveEliteCount; ++i)
     {
         float angle = static_cast<float>(2.0 * M_PI * i / PveEliteCount);
-        if (Creature* elite = player->SummonCreature(WardenEntry, ArenaX + PveEliteRadius * std::cos(angle),
-            ArenaY + PveEliteRadius * std::sin(angle), ArenaZ, angle, TEMPSUMMON_MANUAL_DESPAWN))
+        float x = ArenaX + PveEliteRadius * std::cos(angle);
+        float y = ArenaY + PveEliteRadius * std::sin(angle);
+        if (Creature* elite = player->SummonCreature(WardenEntry, x, y, ArenaGroundZ(player, x, y),
+            angle, TEMPSUMMON_MANUAL_DESPAWN))
             state.pveMobs.push_back({ elite->GetGUID(), true });
     }
 }
@@ -533,13 +561,16 @@ static void ConsumeDeadPveMobs(Player* player, State& state)
 
 static void SummonCaches(Player* player, State& state)
 {
-    // Summon-only passive cache pentagon at the fixed spawn radius. A failed summon simply
-    // leaves the ring short for this match; it never aborts the fight.
+    // Summon-only passive caches, one per landmark (C17): the cache positions ARE the
+    // navigation loop — reaching every cache means visiting every landmark. A failed
+    // summon simply leaves the set short for this match; it never aborts the fight.
     for (uint32 i = 0; i < CacheCount; ++i)
     {
-        float angle = static_cast<float>(2.0 * M_PI * i / CacheCount);
-        if (Creature* cache = player->SummonCreature(CacheEntry, ArenaX + CacheSpawnRadius * std::cos(angle),
-            ArenaY + CacheSpawnRadius * std::sin(angle), ArenaZ, angle, TEMPSUMMON_MANUAL_DESPAWN))
+        float angle = static_cast<float>(CacheAzimuthDeg[i] * M_PI / 180.0);
+        float x = ArenaX + CacheRadius[i] * std::cos(angle);
+        float y = ArenaY + CacheRadius[i] * std::sin(angle);
+        if (Creature* cache = player->SummonCreature(CacheEntry, x, y, ArenaGroundZ(player, x, y),
+            angle, TEMPSUMMON_MANUAL_DESPAWN))
             state.caches.push_back(cache->GetGUID());
     }
 }
@@ -551,8 +582,10 @@ static void SummonMotes(Player* player, State& state)
     for (uint32 i = 0; i < MoteCount; ++i)
     {
         float angle = static_cast<float>(2.0 * M_PI * i / MoteCount);
-        if (Creature* mote = player->SummonCreature(MoteEntry, ArenaX + MoteSpawnRadius * std::cos(angle),
-            ArenaY + MoteSpawnRadius * std::sin(angle), ArenaZ, angle, TEMPSUMMON_MANUAL_DESPAWN))
+        float x = ArenaX + MoteSpawnRadius * std::cos(angle);
+        float y = ArenaY + MoteSpawnRadius * std::sin(angle);
+        if (Creature* mote = player->SummonCreature(MoteEntry, x, y, ArenaGroundZ(player, x, y) + 0.5f,
+            angle, TEMPSUMMON_MANUAL_DESPAWN))
             state.motes.push_back(mote->GetGUID());
     }
 }
@@ -694,8 +727,14 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
     uint32 spawnedCount = 0;
     for (uint32 i = 0; i < RivalCount; ++i)
     {
-        if (Creature* bot = player->SummonCreature(BotEntry, player->GetPositionX() + RivalOffsets[i][0],
-            player->GetPositionY() + RivalOffsets[i][1], player->GetPositionZ(), player->GetOrientation(),
+        // C17: rivals take the five separated pentagon points around the anchor (AC-04/AC-08)
+        // and face the centre; they immediately chase inward, so the opening seconds show
+        // real cross-arena movement instead of a stacked scrum on the player.
+        float const azimuth = static_cast<float>(RivalSpawnAzimuthDeg[i] * M_PI / 180.0);
+        float const x = ArenaX + RivalSpawnRadius * std::cos(azimuth);
+        float const y = ArenaY + RivalSpawnRadius * std::sin(azimuth);
+        if (Creature* bot = player->SummonCreature(BotEntry, x, y, ArenaGroundZ(player, x, y),
+            Position::NormalizeOrientation(azimuth + static_cast<float>(M_PI)),
             TEMPSUMMON_MANUAL_DESPAWN))
         {
             it->second.bots[i] = bot->GetGUID();
