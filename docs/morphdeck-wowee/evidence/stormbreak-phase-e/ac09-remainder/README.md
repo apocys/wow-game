@@ -62,8 +62,9 @@ client socket, with the payouts recomputed offline from the wire records alone.
 
 - `TARGET SELECTED guid=0x…92 … (idle-verified)` → one GM damage →
   **`AGGRO|kind=normal|target=0`** — the victimless mob names the PLAYER (slot 0)
-  as its engagement target — followed by **5 real melee swings**
-  `ATTACKERSTATEUPDATE attacker=0x…92 target=0x1 dmg=8` until its death.
+  as its engagement target — followed by **4 native melee attacks** — 3 landed
+  swings `ATTACKERSTATEUPDATE attacker=0x…92 target=0x1 dmg=8` and 1 miss
+  (`dmg=0`) — until its death.
 - The death pays the seeded roll live: `KILL|kind=normal|xp=10|sg=4|remaining=13|token=146`.
 - The eleven spawn-tick `AGGRO|kind=normal|target=1..5` records in the same
   stream show the same seam attributing rival-bot targets — "creatures can
@@ -77,7 +78,8 @@ client socket, with the payouts recomputed offline from the wire records alone.
 ```
 
 - **`AGGRO|kind=elite|target=0`** — the idle warden retaliates against the player,
-  then lands 4 real melee swings (`attacker=0x…106 target=0x1`).
+  then attacks with 4 native melee swings — 3 landed, 1 miss (`dmg=0`)
+  (`attacker=0x…106 target=0x1`).
 - Both wardens' cycles run interleaved, telegraph strictly before pulse:
   `WARDEN|cue=telegraph|id=261` / `id=262`, then
   `WARDEN|cue=pulse|id=261|dmg=12|hits=0` (its wisp brawl drifted out of the
