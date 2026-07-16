@@ -266,3 +266,66 @@ TEST(StormbreakAbility, CooldownRemainingMs)
             EXPECT_EQ(AbilitySpec::OffCooldown(elapsed, cooldown),
                 Protocol::CooldownRemainingMs(elapsed, cooldown) == 0u);
 }
+
+// --- U15: the rival AI's pure cast selection — lowest-index equipped, off-cooldown slot (C13) ---
+
+TEST(StormbreakAbility, RivalChooseCastSlot)
+{
+    // A fresh (epoch) elapsed vector: everything reads as "long past its cooldown" so any equipped
+    // slot is ready. A large elapsed value stands in for "never cast / fully off cooldown".
+    constexpr uint32 ready = 1'000'000u;
+    constexpr std::array<uint32, 4> allReady = {{ ready, ready, ready, ready }};
+
+    // Empty board: nothing to cast.
+    Loadout::Board empty;
+    EXPECT_EQ(Protocol::ChooseCastSlot(empty, allReady), Protocol::NoCastSlot);
+    EXPECT_EQ(Protocol::NoCastSlot, Loadout::SlotCount);
+
+    // A bot seeded exactly as StartMatch seeds it: Rootsnare slot 0, Ember Bloom slot 1 — both ready.
+    Loadout::Board board;
+    Loadout::ApplyShard(board, Ability::Rootsnare);   // slot 0
+    Loadout::ApplyShard(board, Ability::EmberBloom);   // slot 1
+    // Both ready -> the lowest-index equipped slot wins (choice-free, like ApplyShard).
+    EXPECT_EQ(Protocol::ChooseCastSlot(board, allReady), 0u);
+
+    // Slot 0 (Rootsnare, idx 3) just cast and is on cooldown; slot 1 (Ember, idx 1) is still ready.
+    std::array<uint32, 4> elapsed = allReady;
+    elapsed[AbilitySpec::CooldownIndex(Ability::Rootsnare)] = 0u; // just cast -> on cooldown
+    EXPECT_EQ(Protocol::ChooseCastSlot(board, elapsed), 1u);
+
+    // Both families on cooldown -> nothing ready.
+    elapsed[AbilitySpec::CooldownIndex(Ability::EmberBloom)] = 0u;
+    EXPECT_EQ(Protocol::ChooseCastSlot(board, elapsed), Protocol::NoCastSlot);
+
+    // Exactly at each family's cooldown boundary the slot is ready again (shares OffCooldown's gate).
+    elapsed[AbilitySpec::CooldownIndex(Ability::Rootsnare)] = AbilitySpec::CooldownMs(Ability::Rootsnare);
+    elapsed[AbilitySpec::CooldownIndex(Ability::EmberBloom)] = AbilitySpec::CooldownMs(Ability::EmberBloom);
+    EXPECT_EQ(Protocol::ChooseCastSlot(board, elapsed), 0u); // Rootsnare (slot 0) ready first by index
+}
+
+// --- U16: AI/player cast parity — the AI's readiness rule IS the player's per-family cooldown gate (C13) ---
+
+TEST(StormbreakAbility, RivalCastParityWithPlayerGate)
+{
+    // Parity invariant: for every family and a spread of elapsed times straddling its cooldown, the AI's
+    // per-slot readiness (ChooseCastSlot on a single-family board) agrees exactly with the player's
+    // OffCooldown gate. The AI can never cast an ability the player's own gate would still reject.
+    constexpr std::array<Ability, 4> families = {{
+        Ability::GaleArc, Ability::EmberBloom, Ability::Dewguard, Ability::Rootsnare
+    }};
+    for (Ability family : families)
+    {
+        Loadout::Board board;
+        ASSERT_EQ(Loadout::ApplyShard(board, family), Loadout::ShardResult::Equipped); // family in slot 0
+        uint32 const idx = AbilitySpec::CooldownIndex(family);
+        uint32 const cooldown = AbilitySpec::CooldownMs(family);
+        for (uint32 e : { 0u, cooldown - 1, cooldown, cooldown + 1, cooldown * 2 })
+        {
+            std::array<uint32, 4> elapsed = {{ 0u, 0u, 0u, 0u }};
+            elapsed[idx] = e;
+            bool const aiWouldCast = Protocol::ChooseCastSlot(board, elapsed) == 0u;
+            EXPECT_EQ(aiWouldCast, AbilitySpec::OffCooldown(e, cooldown))
+                << "family idx " << idx << " elapsed " << e;
+        }
+    }
+}

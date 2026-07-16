@@ -1,0 +1,61 @@
+# Stormbreak C13 — player/AI ability parity: DETERMINISTIC GATE EVIDENCE
+# Captured: 2026-07-16
+# Repo: /Users/apocys/.openclaw/workspace/tmp/wow-game   Branch: apomac/stormbreak-arena
+# Baseline HEAD: e3f3a0e (C12) + C13 working tree
+# Build env note: vendored gtest resolves (brew googletest removed, mysql-client reinstalled last run).
+# This tree registers unit_tests as a single ctest 'unit' entry, so 'ctest -R Stormbreak' matches
+#   nothing; the filtered binary below (which the 'unit' ctest entry runs) is the authoritative
+#   equivalent. 61 = 59 prior (C12) + U15 RivalChooseCastSlot + U16 RivalCastParityWithPlayerGate.
+# ============================================================================
+
+$ ./src/test/unit_tests --gtest_filter=Stormbreak*
+Running main() from /Users/apocys/.openclaw/workspace/tmp/wow-game/build/googletest/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Stormbreak*
+[==========] Running 61 tests from 10 test suites.
+[----------] Global test environment set-up.
+[----------] 3 tests from StormbreakCappedHeal
+[----------] 3 tests from StormbreakCappedHeal (0 ms total)
+
+[----------] 1 test from StormbreakSaturatingAdd
+[----------] 1 test from StormbreakSaturatingAdd (0 ms total)
+
+[----------] 7 tests from StormbreakProgression
+[----------] 7 tests from StormbreakProgression (0 ms total)
+
+[----------] 2 tests from StormbreakLedgerOwner
+[----------] 2 tests from StormbreakLedgerOwner (0 ms total)
+
+[----------] 9 tests from StormbreakLedgerClaim
+[----------] 9 tests from StormbreakLedgerClaim (0 ms total)
+
+[----------] 1 test from StormbreakLedgerReset
+[----------] 1 test from StormbreakLedgerReset (0 ms total)
+
+[----------] 9 tests from StormbreakAttribution
+[----------] 9 tests from StormbreakAttribution (0 ms total)
+
+[----------] 2 tests from StormbreakReconnect
+[----------] 2 tests from StormbreakReconnect (0 ms total)
+
+[----------] 11 tests from StormbreakLoadout
+[----------] 11 tests from StormbreakLoadout (0 ms total)
+
+[----------] 16 tests from StormbreakAbility
+[----------] 16 tests from StormbreakAbility (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 61 tests from 10 test suites ran. (0 ms total)
+[  PASSED  ] 61 tests.
+
+$ ctest -R Stormbreak --output-on-failure  (this tree registers only a single unit entry)
+Test project /Users/apocys/.openclaw/workspace/tmp/wow-game/build
+No tests were found!!!
+
+$ ctest -R unit  (the single aggregate entry that runs the filtered binary above)
+Test project /Users/apocys/.openclaw/workspace/tmp/wow-game/build
+    Start 1: unit
+1/1 Test #1: unit .............................   Passed    0.73 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.73 sec

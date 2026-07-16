@@ -14,6 +14,8 @@
 #define STORMBREAK_PROTOCOL_H
 
 #include "Define.h"
+#include "stormbreak_ability.h"  // CooldownMs / OffCooldown / CooldownIndex — the shared cast-readiness gate
+#include "stormbreak_loadout.h"  // Board / Slot / Ability — the shared closed loadout vocabulary
 
 #include <array>
 #include <string_view>
@@ -44,6 +46,31 @@ constexpr std::array<std::string_view, 19> RecordPhases = {{
 constexpr uint32 CooldownRemainingMs(uint32 elapsedMs, uint32 cooldownMs)
 {
     return elapsedMs >= cooldownMs ? 0 : cooldownMs - elapsedMs;
+}
+
+// Sentinel returned by ChooseCastSlot when no equipped ability is ready to cast this decision.
+constexpr uint32 NoCastSlot = Loadout::SlotCount;
+
+// The rival AI's choice-free cast selection (Phase 4 Gate C13). Pure — no world, no clock — so the
+// player and the AI share ONE readiness/priority rule and it is unit-testable without a game object.
+// Given the caster's loadout and its per-family elapsed-since-last-cast times (indexed by
+// AbilitySpec::CooldownIndex), it returns the LOWEST-index equipped slot whose family is off cooldown,
+// or NoCastSlot when nothing is ready. This is the same per-family cooldown gate the player casts
+// through (AbilitySpec::OffCooldown against AbilitySpec::CooldownMs), so the AI never gets cheaper or
+// faster casts than a player would. Target-in-range is deliberately NOT decided here: the shared Cast*
+// seam validates the target and no-ops when none is reachable, keeping this a pure readiness rule.
+constexpr uint32 ChooseCastSlot(Loadout::Board const& board, std::array<uint32, 4> const& elapsedMs)
+{
+    for (uint32 slot = 0; slot < Loadout::SlotCount; ++slot)
+    {
+        Loadout::Ability const ability = Loadout::SlotAt(board, slot).ability;
+        if (ability == Loadout::Ability::None)
+            continue;
+        uint32 const idx = AbilitySpec::CooldownIndex(ability);
+        if (AbilitySpec::OffCooldown(elapsedMs[idx], AbilitySpec::CooldownMs(ability)))
+            return slot;
+    }
+    return NoCastSlot;
 }
 }
 

@@ -1,0 +1,132 @@
+# Stormbreak C13 — player/AI ability parity (Phase D bullet G6): RUNTIME EVIDENCE
+# Captured: 2026-07-16
+# Repo: /Users/apocys/.openclaw/workspace/tmp/wow-game
+# Branch: apomac/stormbreak-arena   Baseline HEAD: e3f3a0e (C12) + C13 working tree
+# Runtime: docker ac-worldserver (acore/ac-wotlk-worldserver:master), REBUILT from the C13 working tree.
+#   Banner: AzerothCore rev. e3f3a0eea3e5+ 2026-07-16 03:00:51 +0200 (apomac/stormbreak-arena branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon) ready...
+#   Baked binary verified to contain the new C13 strings (grep of the image worldserver binary):
+#     "phase=EMBER|owner=bot|slot={}|rank={}|burst=..." and "phase=ROOT|owner=bot|slot={}|rank={}|dmg=..."
+#   ac-authserver + mysql 8.4 alongside.
+# Probe: ../wowee-mac/WoWee/build/bin/world_entry_probe (the same chat-scraping harness as C7/C8/C10/C11/C12),
+#   run from ../wowee-mac/WoWee. Account WOWEEPROBE (GM), character Morphhero (guid 1). SBREC records — for
+#   BOTH the player and any rival AI caster — route to the owning player's session, so the probe scrapes them.
+#
+# ============================================================================
+# RESULT: PASS.
+#  (A) AI PARITY (the C13 headline): a rival bot (ledger slot 3) SELECTS and CASTS through the SAME shared
+#      Cast* seam the player uses — TWO different abilities (Rootsnare AND Ember Bloom) plus their full
+#      generation-guarded closure lifecycle (ROOTEND speed-restore, three BURN ticks, and an 8 s-cooldown-
+#      gated Rootsnare recast). Records carry owner=bot|slot=N, exactly as the KILL record already
+#      distinguishes a bot kill. The AI gates on the SAME per-family cooldowns and rank rules as the player
+#      (Protocol::ChooseCastSlot -> AbilitySpec::OffCooldown / CooldownMs), never a parallel implementation.
+#  (B) PLAYER REGRESSION: Gale Arc / Ember Bloom / Dewguard / Rootsnare player records BYTE-IDENTICAL to
+#      C12/C11/C10 — the generic Unit* caster seam refactor changed no mechanic, constant, or wire format.
+#  (C) BONUS — C11 shield-before-HP soak now runtime-proven: because rivals now attack the player, the
+#      player's Dewguard shield visibly soaked a rival's incoming Rootsnare hit (ABSORB|absorbed=10|
+#      shield_left=20). C11 could not reproduce this (nothing was hitting the player); AI parity closes it.
+#  Deterministic gate: unit_tests 61/61 Stormbreak (59 prior + U15 RivalChooseCastSlot + U16
+#      RivalCastParityWithPlayerGate); codestyle-cpp clean; git diff --check clean. (phase4-c13-ctest.log)
+#
+#  HONEST NON-BLOCKER: exactly ONE of the five rivals (slot 3, spawn offset (0,5)) stays inside ability
+#  range long enough to cast in the map-44 void feasibility arena — the SAME rival-pathing limitation
+#  C10/C11 documented ("level-80 rivals cannot path to melee the player" in the void). The parity SEAM is
+#  fully exercised (one bot casts two distinct abilities end-to-end); multi-rival casting needs the real
+#  Phase-E arena with mmaps, not a code change. No evidence is faked to show more.
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# (A) AI PARITY — probe enters and observes ~16-18 s; the player takes NO ability action. Every SBREC
+#     below is emitted by the rival AI's cast through the shared seam. Two independent runs shown.
+#     probe: world_entry_probe 127.0.0.1 3724 WOWEEPROBE STORM123 Morphhero \
+#              --observe-ms 18000 --chat-seq "800=.cheat god on;1500=.stormbreak enter" --no-swing
+# ---------------------------------------------------------------------------
+## Run A1 (god on — probe survives to observe the full bot-cast lifecycle):
+SEQ[800ms] CMSG_MESSAGECHAT sent text='.cheat god on'
+SEQ[1500ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
+STORMBREAK CHAT: Stormbreak: entering arena.
+SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30
+SBREC CHAT: SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+SBREC CHAT: SBREC|v=1|phase=EMBER|owner=bot|slot=3|rank=1|burst=18|targets=1|radius=30
+SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=3|dmg=4|ticks_left=2
+SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=3|dmg=4|ticks_left=1
+SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=3|dmg=4|ticks_left=0
+SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+
+## Run A2 (god OFF — player stays a valid target; same result, confirming A1 is not a god-mode artifact):
+##   probe: ... --observe-ms 16000 --chat-seq "1500=.stormbreak enter" --no-swing
+SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+SBREC CHAT: SBREC|v=1|phase=EMBER|owner=bot|slot=3|rank=1|burst=18|targets=1|radius=30
+SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=3|dmg=4|ticks_left=2
+SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=3|dmg=4|ticks_left=1
+SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=3|dmg=4|ticks_left=0
+SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+
+#   -> The rival cast phase=ROOT (Rootsnare) then phase=EMBER (Ember Bloom) — TWO DIFFERENT abilities —
+#      each with owner=bot|slot=3, in the ChooseCastSlot priority order (slot 0 Rootsnare ready first at
+#      t=0, then slot 1 Ember at the next 1.5 s decision), then a second Rootsnare once its 8 s cooldown
+#      elapsed. ROOTEND restored the player's run speed; the three BURN ticks (ticks_left 2/1/0) burned
+#      the player and self-terminated. This is AC-07 "player and AI invoke the same validated spell/action
+#      implementations" and Phase D "usable by player/AI", runtime-proven.
+
+# ---------------------------------------------------------------------------
+# (B) PLAYER REGRESSION — fast player casts right at FIGHT (rivals still clustered) so every player record
+#     appears with its frozen constants; owner=bot lines from concurrent AI casts filtered out for clarity.
+#     probe: world_entry_probe ... --observe-ms 12000 --chat-seq \
+#       "1500=.stormbreak enter;5650=.stormbreak ability 0;5900=.stormbreak grant ember;6150=.stormbreak ability 1;\
+#        6400=.stormbreak grant dew;6650=.stormbreak ability 0;6900=.stormbreak grant root;7150=.stormbreak ability 0;\
+#        7400=.stormbreak status;8000=.stormbreak leave" --no-swing
+# ---------------------------------------------------------------------------
+SEQ[1500ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
+STORMBREAK CHAT: Stormbreak: entering arena.
+SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30
+SBREC CHAT: SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+SEQ[5650ms] CMSG_MESSAGECHAT sent text='.stormbreak ability 0'
+STORMBREAK CHAT: Stormbreak: Gale Arc (rank 1) hit for 24! Rival knocked back.
+SEQ[5900ms] CMSG_MESSAGECHAT sent text='.stormbreak grant ember'
+SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=ember:1
+STORMBREAK CHAT: Stormbreak: granted ember — Equipped.
+SEQ[6150ms] CMSG_MESSAGECHAT sent text='.stormbreak ability 1'
+SBREC CHAT: SBREC|v=1|phase=EMBER|rank=1|burst=18|targets=5|radius=30
+STORMBREAK CHAT: Stormbreak: Ember Bloom (rank 1) burst 5 rivals for 18! Burn kindled.
+SEQ[6400ms] CMSG_MESSAGECHAT sent text='.stormbreak grant dew'
+SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=dew:1|slot1=ember:1
+STORMBREAK CHAT: Stormbreak: granted dew — Replaced.
+SBREC CHAT: SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=2
+SBREC CHAT: SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=1
+SEQ[6650ms] CMSG_MESSAGECHAT sent text='.stormbreak ability 0'
+SBREC CHAT: SBREC|v=1|phase=DEW|rank=1|shield=30|dur_ms=4000
+STORMBREAK CHAT: Stormbreak: Dewguard (rank 1) — 30 shield for 4000 ms.
+SEQ[6900ms] CMSG_MESSAGECHAT sent text='.stormbreak grant root'
+SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=root:1|slot1=ember:1
+STORMBREAK CHAT: Stormbreak: granted root — Replaced.
+SBREC CHAT: SBREC|v=1|phase=ABSORB|absorbed=10|shield_left=20
+SEQ[7150ms] CMSG_MESSAGECHAT sent text='.stormbreak ability 0'
+SBREC CHAT: SBREC|v=1|phase=ROOT|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+STORMBREAK CHAT: Stormbreak: Rootsnare (rank 1) snared a rival for 10 (2500 ms).
+SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
+SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
+SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
+SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
+SBREC CHAT: SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
+SEQ[7400ms] CMSG_MESSAGECHAT sent text='.stormbreak status'
+STORMBREAK CHAT: Stormbreak: inside — level 1 xp 0 hp 100/100 sg 0.
+SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=root:1|slot1=ember:1
+SEQ[8000ms] CMSG_MESSAGECHAT sent text='.stormbreak leave'
+
+#   -> Byte-identical to C12/C11/C10 player records:
+#        Gale : "Stormbreak: Gale Arc (rank 1) hit for 24! Rival knocked back."
+#        EMBER: SBREC|v=1|phase=EMBER|rank=1|burst=18|targets=5|radius=30  (+ 5x BURN dmg=4, player form)
+#        DEW  : SBREC|v=1|phase=DEW|rank=1|shield=30|dur_ms=4000
+#        ROOT : SBREC|v=1|phase=ROOT|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+#      None carry owner=bot — the player path is unchanged.
+#
+# (C) BONUS: SBREC|v=1|phase=ABSORB|absorbed=10|shield_left=20 appears in run (B) — the player's live
+#     Dewguard shield (30) soaked a rival's incoming Rootsnare strike (10) before HP, 30 -> 20. This is the
+#     C11 shield-before-HP OnDamage path, finally exercised end-to-end now that rivals actually attack the
+#     player. (The hook remains player-only by design — see STORMBREAK_PROGRESS non-blocker.)
