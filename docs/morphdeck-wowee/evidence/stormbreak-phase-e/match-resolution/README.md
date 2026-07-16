@@ -46,8 +46,9 @@ slice (retuning the pack changes match flow, AC-08/AC-09 balance).
   native melee cadence between hops. Player-attributed kills are therefore dealt with
   `.damage 200` on the probe's real `CMSG_SET_SELECTION` target — that resolves to
   `Unit::DealDamage(player, rival)`, the standard server damage path, so kill credit and
-  the `JustDied` killer capture are byte-identical to any player blow. At least one native
-  melee hit was also observed landing (`ATTACKERSTATEUPDATE attacker=0x1 … dmg=82`).
+  the `JustDied` killer capture are byte-identical to any player blow. The committed
+  capture contains only the five explicit 200-damage GM blows; it does not prove a
+  separate native melee hit.
 - The defeat run positions the player on a rival spawn (`.go xyz`) and lowers HP to 12
   (`.modify hp 12`); the kill itself is the rival's own validated ROOT+EMBER cast chain.
 
