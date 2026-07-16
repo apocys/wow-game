@@ -1,0 +1,9 @@
+# Outside-the-storm danger state: the transient burn warning (2.5 s window,
+# lit by the `The storm burns!` area-trigger cue) must override the storm line.
+SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+SBREC|v=1|phase=FIGHT|radius=60
+SBREC|v=1|phase=LOADOUT|slot0=dew:1|slot1=root:2
+SBREC|v=1|phase=LEVELUP|level=2|xp=30|hp=44|maxhp=112|sg=5
+SBREC|v=1|phase=SHRINK|radius=45
+SBREC|v=1|phase=KILL|kind=gustling|xp=10|sg=7|remaining=2
+The storm burns!

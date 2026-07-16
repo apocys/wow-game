@@ -1,0 +1,6 @@
+[2026-07-16 11:05:16.294] [INFO ] Parity capture: map=demozone tile=[32,32] frames=60 screenshot=/Users/apocys/.openclaw/workspace/tmp/wow-game/docs/morphdeck-wowee/evidence/stormbreak-phase-e/client-hud-native/phase5-c15-hud-match-render.png
+[2026-07-16 11:05:16.364] [INFO ] Stormbreak feed: replayed 15 lines from /Users/apocys/.openclaw/workspace/tmp/wow-game/docs/morphdeck-wowee/evidence/stormbreak-phase-e/client-hud-native/phase5-c15-stormbreak-match.feed
+[2026-07-16 11:05:17.253] [INFO ] Parity capture written: /Users/apocys/.openclaw/workspace/tmp/wow-game/docs/morphdeck-wowee/evidence/stormbreak-phase-e/client-hud-native/phase5-c15-hud-match-render.png
+[2026-07-16 11:05:17.253] [INFO ] Parity capture complete
+[--hide-chat run] [2026-07-16 11:10:06.863] [INFO ] Stormbreak feed: replayed 15 lines from /Users/apocys/.openclaw/workspace/tmp/wow-game/docs/morphdeck-wowee/evidence/stormbreak-phase-e/client-hud-native/phase5-c15-stormbreak-match.feed
+[--hide-chat run] [2026-07-16 11:10:07.738] [INFO ] Parity capture written: /Users/apocys/.openclaw/workspace/tmp/wow-game/docs/morphdeck-wowee/evidence/stormbreak-phase-e/client-hud-native/phase5-c15-hud-chat-closed-render.png

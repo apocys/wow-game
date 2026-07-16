@@ -1,0 +1,40 @@
+# Stormbreak Phase E / C15 — scripted mid-match record feed.
+#
+# Verbatim `SBREC|v=1|...` records in the frozen server wire format (as emitted by
+# modules/mod-morphdeck/src/stormbreak/stormbreak_phase_a.cpp). Replayed through
+# GameHandler's feed queue — the same queue ChatHandler fills from SMSG_MESSAGECHAT
+# — so the HUD parses them exactly as it would in a live arena match.
+#
+# Scenario: a live match, storm closing, player at rank 2 Gale Arc / rank 3 Ember
+# Bloom with a Dewguard shield up, three rivals left.
+
+# --- Enter the arena, loadout, fight ---
+SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+SBREC|v=1|phase=FIGHT|radius=60
+SBREC|v=1|phase=LOADOUT|slot0=galearc:2|slot1=ember:3
+
+# --- Progression: levels, kills, a cache ---
+SBREC|v=1|phase=LEVELUP|level=2|xp=30|hp=112|maxhp=112|sg=5
+SBREC|v=1|phase=KILL|kind=gustling|xp=10|sg=8|remaining=5
+SBREC|v=1|phase=LEVELUP|level=3|xp=60|hp=124|maxhp=124|sg=8
+SBREC|v=1|phase=CACHE|xp=5|sg=14|remaining=4
+
+# A bot kill: reports the RIVAL's Stormglass (must NOT clobber the player's 14)
+# but its shared `remaining` count still refreshes to 3.
+SBREC|v=1|phase=KILL|owner=bot|slot=3|kind=normal|level=2|xp=4|sg=99|remaining=3
+
+# --- Damage taken, then Dewguard soaks a hit ---
+SBREC|v=1|phase=DEW|rank=1|shield=30|dur_ms=4000
+SBREC|v=1|phase=ABSORB|absorbed=10|shield_left=20
+SBREC|v=1|phase=MOTE|target=player|heal=25|real_hp=71|real_maxhp=124|remaining=3
+
+# --- Player casts: arm the Ember Bloom and Rootsnare cooldown swipes ---
+SBREC|v=1|phase=EMBER|rank=3|burst=18|targets=5|radius=30
+SBREC|v=1|phase=ROOT|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+
+# --- The storm closes in ---
+SBREC|v=1|phase=SHRINK|radius=45
+
+# --- Area-trigger cue: the player's Gale Arc cast (the only channel it is
+# observable on) arms the fourth tile's cooldown.
+Gale Arc R2 - 24

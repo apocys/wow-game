@@ -1,0 +1,9 @@
+# Protocol-version mismatch: a future server (v=2) talking to this v=1 client.
+# The HUD must refuse the gameplay fields and paint a visible safe state rather
+# than render numbers it may be misreading.
+SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+SBREC|v=1|phase=FIGHT|radius=60
+SBREC|v=1|phase=LOADOUT|slot0=galearc:2|slot1=ember:3
+SBREC|v=1|phase=LEVELUP|level=3|xp=60|hp=124|maxhp=124|sg=14
+# --- server upgrades mid-session; every later record is v=2 ---
+SBREC|v=2|phase=LEVELUP|level=9|xp=999|hp=500|maxhp=500|sg=99
