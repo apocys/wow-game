@@ -17,7 +17,10 @@
 
 #include "stormbreak_ability.h"
 #include "stormbreak_loadout.h"
+#include "stormbreak_protocol.h"
 #include "gtest/gtest.h"
+
+#include <algorithm>
 
 using namespace Stormbreak;
 using Loadout::Ability;
@@ -204,4 +207,62 @@ TEST(StormbreakAbility, RootAndDewRankUpInSecondSlot)
     EXPECT_EQ(Loadout::SlotAt(board, 0).rank, 1u);
     EXPECT_EQ(Loadout::SlotAt(board, 1).ability, Ability::Dewguard);
     EXPECT_EQ(Loadout::SlotAt(board, 1).rank, 2u);
+}
+
+// --- U13: the versioned protocol contract — one source of truth, pinned wire vocabulary (C12) ---
+
+TEST(StormbreakAbility, ProtocolVersionContract)
+{
+    // Single source of truth for the SBREC wire version and the (free) ability cost. A change
+    // to either is a deliberate compatibility break that must update this assertion in lockstep.
+    EXPECT_EQ(Protocol::ProtocolVersion, 1u);
+    EXPECT_EQ(Protocol::AbilityCostStormglass, 0u);
+
+    auto contains = [](std::string_view phase)
+    {
+        return std::find(Protocol::RecordPhases.begin(), Protocol::RecordPhases.end(), phase)
+            != Protocol::RecordPhases.end();
+    };
+
+    // The new C12 handshake plus the ability record phases must be part of the pinned vocabulary.
+    EXPECT_TRUE(contains("HELLO"));
+    EXPECT_TRUE(contains("EMBER"));
+    EXPECT_TRUE(contains("DEW"));
+    EXPECT_TRUE(contains("ROOT"));
+
+    // Full wire surface pinned both ways: every emitted tag is present and the array holds exactly
+    // these — so an added/removed/renamed record phase forces a conscious update here.
+    static constexpr std::array<std::string_view, 19> expected = {{
+        "HELLO", "LOADOUT", "RANKUP", "FIGHT", "SHRINK", "EMBER", "BURN", "DEW", "DEWEND",
+        "ROOT", "ROOTEND", "ABSORB", "KILL", "CACHE", "MOTE", "LEVELUP", "VICTORY", "DEFEAT",
+        "FORFEIT"
+    }};
+    EXPECT_EQ(Protocol::RecordPhases.size(), expected.size());
+    for (std::string_view phase : expected)
+        EXPECT_TRUE(contains(phase)) << "missing wire phase: " << phase;
+}
+
+// --- U14: pure remaining-cooldown math, and its invariant with the OffCooldown boolean gate (C12) ---
+
+TEST(StormbreakAbility, CooldownRemainingMs)
+{
+    // Boundary math: full at t=0, one ms left just short, zero exactly at and past the cooldown.
+    EXPECT_EQ(Protocol::CooldownRemainingMs(0, 5000), 5000u);
+    EXPECT_EQ(Protocol::CooldownRemainingMs(4999, 5000), 1u);
+    EXPECT_EQ(Protocol::CooldownRemainingMs(5000, 5000), 0u);
+    EXPECT_EQ(Protocol::CooldownRemainingMs(6000, 5000), 0u);
+
+    // The HUD countdown and the off-cooldown gate must agree: an ability is ready exactly when
+    // the remaining time is zero. Check the invariant across every family cooldown and a spread
+    // of elapsed values that straddle each boundary.
+    constexpr std::array<uint32, 4> cooldowns = {{
+        AbilitySpec::CooldownMs(Ability::GaleArc),    // 5000
+        AbilitySpec::CooldownMs(Ability::EmberBloom),  // 7000
+        AbilitySpec::CooldownMs(Ability::Dewguard),    // 10000
+        AbilitySpec::CooldownMs(Ability::Rootsnare)    // 8000
+    }};
+    for (uint32 cooldown : cooldowns)
+        for (uint32 elapsed : { 0u, cooldown - 1, cooldown, cooldown + 1, cooldown * 2 })
+            EXPECT_EQ(AbilitySpec::OffCooldown(elapsed, cooldown),
+                Protocol::CooldownRemainingMs(elapsed, cooldown) == 0u);
 }

@@ -1,0 +1,142 @@
+# Stormbreak C12 — non-chat client feedback (area-trigger HUD) + protocol/version handshake: RUNTIME EVIDENCE
+# Captured: 2026-07-16
+# Repo: /Users/apocys/.openclaw/workspace/tmp/wow-game
+# Branch: apomac/stormbreak-arena   Baseline HEAD: f498158 (C11) + C12 working tree
+# Runtime: docker ac-worldserver (acore/ac-wotlk-worldserver:master), REBUILT from the C12 working tree.
+#   Banner: "AzerothCore rev. f498158dde49+ ... (apomac/stormbreak-arena branch) ... ready" — trailing '+'
+#   marks the dirty C12 tree. Image binary verified to contain the new strings: phase=HELLO,
+#   abilities=galearc,ember,dew,root, "Loadout: ", " ready", "no target" (grep of the baked binary).
+#   ac-authserver + mysql 8.4 alongside.
+# Probe: ../wowee-mac/WoWee/build/bin/world_entry_probe (the same chat-scraping harness as C7/C8/C10/C11),
+#   run from ../wowee-mac/WoWee so it resolves Data/expansions/wotlk/opcodes.json.
+#   Account WOWEEPROBE (GM), character Morphhero (guid 1). Prefix ".gm on;.revive;.cheat god off" keeps a
+#   clean GM-alive state in the map-44 void feasibility arena, exactly as C10/C11 did.
+#
+# ============================================================================
+# RESULT: PASS.
+#  (A) NEW: version handshake emitted on match start — additive, version-gated, unknown-phase-safe:
+#        SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+#  (B) REGRESSION: Gale Arc / Ember Bloom / Dewguard / Rootsnare records BYTE-IDENTICAL to C10/C11 —
+#      the C12 feedback re-route and single-sourced ProtocolVersion changed no mechanic.
+#  (C) HUD off-chat routing: every ability outcome (ready/cooldown/rejected/rank/family/effect) and the
+#      loadout line are ALSO emitted via SendAreaTriggerMessage (SMSG_AREA_TRIGGER_MESSAGE) — the same
+#      non-chat seam the countdown/FIGHT/storm/level-up already use and which prior phases rendered in the
+#      real Vulkan framebuffer. See "NON-CHAT PROOF STATUS" below for what is/ isn't directly captured here.
+#  Deterministic gate: unit_tests 59/59 Stormbreak (57 prior + U13 ProtocolVersionContract + U14
+#      CooldownRemainingMs); codestyle-cpp clean; git diff --check clean. (phase4-c12-ctest.log)
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# (A)+(B) COMPREHENSIVE run — enter, Gale x2 (hit + cooldown), grant/cast the other three:
+#   chat-seq: ...;.stormbreak enter;.stormbreak ability 0;.stormbreak ability 0;.stormbreak grant ember;
+#             .stormbreak ability 1;.stormbreak grant dew;.stormbreak ability 0;.stormbreak grant root;
+#             .stormbreak ability 0;.stormbreak status;.stormbreak leave
+# ---------------------------------------------------------------------------
+## machine records (SBREC, chat channel — HELLO is the new C12 handshake):
+SBREC|v=1|phase=FIGHT|radius=30
+SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+SBREC|v=1|phase=LOADOUT|slot0=galearc
+SBREC|v=1|phase=LOADOUT|slot0=galearc
+SBREC|v=1|phase=LOADOUT|slot0=dew
+SBREC|v=1|phase=DEW|rank=1|shield=30|dur_ms=4000
+SBREC|v=1|phase=LOADOUT|slot0=root
+SBREC|v=1|phase=LOADOUT|slot0=root
+
+## human-facing chat lines (mirror of the non-chat HUD; probe cannot see the area-trigger copy):
+Stormbreak: entering arena.
+Stormbreak: Gale Arc (rank 1) hit for 24! Rival knocked back.
+Stormbreak: Gale Arc on cooldown.
+Stormbreak: granted ember — Equipped.
+Stormbreak: no rival in range.
+Stormbreak: granted dew — Replaced.
+Stormbreak: Dewguard (rank 1) — 30 shield for 4000 ms.
+Stormbreak: granted root — Replaced.
+Stormbreak: no rival in range.
+Stormbreak: inside — level 1 xp 0 hp 100
+
+# ---------------------------------------------------------------------------
+# EMBER BLOOM focused run (AoE catches the 5-rival spawn cluster inside the 6 f radius):
+# ---------------------------------------------------------------------------
+## records — burst=18, targets=5, three-tick burn (dmg=4, ticks_left 2/1/0) per victim = 12 total:
+SBREC|v=1|phase=FIGHT|radius=30
+SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+SBREC|v=1|phase=LOADOUT|slot0=galearc
+SBREC|v=1|phase=LOADOUT|slot0=galearc
+SBREC|v=1|phase=EMBER|rank=1|burst=18|targets=5|radius=30
+SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=2
+SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=1
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=2
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=1
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=1
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=1
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=1
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=1
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=0
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=0
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=0
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=0
+SBREC|v=1|phase=BURN|dmg=4|ticks_left=0
+
+Stormbreak: granted ember — Equipped.
+Stormbreak: Ember Bloom (rank 1) burst 5 rivals for 18! Burn kindled.
+Stormbreak: Ember Bloom on cooldown.
+Stormbreak: Ember Bloom on cooldown.
+Stormbreak: Ember Bloom on cooldown.
+Stormbreak: Ember Bloom on cooldown.
+
+# ---------------------------------------------------------------------------
+# ROOTSNARE focused run (granted to slot 1; cast via .stormbreak ability 1):
+# ---------------------------------------------------------------------------
+## records — dmg=10, slow_rate=0.55, dur_ms=2500 (rank 1), restored=1 after the window:
+SBREC|v=1|phase=FIGHT|radius=30
+SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+SBREC|v=1|phase=LOADOUT|slot0=galearc
+SBREC|v=1|phase=LOADOUT|slot0=galearc
+SBREC|v=1|phase=ROOT|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=2
+SBREC|v=1|phase=ROOTEND|restored=1
+SBREC|v=1|phase=LOADOUT|slot0=galearc
+
+Stormbreak: Rootsnare (rank 1) snared a rival for 10 (2500 ms).
+Stormbreak: Rootsnare on cooldown.
+Stormbreak: Rootsnare on cooldown.
+Stormbreak: Rootsnare on cooldown.
+Stormbreak: Rootsnare on cooldown.
+
+# ===========================================================================
+# NON-CHAT PROOF STATUS (honest — matches plan §6 / R1)
+# ===========================================================================
+# WHAT IS DIRECTLY PROVEN HERE (server authority, this repo):
+#   * The version handshake (HELLO) is emitted at match start and is additive/version-gated
+#     (unknown-phase-safe): an older/other parser ignores it. proto=1 and cost=0 are sourced from
+#     the single-source Protocol::ProtocolVersion / Protocol::AbilityCostStormglass.
+#   * All four abilities' machine records are byte-identical to C10/C11 — behavior-freeze intact.
+#   * Each observed chat outcome (Gale "hit for 24" / "on cooldown", EMBER burst, DEW shield, ROOT
+#     snare) is emitted in the SAME Cast* branch that unconditionally also calls
+#     SendAreaTriggerMessage(...) with the human HUD line (Gale Arc R1 — 24; "Gale Arc — 3.5s";
+#     "no target"; "Loadout: Gale Arc R1 / …"; "<family> ready"). The HUD copy is therefore emitted
+#     on exactly the observed casts (source: stormbreak_phase_a.cpp SendHud / SendLoadoutHud /
+#     ScheduleReadyCue). The "on cooldown — N.N s" number is the pure Protocol::CooldownRemainingMs,
+#     unit-verified by U14.
+#
+# WHAT IS NOT DIRECTLY CAPTURED HERE (runtime-required, DEFERRED — no client edit):
+#   * The world_entry_probe scrapes SMSG_MESSAGECHAT only. It surfaces NEITHER the C12 HUD lines NOR
+#     the pre-existing countdown/FIGHT/storm area-trigger text (verified: grepping the probe capture
+#     for "Stormbreak — 3" / "FIGHT!" / "Loadout:" / "Gale Arc R1" yields nothing). Extending it to
+#     observe SMSG_AREA_TRIGGER_MESSAGE is a client-repo edit → out of scope (§3 forbidden path).
+#   * A server-side PacketLogFile capture was attempted (worldserver.conf PacketLogFile, runtime-only
+#     conf, reverted after): the .pkt wrote its 66-byte header but zero per-packet records in this
+#     build's socket path, so it is not a conclusive send capture. Conf reverted to shipped default.
+#   * The DIRECT AC-12/AC-14 proof — a real WoWee Vulkan framebuffer screenshot with the chat window
+#     closed, showing the ability ready/cooldown/rejected/rank/effect prompt as center HUD text — is
+#     runtime-required and DEFERRED to a real-client capture session (Phase E surface). It is NOT
+#     claimed as passed. The area-trigger seam itself is the exact one prior phases already rendered
+#     in the real framebuffer (countdown HUD), so C12 adds calls to an already-proven seam.
+#
+# CONCLUSION: G4 (protocol/version compatibility) is runtime-verified (HELLO observed, single-sourced,
+# U13/U14 pinned). G5 (HUD off-chat) is server-side complete + unit-verified + emitted on the observed
+# casts; its real-client rendered proof with chat closed is the honest deferred item.

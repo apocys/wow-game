@@ -13,6 +13,7 @@
 #include "stormbreak_ledger.h"
 #include "stormbreak_loadout.h"
 #include "stormbreak_progression.h"
+#include "stormbreak_protocol.h"
 #include "stormbreak_reconnect.h"
 
 #include <algorithm>
@@ -22,6 +23,7 @@
 #include <limits>
 #include <string_view>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 using namespace Acore::ChatCommands;
@@ -36,7 +38,8 @@ constexpr uint32 BoundaryEntry = 900101;
 constexpr uint32 WispEntry = 900102;
 constexpr uint32 BoundaryMarkerCount = 24;
 constexpr uint32 RivalCount = 5;
-constexpr uint32 ProtocolVersion = 1;
+// Protocol::ProtocolVersion is single-sourced in stormbreak_protocol.h (Protocol::ProtocolVersion) so the
+// runtime and the unit tests read one wire version; the former local constant was relocated there.
 constexpr std::array<std::array<float, 2>, RivalCount> RivalOffsets =
 {{
     {{ 5.0f, 0.0f }},
@@ -202,7 +205,7 @@ static void BoundaryTick(ObjectGuid guid, uint32 generation)
 static void SendRecord(Player* player, State const& state, char const* phase)
 {
     ChatHandler(player->GetSession()).PSendSysMessage(
-        "SBREC|v={}|phase={}|radius={:.0f}", ProtocolVersion, phase, state.radius);
+        "SBREC|v={}|phase={}|radius={:.0f}", Protocol::ProtocolVersion, phase, state.radius);
 }
 
 static char const* AbilityTag(Loadout::Ability ability)
@@ -217,6 +220,77 @@ static char const* AbilityTag(Loadout::Ability ability)
     }
 }
 
+// Human-facing ability name for the non-chat HUD (distinct from AbilityTag's lowercase machine tag).
+static char const* AbilityLabel(Loadout::Ability ability)
+{
+    switch (ability)
+    {
+        case Loadout::Ability::GaleArc:    return "Gale Arc";
+        case Loadout::Ability::EmberBloom: return "Ember Bloom";
+        case Loadout::Ability::Dewguard:   return "Dewguard";
+        case Loadout::Ability::Rootsnare:  return "Rootsnare";
+        default:                           return "None";
+    }
+}
+
+// Route transient, human-facing ability feedback through the already-rendered, non-chat area-trigger
+// HUD seam (SMSG_AREA_TRIGGER_MESSAGE) — the same channel countdown / storm / level-up already use and
+// the WoWee client already drains each frame. This is the AC-12 "HUD without relying on chat text" seam
+// (Phase 4 Gate C12): the mode stays fully playable with the chat window closed. The structured SBREC
+// chat records are unchanged and remain the additive machine/probe channel.
+template <typename... Args>
+static void SendHud(Player* player, char const* fmt, Args&&... args)
+{
+    player->GetSession()->SendAreaTriggerMessage(fmt, std::forward<Args>(args)...);
+}
+
+// Non-chat HUD mirror of the loadout: both slots' family + rank in one center-text line, so the
+// selected families and their ranks are legible without chat. Called from SendLoadoutRecord, so every
+// loadout emission (StartMatch, RANKUP, grant, status) carries the HUD line alongside the machine record.
+static void SendLoadoutHud(Player* player, State const& state)
+{
+    Loadout::Slot const& slot0 = Loadout::SlotAt(state.loadout, 0);
+    Loadout::Slot const& slot1 = Loadout::SlotAt(state.loadout, 1);
+    SendHud(player, "Loadout: {} R{} / {} R{}", AbilityLabel(slot0.ability), slot0.rank,
+        AbilityLabel(slot1.ability), slot1.rank);
+}
+
+// "Ready" cue, following DewguardExpireTick's guarded-closure idiom: resolve the caster (closure host)
+// and bail when the player is gone, the session is missing, the match generation has moved on (a
+// replay/leave silently drops it), or the match has ended. Presentation-only — it mutates no state and
+// changes no mechanic, so it is permitted under the behavior-freeze. Stores GUIDs only; never reschedules.
+static void AbilityReadyTick(ObjectGuid hostGuid, uint32 generation, Loadout::Ability family)
+{
+    Player* player = ObjectAccessor::FindPlayer(hostGuid);
+    auto it = Sessions.find(hostGuid);
+    if (!player || it == Sessions.end() || it->second.generation != generation || it->second.ended)
+        return;
+    SendHud(player, "{} ready", AbilityLabel(family));
+}
+
+// Schedule the family's "ready" HUD cue at exactly its cooldown, so a successful cast tells the player
+// when it comes back up. Because CooldownMs strictly exceeds every in-match recast opportunity, at most
+// one cue per family is ever live; even a redundant cue would be harmless (presentation-only).
+static void ScheduleReadyCue(Player* player, State const& state, Loadout::Ability family)
+{
+    ObjectGuid const hostGuid = player->GetGUID();
+    uint32 const generation = state.generation;
+    player->m_Events.AddEventAtOffset(
+        [hostGuid, generation, family] { AbilityReadyTick(hostGuid, generation, family); },
+        std::chrono::milliseconds(AbilitySpec::CooldownMs(family)));
+}
+
+// Version handshake (Phase 4 Gate C12; AC-07 "version records remain compatible", Gate C "stale/
+// unsupported client behaviour is safe and explicit"): one additive, version-gated record naming the
+// protocol version, the closed ability vocabulary, and the (free) Stormglass cost. Additive by
+// construction — an older/other parser ignores an unknown phase — so it is forward/back compatible.
+static void SendHandshake(Player* player)
+{
+    ChatHandler(player->GetSession()).PSendSysMessage(
+        "SBREC|v={}|phase=HELLO|proto={}|abilities=galearc,ember,dew,root|cost={}",
+        Protocol::ProtocolVersion, Protocol::ProtocolVersion, Protocol::AbilityCostStormglass);
+}
+
 // Additive client feedback (Phase 4 Gate C9): expose both loadout slots and their ranks
 // as a versioned record. A new phase at v=1, consistent with the KILL/CACHE/MOTE additions;
 // existing records are unchanged and unknown-phase records are ignored by older parsers.
@@ -225,8 +299,10 @@ static void SendLoadoutRecord(Player* player, State const& state)
     Loadout::Slot const& slot0 = Loadout::SlotAt(state.loadout, 0);
     Loadout::Slot const& slot1 = Loadout::SlotAt(state.loadout, 1);
     ChatHandler(player->GetSession()).PSendSysMessage(
-        "SBREC|v={}|phase=LOADOUT|slot0={}:{}|slot1={}:{}", ProtocolVersion,
+        "SBREC|v={}|phase=LOADOUT|slot0={}:{}|slot1={}:{}", Protocol::ProtocolVersion,
         AbilityTag(slot0.ability), slot0.rank, AbilityTag(slot1.ability), slot1.rank);
+    // Mirror the loadout to the non-chat HUD so selected families + ranks are legible without chat (C12).
+    SendLoadoutHud(player, state);
 }
 
 // Seed a fresh loadout for the match: Gale Arc takes slot 0 at rank 1, so it is castable
@@ -240,7 +316,7 @@ static void SeedGaleArc(State& state)
 static void SendLevelUpRecord(Player* player, State const& state)
 {
     ChatHandler(player->GetSession()).PSendSysMessage(
-        "SBREC|v={}|phase=LEVELUP|level={}|xp={}|hp={}|maxhp={}|sg={}", ProtocolVersion,
+        "SBREC|v={}|phase=LEVELUP|level={}|xp={}|hp={}|maxhp={}|sg={}", Protocol::ProtocolVersion,
         state.level, state.xp, state.hp, state.maxHp, state.stormglass);
 }
 
@@ -417,7 +493,7 @@ static void ConsumeDeadPveMobs(Player* player, State& state)
             GrantExperience(player, state, xp);
             // remaining reflects the post-erase count so consumers can track the pack draining.
             ChatHandler(player->GetSession()).PSendSysMessage("SBREC|v={}|phase=KILL|kind={}|xp={}|sg={}|remaining={}",
-                ProtocolVersion, elite ? "elite" : "normal", xp, stormglass, state.pveMobs.size());
+                Protocol::ProtocolVersion, elite ? "elite" : "normal", xp, stormglass, state.pveMobs.size());
         }
         else
         {
@@ -427,7 +503,7 @@ static void ConsumeDeadPveMobs(Player* player, State& state)
             Ledger::Slot const& slot = state.ledger.slots[owner];
             ChatHandler(player->GetSession()).PSendSysMessage(
                 "SBREC|v={}|phase=KILL|owner=bot|slot={}|kind={}|level={}|xp={}|sg={}|remaining={}",
-                ProtocolVersion, owner, elite ? "elite" : "normal", slot.model.level, slot.model.xp,
+                Protocol::ProtocolVersion, owner, elite ? "elite" : "normal", slot.model.level, slot.model.xp,
                 slot.stormglass, state.pveMobs.size());
         }
     }
@@ -513,11 +589,11 @@ static void ConsumeMotes(Player* player, State& state)
         if (targetIsPlayer)
             ChatHandler(player->GetSession()).PSendSysMessage(
                 "SBREC|v={}|phase=MOTE|target=player|heal={}|real_hp={}|real_maxhp={}|remaining={}",
-                ProtocolVersion, MoteHeal, player->GetHealth(), player->GetMaxHealth(), state.motes.size());
+                Protocol::ProtocolVersion, MoteHeal, player->GetHealth(), player->GetMaxHealth(), state.motes.size());
         else
             ChatHandler(player->GetSession()).PSendSysMessage(
                 "SBREC|v={}|phase=MOTE|target=bot|heal={}|remaining={}",
-                ProtocolVersion, MoteHeal, state.motes.size());
+                Protocol::ProtocolVersion, MoteHeal, state.motes.size());
     }
 }
 
@@ -591,6 +667,7 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
     SeedGaleArc(it->second);
     RenderBoundary(player, it->second);
     SendRecord(player, it->second, "FIGHT");
+    SendHandshake(player);
     SendLoadoutRecord(player, it->second);
     uint32 spawnedCount = 0;
     for (uint32 i = 0; i < RivalCount; ++i)
@@ -834,7 +911,7 @@ public:
 static void SendEmberRecord(Player* player, State const& state, uint32 rank, uint32 burst, uint32 targets)
 {
     ChatHandler(player->GetSession()).PSendSysMessage(
-        "SBREC|v={}|phase=EMBER|rank={}|burst={}|targets={}|radius={:.0f}", ProtocolVersion,
+        "SBREC|v={}|phase=EMBER|rank={}|burst={}|targets={}|radius={:.0f}", Protocol::ProtocolVersion,
         rank, burst, targets, state.radius);
 }
 
@@ -845,13 +922,13 @@ static void SendEmberRecord(Player* player, State const& state, uint32 rank, uin
 static void SendDewRecord(Player* player, uint32 rank, uint32 shield, uint32 durMs)
 {
     ChatHandler(player->GetSession()).PSendSysMessage(
-        "SBREC|v={}|phase=DEW|rank={}|shield={}|dur_ms={}", ProtocolVersion, rank, shield, durMs);
+        "SBREC|v={}|phase=DEW|rank={}|shield={}|dur_ms={}", Protocol::ProtocolVersion, rank, shield, durMs);
 }
 
 static void SendRootRecord(Player* player, uint32 rank, uint32 dmg, float slowRate, uint32 durMs, uint32 targets)
 {
     ChatHandler(player->GetSession()).PSendSysMessage(
-        "SBREC|v={}|phase=ROOT|rank={}|dmg={}|slow_rate={:.2f}|dur_ms={}|targets={}", ProtocolVersion,
+        "SBREC|v={}|phase=ROOT|rank={}|dmg={}|slow_rate={:.2f}|dur_ms={}|targets={}", Protocol::ProtocolVersion,
         rank, dmg, slowRate, durMs, targets);
 }
 
@@ -873,7 +950,7 @@ static void EmberBurnTick(ObjectGuid hostGuid, uint32 generation, ObjectGuid vic
             Unit::DealDamage(player, victim, AbilitySpec::EmberBloomBurnPerTick, nullptr, DIRECT_DAMAGE,
                 SPELL_SCHOOL_MASK_NATURE);
             ChatHandler(player->GetSession()).PSendSysMessage(
-                "SBREC|v={}|phase=BURN|dmg={}|ticks_left={}", ProtocolVersion,
+                "SBREC|v={}|phase=BURN|dmg={}|ticks_left={}", Protocol::ProtocolVersion,
                 AbilitySpec::EmberBloomBurnPerTick, ticksLeft - 1);
         }
     }
@@ -899,6 +976,8 @@ static bool CastGaleArc(ChatHandler* handler, Player* player, State& state, uint
     if (!AbilitySpec::OffCooldown(elapsed, AbilitySpec::CooldownMs(Loadout::Ability::GaleArc)))
     {
         handler->PSendSysMessage("Stormbreak: Gale Arc on cooldown.");
+        SendHud(player, "Gale Arc — {:.1f}s", Protocol::CooldownRemainingMs(
+            elapsed, AbilitySpec::CooldownMs(Loadout::Ability::GaleArc)) / 1000.0f);
         return true;
     }
 
@@ -919,6 +998,7 @@ static bool CastGaleArc(ChatHandler* handler, Player* player, State& state, uint
     if (!bot)
     {
         handler->PSendSysMessage("Stormbreak: no rival in range.");
+        SendHud(player, "Gale Arc — no target");
         return true;
     }
 
@@ -931,6 +1011,8 @@ static bool CastGaleArc(ChatHandler* handler, Player* player, State& state, uint
         bot->GetPositionY() + GaleArcKnockback * std::sin(angle), bot->GetPositionZ());
     handler->PSendSysMessage("Stormbreak: Gale Arc (rank {}) hit for {}! Rival knocked back.",
         rank, damage);
+    SendHud(player, "Gale Arc R{} — {}", rank, damage);
+    ScheduleReadyCue(player, state, Loadout::Ability::GaleArc);
     return true;
 }
 
@@ -948,6 +1030,8 @@ static bool CastEmberBloom(ChatHandler* handler, Player* player, State& state, u
     if (!AbilitySpec::OffCooldown(elapsed, AbilitySpec::CooldownMs(Loadout::Ability::EmberBloom)))
     {
         handler->PSendSysMessage("Stormbreak: Ember Bloom on cooldown.");
+        SendHud(player, "Ember Bloom — {:.1f}s", Protocol::CooldownRemainingMs(
+            elapsed, AbilitySpec::CooldownMs(Loadout::Ability::EmberBloom)) / 1000.0f);
         return true;
     }
 
@@ -973,6 +1057,7 @@ static bool CastEmberBloom(ChatHandler* handler, Player* player, State& state, u
     if (targets == 0)
     {
         handler->PSendSysMessage("Stormbreak: no rival in range.");
+        SendHud(player, "Ember Bloom — no target");
         return true;
     }
 
@@ -980,6 +1065,8 @@ static bool CastEmberBloom(ChatHandler* handler, Player* player, State& state, u
     SendEmberRecord(player, state, rank, burst, targets);
     handler->PSendSysMessage("Stormbreak: Ember Bloom (rank {}) burst {} rivals for {}! Burn kindled.",
         rank, targets, burst);
+    SendHud(player, "Ember Bloom R{} — {}", rank, burst);
+    ScheduleReadyCue(player, state, Loadout::Ability::EmberBloom);
     return true;
 }
 
@@ -995,7 +1082,7 @@ static void DewguardExpireTick(ObjectGuid hostGuid, uint32 generation)
         return;
 
     ChatHandler(player->GetSession()).PSendSysMessage(
-        "SBREC|v={}|phase=DEWEND|shield_left={}", ProtocolVersion, it->second.shield);
+        "SBREC|v={}|phase=DEWEND|shield_left={}", Protocol::ProtocolVersion, it->second.shield);
     it->second.shield = 0;
 }
 
@@ -1012,6 +1099,8 @@ static bool CastDewguard(ChatHandler* handler, Player* player, State& state, uin
     if (!AbilitySpec::OffCooldown(elapsed, AbilitySpec::CooldownMs(Loadout::Ability::Dewguard)))
     {
         handler->PSendSysMessage("Stormbreak: Dewguard on cooldown.");
+        SendHud(player, "Dewguard — {:.1f}s", Protocol::CooldownRemainingMs(
+            elapsed, AbilitySpec::CooldownMs(Loadout::Ability::Dewguard)) / 1000.0f);
         return true;
     }
 
@@ -1028,6 +1117,8 @@ static bool CastDewguard(ChatHandler* handler, Player* player, State& state, uin
     SendDewRecord(player, rank, absorb, AbilitySpec::DewguardDurationMs);
     handler->PSendSysMessage("Stormbreak: Dewguard (rank {}) — {} shield for {} ms.",
         rank, absorb, AbilitySpec::DewguardDurationMs);
+    SendHud(player, "Dewguard R{} — {} shield", rank, absorb);
+    ScheduleReadyCue(player, state, Loadout::Ability::Dewguard);
     return true;
 }
 
@@ -1047,7 +1138,7 @@ static void RootsnareRestoreTick(ObjectGuid hostGuid, uint32 generation, ObjectG
     if (restored)
         victim->SetSpeed(MOVE_RUN, 1.0f, true);
     ChatHandler(player->GetSession()).PSendSysMessage(
-        "SBREC|v={}|phase=ROOTEND|restored={}", ProtocolVersion, restored);
+        "SBREC|v={}|phase=ROOTEND|restored={}", Protocol::ProtocolVersion, restored);
 }
 
 // Rootsnare cast (Phase 4 Gate C11): a 10-damage nature strike plus a 45% run-speed slow on the nearest
@@ -1064,6 +1155,8 @@ static bool CastRootsnare(ChatHandler* handler, Player* player, State& state, ui
     if (!AbilitySpec::OffCooldown(elapsed, AbilitySpec::CooldownMs(Loadout::Ability::Rootsnare)))
     {
         handler->PSendSysMessage("Stormbreak: Rootsnare on cooldown.");
+        SendHud(player, "Rootsnare — {:.1f}s", Protocol::CooldownRemainingMs(
+            elapsed, AbilitySpec::CooldownMs(Loadout::Ability::Rootsnare)) / 1000.0f);
         return true;
     }
 
@@ -1084,6 +1177,7 @@ static bool CastRootsnare(ChatHandler* handler, Player* player, State& state, ui
     if (!bot)
     {
         handler->PSendSysMessage("Stormbreak: no rival in range.");
+        SendHud(player, "Rootsnare — no target");
         return true;
     }
 
@@ -1103,6 +1197,8 @@ static bool CastRootsnare(ChatHandler* handler, Player* player, State& state, ui
     SendRootRecord(player, rank, dmg, AbilitySpec::RootsnareSlowRate, dur, 1);
     handler->PSendSysMessage("Stormbreak: Rootsnare (rank {}) snared a rival for {} ({} ms).",
         rank, dmg, dur);
+    SendHud(player, "Rootsnare R{} — {}", rank, dmg);
+    ScheduleReadyCue(player, state, Loadout::Ability::Rootsnare);
     return true;
 }
 
@@ -1259,6 +1355,7 @@ public:
         if (it->second.radius <= 0.0f || it->second.ended)
         {
             handler->PSendSysMessage(it->second.ended ? "Stormbreak: match finished." : "Stormbreak: fight has not started.");
+            SendHud(player, it->second.ended ? "Match finished" : "Fight not started");
             return true;
         }
 
@@ -1266,6 +1363,7 @@ public:
         if (slotIndex >= Loadout::SlotCount)
         {
             handler->PSendSysMessage("Stormbreak: slot must be 0 or 1.");
+            SendHud(player, "Slot must be 0 or 1");
             return true;
         }
 
@@ -1275,6 +1373,7 @@ public:
         {
             case Loadout::Ability::None:
                 handler->PSendSysMessage("Stormbreak: that slot is empty.");
+                SendHud(player, "Slot {} is empty", slotIndex);
                 return true;
             case Loadout::Ability::GaleArc:
                 return CastGaleArc(handler, player, state, slot.rank);
@@ -1401,7 +1500,7 @@ public:
         GrantExperience(player, state, CacheXp);
         // remaining reflects the post-erase count so consumers can track the ring draining.
         ChatHandler(player->GetSession()).PSendSysMessage("SBREC|v={}|phase=CACHE|xp={}|sg={}|remaining={}",
-            ProtocolVersion, CacheXp, CacheStormglass, state.caches.size());
+            Protocol::ProtocolVersion, CacheXp, CacheStormglass, state.caches.size());
         handler->PSendSysMessage("Stormbreak: cache opened — {} xp, {} sg.", CacheXp, CacheStormglass);
         return true;
     }
@@ -1465,7 +1564,7 @@ public:
 
         // Fresh snapshot, not a replay: the disconnected match's records are gone.
         ChatHandler(player->GetSession()).PSendSysMessage(
-            "SBREC|v={}|phase=FORFEIT|reason=reconnect", ProtocolVersion);
+            "SBREC|v={}|phase=FORFEIT|reason=reconnect", Protocol::ProtocolVersion);
         player->GetSession()->SendAreaTriggerMessage("Stormbreak — match forfeit (reconnect).");
 
         // Homebind is a per-character, always-valid, restart-proof safe location.
@@ -1506,7 +1605,7 @@ public:
         damage -= absorbed;
         it->second.shield -= absorbed;
         ChatHandler(victim->ToPlayer()->GetSession()).PSendSysMessage(
-            "SBREC|v={}|phase=ABSORB|absorbed={}|shield_left={}", ProtocolVersion,
+            "SBREC|v={}|phase=ABSORB|absorbed={}|shield_left={}", Protocol::ProtocolVersion,
             absorbed, it->second.shield);
     }
 };
