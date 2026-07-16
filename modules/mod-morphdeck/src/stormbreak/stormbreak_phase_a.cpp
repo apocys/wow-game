@@ -746,6 +746,17 @@ static void ScheduleCountdown(Player* player, ObjectGuid guid, uint32 generation
     }, 4s);
 }
 
+// Reset the player's run speed to the normal baseline (C13 speed cleanup). A rival-cast Rootsnare drives
+// the player's MOVE_RUN to RootsnareSlowRate, and its deferred restore (RootsnareRestoreTick) is
+// generation/ended/session guarded — it no-ops once the match ends, replays, or the session is erased.
+// Every teardown path therefore force-restores the baseline here so a snare live at teardown can never
+// strand the player below normal speed. Idempotent: forcing the baseline when already normal is a
+// harmless broadcast, so no snare-active bookkeeping is needed.
+static void RestorePlayerRunSpeed(Player* player)
+{
+    player->SetSpeed(MOVE_RUN, AbilitySpec::NormalRunSpeed, true);
+}
+
 static void Cleanup(Player* player, bool restore)
 {
     auto it = Sessions.find(player->GetGUID());
@@ -770,6 +781,11 @@ static void Cleanup(Player* player, bool restore)
             mote->DespawnOrUnsummon();
     ClearBoundary(player, state);
     Sessions.erase(it);
+
+    // A rival-cast Rootsnare may have left the player below normal run speed; the deferred restore
+    // no-ops now the session is gone, so force the baseline unconditionally — no teardown (match end,
+    // leave, logout, reconnect eject) may strand the player at RootsnareSlowRate.
+    RestorePlayerRunSpeed(player);
 
     if (restore)
         player->TeleportTo(state.map, state.x, state.y, state.z, state.o);
@@ -1318,7 +1334,7 @@ static void RootsnareRestoreTick(ObjectGuid hostGuid, uint32 generation, ObjectG
     Unit* victim = ObjectAccessor::GetUnit(*player, victimGuid);
     uint32 const restored = (victim && victim->IsAlive()) ? 1 : 0;
     if (restored)
-        victim->SetSpeed(MOVE_RUN, 1.0f, true);
+        victim->SetSpeed(MOVE_RUN, AbilitySpec::NormalRunSpeed, true);
     if (botSlot == Ledger::PlayerSlot)
         ChatHandler(player->GetSession()).PSendSysMessage(
             "SBREC|v={}|phase=ROOTEND|restored={}", Protocol::ProtocolVersion, restored);
@@ -1576,6 +1592,10 @@ public:
             if (Creature* mote = ObjectAccessor::GetCreature(*player, moteGuid))
                 mote->DespawnOrUnsummon();
         ClearBoundary(player, it->second);
+        // Clear any live Rootsnare slow from the finished match: the deferred restore is dropped by the
+        // generation bump below, so force the player's run speed back to normal here — the same
+        // unconditional teardown restore Cleanup performs (replay does not route through Cleanup).
+        RestorePlayerRunSpeed(player);
         it->second.bots.fill(ObjectGuid::Empty);
         it->second.wisps.clear();
         it->second.pveMobs.clear();

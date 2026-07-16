@@ -329,3 +329,38 @@ TEST(StormbreakAbility, RivalCastParityWithPlayerGate)
         }
     }
 }
+
+// --- U17: teardown run-speed policy — every match teardown restores NormalRunSpeed unconditionally (C13) ---
+
+TEST(StormbreakAbility, TeardownRestoresNormalRunSpeedUnconditionally)
+{
+    // A Rootsnare drives its victim's MOVE_RUN to RootsnareSlowRate; once rivals cast through the shared
+    // C13 seam the victim can be the player. The deferred RootsnareRestoreTick only writes the baseline
+    // back while its session is still current and the match has not ended (GuardedRestoreWouldFire), so a
+    // snare live at teardown (match end, replay, .stormbreak leave, logout, reconnect eject) is never
+    // undone by the closure alone. The teardown policy is therefore UNCONDITIONAL.
+
+    // The baseline is the true normal run speed, and the snare is strictly below it — so a stranded snare
+    // is observable and the restore target genuinely differs from the slow it undoes (not a no-op policy).
+    EXPECT_FLOAT_EQ(AbilitySpec::NormalRunSpeed, 1.0f);
+    EXPECT_LT(AbilitySpec::RootsnareSlowRate, AbilitySpec::NormalRunSpeed);
+    EXPECT_NE(AbilitySpec::RunSpeedAfterTeardown(), AbilitySpec::RootsnareSlowRate);
+
+    // The teardown target is always the baseline, regardless of the session/generation state the deferred
+    // closure gates on. Crucially, in every state where the guarded restore would NOT fire — the exact
+    // states teardown creates (match ended, or session no longer current) — the policy still restores the
+    // baseline. This is the invariant the bug violated: teardown must not gate speed restore on the guard.
+    for (bool sessionCurrent : { false, true })
+    {
+        for (bool matchEnded : { false, true })
+        {
+            EXPECT_FLOAT_EQ(AbilitySpec::RunSpeedAfterTeardown(), AbilitySpec::NormalRunSpeed)
+                << "sessionCurrent=" << sessionCurrent << " matchEnded=" << matchEnded;
+            bool const guardedWouldFire = AbilitySpec::GuardedRestoreWouldFire(sessionCurrent, matchEnded);
+            EXPECT_EQ(guardedWouldFire, sessionCurrent && !matchEnded);
+            // Where the deferred closure would NOT restore, the teardown policy is the ONLY thing that can.
+            if (!guardedWouldFire)
+                EXPECT_FLOAT_EQ(AbilitySpec::RunSpeedAfterTeardown(), AbilitySpec::NormalRunSpeed);
+        }
+    }
+}

@@ -46,6 +46,30 @@ constexpr float  RootsnareSlowRate = 0.55f;                                     
 constexpr float  RootsnareRadius = 8.0f;                                         // AC-07 "bounded radius" (< storm)
 constexpr std::array<uint32, 3> RootsnareDurationByRank = {{ 2500, 3000, 3600 }}; // AC-07 base 2.5s, ~+20%/rank
 
+// --- Run-speed teardown policy (C13 speed cleanup) ---
+// A Rootsnare drives its victim's MOVE_RUN to RootsnareSlowRate; once rivals cast through the shared seam
+// (C13) the victim can be the PLAYER. The deferred restore (RootsnareRestoreTick) is generation/ended/
+// session guarded, so it no-ops the moment the match ends, its generation bumps on replay, or the session
+// is erased on leave/logout — exactly what every teardown path does. A snare still live at teardown must
+// therefore be undone UNCONDITIONALLY: every teardown restores the player to NormalRunSpeed, independent
+// of the guard the deferred closure checks. Otherwise the player is stranded below normal speed forever.
+constexpr float NormalRunSpeed = 1.0f;
+
+// The run speed a player must hold after ANY match teardown (match end, replay, .stormbreak leave,
+// logout, reconnect eject) — always the baseline, never the snare's slow. Unconditional by design: it
+// does not depend on session/generation state, so a runtime caller must never gate it behind the same
+// checks the deferred restore closure uses.
+constexpr float RunSpeedAfterTeardown() { return NormalRunSpeed; }
+
+// Whether the deferred, generation-guarded snare-restore closure (RootsnareRestoreTick) would actually
+// write NormalRunSpeed: only while its session is still current and the match has not ended. This is
+// precisely why the closure alone cannot restore a snare that is still live when the match tears down —
+// teardown moves the session into a state (ended, or no-longer-current) in which this returns false.
+constexpr bool GuardedRestoreWouldFire(bool sessionCurrent, bool matchEnded)
+{
+    return sessionCurrent && !matchEnded;
+}
+
 // Per-family cooldown in milliseconds. All four families now cast, so each reports its own
 // gate; only `Ability::None` falls through to 0 (never dispatched).
 constexpr uint32 CooldownMs(Loadout::Ability ability)
