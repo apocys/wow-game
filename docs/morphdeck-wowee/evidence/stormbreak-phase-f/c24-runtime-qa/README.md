@@ -37,9 +37,26 @@ Runtime scaffolding (not repo files): `Logger.morphdeck=4,Console Server` append
 | C | 5 | Match held ~110 s via dev-heal scaffolding (`.stormbreak wound N 100` rotation): **SHRINK 1 (+30.0 s, r24) and SHRINK 2 (+75.0 s, r16)** on the production schedule from the real client (`c1`, `c3` — "The storm shrinks!" in-frame); rival max HP visibly grown (`wounded rival 2 to 124/124`, Brin 112/112 in-frame) — the C20 "+12/level rival growth never fired" residue is now live; failed cache reach → "no cache in reach" (honest rejection); in-match `.stormbreak perf` + `.server info`; `.stormbreak leave` return |
 | D1/D2 | 6 | Hard client exit mid-match (socket drop) → relog 12 s later lands **back inside the running match**: the record stream resumes live (ELIMs, KILL owner=bot, WARDEN telegraph→pulse, AIDODGE, `.stormbreak status` mid-match) through VICTORY + RESULT — same-session reconnect continuity |
 | E | 7 | Headless probe (C21 template): idle-target selection → GM kill blow → **player-attributed creature reward** `KILL\|kind=normal\|xp=10\|sg=4\|token=410` (no `owner=bot`) after "KILLING BLOW dealt by player session"; retaliation AGGRO stream alongside |
-| F | 8 | **First live cache opens**: walk (auto-move) to the ring → `CACHE\|xp=15\|sg=20\|remaining=4\|token=422` which **levels the player live** (`LEVELUP\|level=2\|hp=112\|maxhp=112`); second open (token 419) after a `.go xyz` hop; closes C21's "cache path unit-proven only" gap (`f2`) |
-| G | 9 | Player parked at the Drift cache (r27): at SHRINK 1 the storm bites — **five live "The storm burns!" player ticks** + **AISTORM rival burns at exactly 2 %** (`dmg=2\|hp=98` on the 100-HP model) — the C19 "player-side percent burn not re-observed" gap closed from the real client (`g2`: burn text, red RETURN state, boundary ring in-frame) |
-| H1/H2 | 10 | Hard exit mid-match → logout `CLEANUP` (restore=0) in the server log → **worldserver restart** (two `ready` banners) → relog: **`FORFEIT\|reason=reconnect`** + eject to Northshire homebind (`h2`: FORFEIT HUD state, record in chat, Purrli in-frame) → `.stormbreak status` "outside" — no residual state across restart |
+| F | 7 (resumed) | **Resumed E/probe's still-live gen 7 match** — no fresh FIGHT record in `chat-received-f.log`, and gen 7's CLEANUP tallies `caches=3/3` (two of five already opened, by F). **First live cache opens**: walk (auto-move) to the ring → `CACHE\|xp=15\|sg=20\|remaining=4\|token=422` which **levels the player live** (`LEVELUP\|level=2\|hp=112\|maxhp=112`); second open (token 419) after a `.go xyz` hop; closes C21's "cache path unit-proven only" gap (`f2`) |
+| G | 8 | Player parked at the Drift cache (r27): at SHRINK 1 the storm bites — **five live "The storm burns!" player ticks** + **AISTORM rival burns at exactly 2 %** (`dmg=2\|hp=98` on the 100-HP model) — the C19 "player-side percent burn not re-observed" gap closed from the real client (`g2`: burn text, red RETURN state, boundary ring in-frame) |
+| H1/H2 | 9 / 0 (forfeit) | H1 = gen 9: hard exit mid-match → logout `CLEANUP` (restore=0) in the server log → **worldserver restart** (two `ready` banners) → H2 relog: **`FORFEIT\|reason=reconnect`** logged as generation **0** (= no live match) + eject to Northshire homebind (`h2`: FORFEIT HUD state, record in chat, Purrli in-frame) → `.stormbreak status` "outside" — no residual state across restart |
+
+### Erratum — generation mapping (supersedes the `cdc7a5d` commit message)
+
+The `cdc7a5d` commit message (and the first committed version of this README/`STORMBREAK_PROGRESS.md`)
+claimed "matches gen 2-10". That was wrong; the committed evidence itself refutes it:
+
+- **Run F did not start a fresh match.** `chat-received-f.log` contains no `FIGHT`/`reward_seed`
+  record — F reconnected into E/probe's **still-live gen 7** match (whose CLEANUP tallies
+  `caches=3/3`, i.e. the two caches F opened).
+- Therefore **G = gen 8** (`reward_seed=4294967304`) and **H1 = gen 9** (`reward_seed=4294967305`),
+  per each run's chat log seed vs the correlation log's FIGHT lines (seed = `guidCounter<<32 ^ generation`).
+- **H2 is not a match**: after the worldserver restart the relog logs `1:0 FORFEIT reason=reconnect`
+  (generation **0** = no live match).
+- **There is no gen 10** — no seed `4294967306` and no `:10` match key anywhere in the evidence.
+
+Correct statement: **QA coverage is gens 2–9 (8 distinct QA matches)**; the correlation log spans
+**gens 0–9** (gen 1 is a preliminary smoke match preceding run A, gen 0 the H2 forfeit sentinel).
 
 Scaffolding used and why (all documented GM/dev commands over the same live socket, none touching the
 record path): `.revive` (Morphhero persists at low HP), `.modify hp 8000` / `.cheat god on` (survive the
@@ -69,7 +86,7 @@ Rootsnare-slowed walk fell short).
 |---|---|---|
 | World tick | `.server info` (existing instrumentation) idle vs in-match; `world_mean_ms/world_last_ms` on every `.stormbreak perf` line | Idle ~1–2 ms mean; **in-match (run C, six contestants + storm + heal spam): diff 4 ms, mean 1 ms, median 2 ms, p95/p99/max 7 ms** — no measurable match-driven tick degradation |
 | AI decision cost | `.stormbreak perf` windows (C24 accumulator) | 27k–83k `RivalAI::UpdateAI` calls per window, **avg < 1 µs, max 32–85 µs** per update; `ai_updates=0` once no match runs (probe self-check) |
-| Client FPS / frame time | `Auto-capture perf` 10 s series in every run log + FPS readout rendered in every frame | In-match window averages **~92–201 FPS** (median ≈ 187 in run C), instantaneous min ~42 FPS, frame time 1.3–18 ms; perf HUD in-frame (e.g. `a1` 3.46 ms, `c3` 10.23 ms) |
+| Client FPS / frame time | `Auto-capture perf` 10 s series in every run log + FPS readout rendered in every frame | In-match window averages **~92–201 FPS** (median ≈ 187 in run C), instantaneous min ~42 FPS, frame time 1.3–21.1 ms (worst samples are run C's 20.3 ms and 21.1 ms); perf HUD in-frame (e.g. `a1` 3.46 ms, `c3` 10.23 ms) |
 | Protocol payload | `WOWEE_CHAT_LOG` byte/record counts + `nettop` per-process totals (`phase6-c24-nettop-a.log`, `phase6-c24-db-nettop-c.log`) | Run A match window: **39 server records / 2,038 B of record text in 22 s (~93 B/s)**; whole 4.4-min session incl. auth/world/two matches: 243 KB in / 26 KB out (~0.9 KB/s inbound, whole-connection) |
 | DB activity | `SHOW GLOBAL STATUS` sampler at 15 s (`phase6-c24-db-activity-a.log`, run-C combined log) | **~1.3–5 queries/s throughout — the in-match windows are indistinguishable from idle housekeeping**; the only spike (13.4/s) is the logout/login boundary (character save/load). Match state is memory-only, as designed |
 
