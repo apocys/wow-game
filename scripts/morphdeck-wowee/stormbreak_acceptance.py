@@ -2,8 +2,9 @@
 """Stormbreak Arena — AC-13 automated acceptance suite (C22).
 
 Runs the 25 acceptance assertions from STORMBREAK_PROGRESS.md §AC-13 and prints
-STORMBREAK_ACCEPTANCE_OK only when every assertion passes; any failure is reported
-loudly per assertion and the process exits nonzero.
+the final success token (exit 0) only when every assertion passes; any failure is
+reported loudly per assertion and the process exits nonzero. The token appears
+nowhere in failing output.
 
 Reuse-first by design: this runner asserts through the components the mission has
 already proven, never a parallel implementation —
@@ -11,13 +12,16 @@ already proven, never a parallel implementation —
   * UNIT  — deterministic Google Test cases over the pure Stormbreak model headers
             (modules/mod-morphdeck/src/stormbreak/*.h). All are pure math: no world,
             no clock, no RNG, so every run is bit-identical.
-  * LIVE  — fixed-string checks against git-COMMITTED live capture logs (real WoWee
-            client / world_entry_probe sessions from cycles C10–C21). The runner
-            refuses evidence that is not committed, so an untracked or doctored log
-            can never satisfy an assertion.
+  * LIVE  — fixed-string checks against live capture logs (real WoWee client /
+            world_entry_probe sessions from cycles C10–C21), read from the
+            git-committed HEAD blob (`git show HEAD:<path>`), never the working
+            tree. Missing or uncommitted evidence is refused, and a working-tree
+            copy that differs from the committed blob is refused too — a doctored
+            log cannot satisfy an assertion.
   * PIN   — compile-time/data contract pins: exact literals that must be present in
             committed source/SQL (e.g. the Gale Arc damage table, the rival template's
-            damage arithmetic). These catch silent constant drift.
+            damage arithmetic), read from the HEAD blob under the same rules as LIVE.
+            These catch silent constant drift.
 
 Honesty contract: each assertion lists NOTE lines distinguishing what is automated
 here from what remains a manual/live-client requirement (AC-14). The final OK token
@@ -392,7 +396,7 @@ MANUAL / LIVE-CLIENT REQUIREMENTS — deliberately NOT asserted by this suite (A
   * Performance evidence (world tick, client frame rate, payload, DB, AI decision cost).
   * Accessibility baseline, audio cues, and demo-world/Purrli regression (verify_outputs.py).
   * Push/HEAD parity and the AC-15 documentation/provenance contract.
-STORMBREAK_ACCEPTANCE_OK therefore attests the AC-13 automated surface only — it is a
+The final success token therefore attests the AC-13 automated surface only — it is a
 necessary gate for the mission's Definition of Done, never a substitute for it."""
 
 
@@ -414,32 +418,50 @@ def run_gtest(binary, tests):
     return True, f"{count}/{len(tests)} passed"
 
 
-def check_committed(path):
-    proc = subprocess.run(
-        ["git", "ls-files", "--error-unmatch", path],
-        capture_output=True, text=True, cwd=REPO_ROOT,
-    )
-    return proc.returncode == 0
+def git_out(*argv):
+    """Run a git command in the repo root; return stdout bytes, or None on nonzero exit."""
+    proc = subprocess.run(["git", *argv], capture_output=True, cwd=REPO_ROOT)
+    return proc.stdout if proc.returncode == 0 else None
 
 
-def count_marker(path, marker):
-    with open(os.path.join(REPO_ROOT, path), "r", encoding="utf-8", errors="replace") as fh:
-        return fh.read().count(marker)
+def head_blob(path):
+    """Return (oid, content) of path's HEAD blob, or None if HEAD has no such blob."""
+    oid = git_out("rev-parse", f"HEAD:{path}")
+    if oid is None:
+        return None
+    content = git_out("show", f"HEAD:{path}")
+    return (oid.strip(), content)
 
 
-def check_marker(kind, path, marker, op, expected, committed_cache):
-    """Return (ok, detail) for one LIVE/PIN fixed-string check."""
+def worktree_oid(path):
+    """Blob OID the working-tree file would commit as (clean filters applied)."""
+    oid = git_out("hash-object", "--", path)
+    return oid.strip() if oid is not None else None
+
+
+def check_marker(kind, path, marker, op, expected, blob_cache):
+    """Return (ok, detail) for one LIVE/PIN fixed-string check.
+
+    Content is counted in the git-committed HEAD blob, never the working tree.
+    Refused outright: a path missing from the working tree, a path with no HEAD
+    blob (untracked/uncommitted), or a working-tree copy whose content differs
+    from the committed blob (doctored evidence). The doctoring comparison uses
+    blob OIDs with git's own clean filters applied, so eol normalization does
+    not mask or fake a difference."""
     full = os.path.join(REPO_ROOT, path)
     if not os.path.isfile(full):
         return False, f"{kind} evidence missing: {path}"
-    if path not in committed_cache:
-        committed_cache[path] = check_committed(path)
-    if not committed_cache[path]:
-        return False, f"{kind} evidence not git-committed (refused): {path}"
-    n = count_marker(path, marker)
+    if path not in blob_cache:
+        blob_cache[path] = head_blob(path)
+    if blob_cache[path] is None:
+        return False, f"{kind} evidence not committed at HEAD (refused): {path}"
+    oid, blob = blob_cache[path]
+    if worktree_oid(path) != oid:
+        return False, f"{kind} evidence differs from committed HEAD blob (refused): {path}"
+    n = blob.count(marker.encode("utf-8"))
     ok = n >= expected if op == "min" else n == expected
     want = f">={expected}" if op == "min" else f"=={expected}"
-    return ok, f"'{marker}' x{n} (need {want}) in {path}"
+    return ok, f"'{marker}' x{n} (need {want}) in HEAD:{path}"
 
 
 def main():
@@ -461,10 +483,11 @@ def main():
 
     print("Stormbreak Arena — AC-13 automated acceptance suite (25 assertions)")
     print(f"unit tests: {binary}")
-    print("evidence:   git-committed captures under docs/morphdeck-wowee/evidence/ only")
+    print("evidence:   committed HEAD blobs only (git show HEAD:<path>; working-tree"
+          " edits to checked paths are refused)")
     print()
 
-    committed_cache = {}
+    blob_cache = {}
     failures = []
     for spec in ASSERTIONS:
         checks = []
@@ -475,11 +498,11 @@ def main():
             ok &= unit_ok
             checks.append(("UNIT", unit_ok, f"{detail}: {', '.join(t.split('.', 1)[1] for t in tests)}"))
         for path, marker, op, expected in spec.get("live", []):
-            live_ok, detail = check_marker("LIVE", path, marker, op, expected, committed_cache)
+            live_ok, detail = check_marker("LIVE", path, marker, op, expected, blob_cache)
             ok &= live_ok
             checks.append(("LIVE", live_ok, detail))
         for path, marker, op, expected in spec.get("pin", []):
-            pin_ok, detail = check_marker("PIN", path, marker, op, expected, committed_cache)
+            pin_ok, detail = check_marker("PIN", path, marker, op, expected, blob_cache)
             ok &= pin_ok
             checks.append(("PIN", pin_ok, detail))
 

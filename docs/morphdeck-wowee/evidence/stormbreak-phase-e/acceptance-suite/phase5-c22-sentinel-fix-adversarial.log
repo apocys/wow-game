@@ -1,0 +1,56 @@
+C22 sentinel fix — adversarial verification (2026-07-17)
+Each mutation was applied to the working tree, the suite was run, the exit code and
+token count were recorded, and the file was restored byte-identically from a pre-mutation
+backup (blob OID re-verified against HEAD afterwards).
+
+=== Mutation 1: doctored tracked LIVE log ===
+appended 'phase=FIGHT fabricated=1 dmg=756 phase=AIESCAPE phase=BREAK' to
+docs/morphdeck-wowee/evidence/stormbreak-phase-e/storm-production/phase5-c19-live-storm-run-a.log
+exit=1, STORMBREAK-token count in output: 0
+--- failing tail of the doctored run ---
+[A02] FAIL  Countdown transitions exactly once
+      LIVE FAIL LIVE evidence differs from committed HEAD blob (refused): docs/morphdeck-wowee/evidence/stormbreak-phase-e/storm-production/phase5-c19-live-storm-run-a.log
+--
+      UNIT ok  1/1 passed: DamageTableAndEscalation
+      LIVE FAIL LIVE evidence differs from committed HEAD blob (refused): docs/morphdeck-wowee/evidence/stormbreak-phase-e/storm-production/phase5-c19-live-storm-run-a.log
+--
+      UNIT ok  2/2 passed: EscapePriorityOutranksEverything, EscapeTargetLandsInsideTheRing
+      LIVE FAIL LIVE evidence differs from committed HEAD blob (refused): docs/morphdeck-wowee/evidence/stormbreak-phase-e/storm-production/phase5-c19-live-storm-run-a.log
+
+21/25 assertions passed; FAILED:
+  A02 Countdown transitions exactly once
+  A20 Outside contestant takes configured storm damage
+  A21 AI escape has priority outside safety
+  A22 No-input match terminates
+restored: worktree blob OID 8587ce97fd4f644f3270e3afd896dbb382b6f155 == HEAD:<path>
+
+=== Mutation 2: doctored tracked PIN source ===
+appended '// GaleArcDamageByRank = {{ 24, 36, 48 }} fabricated' to
+modules/mod-morphdeck/src/stormbreak/stormbreak_phase_a.cpp
+exit=1, STORMBREAK-token count in output: 0
+      PIN  FAIL PIN evidence differs from committed HEAD blob (refused): modules/mod-morphdeck/src/stormbreak/stormbreak_phase_a.cpp
+necessary gate for the mission's Definition of Done, never a substitute for it.
+
+22/25 assertions passed; FAILED:
+  A02 Countdown transitions exactly once
+  A03 Invalid entrant is rejected
+  A13 Gale Arc behavior matches server constants
+restored: worktree blob OID f57813ede4c8f6803ecfdcaa347adc63b2dd8feb == HEAD:<path>
+
+=== Mutation 3: fabricated expected content cannot satisfy a check ===
+appended 'FABRICATED_EXPECTED_CONTENT dmg=99999' to the tracked C19 storm log, then
+called check_marker(LIVE, <path>, 'dmg=99999', min, 1) directly:
+  -> (False, "LIVE evidence differs from committed HEAD blob (refused): docs/morphdeck-wowee/evidence/stormbreak-phase-e/storm-production/phase5-c19-live-storm-run-a.log")
+
+=== Mutation 4: existing but untracked evidence file ===
+check_marker(LIVE, docs/morphdeck-wowee/evidence/stormbreak-phase-a/phase3-c7-ctest.log, ...)
+  -> (False, 'LIVE evidence not committed at HEAD (refused): ...phase3-c7-ctest.log')
+
+=== Mutation 5: missing evidence file ===
+check_marker(LIVE, docs/does-not-exist.log, ...)
+  -> (False, 'LIVE evidence missing: docs/does-not-exist.log')
+
+=== Token hygiene on failing runs ===
+grep -c STORMBREAK_ACCEPTANCE_OK over both full-suite doctored runs: 0 and 0.
+The token is emitted by exactly one print in the runner (the final success line) and
+appears exactly once, as the last line, in the passing run log.
