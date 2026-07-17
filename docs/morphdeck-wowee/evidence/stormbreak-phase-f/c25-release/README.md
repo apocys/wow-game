@@ -24,8 +24,9 @@ Stormbreak gtests". Both halves were wrong; the script itself refutes them:
   `build/src/test/unit_tests` binary (`--unit-tests` default) and exits FATAL with
   "Build it first" if the binary is missing or not executable. No cmake/make step is invoked.
 - **It does not run 88 gtests.** Its 25 assertions carry 21 UNIT check groups that pin
-  **46 distinct Stormbreak gtest cases across 51 filtered invocations** (five cases are
-  re-pinned by more than one assertion; each group is one `--gtest_filter` run whose
+  **46 distinct Stormbreak gtest cases across 51 filtered invocations** (four distinct cases
+  are re-pinned by more than one assertion, producing five surplus invocations — 51 minus 46;
+  each group is one `--gtest_filter` run whose
   ran-count must equal its requested count).
 
 Correct statement: the acceptance suite is a *subset* gate over the prebuilt binary. The full,
