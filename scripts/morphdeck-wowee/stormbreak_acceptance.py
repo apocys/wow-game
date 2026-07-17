@@ -45,6 +45,8 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 EV = "docs/morphdeck-wowee/evidence"
 SRC = "modules/mod-morphdeck/src/stormbreak"
 SQL_PHASE_A = "data/sql/updates/pending_db_world/2026_07_14_00_stormbreak_phase_a.sql"
+SQL_PHASE_C = "data/sql/updates/pending_db_world/2026_07_15_00_stormbreak_phase_c_pve.sql"
+SQL_C23_ROSTER = "data/sql/updates/pending_db_world/2026_07_17_00_stormbreak_c23_roster.sql"
 
 # Committed live captures the assertions read (cycle that produced each in the name).
 C10_EMBER = f"{EV}/stormbreak-phase-a/phase4-c10-ember-runtime.log"
@@ -58,6 +60,7 @@ C20_DEFEAT = f"{EV}/stormbreak-phase-e/match-resolution/phase5-c20-live-player-c
 C20_NOINPUT = f"{EV}/stormbreak-phase-e/match-resolution/phase5-c20-live-noinput-autonomous-termination-raw.log"
 C20_STALE = f"{EV}/stormbreak-phase-e/match-resolution/phase5-c20-stale-session-cleanup.log"
 C21_RETAL = f"{EV}/stormbreak-phase-e/ac09-remainder/phase5-c21-live-retaliation-player-raw.log"
+C23_LIVE = f"{EV}/stormbreak-phase-e/c23-profiles-roster/phase5-c23-live-roster-profiles-raw.log"
 
 # live/pin check tuples: (relative path, fixed string, op, count) with op in {"min", "eq"}.
 ASSERTIONS = [
@@ -68,15 +71,42 @@ ASSERTIONS = [
             "StormbreakLedgerOwner.RegistrationMarksValidOwners",
             "StormbreakResolution.PlacementSequenceCountsDownToTheCrown",
             "StormbreakAbility.RivalNamesRosterContract",
+            "StormbreakAbility.RivalEntriesRosterContract",
         ],
         "live": [
             (C18_LIVE_A2, "rivals=5|normals=12|elites=2|caches=5", "min", 1),
             (C20_VICTORY, "phase=POPULATION", "eq", 1),
+            # C23 (AC-10): the five names as the LIVE CLIENT resolves them — the probe sends the
+            # exact CMSG_CREATURE_QUERY the real client's per-entry name cache uses, and the
+            # server answers each roster entry with its canonical name.
+            (C23_LIVE, "CREATURE QUERY entry=900100 name='Brin'", "eq", 1),
+            (C23_LIVE, "CREATURE QUERY entry=900107 name='Cinder'", "eq", 1),
+            (C23_LIVE, "CREATURE QUERY entry=900108 name='Luma'", "eq", 1),
+            (C23_LIVE, "CREATURE QUERY entry=900109 name='Moss'", "eq", 1),
+            (C23_LIVE, "CREATURE QUERY entry=900110 name='Vale'", "eq", 1),
+            # C23: one live spawn per roster entry at the shared 100-HP vitals — five DISTINCT
+            # template entries in one match is what makes the five names client-visible.
+            (C23_LIVE, "ROSTER CREATE entry=900100 hp=100", "eq", 1),
+            (C23_LIVE, "ROSTER CREATE entry=900107 hp=100", "eq", 1),
+            (C23_LIVE, "ROSTER CREATE entry=900108 hp=100", "eq", 1),
+            (C23_LIVE, "ROSTER CREATE entry=900109 hp=100", "eq", 1),
+            (C23_LIVE, "ROSTER CREATE entry=900110 hp=100", "eq", 1),
+        ],
+        "pin": [
+            # C23 roster SQL: the four clone rows carry the shared rival vitals/melee fragments
+            # byte-identically to the phase-A 'Brin' row (assertion 5 pins the phase-A side).
+            # The modifier marker is the full VALUES fragment so the header commentary's own
+            # mentions of 0.980392 don't count.
+            (SQL_C23_ROSTER, "0.980392, 1, 1, 0, 0, 0, 1, 0, 0, 'stormbreak_rival'", "eq", 4),
+            (SQL_C23_ROSTER, ", 30, 1, 0, 2.0, 2000, 2000,", "eq", 4),
+            (SQL_C23_ROSTER, "'stormbreak_rival'", "min", 4),
         ],
         "notes": [
-            "Named roster is server-authoritative: Protocol::RivalNames (unit-pinned, five distinct"
-            " names) feeds SetName at each rival summon. The live client still displays the shared"
-            " template name through its per-entry query cache — AC-10's on-screen naming stays open.",
+            "Named roster is server-authoritative AND client-visible (C23): Protocol::RivalNames"
+            " and Protocol::RivalEntries are unit-pinned index-paired rosters; each slot summons"
+            " its own template entry whose SQL name is the canonical name, so the client's"
+            " per-entry query cache resolves Brin/Cinder/Luma/Moss/Vale live. SetName stays as"
+            " the server-side belt for records/emotes/logs.",
         ],
     },
     {
@@ -136,17 +166,28 @@ ASSERTIONS = [
         "title": "Basic attack damage/cooldown is authoritative",
         "live": [
             (C21_RETAL, "dmg=8", "min", 1),
+            # C23 (AC-09): the PvE pack's corrected target profiles read live at spawn — every
+            # Gustling-profile Marauder is EXACTLY 38 HP and every Craggleam-profile Warden
+            # EXACTLY 110 HP (12 normals + 2 elites per match population).
+            (C23_LIVE, "ROSTER CREATE entry=900103 hp=38", "eq", 12),
+            (C23_LIVE, "ROSTER CREATE entry=900104 hp=110", "eq", 2),
         ],
         "pin": [
             (SQL_PHASE_A, "0.980392", "min", 1),
             (SQL_PHASE_A, ", 30, 1, 0, 2.0, 2000, 2000,", "eq", 1),
+            # C23: the corrected pack HealthModifiers — ceil(102 * 0.372549) = 38 and
+            # ceil(102 * 1.078431) = 110 under the classlevelstats BaseHealth <= 1 fallback
+            # (the same live-proven arithmetic as the rival's 0.980392 -> 100).
+            (SQL_PHASE_C, "0.372549", "min", 1),
+            (SQL_PHASE_C, "1.078431", "min", 1),
         ],
         "notes": [
             "The rival's melee profile is entirely server data: DamageModifier 2.0 at the native"
             " 2000 ms swing gives 10.63–13.37, avg 12.0 per swing (arithmetic in the SQL header) —"
             " AC-05's 12-damage/0.55 s target adapted onto native combat cadence as the criterion"
             " allows (evidence-backed tuning, C20). The live dmg= stream is server-dealt; no"
-            " client-side damage input exists.",
+            " client-side damage input exists. C23 closes the C20 pack-HP finding the same way:"
+            " the AC-09 profiles are pure server data, live-read at spawn as exactly 38/110.",
         ],
     },
     {

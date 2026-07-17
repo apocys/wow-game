@@ -43,13 +43,16 @@ constexpr uint32 ArenaMap = 44;
 // anchor is ~100.3; ArenaZ spawns just above it. ArenaO faces the Zephyr Ring (azimuth 90).
 constexpr float ArenaX = -266.66666f, ArenaY = -266.66666f, ArenaZ = 101.0f;
 constexpr float ArenaO = static_cast<float>(M_PI / 2.0);
-constexpr uint32 BotEntry = 900100;
 constexpr uint32 BoundaryEntry = 900101;
 constexpr uint32 WispEntry = 900102;
 constexpr uint32 BoundaryMarkerCount = 24;
 constexpr uint32 RivalCount = 5;
 // The canonical rival roster (Protocol::RivalNames) must cover exactly one name per slot.
 static_assert(Protocol::RivalNames.size() == RivalCount, "one canonical name per rival slot");
+// C23 (AC-10): each slot summons its own template entry (Protocol::RivalEntries, paired 1:1
+// with the names) so the client's per-entry query cache shows the five distinct names. The
+// former single BotEntry (900100) lives on as slot 1's entry ('Brin').
+static_assert(Protocol::RivalEntries.size() == RivalCount, "one template entry per rival slot");
 // Protocol::ProtocolVersion is single-sourced in stormbreak_protocol.h (Protocol::ProtocolVersion) so the
 // runtime and the unit tests read one wire version; the former local constant was relocated there.
 // C17 contestant separation (AC-04/AC-08): the player holds the arena centre and the five rivals
@@ -109,8 +112,8 @@ constexpr uint32 LevelDamageBonus = 2;
 // Phase C Gate C7: rival PvE combat enabler. A rival bot that has no current victim may,
 // at a bounded cadence (never every tick), engage the nearest living PvE mob within
 // EngageRange — but only while inside the storm's safe radius, so it never abandons player
-// combat or chases a mob into the boundary. PvE mobs never scan; only rival bots (BotEntry)
-// run the enabler, so pack neutrality is preserved.
+// combat or chases a mob into the boundary. PvE mobs never scan; only rival bots (roster
+// entries) run the enabler, so pack neutrality is preserved.
 constexpr float EngageRange = 8.0f;
 constexpr uint32 EngageScanIntervalMs = 2000;
 // Phase 4 Gate C13: rival AI ability-decision cadence. A rival in combat attempts one cast through
@@ -121,6 +124,14 @@ constexpr uint32 AbilityDecisionIntervalMs = 1500;
 static bool IsPveMobEntry(uint32 entry)
 {
     return entry == MarauderEntry || entry == WardenEntry;
+}
+
+// C23 (AC-10): the rival-only AI branches key on the whole per-slot roster, not the former
+// single BotEntry — all five entries share the 'stormbreak_rival' script with the PvE pack.
+static bool IsRivalEntry(uint32 entry)
+{
+    return std::find(Protocol::RivalEntries.begin(), Protocol::RivalEntries.end(), entry)
+        != Protocol::RivalEntries.end();
 }
 
 // C17: snap a summon position to the real arena floor. Map 44 now carries generated
@@ -929,14 +940,16 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
         float const azimuth = static_cast<float>(RivalSpawnAzimuthDeg[i] * M_PI / 180.0);
         float const x = ArenaX + RivalSpawnRadius * std::cos(azimuth);
         float const y = ArenaY + RivalSpawnRadius * std::sin(azimuth);
-        if (Creature* bot = player->SummonCreature(BotEntry, x, y, ArenaGroundZ(player, x, y),
+        if (Creature* bot = player->SummonCreature(Protocol::RivalEntries[i], x, y,
+            ArenaGroundZ(player, x, y),
             Position::NormalizeOrientation(azimuth + static_cast<float>(M_PI)),
             TEMPSUMMON_MANUAL_DESPAWN))
         {
-            // C22 (AC-04/AC-10 "five named AI slots"): each rival carries its slot's canonical
-            // name from the pinned Protocol::RivalNames roster. Server-authoritative — records,
-            // emotes, and logs read this name; the client's per-entry query cache still shows
-            // the template name until the roster gets its own entries (recorded residue).
+            // C22/C23 (AC-04/AC-10 "five named AI slots"): each slot summons its own template
+            // entry (Protocol::RivalEntries), whose SQL name is the slot's canonical name — the
+            // client's per-entry query cache resolves the five distinct names live. SetName
+            // stays as the server-authoritative belt for records/emotes/logs, and guards the
+            // wire names against a stale/drifted world DB.
             bot->SetName(std::string(Protocol::RivalNames[i]));
             it->second.bots[i] = bot->GetGUID();
             // Seed the rival's ability loadout (Phase 4 Gate C13) so the AI casts through the shared seam:
@@ -1206,7 +1219,7 @@ public:
         // player nor a rival) records nothing, so it pays out nothing.
         void JustDied(Unit* killer) override
         {
-            bool const isRival = me->GetEntry() == BotEntry;
+            bool const isRival = IsRivalEntry(me->GetEntry());
             if (!isRival && !IsPveMobEntry(me->GetEntry()))
                 return;
             TempSummon const* summon = me->ToTempSummon();
@@ -1262,7 +1275,7 @@ public:
         // abandon player combat, and PvE mobs never run it, so pack neutrality is preserved.
         void MaybeEngagePveMob(uint32 diff)
         {
-            if (me->GetEntry() != BotEntry)
+            if (!IsRivalEntry(me->GetEntry()))
                 return;
             // Never pick a new fight while running to a Mending Mote or escaping the
             // storm — recovery first.
@@ -1321,7 +1334,7 @@ public:
         // is runtime-verifiable from the same record stream every other proof uses.
         void MaybeRecover(uint32 diff)
         {
-            if (me->GetEntry() != BotEntry)
+            if (!IsRivalEntry(me->GetEntry()))
                 return;
             if (recoveryTimer > diff)
             {
@@ -1493,11 +1506,11 @@ public:
         }
 
         // Bounded ability decision: a rival bot in combat considers one cast per AbilityDecisionIntervalMs
-        // through the shared Cast* seam. Only BotEntry rivals run it; the cast itself self-gates on the
+        // through the shared Cast* seam. Only roster rivals run it; the cast itself self-gates on the
         // family cooldown and target range, so this can never out-cast a player or fire every tick.
         void MaybeCastAbility(uint32 diff)
         {
-            if (me->GetEntry() != BotEntry)
+            if (!IsRivalEntry(me->GetEntry()))
                 return;
             if (abilityTimer > diff)
             {

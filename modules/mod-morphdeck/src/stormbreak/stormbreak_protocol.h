@@ -32,10 +32,16 @@ constexpr uint32 AbilityCostStormglass = 0;
 
 // AC-04/AC-10 "Brin, Cinder, Luma, Moss, Vale": the five rival contestants' canonical names,
 // indexed by (ledger slot - 1). Single authority for the C22 acceptance suite and the runtime
-// summon naming, so the roster can never drift between them. The creature template keeps one
-// entry (the client resolves names per-entry through its query cache); the server-side name
-// is set per summoned rival from this table.
+// summon naming, so the roster can never drift between them.
 constexpr std::array<std::string_view, 5> RivalNames = {{ "Brin", "Cinder", "Luma", "Moss", "Vale" }};
+
+// C23 (AC-10 on-screen roster): each rival slot summons its OWN creature_template entry, paired
+// 1:1 with RivalNames by index. The client resolves creature names per ENTRY through its query
+// cache (CMSG_CREATURE_QUERY), so a runtime SetName alone can never reach the screen — five
+// distinct names require five entries. The SQL side lives in the pending world updates
+// (900100 'Brin' in the phase-A file; 900107..900110 in the C23 roster file) with identical
+// stats; the acceptance suite pins both sides so entry/name pairs cannot drift.
+constexpr std::array<uint32, 5> RivalEntries = {{ 900100, 900107, 900108, 900109, 900110 }};
 
 // The full emitted SBREC phase vocabulary, pinned in one place so a reviewer sees the whole
 // wire surface at a glance and a test (U13) guards against accidental drift or a silent

@@ -26,8 +26,16 @@
 -- because faction 1968 makes the pack proximity-aggro rival bots. With profile HP a rival ends
 -- an intercept in one swing and converges on the player — the AC-04/AC-10 match flow.
 -- Exact arithmetic against this tree's creature_classlevelstats (class 1, level 5, exp 2):
---   * HP: BaseHealth[exp=2] at level 5 is 1, and health = ceil(1 * HealthModifier) * rank-rate(1.0),
---     so HealthModifier IS the health value: 38 and 110 exactly.
+--   * HP (corrected in C23): the raw basehp2 at level 5 is 1, but ObjectMgr::LoadCreatureClassLevelStats
+--     treats BaseHealth <= 1 as "no data" and falls back to the highest lower-expansion value, so the
+--     EFFECTIVE BaseHealth[exp=2] is basehp0 = 102 — the same live-proven fallback the phase-A rival
+--     template documents (its HealthModifier 100 spawned 10,200-HP rivals, r118). The original C18
+--     "HealthModifier IS the health" derivation missed it, so the pack lived at 3,876/11,220 HP
+--     (the C20/C21 finding). health = ceil(102 * HealthModifier) * rank-rate (1.0), so
+--     0.372549 -> ceil(37.999998) = exactly 38 and 1.078431 -> ceil(109.999962) = exactly 110.
+--   * ExperienceModifier 1 -> 0 (C23): a 38/110-HP pack is killable by a low-level player, and its
+--     death must never leak real character XP (AC-06 persistence isolation) — match XP flows only
+--     through the module's session model, the same rationale as the phase-A rival's C20 change.
 --   * Damage (StatSystem.cpp Creature::CalculateMinMaxDamage): damage_exp2(L5)=1.3708 (min) /
 --     x1.5 (max), attackpower=18, BaseVariance=1, BaseAttackTime 2000 => per-hit
 --     min=(1.3708+18/14)*2*M, max=(2.0562+18/14)*2*M. M=1.33 => 7.07..8.89 (avg 7.98 ~= 8);
@@ -53,7 +61,7 @@ INSERT INTO `creature_template` (
   @MARAUDER, 0, 0, 0, 0, 0, 'Storm Marauder', 'Stormbreak Marauder', NULL, 0, 5, 5, 2, 1968, 0,
   1.0, 1.14286, 1.0, 1.0, 10, 0, 0, 1.33, 2000, 2000, 1, 1, 1,
   0, 2048, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, 1,
-  38, 1, 1, 1, 0, 0, 1, 0, 0, 'stormbreak_rival', 12340
+  0.372549, 1, 1, 0, 0, 0, 1, 0, 0, 'stormbreak_rival', 12340
 );
 
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`)
@@ -78,7 +86,7 @@ INSERT INTO `creature_template` (
   @WARDEN, 0, 0, 0, 0, 0, 'Storm Warden', 'Stormbreak Warden', NULL, 0, 5, 5, 2, 1968, 0,
   1.0, 1.14286, 1.0, 1.0, 10, 1, 0, 2.5, 2000, 2000, 1, 1, 1,
   0, 2048, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, 1,
-  110, 1, 1, 1, 0, 0, 1, 0, 0, 'stormbreak_rival', 12340
+  1.078431, 1, 1, 0, 0, 0, 1, 0, 0, 'stormbreak_rival', 12340
 );
 
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`)

@@ -109,3 +109,22 @@ Sentinel review found two blockers in the runner as first committed; both fixed:
 - `codestyle-sql.py`: still not runnable in this sandbox (needs `git fetch origin master`,
   no reachable remote — unchanged since C17); C22 adds/edits no SQL.
 - `verify_outputs.py`: exit 0 (existing demo/Purrli behaviour preserved).
+
+## C23 update — assertions 1 and 5 extended (AC-09 profiles + AC-10 roster)
+
+C23 closes the two residues the C22 suite recorded, and the suite now asserts them:
+
+- **Assertion 1** gains U27 (`RivalEntriesRosterContract` — per-slot entries pinned by
+  value, 1:1 name pairing, all-distinct), five LIVE `CREATURE QUERY entry=… name='…'`
+  resolutions (the exact per-entry packet the real client's name cache sends) and five
+  LIVE distinct-entry `ROSTER CREATE … hp=100` spawns from the committed C23 capture,
+  plus PINs that the four roster-SQL clone rows carry the phase-A rival's vitals/melee
+  fragments byte-identically (`0.980392` ×4, shared stat fragment ×4). Its note no longer
+  claims the on-screen roster is open.
+- **Assertion 5** gains the corrected AC-09 pack-modifier PINs (`0.372549`, `1.078431` —
+  ceil(102·m) = 38/110 under the classlevelstats fallback) and LIVE spawn-exact counts
+  `ROSTER CREATE entry=900103 hp=38` ×12 / `entry=900104 hp=110` ×2.
+
+Evidence source: `../c23-profiles-roster/phase5-c23-live-roster-profiles-raw.log`
+(committed-HEAD-blob rules unchanged). The C23 25/25 run log:
+`phase5-c23-acceptance-run.log`.

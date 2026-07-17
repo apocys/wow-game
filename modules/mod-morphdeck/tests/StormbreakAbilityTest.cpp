@@ -270,6 +270,27 @@ TEST(StormbreakAbility, RivalNamesRosterContract)
     }
 }
 
+// --- U27: per-slot roster template entries — one creature template per canonical name (AC-10, C23) ---
+
+TEST(StormbreakAbility, RivalEntriesRosterContract)
+{
+    // One template entry per rival slot, pinned by value so an entry change is a conscious
+    // design change: slot 1 keeps the phase-A entry 900100 ('Brin'); the C23 roster SQL adds
+    // 900107..900110 for Cinder/Luma/Moss/Vale. The runtime summons RivalEntries[i] and names
+    // it RivalNames[i], so the two rosters must stay index-paired.
+    static constexpr std::array<uint32, 5> expected = {{ 900100, 900107, 900108, 900109, 900110 }};
+    ASSERT_EQ(Protocol::RivalEntries.size(), expected.size());
+    ASSERT_EQ(Protocol::RivalEntries.size(), Protocol::RivalNames.size());
+    for (size_t i = 0; i < expected.size(); ++i)
+        EXPECT_EQ(Protocol::RivalEntries[i], expected[i]) << "slot " << (i + 1);
+
+    // All five entries are distinct — the client's per-entry name cache can only show five
+    // different names if no two slots share a template.
+    for (size_t i = 0; i < Protocol::RivalEntries.size(); ++i)
+        for (size_t j = i + 1; j < Protocol::RivalEntries.size(); ++j)
+            EXPECT_NE(Protocol::RivalEntries[i], Protocol::RivalEntries[j]);
+}
+
 // --- U14: pure remaining-cooldown math, and its invariant with the OffCooldown boolean gate (C12) ---
 
 TEST(StormbreakAbility, CooldownRemainingMs)
