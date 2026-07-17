@@ -1,0 +1,12 @@
+04:12:31 Com_delete 96609 Com_insert 786 Com_select 140712 Com_update 274773 Questions 850796  | 04:12:31.604491,wowee.72867,,,190910,6667,0,0,0,,,,,,,,,,,,
+04:12:43 Com_delete 96611 Com_insert 786 Com_select 140715 Com_update 274775 Questions 850817  | 04:12:43.840815,wowee.72867,,,236040,9573,0,0,0,,,,,,,,,,,,
+04:12:55 Com_delete 96614 Com_insert 786 Com_select 140720 Com_update 274781 Questions 850848  | 04:12:55.983595,wowee.72867,,,282104,15083,0,0,0,,,,,,,,,,,,
+04:13:08 Com_delete 96615 Com_insert 786 Com_select 140723 Com_update 274784 Questions 850867  | 04:13:08.080334,wowee.72867,,,289185,19415,0,0,0,,,,,,,,,,,,
+04:13:20 Com_delete 96615 Com_insert 786 Com_select 140728 Com_update 274787 Questions 850893  | 04:13:20.260654,wowee.72867,,,300263,23747,0,0,0,,,,,,,,,,,,
+04:13:32 Com_delete 96617 Com_insert 786 Com_select 140732 Com_update 274789 Questions 850912  | 04:13:32.427906,wowee.72867,,,311982,27383,0,0,0,,,,,,,,,,,,
+04:13:44 Com_delete 96617 Com_insert 786 Com_select 140735 Com_update 274791 Questions 850926  | 04:13:44.547289,wowee.72867,,,319375,31759,0,0,0,,,,,,,,,,,,
+04:13:56 Com_delete 96618 Com_insert 786 Com_select 140740 Com_update 274798 Questions 850954  | 04:13:56.661632,wowee.72867,,,327425,34791,0,0,0,,,,,,,,,,,,
+04:14:08 Com_delete 96618 Com_insert 786 Com_select 140743 Com_update 274800 Questions 850968  | 04:14:08.807445,wowee.72867,,,339158,36839,0,0,0,,,,,,,,,,,,
+04:14:20 Com_delete 96620 Com_insert 786 Com_select 140748 Com_update 274803 Questions 850992  | 
+04:14:32 Com_delete 96621 Com_insert 786 Com_select 140761 Com_update 274821 Questions 851034  | 04:14:33.062056,wowee.73245,,,15179,993,0,0,0,,,,,,,,,,,,
+04:14:45 Com_delete 96626 Com_insert 787 Com_select 140765 Com_update 274825 Questions 851063  | 04:14:45.279578,wowee.73245,,,105756,2045,0,0,0,,,,,,,,,,,,

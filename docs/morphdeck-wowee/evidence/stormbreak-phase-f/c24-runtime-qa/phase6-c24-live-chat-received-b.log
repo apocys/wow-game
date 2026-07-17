@@ -1,0 +1,146 @@
+# WoWee chat log started 2026-07-17 04:09:41.696
+# timestamp	source	type	sender	sender_guid	receiver	receiver_guid	channel	message
+2026-07-17 04:09:41.987	local	SYSTEM	System					MOTD: Welcome to an AzerothCore server.
+2026-07-17 04:09:41.987	local	SYSTEM	System					MOTD: |cffFF4A2DThis server runs on AzerothCore|r |cff3CE7FFwww.azerothcore.org|r
+2026-07-17 04:09:47.750	local	SYSTEM	System					Joined channel: General
+2026-07-17 04:09:47.751	local	SYSTEM	System					Joined channel: Trade
+2026-07-17 04:09:47.751	local	SYSTEM	System					Joined channel: LocalDefense
+2026-07-17 04:09:47.751	local	SYSTEM	System					Joined channel: LookingForGroup
+2026-07-17 04:09:47.751	local	SYSTEM	System					Joined channel: Local
+2026-07-17 04:09:55.671	local	SAY	Morphhero	0x0000000000000001				.revive
+2026-07-17 04:09:55.689	local	SYSTEM	System					Joined channel: General - Elwynn Forest
+2026-07-17 04:09:55.689	local	SYSTEM	System					Joined channel: LocalDefense - Elwynn Forest
+2026-07-17 04:09:55.689	local	SYSTEM	System					Joined channel: WorldDefense
+2026-07-17 04:09:56.472	local	SAY	Morphhero	0x0000000000000001				.cheat god on
+2026-07-17 04:09:56.497	server	SYSTEM	System					Godmode is ON. You won't take damage.
+2026-07-17 04:09:57.269	local	SAY	Morphhero	0x0000000000000001				.gm off
+2026-07-17 04:09:57.285	local	SYSTEM	System					GM mode is OFF
+2026-07-17 04:09:58.470	local	SAY	Morphhero	0x0000000000000001				.stormbreak enter
+2026-07-17 04:09:59.472	server	SYSTEM	System					Stormbreak: entering arena.
+2026-07-17 04:09:59.522	local	SYSTEM	System					Stormbreak — 3
+2026-07-17 04:10:00.570	local	SYSTEM	System					Stormbreak — 2
+2026-07-17 04:10:01.511	local	SAY	Morphhero	0x0000000000000001				.stormbreak enter
+2026-07-17 04:10:01.511	local	SAY	Morphhero	0x0000000000000001				.stormbreak ability
+2026-07-17 04:10:01.511	local	SYSTEM	System					Stormbreak — 1
+2026-07-17 04:10:01.526	server	SYSTEM	System					Stormbreak: already inside.
+2026-07-17 04:10:01.526	server	SYSTEM	System					Stormbreak: fight has not started.
+2026-07-17 04:10:01.526	local	SYSTEM	System					Fight not started
+2026-07-17 04:10:02.509	local	SYSTEM	System					FIGHT!
+2026-07-17 04:10:02.513	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30|grace_ms=30000|reward_seed=4294967299
+2026-07-17 04:10:02.513	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-17 04:10:02.513	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-17 04:10:02.513	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-17 04:10:02.521	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=5
+2026-07-17 04:10:02.521	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=5
+2026-07-17 04:10:02.525	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=1
+2026-07-17 04:10:02.525	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=1
+2026-07-17 04:10:02.525	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=2
+2026-07-17 04:10:02.525	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=3
+2026-07-17 04:10:02.528	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=3
+2026-07-17 04:10:02.528	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=4
+2026-07-17 04:10:02.528	server	SYSTEM	System					SBREC|v=1|phase=POPULATION|rivals=5|normals=12|elites=2|caches=5|motes=3|wisps=3
+2026-07-17 04:10:02.829	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=4
+2026-07-17 04:10:03.121	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=2
+2026-07-17 04:10:03.423	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=4
+2026-07-17 04:10:06.470	local	SAY	Morphhero	0x0000000000000001				.stormbreak replay
+2026-07-17 04:10:07.489	server	SYSTEM	System					Stormbreak: replaying — fresh match.
+2026-07-17 04:10:07.489	local	SYSTEM	System					Stormbreak — 3
+2026-07-17 04:10:08.472	local	SYSTEM	System					Stormbreak — 2
+2026-07-17 04:10:09.487	local	SYSTEM	System					Stormbreak — 1
+2026-07-17 04:10:10.481	local	SYSTEM	System					FIGHT!
+2026-07-17 04:10:10.483	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30|grace_ms=30000|reward_seed=4294967300
+2026-07-17 04:10:10.483	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-17 04:10:10.483	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-17 04:10:10.483	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-17 04:10:10.490	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=5
+2026-07-17 04:10:10.490	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=5
+2026-07-17 04:10:10.491	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=1
+2026-07-17 04:10:10.491	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=1
+2026-07-17 04:10:10.491	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=2
+2026-07-17 04:10:10.491	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=3
+2026-07-17 04:10:10.496	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=3
+2026-07-17 04:10:10.496	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=4
+2026-07-17 04:10:10.496	server	SYSTEM	System					SBREC|v=1|phase=POPULATION|rivals=5|normals=12|elites=2|caches=5|motes=3|wisps=3
+2026-07-17 04:10:10.791	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=4
+2026-07-17 04:10:11.108	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=2
+2026-07-17 04:10:11.403	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=4
+2026-07-17 04:10:14.585	server	MONSTER_EMOTE	Storm Warden	0xF1300DBC080000CF				gathers the storm — PULSE incoming!
+2026-07-17 04:10:14.585	server	SYSTEM	System					SBREC|v=1|phase=WARDEN|cue=telegraph|id=207
+2026-07-17 04:10:16.493	server	SYSTEM	System					SBREC|v=1|phase=AIDISENGAGE|slot=4|hp=32|maxhp=100
+2026-07-17 04:10:17.499	server	SYSTEM	System					SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=2
+2026-07-17 04:10:17.999	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=4|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-17 04:10:19.490	server	SYSTEM	System					SBREC|v=1|phase=AIDISENGAGE|slot=1|hp=34|maxhp=100
+2026-07-17 04:10:19.506	server	SYSTEM	System					SBREC|v=1|phase=EMBER|owner=bot|slot=4|rank=1|burst=18|targets=1|radius=30
+2026-07-17 04:10:20.476	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=5
+2026-07-17 04:10:20.477	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=4
+2026-07-17 04:10:20.477	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=3
+2026-07-17 04:10:20.477	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=2
+2026-07-17 04:10:20.478	local	SAY	Morphhero	0x0000000000000001				.stormbreak ability
+2026-07-17 04:10:20.487	server	SYSTEM	System					Stormbreak: Gale Arc (rank 1) hit for 24! Rival knocked back.
+2026-07-17 04:10:20.488	local	SYSTEM	System					Gale Arc R1 — 24
+2026-07-17 04:10:20.499	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=1|kind=normal|level=1|xp=10|sg=6|remaining=12|token=198
+2026-07-17 04:10:20.499	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=4|kind=normal|level=1|xp=10|sg=6|remaining=11|token=205
+2026-07-17 04:10:20.500	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=4|restored=1
+2026-07-17 04:10:20.519	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=4|dmg=4|ticks_left=2
+2026-07-17 04:10:20.573	local	SYSTEM	System					Morphhero killed Moss.
+2026-07-17 04:10:21.101	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=elite|target=2
+2026-07-17 04:10:21.600	server	SYSTEM	System					SBREC|v=1|phase=ELIM|slot=4|placement=6|remaining=5|by=none
+2026-07-17 04:10:21.600	local	SYSTEM	System					Rival down — 5 remain
+2026-07-17 04:10:21.602	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=4|dmg=4|ticks_left=1
+2026-07-17 04:10:22.470	server	SYSTEM	System					SBREC|v=1|phase=AIDISENGAGE|slot=2|hp=28|maxhp=100
+2026-07-17 04:10:22.520	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=5|kind=normal|level=1|xp=10|sg=5|remaining=10|token=196
+2026-07-17 04:10:22.520	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=2|kind=normal|level=1|xp=10|sg=5|remaining=9|token=202
+2026-07-17 04:10:22.520	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=4|dmg=4|ticks_left=0
+2026-07-17 04:10:23.510	server	SYSTEM	System					SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=1
+2026-07-17 04:10:24.032	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-17 04:10:24.466	local	SAY	Morphhero	0x0000000000000001				.stormbreak perf
+2026-07-17 04:10:24.480	server	SYSTEM	System					Stormbreak perf: ai_updates=30071 ai_avg_us=0 ai_max_us=38 world_mean_ms=2 world_last_ms=4
+2026-07-17 04:10:25.090	server	MONSTER_EMOTE	Storm Warden	0xF1300DBC080000D0				gathers the storm — PULSE incoming!
+2026-07-17 04:10:25.090	server	SYSTEM	System					SBREC|v=1|phase=WARDEN|cue=telegraph|id=208
+2026-07-17 04:10:25.482	server	SYSTEM	System					SBREC|v=1|phase=AIDISENGAGE|slot=3|hp=14|maxhp=100
+2026-07-17 04:10:25.482	local	SYSTEM	System					Gale Arc ready
+2026-07-17 04:10:25.529	server	SYSTEM	System					SBREC|v=1|phase=EMBER|owner=bot|slot=2|rank=1|burst=18|targets=1|radius=30
+2026-07-17 04:10:26.503	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=5|kind=normal|level=1|xp=20|sg=11|remaining=8|token=197
+2026-07-17 04:10:26.503	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=2|kind=normal|level=1|xp=20|sg=9|remaining=7|token=201
+2026-07-17 04:10:26.503	server	SYSTEM	System					SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=0
+2026-07-17 04:10:26.531	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+2026-07-17 04:10:26.531	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=2
+2026-07-17 04:10:27.036	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=5|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-17 04:10:27.087	server	SYSTEM	System					SBREC|v=1|phase=WARDEN|cue=pulse|id=208|dmg=12|hits=1
+2026-07-17 04:10:27.509	server	SYSTEM	System					SBREC|v=1|phase=ELIM|slot=3|placement=5|remaining=4|by=none
+2026-07-17 04:10:27.510	local	SYSTEM	System					Rival down — 4 remain
+2026-07-17 04:10:27.529	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=1
+2026-07-17 04:10:28.595	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=0
+2026-07-17 04:10:28.595	server	SYSTEM	System					SBREC|v=1|phase=EMBER|owner=bot|slot=5|rank=1|burst=18|targets=1|radius=30
+2026-07-17 04:10:29.533	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=5|restored=1
+2026-07-17 04:10:29.533	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=5|dmg=4|ticks_left=2
+2026-07-17 04:10:30.503	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=1|kind=normal|level=1|xp=20|sg=10|remaining=6|token=199
+2026-07-17 04:10:30.503	server	SYSTEM	System					SBREC|v=1|phase=ELIM|slot=2|placement=4|remaining=3|by=none
+2026-07-17 04:10:30.503	local	SYSTEM	System					Rival down — 3 remain
+2026-07-17 04:10:30.528	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=5|dmg=4|ticks_left=1
+2026-07-17 04:10:30.660	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=elite|target=5
+2026-07-17 04:10:31.543	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=5|dmg=4|ticks_left=0
+2026-07-17 04:10:31.544	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=1|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-17 04:10:33.056	server	SYSTEM	System					SBREC|v=1|phase=EMBER|owner=bot|slot=1|rank=1|burst=18|targets=1|radius=30
+2026-07-17 04:10:34.048	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=1|restored=1
+2026-07-17 04:10:34.052	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=2
+2026-07-17 04:10:34.658	server	MONSTER_EMOTE	Storm Warden	0xF1300DBC080000D0				gathers the storm — PULSE incoming!
+2026-07-17 04:10:34.658	server	SYSTEM	System					SBREC|v=1|phase=WARDEN|cue=telegraph|id=208
+2026-07-17 04:10:35.042	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=1
+2026-07-17 04:10:36.064	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=0
+2026-07-17 04:10:36.065	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=5|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-17 04:10:36.650	local	SYSTEM	System					Warden pulse — 12!
+2026-07-17 04:10:36.650	server	SYSTEM	System					SBREC|v=1|phase=WARDEN|cue=pulse|id=208|dmg=12|hits=3|player_hp=8000
+2026-07-17 04:10:37.512	server	SYSTEM	System					SBREC|v=1|phase=ELIM|slot=1|placement=3|remaining=2|by=none
+2026-07-17 04:10:37.512	local	SYSTEM	System					Rival down — 2 remain
+2026-07-17 04:10:37.512	server	SYSTEM	System					SBREC|v=1|phase=ELIM|slot=5|placement=2|remaining=1|by=none
+2026-07-17 04:10:37.512	local	SYSTEM	System					Rival down — 1 remain
+2026-07-17 04:10:37.512	server	SYSTEM	System					SBREC|v=1|phase=VICTORY|radius=30
+2026-07-17 04:10:37.513	server	SYSTEM	System					SBREC|v=1|phase=RESULT|placement=1|elims=0|kills=0|sg=0|time_ms=27038
+2026-07-17 04:10:37.513	local	SYSTEM	System					You win!
+2026-07-17 04:10:37.513	local	SYSTEM	System					Placement 1 — 0 eliminations, 0 creatures
+2026-07-17 04:10:47.513	local	SYSTEM	System					You gain 85 experience.
+2026-07-17 04:10:47.513	local	SYSTEM	System					Discovered The Headland! Gained 85 experience.
+2026-07-17 04:10:47.777	local	SYSTEM	System					Joined channel: General - Alterac Mountains
+2026-07-17 04:10:47.778	local	SYSTEM	System					Joined channel: LocalDefense - Alterac Mountains
+2026-07-17 04:10:53.837	local	SAY	Morphhero	0x0000000000000001				.stormbreak status

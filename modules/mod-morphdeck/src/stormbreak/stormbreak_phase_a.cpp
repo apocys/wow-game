@@ -2,11 +2,14 @@
 #include "Chat.h"
 #include "CommandScript.h"
 #include "Creature.h"
+#include "Log.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
+#include "StringFormat.h"
 #include "TemporarySummon.h"
+#include "UpdateTime.h"
 #include "WorldSession.h"
 #include "stormbreak_ability.h"
 #include "stormbreak_attribution.h"
@@ -255,6 +258,30 @@ static uint32 OwnerSlotOf(State const& state, ObjectGuid guid)
             return i + 1;
     return Ledger::InvalidSlot;
 }
+
+// C24 (AC-14): server-log correlation seam. Every match-lifecycle transition writes one
+// LOG_INFO line keyed by the match identity (host player GUID + generation — the same pair
+// every scheduled closure gates on, and the pair the FIGHT record's reward_seed is minted
+// from), so the worldserver log alone correlates match ID, participant GUIDs, action/result,
+// and cleanup outcome against the client-observed SBREC stream. Purely additive observability:
+// no gameplay read/write, no wire change. The `morphdeck` logger is enabled at runtime in the
+// (gitignored) env/dist/etc/worldserver.conf; without it these lines fall to the root logger.
+static void LogMatch(ObjectGuid guid, uint32 generation, std::string_view what)
+{
+    LOG_INFO("morphdeck.stormbreak", "match={}:{} {}", guid.ToString(), generation, what);
+}
+
+// C24 (AC-14): rival-AI update cost accumulator — the "AI decision cost" half of the
+// performance evidence. RivalAI::UpdateAI wraps its body with two steady_clock reads and
+// accumulates here; the `.stormbreak perf` dev command reports and resets the window.
+// Not a gameplay state: never read by any decision, cleared on read.
+struct AiPerfWindow
+{
+    uint64 updates = 0;
+    uint64 totalUs = 0;
+    uint64 maxUs = 0;
+};
+static AiPerfWindow RivalAiPerf;
 
 static bool IsCurrent(ObjectGuid guid, uint32 generation)
 {
@@ -818,6 +845,11 @@ static void EndMatch(ObjectGuid guid, uint32 generation, char const* result)
         Protocol::ProtocolVersion, state.resolution.placement[Resolution::PlayerSlot],
         state.resolution.eliminations[Resolution::PlayerSlot], state.creaturesDefeated,
         state.stormglass, timeMs);
+    LogMatch(guid, generation, Acore::StringFormat(
+        "RESULT outcome={} placement={} elims={} kills={} sg={} time_ms={}", result,
+        state.resolution.placement[Resolution::PlayerSlot],
+        state.resolution.eliminations[Resolution::PlayerSlot], state.creaturesDefeated,
+        state.stormglass, timeMs));
     player->GetSession()->SendAreaTriggerMessage(std::string_view(result) == "VICTORY" ? "You win!" : "You fell!");
     SendHud(player, "Placement {} — {} eliminations, {} creatures",
         state.resolution.placement[Resolution::PlayerSlot],
@@ -866,6 +898,10 @@ static void ConsumeEliminatedRivals(Player* player, State& state)
             ChatHandler(player->GetSession()).PSendSysMessage(
                 "SBREC|v={}|phase=ELIM|slot={}|placement={}|remaining={}|by=none",
                 Protocol::ProtocolVersion, slot, elim.placement, elim.remaining);
+        LogMatch(player->GetGUID(), state.generation, Acore::StringFormat(
+            "ELIM slot={} guid={} placement={} remaining={} by={}", slot, state.bots[i].ToString(),
+            elim.placement, elim.remaining,
+            killer < Resolution::ContestantCount && killer != slot ? std::to_string(killer) : "none"));
         SendHud(player, "Rival down — {} remain", elim.remaining);
     }
 }
@@ -893,9 +929,14 @@ static void ResultTick(ObjectGuid guid, uint32 generation)
         Resolution::Elimination const elim =
             Resolution::Eliminate(state.resolution, Resolution::PlayerSlot, Resolution::UnattributedSlot);
         if (elim.fresh)
+        {
             ChatHandler(player->GetSession()).PSendSysMessage(
                 "SBREC|v={}|phase=ELIM|slot=0|placement={}|remaining={}|by=none",
                 Protocol::ProtocolVersion, elim.placement, elim.remaining);
+            LogMatch(guid, generation, Acore::StringFormat(
+                "ELIM slot=0 guid={} placement={} remaining={} by=none", guid.ToString(),
+                elim.placement, elim.remaining));
+        }
         EndMatch(guid, generation, "DEFEAT");
     }
     else if (Resolution::SoleSurvivor(state.resolution, Resolution::PlayerSlot))
@@ -985,6 +1026,18 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
             Resolution::Register(it->second.resolution, i + 1);
         }
     it->second.fightStart = std::chrono::steady_clock::now();
+    // C24 (AC-14): the participant roster in the server log — player GUID (slot 0) plus every
+    // summoned rival's slot/name/GUID — and the reward seed the FIGHT wire record states, so
+    // one grep correlates this match's log lines with the client-observed SBREC stream.
+    {
+        std::string participants = Acore::StringFormat("0:player:{}", player->GetGUID().ToString());
+        for (uint32 i = 0; i < RivalCount; ++i)
+            if (it->second.bots[i])
+                participants += Acore::StringFormat(" {}:{}:{}", i + 1, Protocol::RivalNames[i],
+                    it->second.bots[i].ToString());
+        LogMatch(guid, generation, Acore::StringFormat("FIGHT reward_seed={} participants=[{}]",
+            it->second.rewardSeed, participants));
+    }
     EnsureWisps(player, it->second);
     SummonPveMobs(player, it->second);
     SummonCaches(player, it->second);
@@ -1051,23 +1104,52 @@ static void Cleanup(Player* player, bool restore)
         return;
 
     State state = it->second;
+    // C24 (AC-14): tally what this teardown actually despawns (a GUID whose creature is
+    // already gone counts as tracked, not despawned) so the CLEANUP log line below states
+    // the real outcome instead of the requested one.
+    uint32 despawnedBots = 0, despawnedWisps = 0, despawnedPve = 0, despawnedCaches = 0, despawnedMotes = 0;
     for (ObjectGuid botGuid : state.bots)
         if (Creature* bot = ObjectAccessor::GetCreature(*player, botGuid))
+        {
             bot->DespawnOrUnsummon();
+            ++despawnedBots;
+        }
     for (ObjectGuid wispGuid : state.wisps)
         if (Creature* wisp = ObjectAccessor::GetCreature(*player, wispGuid))
+        {
             wisp->DespawnOrUnsummon();
+            ++despawnedWisps;
+        }
     for (PveMob const& mob : state.pveMobs)
         if (Creature* creature = ObjectAccessor::GetCreature(*player, mob.guid))
+        {
             creature->DespawnOrUnsummon();
+            ++despawnedPve;
+        }
     for (ObjectGuid cacheGuid : state.caches)
         if (Creature* cache = ObjectAccessor::GetCreature(*player, cacheGuid))
+        {
             cache->DespawnOrUnsummon();
+            ++despawnedCaches;
+        }
     for (ObjectGuid moteGuid : state.motes)
         if (Creature* mote = ObjectAccessor::GetCreature(*player, moteGuid))
+        {
             mote->DespawnOrUnsummon();
+            ++despawnedMotes;
+        }
+    uint32 trackedBots = 0;
+    for (ObjectGuid botGuid : state.bots)
+        if (botGuid)
+            ++trackedBots;
+    uint32 const boundaryMarkers = static_cast<uint32>(state.boundary.size());
     ClearBoundary(player, state);
     Sessions.erase(it);
+    LogMatch(player->GetGUID(), state.generation, Acore::StringFormat(
+        "CLEANUP session_erased=1 restore={} despawned bots={}/{} wisps={}/{} pve={}/{} caches={}/{} motes={}/{} boundary={}",
+        restore ? 1 : 0, despawnedBots, trackedBots, despawnedWisps, state.wisps.size(),
+        despawnedPve, state.pveMobs.size(), despawnedCaches, state.caches.size(),
+        despawnedMotes, state.motes.size(), boundaryMarkers));
 
     // A rival-cast Rootsnare may have left the player below normal run speed; the deferred restore
     // no-ops now the session is gone, so force the baseline unconditionally — no teardown (match end,
@@ -1521,7 +1603,21 @@ public:
             RivalCastDecision(me);
         }
 
+        // C24 (AC-14): the override wraps the unchanged AI body with two steady_clock reads
+        // and accumulates into the global AiPerfWindow — the "AI decision cost" evidence the
+        // `.stormbreak perf` dev command reports. Pure observation: no decision reads it.
         void UpdateAI(uint32 diff) override
+        {
+            auto const start = std::chrono::steady_clock::now();
+            UpdateAIInner(diff);
+            uint64 const us = static_cast<uint64>(std::chrono::duration_cast<std::chrono::microseconds>(
+                std::chrono::steady_clock::now() - start).count());
+            ++RivalAiPerf.updates;
+            RivalAiPerf.totalUs += us;
+            RivalAiPerf.maxUs = std::max(RivalAiPerf.maxUs, us);
+        }
+
+        void UpdateAIInner(uint32 diff)
         {
             // The recover scan runs in AND out of combat: a wounded rival seeks a Mending
             // Mote (AC-10 RECOVER) even once its fight has ended — health does not stop
@@ -2107,7 +2203,8 @@ public:
             { "replay", HandleReplay, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "grant", HandleGrant, rbac::RBAC_PERM_COMMAND_DEV, Console::No },
             { "xp", HandleXp, rbac::RBAC_PERM_COMMAND_DEV, Console::No },
-            { "wound", HandleWound, rbac::RBAC_PERM_COMMAND_DEV, Console::No }
+            { "wound", HandleWound, rbac::RBAC_PERM_COMMAND_DEV, Console::No },
+            { "perf", HandlePerf, rbac::RBAC_PERM_COMMAND_DEV, Console::No }
         };
         static ChatCommandTable root = { { "stormbreak", sub } };
         return root;
@@ -2128,6 +2225,9 @@ public:
         Sessions.emplace(player->GetGUID(), State{ player->GetMapId(), player->GetPositionX(),
             player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, {}, {}, {}, {}, 0.0f,
             generation, false, {}, {} });
+        LogMatch(player->GetGUID(), generation, Acore::StringFormat(
+            "ENTER return_map={} return_pos=({:.1f},{:.1f},{:.1f})", player->GetMapId(),
+            player->GetPositionX(), player->GetPositionY(), player->GetPositionZ()));
         player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
 
         ObjectGuid guid = player->GetGUID();
@@ -2228,8 +2328,11 @@ public:
         // reward tokens from the finished match are now rejected), forget claimed ids,
         // and clear every slot. StartMatch re-registers the owners for the fresh match.
         Ledger::Reset(it->second.ledger);
+        uint32 const priorGeneration = it->second.generation;
         uint32 generation = NextGeneration++;
         it->second.generation = generation;
+        LogMatch(player->GetGUID(), priorGeneration,
+            Acore::StringFormat("REPLAY next_generation={}", generation));
 
         player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
         ScheduleCountdown(player, player->GetGUID(), generation);
@@ -2453,6 +2556,21 @@ public:
         return true;
     }
 
+    // Dev diagnostic (C24, AC-14 performance evidence), following HandleWound's pattern: report
+    // the rival-AI update-cost window accumulated since the last read (count, average, max) next
+    // to the world updater's own mean/last tick so one line correlates AI cost with tick cost,
+    // then reset the window. Observation only — prints and clears, mutates no match state.
+    static bool HandlePerf(ChatHandler* handler)
+    {
+        uint64 const avgUs = RivalAiPerf.updates ? RivalAiPerf.totalUs / RivalAiPerf.updates : 0;
+        handler->PSendSysMessage(
+            "Stormbreak perf: ai_updates={} ai_avg_us={} ai_max_us={} world_mean_ms={} world_last_ms={}",
+            RivalAiPerf.updates, avgUs, RivalAiPerf.maxUs,
+            sWorldUpdateTime.GetAverageUpdateTime(), sWorldUpdateTime.GetLastUpdateTime());
+        RivalAiPerf = {};
+        return true;
+    }
+
     static bool HandleXp(ChatHandler* handler, uint32 amount)
     {
         Player* player = handler->GetPlayer();
@@ -2510,7 +2628,10 @@ public:
         if (Sessions.contains(player->GetGUID()))
             Cleanup(player, false);
 
-        // Fresh snapshot, not a replay: the disconnected match's records are gone.
+        // Fresh snapshot, not a replay: the disconnected match's records are gone. The
+        // session (and its generation) died with the logout, so the correlation line
+        // carries generation 0 — "no live match" — alongside the stranded player's GUID.
+        LogMatch(player->GetGUID(), 0, "FORFEIT reason=reconnect");
         ChatHandler(player->GetSession()).PSendSysMessage(
             "SBREC|v={}|phase=FORFEIT|reason=reconnect", Protocol::ProtocolVersion);
         player->GetSession()->SendAreaTriggerMessage("Stormbreak — match forfeit (reconnect).");

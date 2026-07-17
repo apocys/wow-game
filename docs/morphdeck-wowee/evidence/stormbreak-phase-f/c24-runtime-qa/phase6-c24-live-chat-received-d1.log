@@ -1,0 +1,58 @@
+# WoWee chat log started 2026-07-17 04:14:21.372
+# timestamp	source	type	sender	sender_guid	receiver	receiver_guid	channel	message
+2026-07-17 04:14:21.678	local	SYSTEM	System					MOTD: Welcome to an AzerothCore server.
+2026-07-17 04:14:21.678	local	SYSTEM	System					MOTD: |cffFF4A2DThis server runs on AzerothCore|r |cff3CE7FFwww.azerothcore.org|r
+2026-07-17 04:14:27.812	local	SYSTEM	System					Joined channel: General
+2026-07-17 04:14:27.812	local	SYSTEM	System					Joined channel: Trade
+2026-07-17 04:14:27.812	local	SYSTEM	System					Joined channel: LocalDefense
+2026-07-17 04:14:27.812	local	SYSTEM	System					Joined channel: LookingForGroup
+2026-07-17 04:14:27.812	local	SYSTEM	System					Joined channel: Local
+2026-07-17 04:14:34.291	local	SAY	Morphhero	0x0000000000000001				.revive
+2026-07-17 04:14:34.299	local	SYSTEM	System					Joined channel: General - Alterac Mountains
+2026-07-17 04:14:34.299	local	SYSTEM	System					Joined channel: LocalDefense - Alterac Mountains
+2026-07-17 04:14:34.299	local	SYSTEM	System					Joined channel: WorldDefense
+2026-07-17 04:14:35.291	local	SAY	Morphhero	0x0000000000000001				.gm off
+2026-07-17 04:14:35.306	local	SYSTEM	System					GM mode is OFF
+2026-07-17 04:14:36.288	local	SAY	Morphhero	0x0000000000000001				.modify hp 8000
+2026-07-17 04:14:36.303	server	SYSTEM	System					You changed HP of |cffffffff|Hplayer:Morphhero|h[Morphhero]|h|r to 8000/8000.
+2026-07-17 04:14:37.793	local	SAY	Morphhero	0x0000000000000001				.stormbreak enter
+2026-07-17 04:14:38.770	server	SYSTEM	System					Stormbreak: entering arena.
+2026-07-17 04:14:38.914	local	SYSTEM	System					Stormbreak — 3
+2026-07-17 04:14:39.901	local	SYSTEM	System					Stormbreak — 2
+2026-07-17 04:14:40.823	local	SYSTEM	System					Stormbreak — 1
+2026-07-17 04:14:41.823	local	SYSTEM	System					FIGHT!
+2026-07-17 04:14:41.828	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30|grace_ms=30000|reward_seed=4294967302
+2026-07-17 04:14:41.828	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-17 04:14:41.828	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-17 04:14:41.828	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-17 04:14:41.843	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=5
+2026-07-17 04:14:41.843	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=5
+2026-07-17 04:14:41.843	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=1
+2026-07-17 04:14:41.843	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=1
+2026-07-17 04:14:41.843	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=2
+2026-07-17 04:14:41.851	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=3
+2026-07-17 04:14:41.851	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=3
+2026-07-17 04:14:41.851	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=4
+2026-07-17 04:14:41.854	server	SYSTEM	System					SBREC|v=1|phase=POPULATION|rivals=5|normals=12|elites=2|caches=5|motes=3|wisps=3
+2026-07-17 04:14:42.159	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=4
+2026-07-17 04:14:42.465	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=2
+2026-07-17 04:14:42.754	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=4
+2026-07-17 04:14:45.829	server	MONSTER_EMOTE	Storm Warden	0xF1300DBC0800016B				gathers the storm — PULSE incoming!
+2026-07-17 04:14:45.829	server	SYSTEM	System					SBREC|v=1|phase=WARDEN|cue=telegraph|id=363
+2026-07-17 04:14:47.832	server	SYSTEM	System					SBREC|v=1|phase=AIDISENGAGE|slot=4|hp=34|maxhp=100
+2026-07-17 04:14:48.844	server	SYSTEM	System					SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=2
+2026-07-17 04:14:49.340	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=4|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-17 04:14:49.829	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=3|kind=normal|level=1|xp=10|sg=6|remaining=12|token=359
+2026-07-17 04:14:50.840	server	SYSTEM	System					SBREC|v=1|phase=EMBER|owner=bot|slot=4|rank=1|burst=18|targets=1|radius=30
+2026-07-17 04:14:50.840	server	SYSTEM	System					SBREC|v=1|phase=AIDISENGAGE|slot=3|hp=22|maxhp=100
+2026-07-17 04:14:50.840	server	SYSTEM	System					SBREC|v=1|phase=AIDISENGAGE|slot=2|hp=32|maxhp=100
+2026-07-17 04:14:50.840	server	SYSTEM	System					SBREC|v=1|phase=AIDISENGAGE|slot=5|hp=33|maxhp=100
+2026-07-17 04:14:51.458	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=elite|target=2
+2026-07-17 04:14:51.837	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=4
+2026-07-17 04:14:51.837	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=1
+2026-07-17 04:14:51.837	server	SYSTEM	System					SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=1
+2026-07-17 04:14:51.839	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=4|restored=1
+2026-07-17 04:14:51.839	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=4|dmg=4|ticks_left=2
+2026-07-17 04:14:52.350	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-17 04:14:52.350	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-17 04:14:52.350	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=5|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1

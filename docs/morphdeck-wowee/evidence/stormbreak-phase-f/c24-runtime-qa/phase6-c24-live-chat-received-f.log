@@ -1,0 +1,73 @@
+# WoWee chat log started 2026-07-17 04:15:40.558
+# timestamp	source	type	sender	sender_guid	receiver	receiver_guid	channel	message
+2026-07-17 04:15:40.959	local	SYSTEM	System					MOTD: Welcome to an AzerothCore server.
+2026-07-17 04:15:40.959	local	SYSTEM	System					MOTD: |cffFF4A2DThis server runs on AzerothCore|r |cff3CE7FFwww.azerothcore.org|r
+2026-07-17 04:15:40.985	local	SYSTEM	System					Joined channel: General
+2026-07-17 04:15:40.985	local	SYSTEM	System					Joined channel: Trade
+2026-07-17 04:15:40.985	local	SYSTEM	System					Joined channel: LocalDefense
+2026-07-17 04:15:40.985	local	SYSTEM	System					Joined channel: LookingForGroup
+2026-07-17 04:15:40.985	local	SYSTEM	System					Joined channel: Local
+2026-07-17 04:15:41.889	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=0
+2026-07-17 04:15:42.686	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=1|kind=normal|level=1|xp=10|sg=6|remaining=7|token=408
+2026-07-17 04:15:42.686	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=2|kind=normal|level=1|xp=20|sg=10|remaining=6|token=412
+2026-07-17 04:15:44.546	local	SAY	Morphhero	0x0000000000000001				.revive
+2026-07-17 04:15:44.688	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=5|kind=normal|level=1|xp=10|sg=5|remaining=5|token=406
+2026-07-17 04:15:44.688	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=3|kind=normal|level=1|xp=20|sg=9|remaining=4|token=413
+2026-07-17 04:15:44.778	server	MONSTER_EMOTE	Storm Warden	0xF1300DBC080001A2				gathers the storm — PULSE incoming!
+2026-07-17 04:15:44.778	server	SYSTEM	System					SBREC|v=1|phase=WARDEN|cue=telegraph|id=418
+2026-07-17 04:15:45.555	local	SAY	Morphhero	0x0000000000000001				.cheat god on
+2026-07-17 04:15:45.569	server	SYSTEM	System					Godmode is ON. You won't take damage.
+2026-07-17 04:15:46.517	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-17 04:15:46.539	local	SAY	Morphhero	0x0000000000000001				.gm off
+2026-07-17 04:15:46.549	local	SYSTEM	System					GM mode is OFF
+2026-07-17 04:15:46.671	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=1
+2026-07-17 04:15:46.770	local	SYSTEM	System					Warden pulse — 12!
+2026-07-17 04:15:46.770	server	SYSTEM	System					SBREC|v=1|phase=WARDEN|cue=pulse|id=418|dmg=12|hits=2|player_hp=8000
+2026-07-17 04:15:47.678	server	SYSTEM	System					SBREC|v=1|phase=ELIM|slot=2|placement=5|remaining=4|by=none
+2026-07-17 04:15:47.678	local	SYSTEM	System					Rival down — 4 remain
+2026-07-17 04:15:48.040	local	SAY	Morphhero	0x0000000000000001				.stormbreak enter
+2026-07-17 04:15:48.053	server	SYSTEM	System					Stormbreak: already inside.
+2026-07-17 04:15:49.025	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+2026-07-17 04:15:49.686	server	SYSTEM	System					SBREC|v=1|phase=ELIM|slot=1|placement=4|remaining=3|by=none
+2026-07-17 04:15:49.686	local	SYSTEM	System					Rival down — 3 remain
+2026-07-17 04:15:50.788	server	MONSTER_EMOTE	Storm Warden	0xF1300DBC080001A2				gathers the storm — PULSE incoming!
+2026-07-17 04:15:50.788	server	SYSTEM	System					SBREC|v=1|phase=WARDEN|cue=telegraph|id=418
+2026-07-17 04:15:51.689	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=3|kind=normal|level=2|xp=30|sg=13|remaining=3|token=405
+2026-07-17 04:15:52.772	local	SYSTEM	System					Warden pulse — 12!
+2026-07-17 04:15:52.772	server	SYSTEM	System					SBREC|v=1|phase=WARDEN|cue=pulse|id=418|dmg=12|hits=1|player_hp=8000
+2026-07-17 04:15:56.691	server	SYSTEM	System					SBREC|v=1|phase=SHRINK|radius=24|phase_n=1|dmg_pct=2
+2026-07-17 04:15:56.692	local	SYSTEM	System					The storm shrinks!
+2026-07-17 04:15:56.692	server	SYSTEM	System					SBREC|v=1|phase=AISTORM|slot=5|dmg=2|hp=43
+2026-07-17 04:15:56.780	server	MONSTER_EMOTE	Storm Warden	0xF1300DBC080001A2				gathers the storm — PULSE incoming!
+2026-07-17 04:15:56.780	server	SYSTEM	System					SBREC|v=1|phase=WARDEN|cue=telegraph|id=418
+2026-07-17 04:15:58.111	server	SYSTEM	System					SBREC|v=1|phase=AIESCAPE|slot=5|radius=24
+2026-07-17 04:15:58.790	local	SYSTEM	System					Warden pulse — 12!
+2026-07-17 04:15:58.790	server	SYSTEM	System					SBREC|v=1|phase=WARDEN|cue=pulse|id=418|dmg=12|hits=1|player_hp=8000
+2026-07-17 04:15:59.526	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=12|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-17 04:16:01.020	server	SYSTEM	System					SBREC|v=1|phase=EMBER|owner=bot|slot=3|rank=1|burst=20|targets=1|radius=24
+2026-07-17 04:16:02.024	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+2026-07-17 04:16:02.024	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=3|dmg=4|ticks_left=2
+2026-07-17 04:16:02.609	server	SYSTEM	System					SBREC|v=1|phase=AGGRO|kind=normal|target=5
+2026-07-17 04:16:02.784	server	MONSTER_EMOTE	Storm Warden	0xF1300DBC080001A2				gathers the storm — PULSE incoming!
+2026-07-17 04:16:02.784	server	SYSTEM	System					SBREC|v=1|phase=WARDEN|cue=telegraph|id=418
+2026-07-17 04:16:03.023	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=3|dmg=4|ticks_left=1
+2026-07-17 04:16:04.027	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=3|dmg=4|ticks_left=0
+2026-07-17 04:16:05.553	local	SAY	Morphhero	0x0000000000000001				.stormbreak cache
+2026-07-17 04:16:05.558	server	SYSTEM	System					SBREC|v=1|phase=LEVELUP|level=2|xp=25|hp=112|maxhp=112|sg=24
+2026-07-17 04:16:05.558	local	SYSTEM	System					Stormbreak — level 2!
+2026-07-17 04:16:05.558	server	SYSTEM	System					SBREC|v=1|phase=CACHE|xp=15|sg=20|remaining=4|token=422
+2026-07-17 04:16:05.558	server	SYSTEM	System					Stormbreak: cache opened — 15 xp, 20 sg.
+2026-07-17 04:16:06.511	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=3
+2026-07-17 04:16:08.039	local	SAY	Morphhero	0x0000000000000001				.go xyz -266.67 -246.9 101
+2026-07-17 04:16:10.038	local	SAY	Morphhero	0x0000000000000001				.stormbreak cache
+2026-07-17 04:16:10.052	server	SYSTEM	System					SBREC|v=1|phase=CACHE|xp=15|sg=20|remaining=3|token=419
+2026-07-17 04:16:10.053	server	SYSTEM	System					Stormbreak: cache opened — 15 xp, 20 sg.
+2026-07-17 04:16:12.039	local	SAY	Morphhero	0x0000000000000001				.stormbreak status
+2026-07-17 04:16:12.052	server	SYSTEM	System					Stormbreak: inside — level 2 xp 40 hp 112/112 sg 44.
+2026-07-17 04:16:12.052	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-17 04:16:12.052	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-17 04:16:14.042	local	SAY	Morphhero	0x0000000000000001				.stormbreak leave
+2026-07-17 04:16:14.072	server	SYSTEM	System					Stormbreak: returned.
+2026-07-17 04:16:19.430	local	SYSTEM	System					Joined channel: General - Alterac Mountains
+2026-07-17 04:16:19.430	local	SYSTEM	System					Joined channel: LocalDefense - Alterac Mountains
+2026-07-17 04:16:19.430	local	SYSTEM	System					Joined channel: WorldDefense
