@@ -30,6 +30,13 @@ constexpr uint32 ProtocolVersion = 1;
 // states the zero cost explicitly rather than omitting it, so a client/probe can rely on it.
 constexpr uint32 AbilityCostStormglass = 0;
 
+// AC-04/AC-10 "Brin, Cinder, Luma, Moss, Vale": the five rival contestants' canonical names,
+// indexed by (ledger slot - 1). Single authority for the C22 acceptance suite and the runtime
+// summon naming, so the roster can never drift between them. The creature template keeps one
+// entry (the client resolves names per-entry through its query cache); the server-side name
+// is set per summoned rival from this table.
+constexpr std::array<std::string_view, 5> RivalNames = {{ "Brin", "Cinder", "Luma", "Moss", "Vale" }};
+
 // The full emitted SBREC phase vocabulary, pinned in one place so a reviewer sees the whole
 // wire surface at a glance and a test (U13) guards against accidental drift or a silent
 // version bump. Every tag the runtime emits appears here — HELLO is the new C12 handshake;

@@ -247,6 +247,29 @@ TEST(StormbreakAbility, ProtocolVersionContract)
         EXPECT_TRUE(contains(phase)) << "missing wire phase: " << phase;
 }
 
+// --- U26: the canonical rival roster — exactly five slots, each with its own name (AC-04/AC-10, C22) ---
+
+TEST(StormbreakAbility, RivalNamesRosterContract)
+{
+    // One canonical name per rival ledger slot (1..5), pinned by name so a roster change is a
+    // conscious design change. The runtime summon loop names each rival from this same table.
+    static constexpr std::array<std::string_view, 5> expected = {{
+        "Brin", "Cinder", "Luma", "Moss", "Vale"
+    }};
+    ASSERT_EQ(Protocol::RivalNames.size(), expected.size());
+    for (size_t i = 0; i < expected.size(); ++i)
+        EXPECT_EQ(Protocol::RivalNames[i], expected[i]) << "slot " << (i + 1);
+
+    // All five names are distinct and non-empty — "five named AI slots" can never collapse
+    // into duplicates without failing here.
+    for (size_t i = 0; i < Protocol::RivalNames.size(); ++i)
+    {
+        EXPECT_FALSE(Protocol::RivalNames[i].empty());
+        for (size_t j = i + 1; j < Protocol::RivalNames.size(); ++j)
+            EXPECT_NE(Protocol::RivalNames[i], Protocol::RivalNames[j]);
+    }
+}
+
 // --- U14: pure remaining-cooldown math, and its invariant with the OffCooldown boolean gate (C12) ---
 
 TEST(StormbreakAbility, CooldownRemainingMs)

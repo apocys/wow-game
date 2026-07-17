@@ -25,6 +25,7 @@
 #include <cmath>
 #include <array>
 #include <limits>
+#include <string>
 #include <string_view>
 #include <unordered_map>
 #include <utility>
@@ -47,6 +48,8 @@ constexpr uint32 BoundaryEntry = 900101;
 constexpr uint32 WispEntry = 900102;
 constexpr uint32 BoundaryMarkerCount = 24;
 constexpr uint32 RivalCount = 5;
+// The canonical rival roster (Protocol::RivalNames) must cover exactly one name per slot.
+static_assert(Protocol::RivalNames.size() == RivalCount, "one canonical name per rival slot");
 // Protocol::ProtocolVersion is single-sourced in stormbreak_protocol.h (Protocol::ProtocolVersion) so the
 // runtime and the unit tests read one wire version; the former local constant was relocated there.
 // C17 contestant separation (AC-04/AC-08): the player holds the arena centre and the five rivals
@@ -930,6 +933,11 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
             Position::NormalizeOrientation(azimuth + static_cast<float>(M_PI)),
             TEMPSUMMON_MANUAL_DESPAWN))
         {
+            // C22 (AC-04/AC-10 "five named AI slots"): each rival carries its slot's canonical
+            // name from the pinned Protocol::RivalNames roster. Server-authoritative — records,
+            // emotes, and logs read this name; the client's per-entry query cache still shows
+            // the template name until the roster gets its own entries (recorded residue).
+            bot->SetName(std::string(Protocol::RivalNames[i]));
             it->second.bots[i] = bot->GetGUID();
             // Seed the rival's ability loadout (Phase 4 Gate C13) so the AI casts through the shared seam:
             // Rootsnare (slot 0) + Ember Bloom (slot 1). Both are offensive, both target the player, and
