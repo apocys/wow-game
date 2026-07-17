@@ -3,9 +3,7 @@
 -- the nearest wounded contestant (player or rival bot) within reach, mirroring the passive cache.
 SET @MOTE := 900106;
 
-DELETE FROM `creature_template_model` WHERE `CreatureID` = @MOTE;
 DELETE FROM `creature_template` WHERE `entry` = @MOTE;
-
 INSERT INTO `creature_template` (
   `entry`, `difficulty_entry_1`, `difficulty_entry_2`, `difficulty_entry_3`, `KillCredit1`, `KillCredit2`,
   `name`, `subname`, `IconName`, `gossip_menu_id`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
@@ -22,5 +20,6 @@ INSERT INTO `creature_template` (
   1.0, 1, 1, 1, 0, 0, 1, 0, 0, '', 12340
 );
 
+DELETE FROM `creature_template_model` WHERE `CreatureID` = @MOTE;
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`)
 VALUES (@MOTE, 0, 1141, 1.0, 1.0, 12340);

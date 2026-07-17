@@ -1,10 +1,14 @@
 # mod-morphdeck
 
-AzerothCore module for the MorphDeck comparison track.
+AzerothCore module for the MorphDeck comparison track. Since 2026-07 it also hosts the **Stormbreak Arena** vertical slice (see below).
 
 ## Current milestone
 
 M2 foundation: module compiles/loads, creates per-character state, and can grant/test Purrli -> Deck 1/12 -> Wind Curl placeholder.
+
+## Stormbreak Arena
+
+`src/stormbreak/` contains the server-authoritative Stormbreak Arena slice: `stormbreak_phase_a.cpp` (match lifecycle, summons, commands, `SBREC v=1` record emission, cleanup) plus eleven header-only pure models (protocol, ability, loadout, progression, ledger, reward, resolution, storm, warden, attribution, reconnect) pinned by the gtest suites in `tests/`. Player surface: `.stormbreak enter|leave|status|ability <slot>|cache|replay` (+ dev `grant|xp|wound|perf`). World-DB content is limited to summon-only creature templates 900100–900110 under `data/sql/updates/pending_db_world/`; match state is memory-only and never touches MorphDeck/character persistence. Full documentation: `docs/morphdeck-wowee/STORMBREAK_IMPLEMENTATION_NOTE.md` and `docs/morphdeck-wowee/STORMBREAK_PROGRESS.md`.
 
 Included now:
 

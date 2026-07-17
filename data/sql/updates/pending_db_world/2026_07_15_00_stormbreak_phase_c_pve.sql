@@ -45,9 +45,7 @@
 --     contestant's actual path engage (AC-09 "readable aggro").
 SET @MARAUDER := 900103;
 
-DELETE FROM `creature_template_model` WHERE `CreatureID` = @MARAUDER;
 DELETE FROM `creature_template` WHERE `entry` = @MARAUDER;
-
 INSERT INTO `creature_template` (
   `entry`, `difficulty_entry_1`, `difficulty_entry_2`, `difficulty_entry_3`, `KillCredit1`, `KillCredit2`,
   `name`, `subname`, `IconName`, `gossip_menu_id`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
@@ -64,15 +62,14 @@ INSERT INTO `creature_template` (
   0.372549, 1, 1, 0, 0, 0, 1, 0, 0, 'stormbreak_rival', 12340
 );
 
+DELETE FROM `creature_template_model` WHERE `CreatureID` = @MARAUDER;
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`)
 VALUES (@MARAUDER, 0, 1141, 1.0, 1.0, 12340);
 
 -- Storm Warden: elite anchor of the pack — same verified model, larger scale.
 SET @WARDEN := 900104;
 
-DELETE FROM `creature_template_model` WHERE `CreatureID` = @WARDEN;
 DELETE FROM `creature_template` WHERE `entry` = @WARDEN;
-
 INSERT INTO `creature_template` (
   `entry`, `difficulty_entry_1`, `difficulty_entry_2`, `difficulty_entry_3`, `KillCredit1`, `KillCredit2`,
   `name`, `subname`, `IconName`, `gossip_menu_id`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
@@ -89,5 +86,6 @@ INSERT INTO `creature_template` (
   1.078431, 1, 1, 0, 0, 0, 1, 0, 0, 'stormbreak_rival', 12340
 );
 
+DELETE FROM `creature_template_model` WHERE `CreatureID` = @WARDEN;
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`)
 VALUES (@WARDEN, 0, 1141, 1.3, 1.0, 12340);

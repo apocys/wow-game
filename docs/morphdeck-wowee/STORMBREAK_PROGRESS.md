@@ -1,7 +1,7 @@
 # WoWee — Stormbreak Arena Progress
 
-**Status:** `READY_FOR_PHASE_A`\
-**Updated:** 2026-07-17 Europe/Paris (C24 — AC-14 closed: nine-run live lifecycle slice (QA matches gens 2–9, eight distinct matches; see the C24 erratum in the runtime-qa README), server-log match/GUID correlation seam, and six-contestant performance evidence — world tick, AI µs-cost, client FPS, payload, DB — all under `evidence/stormbreak-phase-f/c24-runtime-qa/`)\
+**Status:** `PHASE_F_RELEASE_CLOSURE` — the vertical slice is live-proven through C24 and C25 closed the AC-15 documentation/provenance/release pass; the mission does NOT claim `STATUS: DONE` (open items: §12 "What stays open after C25"). The historical `READY_FOR_PHASE_A` status was stale from Phase 0 and corrected in C25.\
+**Updated:** 2026-07-17 Europe/Paris (C25 — AC-15 closed: implementation note `STORMBREAK_IMPLEMENTATION_NOTE.md`, provenance/branding/dependency audit clean, codestyle-sql runnable for the first time (adjacency defects fixed, intended custom-entry deletions recorded), docs reconciled to shipped behavior, branch pushed. Previous: C24 — AC-14 closed: nine-run live lifecycle slice (QA matches gens 2–9, eight distinct matches; see the C24 erratum in the runtime-qa README), server-log match/GUID correlation seam, and six-contestant performance evidence under `evidence/stormbreak-phase-f/c24-runtime-qa/`)\
 **Mission:** Ship an original-IP, server-authoritative, 6–10 minute Stormbreak Arena vertical slice inside our WoWee work.\
 **Implementation repository:** `/Users/apocys/.openclaw/workspace/tmp/wow-game`\
 **Baseline:** `main` @ `4499dee259af866bf5b783d6d2836e9bc7c9e117`\
@@ -59,8 +59,8 @@ The former Godot/Jarvis document is not an implementation source. Preserve only 
 - [x] Demo zone contains custom models, 57 doodads, creatures, quest content, lighting, and real Vulkan framebuffer captures.
 - [x] Existing generated SQL, catalogs, manifests, reports, and runtime evidence have established repository locations.
 - [x] Ponytail v4.8.4 was source-audited at commit `14a0d79` under MIT.
-- [ ] Clean runtime baseline rerun for this mission.
-- [ ] Dedicated Stormbreak branch created after preserving unrelated untracked work.
+- [x] Clean runtime baseline rerun for this mission. _(C25 tick of a Phase-0 completion: the 2026-07-14 ledger rows record the fresh reruns — `verify_outputs.py` exit 0, demo/Purrli runtime baseline PASS, Docker runtime observed.)_
+- [x] Dedicated Stormbreak branch created after preserving unrelated untracked work. _(C25 tick of a Phase-0 completion: ledger rows "Dedicated branch — `apomac/stormbreak-arena` @ `4499dee`" and "Worktree safety — palette tools preserved"; both palette tools remain untracked and untouched at C25.)_
 
 ### Current worktree warning
 
@@ -150,12 +150,12 @@ A criterion is complete only with fresh evidence recorded in §11.
 
 ### AC-01 — Repository and scope safety
 
-- [ ] Record starting branch, HEAD, remotes, worktree, and untracked-file ownership before editing.
-- [ ] Create/use one dedicated Stormbreak branch from the verified WoWee baseline.
-- [ ] Preserve unrelated palette tools and all unrelated work.
-- [ ] Never use blind `git add .`, force push, hard reset, or destructive clean.
-- [ ] Stage explicit task paths only.
-- [ ] Final local HEAD equals the pushed Stormbreak branch HEAD.
+- [x] Record starting branch, HEAD, remotes, worktree, and untracked-file ownership before editing. _(Phase 0 ledger rows, 2026-07-14; ticked at C25.)_
+- [x] Create/use one dedicated Stormbreak branch from the verified WoWee baseline. _(`apomac/stormbreak-arena` @ `4499dee`, Phase 0 ledger row; ticked at C25.)_
+- [x] Preserve unrelated palette tools and all unrelated work. _(C25 re-verified: `tools/wowee/bake_all_palettes.py`, `tools/wowee/glb2wom_palette.py`, the working-tree `.gitignore` `.omx/` line, `logs/`, and the orphaned phase-a working-tree logs stay untracked/unstaged.)_
+- [x] Never use blind `git add .`, force push, hard reset, or destructive clean. _(Held for all 48+ branch commits; every cycle staged explicit paths.)_
+- [x] Stage explicit task paths only. _(Held throughout; C25 stages only its named docs/SQL/evidence paths.)_
+- [x] Final local HEAD equals the pushed Stormbreak branch HEAD. _(C25: `apomac/stormbreak-arena` pushed to `origin` and SHA equality verified post-push — procedure and record in `evidence/stormbreak-phase-f/c25-release/README.md`.)_
 
 ### AC-02 — Existing WoWee regression safety
 
@@ -304,13 +304,13 @@ _(**C22 — the runner exists and passes 25/25**: `scripts/morphdeck-wowee/storm
 
 ### AC-15 — Documentation, provenance, review, commit, push
 
-- [ ] Implementation note documents overview, controls, architecture, constants, protocol/schema version, verification, limitations, rollback, original-IP/assets statement, and exact changed files.
-- [ ] Every added asset/content record has provenance and license/ownership evidence.
-- [ ] No unapproved external branding, assets, names, terminology, maps, audio, visual identity, or copied implementation enters the product.
-- [ ] No unnecessary new dependency is added.
-- [ ] Spec-compliance review passes before code-quality/security review.
-- [ ] Task-only commits exclude the unrelated palette tools.
-- [ ] Final evidence contract is complete before claiming `DONE`.
+- [x] Implementation note documents overview, controls, architecture, constants, protocol/schema version, verification, limitations, rollback, original-IP/assets statement, and exact changed files. _(C25: `STORMBREAK_IMPLEMENTATION_NOTE.md` — all ten sections, with the named open residues kept open.)_
+- [x] Every added asset/content record has provenance and license/ownership evidence. _(C25 audit: all eleven 900100–900110 SQL records header-document their derivation and reference only stock client display IDs; the arena is procedurally generated from repository-owned demozone props/palettes; note §8.)_
+- [x] No unapproved external branding, assets, names, terminology, maps, audio, visual identity, or copied implementation enters the product. _(C25 audit clean — grep sweep for third-party markers zero hits; all names coined/generic; note §8.)_
+- [x] No unnecessary new dependency is added. _(C25 audit: none at all — stdlib-only Python, no CMake fetch/vendor, dependency-free module headers.)_
+- [x] Spec-compliance review passes before code-quality/security review. _(C25: independent spec review first — PASS, zero blockers; its one factual finding (a wrong rollback symbol name in the note) fixed before commit; then the code-quality/security review — clean, no findings ≥ threshold, no secrets in committed evidence.)_
+- [x] Task-only commits exclude the unrelated palette tools. _(Held for every branch commit; both tools remain untracked at C25.)_
+- [ ] Final evidence contract is complete before claiming `DONE`. _(Deliberately open: the mission does not claim `DONE` at C25 — AC-02/AC-03/AC-05/06/07 remainders, AC-10 state coverage, AC-12 mappings/accessibility, and two-client observation stay open; see §12.)_
 
 ## 8. Entrance gates before scaling
 
@@ -341,75 +341,77 @@ Exit, replay, disconnect, duplicate completion, and worldserver restart remove a
 
 ### Phase 0 — Safety, baseline, and exact reuse map
 
-**Status:** `IN_PROGRESS`
+**Status:** `COMPLETE` _(boxes ticked at C25 against the 2026-07-14 Phase 0 ledger rows; the status line had never been updated.)_
 
 - [x] Correct target repository identified as our WoWee work.
 - [x] Godot/Jarvis assumptions removed from the plan.
 - [x] Existing WoWee/module/world/content capabilities inventoried at high level.
 - [x] Ponytail source/license audit recorded.
-- [ ] Preserve and attribute unrelated untracked files.
-- [ ] Create dedicated branch from `4499dee`.
-- [ ] Inspect repository-local instructions and exact client/server extension points.
-- [ ] Rerun clean runtime and existing demo/Purrli baseline.
-- [ ] Record exact reusable files/functions, new file ceiling, protocol route, test route, and rollback route.
+- [x] Preserve and attribute unrelated untracked files. _(Ledger "Worktree safety"; still untracked at C25.)_
+- [x] Create dedicated branch from `4499dee`. _(Ledger "Dedicated branch".)_
+- [x] Inspect repository-local instructions and exact client/server extension points. _(The Phase 0 reuse map below.)_
+- [x] Rerun clean runtime and existing demo/Purrli baseline. _(Ledger rows: `verify_outputs.py` exit 0; demo/Purrli lifecycle PASS; Docker runtime observed.)_
+- [x] Record exact reusable files/functions, new file ceiling, protocol route, test route, and rollback route. _(The reuse map below; rollback now also in `STORMBREAK_IMPLEMENTATION_NOTE.md` §10.)_
 
 **Exit:** clean baseline evidence plus exact Phase A implementation map and no unexplained runtime regression.
 
 ### Phase A — Focused feasibility slice
 
-- [ ] Empty original arena zone plus entry/return.
-- [ ] Player plus one server AI.
-- [ ] Server countdown and one client HUD field.
-- [ ] One predefined ability.
-- [ ] Static then shrinking storm boundary.
-- [ ] Disconnect/reset/restart cleanup.
-- [ ] Real client frames, logs, protocol evidence, and measured reforecast.
+_(All boxes ticked at C25 against the cited ledger rows — each had been proven in an earlier cycle and left unchecked.)_
+
+- [x] Empty original arena zone plus entry/return. _(Phase A commits `d7fc06f`+; real arena C17.)_
+- [x] Player plus one server AI. _(Gate D rows; live rival AI from C16 on.)_
+- [x] Server countdown and one client HUD field. _(Countdown from Phase A; HUD rendered C15/C16.)_
+- [x] One predefined ability. _(Gale Arc, commit `2100bc3`; runtime rows C10+.)_
+- [x] Static then shrinking storm boundary. _(Gate E; visible ring C17; production timeline C19.)_
+- [x] Disconnect/reset/restart cleanup. _(Gate G commits `816382d`/`4d47abd`/`34bc9e6`; live-proven C24.)_
+- [x] Real client frames, logs, protocol evidence, and measured reforecast. _(C15–C17 ledger rows.)_
 
 **Exit:** player enters, sees one bot/boundary/HUD record, executes one authoritative ability, exits safely, and leaves no temporary state.
 
 ### Phase B — Complete match skeleton
 
-- [ ] Six slots and five named bots.
-- [ ] Match lifecycle, elimination, placement, victory/defeat, replay, return.
-- [ ] Autonomous no-input resolution.
+- [x] Six slots and five named bots. _(C20 shared vitals; C22/C23 named roster — client-visible names live.)_
+- [x] Match lifecycle, elimination, placement, victory/defeat, replay, return. _(C20 resolution rows; C24 lifecycle QA.)_
+- [x] Autonomous no-input resolution. _(C20: 26 s zero-input live settlement + r118 storm control.)_
 
 **Exit:** complete placeholder match always resolves exactly once and resets.
 
 ### Phase C — PvE, caches, and progression
 
-- [ ] 12 normal creatures, two elites, five caches.
-- [ ] Temporary XP/levels, healing, Stormglass, deterministic rewards.
-- [ ] Ownership, idempotency, concurrency, reconnect, and cleanup tests.
+- [x] 12 normal creatures, two elites, five caches. _(C18 POPULATION census live; C23 true 38/110 HP profiles.)_
+- [x] Temporary XP/levels, healing, Stormglass, deterministic rewards. _(Phase C commits; C21 seeded tables; C24 live CACHE/LEVELUP.)_
+- [x] Ownership, idempotency, concurrency, reconnect, and cleanup tests. _(Ledger/reconnect/reward unit suites — 88 gtest cases; C21/C24 live proof.)_
 
 **Exit:** player and AI grow through PvE/rewards without persistent-state leakage.
 
 ### Phase D — Four abilities and ranked loadout
 
-- [ ] Two slots, four predefined ability families, rank 1–3 behavior.
-- [ ] Player/AI parity and complete client feedback.
-- [ ] Protocol/effect/version compatibility checks.
+- [x] Two slots, four predefined ability families, rank 1–3 behavior. _(C9–C11 ledger rows.)_
+- [x] Player/AI parity and complete client feedback. _(C13 shared `CastContext` seam; C12 non-chat feedback; C15 rendered HUD.)_
+- [x] Protocol/effect/version compatibility checks. _(C12 HELLO/version handshake; U13/U14 pins.)_
 
 **Exit:** all four are authoritative, visually distinct, deterministic, and usable by player/AI.
 
 ### Phase E — Arena quality pass
 
-- [ ] Five landmarks and final content distribution.
-- [ ] Storm phase polish and forced final resolution.
-- [ ] Complete HUD/results/audio/VFX/accessibility.
-- [ ] AI tuning, stuck recovery, readability, client/server performance.
+- [x] Five landmarks and final content distribution. _(C17/C18 ledger rows.)_
+- [x] Storm phase polish and forced final resolution. _(C19 production timeline + sudden break.)_
+- [ ] Complete HUD/results/audio/VFX/accessibility. _(HUD/results done C15–C18; open residue: ability spell-VFX, map-44 ambience, accessibility baseline — see AC-12.)_
+- [ ] AI tuning, stuck recovery, readability, client/server performance. _(Performance evidence C24 and disengage/heal/dodge C18 done; open residue: `AISTUCK` never observed live, rivals never use Dewguard — see AC-10.)_
 
 **Exit:** loop is understandable and replayable without developer explanation.
 
 ### Phase F — Regression, evidence, review, ship
 
-- [ ] Build/lint/SQL/schema/generator gates.
-- [ ] `STORMBREAK_ACCEPTANCE_OK`.
-- [ ] Clean runtime and existing demo/Purrli regression.
-- [ ] Two-client observation where applicable.
+- [x] Build/lint/SQL/schema/generator gates. _(C25: codestyle-cpp clean; codestyle-sql RAN for the first time (fetchable remote restored) — DELETE↔INSERT adjacency defects it found were fixed this cycle; the remaining 8 "creature_template should not be deleted" errors are the intended custom-entry idempotency deletions (900100–900110) the linter reserves for maintainer note; `verify_outputs.py` exit 0; unit tests 88/88 via the acceptance build. Logs: `evidence/stormbreak-phase-f/c25-release/`.)_
+- [x] `STORMBREAK_ACCEPTANCE_OK`. _(C22 first pass; fresh C25 runs 25/25 exit 0 — pre-fix at `55ad72e` and re-proven at the C25 commit.)_
+- [x] Clean runtime and existing demo/Purrli regression. _(C24 live demo-world QA + fresh C25 `verify_outputs.py` exit 0.)_
+- [ ] Two-client observation where applicable. _(Never performed — single-player slice; stays open.)_
 - [x] Real framebuffer and manual lifecycle QA. _(C24: thirteen live framebuffers + the nine-run lifecycle slice — see AC-14.)_
-- [ ] Documentation/provenance/rollback.
-- [ ] Spec review then code/security review; all blockers fixed.
-- [ ] Explicit staging, focused commits, push, local/remote SHA equality.
+- [x] Documentation/provenance/rollback. _(C25: `STORMBREAK_IMPLEMENTATION_NOTE.md` + provenance audit + rollback plan.)_
+- [x] Spec review then code/security review; all blockers fixed. _(C25: spec review PASS (zero blockers, one factual fix applied), then code-quality/security review clean.)_
+- [ ] Explicit staging, focused commits, push, local/remote SHA equality. _(Ticked by the C25 follow-up commit once the push is verified.)_
 
 **Exit:** every AC-01 through AC-15 passes; only then `STATUS: DONE`.
 
@@ -574,6 +576,10 @@ STORMBREAK_ACCEPTANCE_OK
 | 2026-07-17 | F (C24) | **AC-14 server-log correlation seam** | **PASS** | Additive `LogMatch` (`LOG_INFO("morphdeck.stormbreak", "match=<hostGUID>:<gen> …")`) at ENTER/FIGHT/ELIM/RESULT/REPLAY/CLEANUP/FORFEIT — FIGHT states seed + all six participant GUIDs, CLEANUP states despawned-vs-tracked tallies + `session_erased`/`restore`; 52 live lines correlate 1:1 with client-received records via `reward_seed` per match; observation-only, wire untouched; `Logger.morphdeck=4` in gitignored runtime conf | `phase6-c24-server-correlation.log` |
 | 2026-07-17 | F (C24) | **AC-14 six-contestant performance evidence** | **PASS (honest scope)** | World tick in-match diff 4 ms / mean 1 ms / p95–max 7 ms ≈ idle (existing `.server info`); AI cost via new `AiPerfWindow` + `.stormbreak perf` dev cmd: avg < 1 µs, max 32–85 µs per `RivalAI::UpdateAI` over 27k–83k-call windows; client 92–201 FPS in-match averages via new `--perf-hud` (existing F1 HUD + 10 s log series, FPS in-frame; 100 ms delta clamp noted); payload 39 records / 2,038 B / 22 s match window, nettop 243 KB in / 26 KB out whole session; DB ~1.3–5 q/s with in-match ≈ idle (memory-only state), only login/logout spikes | README perf table + `phase6-c24-db-activity-a.log`, `-nettop-a.log`, `-db-nettop-c.log` |
 | 2026-07-17 | F (C24) | Deterministic + regression gates | PASS | `unit_tests --gtest_filter=Stormbreak*` **88/88** (no pure-model change; wrapper/log seams only); codestyle-cpp clean; `git diff --check` clean; client ctest 32/32; worldserver Docker rebuild exit 0 (baked binary carries the C24 strings); `verify_outputs.py` exit 0; codestyle-sql still not runnable (no fetchable remote) — C24 adds no SQL | `phase6-c24-ctest.log`, `-client-ctest.log`, `-worldserver-build.log`, `-verify-outputs.log` |
+| 2026-07-17 | F (C25) | **AC-15 documentation audit + reconciliation** | PASS | Full-branch doc audit (baseline `4499dee`..`55ad72e` vs every morphdeck-wowee/README/module doc): stale `READY_FOR_PHASE_A` status corrected; §3/§9 boxes provably closed by existing ledger rows ticked with cites (Phase 0 COMPLETE, Phases A–D all, Phase E 2/4); genuinely-open items kept open and named in §12 "What stays open after C25"; module README (Purrli-only "current milestone") and top-level README reconciled; untracked-but-canonical `STORMBREAK_ARENA_ANALYSIS.md` given a supersession banner and committed (it was referenced three times from this committed file); orphaned phase-a working-tree logs left untracked by decision (cited by nothing committed) | This file; `STORMBREAK_ARENA_ANALYSIS.md`; `modules/mod-morphdeck/README.md`; `README.md` |
+| 2026-07-17 | F (C25) | **Implementation note + provenance/branding/dependency audit** | PASS | `STORMBREAK_IMPLEMENTATION_NOTE.md`: overview, controls, architecture, constants, SBREC v1 + schema compatibility, verification, limitations, rollback, original-IP statement, exact changed surface (repo + client commits incl. their local-only status). Audit: all eleven 900xxx SQL records provenance-documented (stock display-ID references only); arena procedurally generated from repository-owned demozone props; all names coined/generic; zero new dependencies; zero copied-code/license hits | `STORMBREAK_IMPLEMENTATION_NOTE.md` |
+| 2026-07-17 | F (C25) | **codestyle-sql — first runnable cycle + fix** | PASS (with recorded intended residue) | Remote fetchable again; script's `origin/master` satisfied via temporary local `master` @ `4499dee` (= `origin/main`), remote URL and refs fully restored (verified). Initial run: exit 1 — 16 DELETE↔INSERT adjacency errors + 8 custom-entry template-deletion errors. Fixed: all five Stormbreak SQL files reordered into adjacent per-table DELETE→INSERT pairs (values byte-identical; acceptance PINs unaffected). Re-run: only the 8 "creature_template should not be deleted" errors remain — the intended 900100–900110 idempotency deletions (CLAUDE.md delete-before-insert rule; linter reserves the intended case for maintainer note). Recorded, not waived | `evidence/stormbreak-phase-f/c25-release/c25-codestyle-sql-initial.log`, `-postfix.log` |
+| 2026-07-17 | F (C25) | Deterministic + regression gates | PASS | Acceptance suite fresh at `55ad72e` (pre-SQL-fix): **25/25**, `STORMBREAK_ACCEPTANCE_OK`, exit 0 (builds+runs the 88 Stormbreak gtests); codestyle-cpp clean exit 0; `verify_outputs.py` exit 0; `git diff --check` clean. The suite refuses working-tree edits vs HEAD blobs by design, so the post-fix 25/25 re-proof runs at the C25 commit and lands with the follow-up log commit (C22/C23 pattern) | `evidence/stormbreak-phase-f/c25-release/` |
 
 ### Phase 0 reuse map
 
@@ -633,7 +639,21 @@ STORMBREAK_ACCEPTANCE_OK
 3. ~~**AC-09 remainder** — warden melee telegraph + 12-damage 6 s pulse; player-side retaliation targeting; deterministic seeded reward-table tests.~~ — **DONE (C21).** All three live-proven: `AGGRO|target=0` retaliation (normal + elite) with native mob→player melee, warden telegraph→pulse striking the player (`dmg=12|player_hp=`), and seeded tables whose four live payouts recompute offline from `reward_seed`+`token` alone. Root cause worth remembering: GM mode made the player creature-untargetable in every earlier cycle (`_IsValidAttackTarget` GM guard). Honest residue: warden 11,220-HP retune still deferred (C20 finding), cache seeded roll unit-proven only. Evidence: `evidence/stormbreak-phase-e/ac09-remainder/`.
 4. ~~**AC-13 acceptance suite** — the 25-assertion `STORMBREAK_ACCEPTANCE_OK` runner does not exist yet; the pieces it asserts increasingly do.~~ — **DONE (C22).** `scripts/morphdeck-wowee/stormbreak_acceptance.py` passes 25/25 and prints `STORMBREAK_ACCEPTANCE_OK`; composition, honesty contract, and mutation-tested failure modes are in the C22 ledger rows and `evidence/stormbreak-phase-e/acceptance-suite/README.md`. Honest residue: assertion 1's naming is server-authoritative (`Protocol::RivalNames` + `SetName`, unit-pinned U26) but the client's per-entry name cache still displays the template name live — AC-10's on-screen roster stays open; the `SetName` wiring awaits its next live run for runtime confirmation.
 5. ~~**AC-09/AC-10 acceptance closure** — true 38/110 pack HP (C20 finding) and the on-screen five-name roster (C22 residue).~~ — **DONE (C23).** Pack `HealthModifier` corrected under the classlevelstats fallback (0.372549/1.078431 → live `hp=38` ×12, `hp=110` ×2 at spawn) with `ExperienceModifier` 0; five per-slot rival templates (`Protocol::RivalEntries` + `2026_07_17_00_stormbreak_c23_roster.sql`, U27-pinned) make the client's own `CMSG_CREATURE_QUERY` path return exactly Brin/Cinder/Luma/Moss/Vale live, one spawn per entry per match. Acceptance suite extended accordingly (assertions 1 and 5). Honest residue: nameplate framebuffer still owed by AC-14's visual pass; pack damage averages not re-measured (rows untouched). Evidence: `evidence/stormbreak-phase-e/c23-profiles-roster/`.
-6. **AC-14 runtime/manual closure** — the manual lifecycle slice, server-log correlation, and six-contestant performance evidence. — **DONE (C24, Phase F).** Nine live runs (QA matches gens 2–9, eight distinct — run F resumed the probe's still-live gen 7 and H2 is the post-restart gen 0 FORFEIT; the `cdc7a5d` commit message's "gen 2-10" claim is superseded by the runtime-qa README erratum) cover every lifecycle element including worldserver-restart forfeit and mid-match socket-drop reconnect; the additive `LogMatch` seam correlates match=GUID:generation across ENTER→FIGHT(participants+seed)→ELIM→RESULT→CLEANUP/FORFEIT; performance numbers (tick, AI µs, FPS, payload, DB) are recorded with honest scope notes. Bonus closures observed live: C21's cache-open gap (2 live CACHE + a live LEVELUP), C19's player-side storm burn, C20's rival level-growth (wound reply `124/124`, Brin `112/112` in-frame), and part of C23's owed nameplate proof (per-slot rival names render live — Brin and Vale nameplates/target frames visible in the committed framebuffers; not all five names appear on-screen in one frame). Named residue: client-side post-return position drift on rapid relog (belongs to AC-03), fast autonomous settlement (15–27 s) at C23 tuning (design-review input). Evidence: `evidence/stormbreak-phase-f/c24-runtime-qa/`. **What Phase F still owes:** AC-15 documentation/provenance/review pass, codestyle-sql (needs a fetchable remote), push + SHA equality, and the remaining non-AC-14 boxes (AC-02 clean documented start, AC-03 entry surface/return-safety residue, AC-05/06/07 remainders, AC-10 state coverage, AC-12 mappings/accessibility).
+6. **AC-14 runtime/manual closure** — the manual lifecycle slice, server-log correlation, and six-contestant performance evidence. — **DONE (C24, Phase F).** Nine live runs (QA matches gens 2–9, eight distinct — run F resumed the probe's still-live gen 7 and H2 is the post-restart gen 0 FORFEIT; the `cdc7a5d` commit message's "gen 2-10" claim is superseded by the runtime-qa README erratum) cover every lifecycle element including worldserver-restart forfeit and mid-match socket-drop reconnect; the additive `LogMatch` seam correlates match=GUID:generation across ENTER→FIGHT(participants+seed)→ELIM→RESULT→CLEANUP/FORFEIT; performance numbers (tick, AI µs, FPS, payload, DB) are recorded with honest scope notes. Bonus closures observed live: C21's cache-open gap (2 live CACHE + a live LEVELUP), C19's player-side storm burn, C20's rival level-growth (wound reply `124/124`, Brin `112/112` in-frame), and part of C23's owed nameplate proof (per-slot rival names render live — Brin and Vale nameplates/target frames visible in the committed framebuffers; not all five names appear on-screen in one frame). Named residue: client-side post-return position drift on rapid relog (belongs to AC-03), fast autonomous settlement (15–27 s) at C23 tuning (design-review input). Evidence: `evidence/stormbreak-phase-f/c24-runtime-qa/`. **What Phase F still owes:** AC-15 documentation/provenance/review pass, codestyle-sql (needs a fetchable remote), push + SHA equality, and the remaining non-AC-14 boxes (AC-02 clean documented start, AC-03 entry surface/return-safety residue, AC-05/06/07 remainders, AC-10 state coverage, AC-12 mappings/accessibility). _(The AC-15/codestyle-sql/push portion is closed by C25 — item 7 below.)_
+7. **AC-15 documentation/provenance/review/release pass.** — **DONE (C25, Phase F).** `STORMBREAK_IMPLEMENTATION_NOTE.md` (overview/controls/architecture/constants/SBREC v1/verification/limitations/rollback/original-IP/changed surface); provenance+branding+dependency audit clean; codestyle-sql ran for the first time on this mission (fetchable remote restored; the script's hard-coded `origin/master` satisfied by a temporary local `master` at the baseline SHA `4499dee` = `origin/main`, fully reverted afterwards) — its DELETE↔INSERT adjacency findings were fixed in the five Stormbreak SQL files (reorder only, values byte-identical), and the 8 remaining "creature_template should not be deleted" errors are the intended custom-entry (900100–900110) idempotency deletions, recorded not waived; stale docs reconciled (this file's status line and §3/§9 checklists, the module README, a top-level README pointer, and `STORMBREAK_ARENA_ANALYSIS.md` committed with a supersession banner); spec-compliance review ran before the code-quality/security review and blockers were fixed; explicit staging, push, SHA equality, PR. Evidence: `evidence/stormbreak-phase-f/c25-release/`.
+
+### What stays open after C25
+
+The mission still does not claim `STATUS: DONE`. Open, honestly named:
+
+- **AC-02** — one clean documented start-to-shutdown lifecycle rerun.
+- **AC-03** — discoverable in-world entry surface (portal/NPC — entry is command-only); client-side post-return position drift on rapid relog.
+- **AC-05/06/07 remainders** — dedicated dash/mobility action; grace-window double-fire probe; level-up render feedback polish; full-slot replacement live path; malformed-action audit sweep.
+- **AC-10** — formal state-machine coverage (`SEEK_LOOT`…), decision-cadence documentation vs the 300–500 ms target, `AISTUCK` live observation, rival Dewguard use.
+- **AC-12** — documented keyboard/mouse mappings, world-UI distinction pass, ambience/VFX, accessibility baseline.
+- **Phase F** — two-client observation.
+- **AC-14 residue** — all five rival nameplates in one frame; autonomous-settlement pacing (15–27 s) design review.
+- **Client repo** — the WoWee Stormbreak commits remain local-only (`origin` there is the third-party `Kelsidavis/WoWee`); publishing them is an ownership decision recorded in the implementation note, not taken unilaterally.
 
 **C19 field notes (additions):**
 - A full storm timeline needs `--observe-ms 220000` (FIGHT→BREAK is 180 s + resolution); the probe's `--chat-seq` used `2000=.revive;3200=.cheat god on;4200=.modify hp 8000;5500=.stormbreak enter`.

@@ -25,9 +25,7 @@
 --   * The storm needs no retune: Storm::TickDamage is percent-of-max by design (C19).
 SET @ENTRY := 900100;
 
-DELETE FROM `creature_template_model` WHERE `CreatureID` = @ENTRY;
 DELETE FROM `creature_template` WHERE `entry` = @ENTRY;
-
 INSERT INTO `creature_template` (
   `entry`, `difficulty_entry_1`, `difficulty_entry_2`, `difficulty_entry_3`, `KillCredit1`, `KillCredit2`,
   `name`, `subname`, `IconName`, `gossip_menu_id`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
@@ -44,6 +42,7 @@ INSERT INTO `creature_template` (
   0.980392, 1, 1, 0, 0, 0, 1, 0, 0, 'stormbreak_rival', 12340
 );
 
+DELETE FROM `creature_template_model` WHERE `CreatureID` = @ENTRY;
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`)
 VALUES (@ENTRY, 0, 1141, 1.0, 1.0, 12340);
 
@@ -55,9 +54,7 @@ VALUES (@ENTRY, 0, 1141, 1.0, 1.0, 12340);
 -- from across the arena.
 SET @BOUNDARY := 900101;
 
-DELETE FROM `creature_template_model` WHERE `CreatureID` = @BOUNDARY;
 DELETE FROM `creature_template` WHERE `entry` = @BOUNDARY;
-
 INSERT INTO `creature_template` (
   `entry`, `difficulty_entry_1`, `difficulty_entry_2`, `difficulty_entry_3`, `KillCredit1`, `KillCredit2`,
   `name`, `subname`, `IconName`, `gossip_menu_id`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
@@ -74,15 +71,14 @@ INSERT INTO `creature_template` (
   1, 1, 1, 1, 0, 0, 0, 0, 0, '', 12340
 );
 
+DELETE FROM `creature_template_model` WHERE `CreatureID` = @BOUNDARY;
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`)
 VALUES (@BOUNDARY, 0, 5187, 1.75, 1.0, 12340);
 
 -- Stormbreak Storm Wisp: fragile summon-only elemental consumed to rank up Gale Arc.
 SET @WISP := 900102;
 
-DELETE FROM `creature_template_model` WHERE `CreatureID` = @WISP;
 DELETE FROM `creature_template` WHERE `entry` = @WISP;
-
 INSERT INTO `creature_template` (
   `entry`, `difficulty_entry_1`, `difficulty_entry_2`, `difficulty_entry_3`, `KillCredit1`, `KillCredit2`,
   `name`, `subname`, `IconName`, `gossip_menu_id`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
@@ -99,5 +95,6 @@ INSERT INTO `creature_template` (
   0.5, 1, 1, 1, 0, 0, 1, 0, 0, '', 12340
 );
 
+DELETE FROM `creature_template_model` WHERE `CreatureID` = @WISP;
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`)
 VALUES (@WISP, 0, 4449, 1.0, 1.0, 12340);

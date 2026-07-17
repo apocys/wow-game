@@ -19,9 +19,7 @@ SET @LUMA := 900108;
 SET @MOSS := 900109;
 SET @VALE := 900110;
 
-DELETE FROM `creature_template_model` WHERE `CreatureID` IN (@CINDER, @LUMA, @MOSS, @VALE);
 DELETE FROM `creature_template` WHERE `entry` IN (@CINDER, @LUMA, @MOSS, @VALE);
-
 INSERT INTO `creature_template` (
   `entry`, `difficulty_entry_1`, `difficulty_entry_2`, `difficulty_entry_3`, `KillCredit1`, `KillCredit2`,
   `name`, `subname`, `IconName`, `gossip_menu_id`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
@@ -57,6 +55,7 @@ INSERT INTO `creature_template` (
   0.980392, 1, 1, 0, 0, 0, 1, 0, 0, 'stormbreak_rival', 12340
 );
 
+DELETE FROM `creature_template_model` WHERE `CreatureID` IN (@CINDER, @LUMA, @MOSS, @VALE);
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`)
 VALUES
 (@CINDER, 0, 1141, 1.0, 1.0, 12340),

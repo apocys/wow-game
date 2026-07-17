@@ -2,9 +2,7 @@
 -- Non-attackable (unit_flags 2), friendly faction 35, no AI or script — opened by the `.stormbreak cache` command.
 SET @CACHE := 900105;
 
-DELETE FROM `creature_template_model` WHERE `CreatureID` = @CACHE;
 DELETE FROM `creature_template` WHERE `entry` = @CACHE;
-
 INSERT INTO `creature_template` (
   `entry`, `difficulty_entry_1`, `difficulty_entry_2`, `difficulty_entry_3`, `KillCredit1`, `KillCredit2`,
   `name`, `subname`, `IconName`, `gossip_menu_id`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
@@ -21,5 +19,6 @@ INSERT INTO `creature_template` (
   1.0, 1, 1, 1, 0, 0, 1, 0, 0, '', 12340
 );
 
+DELETE FROM `creature_template_model` WHERE `CreatureID` = @CACHE;
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`)
 VALUES (@CACHE, 0, 1141, 1.0, 1.0, 12340);
