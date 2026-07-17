@@ -6,12 +6,33 @@ Cycle C25 is a docs/provenance/release cycle: no gameplay, protocol, or client c
 
 | Log | What it shows |
 |---|---|
-| `c25-acceptance-pre-fix-at-55ad72e.log` | `stormbreak_acceptance.py` at HEAD `55ad72e` (before the C25 SQL edit): 25/25, `STORMBREAK_ACCEPTANCE_OK`, exit 0. Builds and runs the 88 Stormbreak gtests first. |
+| `c25-acceptance-pre-fix-at-55ad72e.log` | `stormbreak_acceptance.py` at HEAD `55ad72e` (before the C25 SQL edit): 25/25, `STORMBREAK_ACCEPTANCE_OK`, exit 0. Runs 46 distinct pinned Stormbreak gtests across 51 filtered UNIT invocations against the **prebuilt** `build/src/test/unit_tests` binary (the script never builds — it exits FATAL if the binary is missing); see the erratum below. |
 | `c25-acceptance-postcommit.log` | The re-proof at the C25 commit (the suite reads committed HEAD blobs and refuses working-tree drift, so the post-fix run must follow the commit — C22/C23 pattern). Added by the follow-up log commit. |
+| `c25-sentinel-acceptance-postcommit.log` | The 25/25 re-proof at the C25 sentinel-erratum commit (same commit-first pattern). Added by the follow-up log commit. |
 | `c25-codestyle-sql-initial.log` | First runnable codestyle-sql of the mission (exit 1): 16 DELETE↔INSERT adjacency errors across the five Stormbreak SQL files + 8 intended custom-entry `creature_template` deletion errors. |
 | `c25-codestyle-sql-postfix.log` | After the C25 reorder (adjacent per-table DELETE→INSERT pairs, values byte-identical): only the 8 intended custom-entry deletion errors remain (exit 1 by linter design — see below). |
 | `c25-codestyle-cpp.log` | codestyle-cpp clean, exit 0. |
 | `c25-verify-outputs.log` | `verify_outputs.py` exit 0 — demo/Purrli/catalog/SQL generator regression green. |
+
+## Erratum — acceptance-suite scope (supersedes the `f060d14` wording)
+
+The `f060d14` version of this README (and of `STORMBREAK_PROGRESS.md` §11/§13 and
+`STORMBREAK_IMPLEMENTATION_NOTE.md` §6) claimed the acceptance suite "builds and runs the 88
+Stormbreak gtests". Both halves were wrong; the script itself refutes them:
+
+- **It does not build.** `stormbreak_acceptance.py` requires an already-built
+  `build/src/test/unit_tests` binary (`--unit-tests` default) and exits FATAL with
+  "Build it first" if the binary is missing or not executable. No cmake/make step is invoked.
+- **It does not run 88 gtests.** Its 25 assertions carry 21 UNIT check groups that pin
+  **46 distinct Stormbreak gtest cases across 51 filtered invocations** (five cases are
+  re-pinned by more than one assertion; each group is one `--gtest_filter` run whose
+  ran-count must equal its requested count).
+
+Correct statement: the acceptance suite is a *subset* gate over the prebuilt binary. The full,
+unchanged **88/88** Stormbreak suite is attested by the committed C24 log
+`../c24-runtime-qa/phase6-c24-ctest.log` (commit `cdc7a5d`); no C++ source changed between C24
+and C25 (`git diff cdc7a5d..HEAD -- src/ modules/` touches only `modules/mod-morphdeck/README.md`),
+so that result stands for this tree.
 
 ## How codestyle-sql was made runnable
 
