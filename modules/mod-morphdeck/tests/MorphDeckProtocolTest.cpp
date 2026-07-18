@@ -116,3 +116,113 @@ TEST(MorphDeckProtocol, RejectsVersionDriftUnknownMessagesAndInvalidSlots)
     Wire invalidSlot = Encode(ActionBarBinding(1u, 2u, ActionBarSlotCount, ActionKind::CraftedSpell));
     EXPECT_FALSE(Decode(invalidSlot, received));
 }
+
+// --- P1.2 hook-level decision rule: ClassifyActionBarFrame is the COMPLETE logic
+// of the server's private-chat ActionBar hook (the PlayerScript only executes the
+// verdict), so these tests pin the hook's behaviour itself. ---
+
+namespace
+{
+    std::string ValidActivation(uint32 requestId, uint32 slot = 0u)
+    {
+        return EncodeText(ActionBarActivation(requestId, slot, ActionKind::StormbreakAbility));
+    }
+} // namespace
+
+TEST(MorphDeckProtocol, HookActivatesOnlyForAddonSelfWhisper)
+{
+    std::string const frame = ValidActivation(1u, 1u);
+
+    // The one accepted transport: LANG_ADDON whisper to self, in session.
+    auto ok = ClassifyActionBarFrame(WhisperChatType, AddonLanguage, true, frame, true, 0u);
+    EXPECT_TRUE(ok.consume);
+    EXPECT_TRUE(ok.activate);
+    EXPECT_TRUE(ok.remember);
+    EXPECT_EQ(ok.slot, 1u);
+    EXPECT_EQ(ok.requestId, 1u);
+
+    // Non-addon language whisper to self: consumed, can NOT activate.
+    auto wrongLang = ClassifyActionBarFrame(WhisperChatType, 0u, true, frame, true, 0u);
+    EXPECT_TRUE(wrongLang.consume);
+    EXPECT_FALSE(wrongLang.activate);
+
+    // Addon whisper aimed at ANOTHER player (spoof): consumed, can NOT activate.
+    auto notSelf = ClassifyActionBarFrame(WhisperChatType, AddonLanguage, false, frame, true, 0u);
+    EXPECT_TRUE(notSelf.consume);
+    EXPECT_FALSE(notSelf.activate);
+
+    // Non-whisper chat types carrying wire text (SAY=0, PARTY, GUILD...): consumed, dead.
+    for (uint32 chatType : { 0x00u, 0x01u, 0x04u, 0x33u })
+    {
+        auto wrongType = ClassifyActionBarFrame(chatType, AddonLanguage, true, frame, true, 0u);
+        EXPECT_TRUE(wrongType.consume);
+        EXPECT_FALSE(wrongType.activate);
+    }
+}
+
+TEST(MorphDeckProtocol, HookConsumesMalformedWithoutDispatchAndIgnoresNormalChat)
+{
+    // Malformed / semantically invalid wire lines on the correct transport:
+    // consumed (never echoed) but never dispatched.
+    for (char const* bad : {
+        "MDP:",                    // no words
+        "MDP:1:31:1:0:0",          // five words
+        "MDP:1:31:1:0:0:2:9",      // seven words
+        "MDP:1:31:x:0:0:2",        // non-numeric word
+        "MDP:1:31:1:0:0:4294967296:2", // word overflow
+        "MDP:2:31:1:0:0:2",        // version drift
+        "MDP:1:999:1:0:0:2",       // unknown message
+        "MDP:1:31:1:0:0:2 trailing" })
+    {
+        auto v = ClassifyActionBarFrame(WhisperChatType, AddonLanguage, true, bad, true, 0u);
+        EXPECT_TRUE(v.consume) << bad;
+        EXPECT_FALSE(v.activate) << bad;
+        EXPECT_FALSE(v.remember) << bad;
+    }
+
+    // A valid protocol line that is NOT a Stormbreak activation: consumed, no dispatch.
+    std::string const bind = EncodeText(ActionBarBinding(1u, 900001u, 0u, ActionKind::CraftedSpell));
+    auto notActivate = ClassifyActionBarFrame(WhisperChatType, AddonLanguage, true, bind, true, 0u);
+    EXPECT_TRUE(notActivate.consume);
+    EXPECT_FALSE(notActivate.activate);
+
+    // Ordinary speech is not ours at all — never consumed, never dispatched.
+    for (char const* normal : { "hello there", "MDPX not a frame", "", " MDP:1:31:1:0:0:2" })
+    {
+        auto v = ClassifyActionBarFrame(WhisperChatType, AddonLanguage, true, normal, true, 0u);
+        EXPECT_FALSE(v.consume) << normal;
+        EXPECT_FALSE(v.activate) << normal;
+    }
+}
+
+TEST(MorphDeckProtocol, HookReplayCannotRecastAndOutOfMatchRemembersNothing)
+{
+    // First frame casts and advances the watermark to 5.
+    auto first = ClassifyActionBarFrame(WhisperChatType, AddonLanguage, true, ValidActivation(5u), true, 0u);
+    EXPECT_TRUE(first.activate);
+    EXPECT_TRUE(first.remember);
+    EXPECT_EQ(first.requestId, 5u);
+
+    // The identical frame replayed against the advanced watermark: consumed, NO recast.
+    auto replay = ClassifyActionBarFrame(WhisperChatType, AddonLanguage, true, ValidActivation(5u), true, 5u);
+    EXPECT_TRUE(replay.consume);
+    EXPECT_FALSE(replay.activate);
+    EXPECT_FALSE(replay.remember);
+
+    // Stale (older) frame: same fate.
+    auto stale = ClassifyActionBarFrame(WhisperChatType, AddonLanguage, true, ValidActivation(3u), true, 5u);
+    EXPECT_FALSE(stale.activate);
+
+    // requestId 0 can never slip past even a fresh session watermark.
+    auto zero = ClassifyActionBarFrame(WhisperChatType, AddonLanguage, true, ValidActivation(0u), true, 0u);
+    EXPECT_FALSE(zero.activate);
+
+    // Out of match: the frame still dispatches (landing on the seam's own
+    // "Stormbreak: not inside." guard — no combat state exists to change) but
+    // remembers NO watermark: there is no session to poison, and the guard is
+    // what the player hears.
+    auto outside = ClassifyActionBarFrame(WhisperChatType, AddonLanguage, true, ValidActivation(9u), false, 0u);
+    EXPECT_TRUE(outside.consume);
+    EXPECT_TRUE(outside.activate);
+    EXPECT_FALSE(outside.remember);
+}

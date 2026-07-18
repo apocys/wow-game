@@ -193,6 +193,65 @@ inline bool DecodeText(std::string_view text, Envelope& envelope)
         return false; // trailing garbage — not a valid wire line
     return Decode(wire, envelope);
 }
+
+// ── Private-chat hook decision (P1.2) ────────────────────────────────────
+// The COMPLETE decision rule of the server's action-bar chat hook, pure and
+// unit-testable. The PlayerScript is a thin adapter: it feeds the hook inputs in
+// and executes the verdict (suppress / record / dispatch) out. The transport is
+// ONLY the private addon self-whisper — anything else carrying wire text is
+// consumed (transport must never echo) but can never activate.
+
+// Transport surface constants — mirror core SharedDefines (CHAT_MSG_WHISPER,
+// LANG_ADDON). The consumer static_asserts them against the real enums so any
+// core-side drift breaks the build, not the contract.
+constexpr uint32 WhisperChatType = 0x07;       // CHAT_MSG_WHISPER
+constexpr uint32 AddonLanguage = 0xFFFFFFFF;   // LANG_ADDON
+
+struct ActionBarFrame
+{
+    bool consume = false;   // suppress the chat line entirely (it is transport, not speech)
+    bool activate = false;  // dispatch the shared ActivateAbilitySlot(slot) seam
+    bool remember = false;  // record requestId as the session's replay-guard watermark
+    uint32 slot = 0;
+    uint32 requestId = 0;
+};
+
+inline ActionBarFrame ClassifyActionBarFrame(uint32 chatType, uint32 language,
+    bool selfWhisper, std::string_view msg, bool inSession, uint32 lastSeen)
+{
+    ActionBarFrame result;
+    if (!IsWireText(msg))
+        return result; // not ours — normal chat proceeds untouched
+
+    result.consume = true; // wire text NEVER echoes, no matter what follows
+
+    // Transport enforcement: only a LANG_ADDON whisper a player sends to itself
+    // is the activation surface. A SAY/party/guild line, a non-addon whisper, or
+    // a frame whispered AT someone else (spoof attempt) is consumed and dead.
+    if (chatType != WhisperChatType || language != AddonLanguage || !selfWhisper)
+        return result;
+
+    Envelope envelope;
+    if (!DecodeText(msg, envelope))
+        return result; // malformed — consumed, no dispatch
+
+    if (envelope.message != Message::ActionBarActivate ||
+        envelope.value != static_cast<uint32>(ActionKind::StormbreakAbility))
+        return result; // valid protocol, but not a Stormbreak activation
+
+    // Replay guard: within a session only a strictly newer requestId may cast.
+    // Out-of-session frames skip the watermark (nothing to remember) and land on
+    // the dispatch seam's own first guard — "Stormbreak: not inside." — which
+    // touches no combat state.
+    if (inSession && !IsNewerRequest(envelope.requestId, lastSeen))
+        return result; // duplicate / stale — dropped before any combat code
+
+    result.activate = true;
+    result.remember = inSession;
+    result.slot = envelope.slot;
+    result.requestId = envelope.requestId;
+    return result;
+}
 } // namespace MorphDeck::Protocol
 
 #endif // MORPHDECK_PROTOCOL_H

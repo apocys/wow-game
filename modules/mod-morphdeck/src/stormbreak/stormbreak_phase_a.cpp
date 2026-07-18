@@ -2821,42 +2821,41 @@ public:
 // sends it as a PRIVATE addon self-whisper (CHAT_MSG_WHISPER, LANG_ADDON, target = self). This
 // private-chat hook fires inside Player::Whisper BEFORE any packet is built, so returning false
 // consumes the frame with zero echo — no other player, log line, or chat window ever sees the
-// payload. Frames addressed to someone else are NOT transport (a spoof attempt at best) and are
-// swallowed too; only sender==receiver frames activate. The envelope is decoded through the single
-// existing Decode/IsValid gate, replay-guarded by the session's strictly-increasing requestId, and
-// dispatched through the SAME ActivateAbilitySlot seam as `.stormbreak ability` — the server stays
-// the sole combat authority. Malformed wire lines are swallowed silently; normal chat (anything
-// not starting "MDP:") is untouched.
+// payload. The ENTIRE decision — consume, transport enforcement (whisper + addon language +
+// sender==receiver only), single Decode/IsValid gate, replay guard — lives in the pure, unit-tested
+// Protocol::ClassifyActionBarFrame; this adapter only feeds inputs in and executes the verdict:
+// activation dispatches through the SAME ActivateAbilitySlot seam as `.stormbreak ability`, so the
+// server stays the sole combat authority. Normal chat (anything not "MDP:"-framed) is untouched.
+
+// The pure rule mirrors these core enums by value; if core ever drifts, fail the build here —
+// at the adapter — rather than silently changing the transport surface.
+static_assert(MorphDeck::Protocol::WhisperChatType == CHAT_MSG_WHISPER,
+    "morphdeck_protocol.h WhisperChatType must mirror CHAT_MSG_WHISPER");
+static_assert(MorphDeck::Protocol::AddonLanguage == LANG_ADDON,
+    "morphdeck_protocol.h AddonLanguage must mirror LANG_ADDON");
+
 class ActionBar final : public PlayerScript
 {
 public:
     ActionBar() : PlayerScript("StormbreakActionBar", { PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT }) { }
 
-    bool OnPlayerCanUseChat(Player* player, uint32 /*type*/, uint32 /*language*/, std::string& msg, Player* receiver) override
+    bool OnPlayerCanUseChat(Player* player, uint32 type, uint32 language, std::string& msg, Player* receiver) override
     {
-        if (!MorphDeck::Protocol::IsWireText(msg))
-            return true; // not ours — normal whispers proceed unchanged
+        auto it = Sessions.find(player->GetGUID());
+        bool const inSession = it != Sessions.end();
 
-        MorphDeck::Protocol::Envelope envelope;
-        if (receiver == player &&
-            MorphDeck::Protocol::DecodeText(msg, envelope) &&
-            envelope.message == MorphDeck::Protocol::Message::ActionBarActivate &&
-            envelope.value == static_cast<uint32>(MorphDeck::Protocol::ActionKind::StormbreakAbility))
+        auto const verdict = MorphDeck::Protocol::ClassifyActionBarFrame(
+            type, language, receiver == player, msg,
+            inSession, inSession ? it->second.lastActivationRequest : 0u);
+
+        if (verdict.remember)
+            it->second.lastActivationRequest = verdict.requestId;
+        if (verdict.activate)
         {
-            // Replay guard: only a strictly newer requestId may cast; duplicates and
-            // stale replays are dropped BEFORE touching combat state. Out-of-match
-            // frames fall through to ActivateAbilitySlot's own "not inside" guard.
-            auto it = Sessions.find(player->GetGUID());
-            bool const inSession = it != Sessions.end();
-            if (!inSession || MorphDeck::Protocol::IsNewerRequest(envelope.requestId, it->second.lastActivationRequest))
-            {
-                if (inSession)
-                    it->second.lastActivationRequest = envelope.requestId;
-                ChatHandler handler(player->GetSession());
-                ActivateAbilitySlot(&handler, player, envelope.slot);
-            }
+            ChatHandler handler(player->GetSession());
+            ActivateAbilitySlot(&handler, player, verdict.slot);
         }
-        return false; // wire lines are transport — never echoed as speech
+        return !verdict.consume; // wire lines are transport — never echoed as speech
     }
 };
 }
