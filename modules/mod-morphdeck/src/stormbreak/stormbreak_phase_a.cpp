@@ -12,6 +12,7 @@
 #include "TemporarySummon.h"
 #include "UpdateTime.h"
 #include "WorldSession.h"
+#include "morphdeck_protocol.h"
 #include "stormbreak_ability.h"
 #include "stormbreak_attribution.h"
 #include "stormbreak_gate.h"
@@ -224,6 +225,11 @@ struct State
     // per-family cooldowns, and shield. Kept in the trailer (after lastCast), so HandleEnter's positional
     // aggregate initializer leaves it fresh; replay/cleanup clear it exactly like pveKillers.
     std::unordered_map<ObjectGuid, AbilityState> botAbilities{};
+    // P1.2 activation replay guard: highest action-bar requestId consumed this session.
+    // Protocol::IsNewerRequest gates every ActionBarActivate frame against it, so a
+    // duplicated / replayed frame can never double-cast. Trailer member — default 0
+    // (the client starts at 1), and a fresh session (enter or replay) starts clean.
+    uint32 lastActivationRequest = 0;
     // P1.1 explicit Leave surface: the in-arena Warden gatekeeper. StartMatch summons the
     // SAME template the Northshire gatekeeper uses (Gate::NpcEntry, ScriptName
     // 'stormbreak_warden_gate'), so the identical gossip contract — which already offers
@@ -2169,6 +2175,51 @@ static bool CastAbility(CastContext const& ctx, Loadout::Ability ability, uint32
     }
 }
 
+// P1.2 shared player activation seam: the single validated body behind BOTH player routes — the
+// `.stormbreak ability` QA command and the protocol-v1 action-bar activation (chat-hook consumer
+// below). Byte-identical to the accepted C12/C13 HandleAbility body, extracted verbatim so the two
+// entry points can never drift: session/phase/slot guards first, then the SAME CastContext +
+// CastAbility seam the rival AI uses.
+static bool ActivateAbilitySlot(ChatHandler* handler, Player* player, uint32 slotIndex)
+{
+    auto it = Sessions.find(player->GetGUID());
+    if (it == Sessions.end())
+    {
+        handler->PSendSysMessage("Stormbreak: not inside.");
+        return true;
+    }
+    if (it->second.radius <= 0.0f || it->second.ended)
+    {
+        handler->PSendSysMessage(it->second.ended ? "Stormbreak: match finished." : "Stormbreak: fight has not started.");
+        SendHud(player, it->second.ended ? "Match finished" : "Fight not started");
+        return true;
+    }
+
+    if (slotIndex >= Loadout::SlotCount)
+    {
+        handler->PSendSysMessage("Stormbreak: slot must be 0 or 1.");
+        SendHud(player, "Slot must be 0 or 1");
+        return true;
+    }
+
+    State& state = it->second;
+    Loadout::Slot const& slot = Loadout::SlotAt(state.loadout, slotIndex);
+    if (slot.ability == Loadout::Ability::None)
+    {
+        handler->PSendSysMessage("Stormbreak: that slot is empty.");
+        SendHud(player, "Slot {} is empty", slotIndex);
+        return true;
+    }
+
+    // The player casts through the SAME shared seam the rival AI uses (Phase 4 Gate C13): caster
+    // and reporter are the player, `handler` is set so all the player-facing chat/HUD/ready-cue
+    // feedback fires, and the ability state is the player's own State fields — byte-identical to C12.
+    CastContext ctx{
+        player, player, handler, &state, &state.lastCast, &state.shield, state.level, Ledger::PlayerSlot
+    };
+    return CastAbility(ctx, slot.ability, slot.rank);
+}
+
 // Definition of the forward-declared rival AI ability decision (Phase 4 Gate C13). Resolves the owning
 // match and this rival's ledger slot + seeded AbilityState, applies the pure Protocol::ChooseCastSlot
 // readiness rule, and — when a slot is ready — casts it through the SAME shared seam the player uses. A
@@ -2419,43 +2470,7 @@ public:
         Player* player = handler->GetPlayer();
         if (!player)
             return false;
-        auto it = Sessions.find(player->GetGUID());
-        if (it == Sessions.end())
-        {
-            handler->PSendSysMessage("Stormbreak: not inside.");
-            return true;
-        }
-        if (it->second.radius <= 0.0f || it->second.ended)
-        {
-            handler->PSendSysMessage(it->second.ended ? "Stormbreak: match finished." : "Stormbreak: fight has not started.");
-            SendHud(player, it->second.ended ? "Match finished" : "Fight not started");
-            return true;
-        }
-
-        uint32 const slotIndex = slotArg.value_or(0);
-        if (slotIndex >= Loadout::SlotCount)
-        {
-            handler->PSendSysMessage("Stormbreak: slot must be 0 or 1.");
-            SendHud(player, "Slot must be 0 or 1");
-            return true;
-        }
-
-        State& state = it->second;
-        Loadout::Slot const& slot = Loadout::SlotAt(state.loadout, slotIndex);
-        if (slot.ability == Loadout::Ability::None)
-        {
-            handler->PSendSysMessage("Stormbreak: that slot is empty.");
-            SendHud(player, "Slot {} is empty", slotIndex);
-            return true;
-        }
-
-        // The player casts through the SAME shared seam the rival AI uses (Phase 4 Gate C13): caster
-        // and reporter are the player, `handler` is set so all the player-facing chat/HUD/ready-cue
-        // feedback fires, and the ability state is the player's own State fields — byte-identical to C12.
-        CastContext ctx{
-            player, player, handler, &state, &state.lastCast, &state.shield, state.level, Ledger::PlayerSlot
-        };
-        return CastAbility(ctx, slot.ability, slot.rank);
+        return ActivateAbilitySlot(handler, player, slotArg.value_or(0));
     }
 
     // Dev acquisition hook (Phase 4 Gate C10): funnel an ability shard into the board through the
@@ -2800,6 +2815,50 @@ public:
         return true;
     }
 };
+
+// P1.2 protocol-v1 action-bar transport consumer: the command-free player activation route.
+// The WoWee client frames a MorphDeck::Protocol ActionBarActivate envelope as "MDP:..." text and
+// sends it as a PRIVATE addon self-whisper (CHAT_MSG_WHISPER, LANG_ADDON, target = self). This
+// private-chat hook fires inside Player::Whisper BEFORE any packet is built, so returning false
+// consumes the frame with zero echo — no other player, log line, or chat window ever sees the
+// payload. Frames addressed to someone else are NOT transport (a spoof attempt at best) and are
+// swallowed too; only sender==receiver frames activate. The envelope is decoded through the single
+// existing Decode/IsValid gate, replay-guarded by the session's strictly-increasing requestId, and
+// dispatched through the SAME ActivateAbilitySlot seam as `.stormbreak ability` — the server stays
+// the sole combat authority. Malformed wire lines are swallowed silently; normal chat (anything
+// not starting "MDP:") is untouched.
+class ActionBar final : public PlayerScript
+{
+public:
+    ActionBar() : PlayerScript("StormbreakActionBar", { PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT }) { }
+
+    bool OnPlayerCanUseChat(Player* player, uint32 /*type*/, uint32 /*language*/, std::string& msg, Player* receiver) override
+    {
+        if (!MorphDeck::Protocol::IsWireText(msg))
+            return true; // not ours — normal whispers proceed unchanged
+
+        MorphDeck::Protocol::Envelope envelope;
+        if (receiver == player &&
+            MorphDeck::Protocol::DecodeText(msg, envelope) &&
+            envelope.message == MorphDeck::Protocol::Message::ActionBarActivate &&
+            envelope.value == static_cast<uint32>(MorphDeck::Protocol::ActionKind::StormbreakAbility))
+        {
+            // Replay guard: only a strictly newer requestId may cast; duplicates and
+            // stale replays are dropped BEFORE touching combat state. Out-of-match
+            // frames fall through to ActivateAbilitySlot's own "not inside" guard.
+            auto it = Sessions.find(player->GetGUID());
+            bool const inSession = it != Sessions.end();
+            if (!inSession || MorphDeck::Protocol::IsNewerRequest(envelope.requestId, it->second.lastActivationRequest))
+            {
+                if (inSession)
+                    it->second.lastActivationRequest = envelope.requestId;
+                ChatHandler handler(player->GetSession());
+                ActivateAbilitySlot(&handler, player, envelope.slot);
+            }
+        }
+        return false; // wire lines are transport — never echoed as speech
+    }
+};
 }
 
 void AddStormbreakPhaseAScripts()
@@ -2809,4 +2868,5 @@ void AddStormbreakPhaseAScripts()
     new Stormbreak::Lifecycle();
     new Stormbreak::Shield();
     new Stormbreak::WardenGate();
+    new Stormbreak::ActionBar();
 }

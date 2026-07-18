@@ -12,6 +12,8 @@
 #include "Define.h"
 
 #include <array>
+#include <string>
+#include <string_view>
 
 namespace MorphDeck::Protocol
 {
@@ -113,6 +115,83 @@ constexpr Envelope ActionBarBinding(uint32 requestId, uint32 actionId, uint32 sl
 {
     return { ProtocolVersion, Message::ActionBarBind, requestId, actionId, slot,
         static_cast<uint32>(kind) };
+}
+
+constexpr Envelope ActionBarActivation(uint32 requestId, uint32 slot, ActionKind kind)
+{
+    return { ProtocolVersion, Message::ActionBarActivate, requestId, 0u, slot,
+        static_cast<uint32>(kind) };
+}
+
+// Replay guard (P1.2): activation requestIds must be strictly increasing within a
+// session. A duplicate or stale frame (client retry, transport replay) is dropped
+// by the consumer instead of double-casting. requestId 0 is never accepted — the
+// client starts at 1 — so a zeroed frame cannot slip past a fresh session.
+constexpr bool IsNewerRequest(uint32 requestId, uint32 lastSeen)
+{
+    return requestId > lastSeen;
+}
+
+// ── Text framing (P1.2) ──────────────────────────────────────────────────────
+// The runtime transport for player action-bar activation is a PRIVATE addon
+// self-whisper (CMSG_MESSAGECHAT, CHAT_MSG_WHISPER, LANG_ADDON, target = self):
+// the six wire words are framed as "MDP:w0:w1:w2:w3:w4:w5". The private-chat
+// hook consumes the frame before any packet is echoed, so wire lines are never
+// visible to any player. The ':' delimiter (not '|') keeps frames inert even if
+// one ever crossed a path that treats '|' as a hyperlink escape. This is a pure
+// re-encoding of `Wire` — DecodeText defers every semantic check (version,
+// vocabulary, slot bound) to the one existing Decode/IsValid gate, so the text
+// form can never accept an envelope the binary form would reject.
+constexpr std::string_view WireTextMarker = "MDP";
+constexpr char WireTextDelimiter = ':';
+
+inline bool IsWireText(std::string_view text)
+{
+    return text.size() > WireTextMarker.size() &&
+        text.substr(0, WireTextMarker.size()) == WireTextMarker &&
+        text[WireTextMarker.size()] == WireTextDelimiter;
+}
+
+inline std::string EncodeText(Envelope const& envelope)
+{
+    Wire const wire = Encode(envelope);
+    std::string text{ WireTextMarker };
+    for (uint32 const word : wire)
+    {
+        text += WireTextDelimiter;
+        text += std::to_string(word);
+    }
+    return text;
+}
+
+inline bool DecodeText(std::string_view text, Envelope& envelope)
+{
+    if (!IsWireText(text))
+        return false;
+    Wire wire{};
+    std::size_t pos = WireTextMarker.size();
+    for (uint32 i = 0; i < WireWordCount; ++i)
+    {
+        if (pos >= text.size() || text[pos] != WireTextDelimiter)
+            return false;
+        ++pos;
+        std::size_t end = pos;
+        uint64 value = 0;
+        while (end < text.size() && text[end] >= '0' && text[end] <= '9')
+        {
+            value = value * 10u + static_cast<uint64>(text[end] - '0');
+            if (value > 0xFFFFFFFFull)
+                return false; // word overflow — not a valid wire line
+            ++end;
+        }
+        if (end == pos)
+            return false; // empty / non-numeric word
+        wire[i] = static_cast<uint32>(value);
+        pos = end;
+    }
+    if (pos != text.size())
+        return false; // trailing garbage — not a valid wire line
+    return Decode(wire, envelope);
 }
 } // namespace MorphDeck::Protocol
 
