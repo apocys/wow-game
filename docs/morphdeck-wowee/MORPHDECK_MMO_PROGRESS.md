@@ -1,6 +1,6 @@
 # WoWee MorphDeck MMORPG — PROGRESS
 
-**Status:** `PHASE_1_IN_PROGRESS — STORMBREAK PLAYER-FACING DELTA RECONCILIATION`\
+**Status:** `PHASE_1_IN_PROGRESS — STORMBREAK SHARED ACTION-BAR INTEGRATION (P1.2)`\
 **Owner:** ApoMac\
 **Product decision:** WoWee is the main game. The Godot MorphDeck project stays independent. Stormbreak is a WoWee battleground, comparable in product role to Warsong Gulch or Arathi Basin—not a separate game.\
 **Implementation:** AzerothCore + custom WoWee client + `mod-morphdeck`\
@@ -327,6 +327,7 @@ The server resolves the combination against a versioned whitelist and grants a p
 - [ ] **P6.3** Add alpha capture authorization, party rewards and rare fragment.
 - [ ] **P6.4** Test solo, two-player party, wipe/reset, disconnect/rejoin and repeated runs.
 - [ ] **P6.5** Complete Sky-Nest Alpha world encounter and Act 1 payoff.
+- [ ] **P6.6** At the 55–60 minute Act 1 payoff, unlock discoverable Stormbreak access through the canonical Warden/portal surface; do not auto-queue the player, grant power, or make PvP participation a campaign prerequisite.
 
 ### Acceptance
 
@@ -335,6 +336,7 @@ The server resolves the combination against a versioned whitelist and grants a p
 - [ ] Party quest, fragment and collection credit follow documented eligibility rules.
 - [ ] Disconnect/rejoin restores correct instance and quest state or safely returns the player.
 - [ ] Alpha absorption reads as rescue/preservation, not ordinary corpse loot.
+- [ ] The recorded first-hour burn reaches the Stormbreak discovery/unlock beat within 55–60 minutes while campaign continuation remains independent of PvP participation.
 
 **Evidence:** `evidence/morphdeck-mmo/p6-pve-slice/`\
 **Gate:** complete fresh-account first-hour playtest passes end to end.\
@@ -428,14 +430,14 @@ The server resolves the combination against a versioned whitelist and grants a p
 ## 7. Sentinel plan gate
 
 - **2026-07-17 — PASS (`sentinel-wowee-mmo-plan-r4`)**: all prior blockers R1–R8 resolved; no regressions found. The review confirmed Stormbreak proof reconciliation, internal-only artifact/licensing boundaries, Phase 2–5 dependency staging, reward isolation, measurable gates, the Human Shape timer, MorphDeck realm identity and the versioned client↔server/action-bar contract.
-- **Non-blocking note:** pin the 55–60 minute Stormbreak-access unlock to an explicit Phase 6 step before the first-hour content burn.
+- **2026-07-18 — adaptation resolved:** the 55–60 minute Stormbreak discovery/access beat is now pinned to **P6.6** and its Phase 6 acceptance. It unlocks the existing Warden/portal surface without auto-queue, external power, or PvP-gated campaign progression.
 
 ## 8. Next executable step
 
 **Phase 0 is closed** (all steps P0.1–P0.7 PASS, including the P0.5a two-client mutual-visibility baseline; final Sentinel Phase 0 PASS 2026-07-18 — see §5 status table and `p0-baseline/sentinel-phase0-final-verdict-20260718.md`). **Phase 1 is in progress.** The current executable sequence:
 
-1. **Live-run the P1.1 gossip Replay surface** — one arena session (enter → Warden → Replay) to convert the unit-covered gossip Replay route into runtime evidence under `p1-stormbreak-two-client/p1.1-warden/`.
-2. **Close the remaining P1.2 delta** — wire Stormbreak ability casts to the Phase 0 shared action-bar contract (protocol v1) so `.stormbreak ability` is no longer the player route; client binding surface already landed in WoWee `398e1d0c`.
+1. **Close the remaining P1.2 delta** — wire Stormbreak ability casts to the Phase 0 shared action-bar contract (protocol v1) so `.stormbreak ability` is no longer the player route; client binding surface already landed in WoWee `398e1d0c`. This is the active implementation lane.
+2. **Live-run the P1.1 gossip Replay surface when the Mac session is available** — one arena session (enter → Warden → Replay) to convert the unit-covered gossip Replay route into runtime evidence under `p1-stormbreak-two-client/p1.1-warden/`; no lock-screen bypass and no multiplayer claim from a solo run.
 3. **P1.3** — dash/cast/state feedback for Stormbreak abilities on the client (functional only; premium polish stays Phase 7).
 4. **P1.4 design gate** — brainstorm/design doc for the shared match/roster model before any code: server sessions are currently single-player per GUID, which is the architectural blocker for two authenticated human clients in one match (P1.4–P1.6 acceptance).
 
