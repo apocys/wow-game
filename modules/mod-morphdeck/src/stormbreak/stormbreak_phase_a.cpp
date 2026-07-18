@@ -224,6 +224,14 @@ struct State
     // per-family cooldowns, and shield. Kept in the trailer (after lastCast), so HandleEnter's positional
     // aggregate initializer leaves it fresh; replay/cleanup clear it exactly like pveKillers.
     std::unordered_map<ObjectGuid, AbilityState> botAbilities{};
+    // P1.1 explicit Leave surface: the in-arena Warden gatekeeper. StartMatch summons the
+    // SAME template the Northshire gatekeeper uses (Gate::NpcEntry, ScriptName
+    // 'stormbreak_warden_gate'), so the identical gossip contract — which already offers
+    // Gate::LeaveLabel to a player with a live session — exists on the arena map with no
+    // second script and no DB spawn. Session-tracked like every other match summon:
+    // despawned in Cleanup (counted on the CLEANUP line) and on replay. Trailer member —
+    // default-initialised, so HandleEnter's positional aggregate leaves it empty.
+    ObjectGuid gateWarden{};
     // C19 storm production state (AC-11): the current storm phase (Storm::GracePhase until the
     // first scheduled shrink, then 1..Storm::PhaseCount, then Storm::SuddenBreakPhase) and how
     // many sudden-break ticks have already burned (drives the escalation). Trailer members —
@@ -1044,6 +1052,21 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
     SummonPveMobs(player, it->second);
     SummonCaches(player, it->second);
     SummonMotes(player, it->second);
+    // P1.1 explicit Leave surface: the arena-side Warden gatekeeper — the same template and
+    // gossip script as the Northshire entry gatekeeper (see State::gateWarden). Placed at the
+    // unit-pinned anchor offset (inside the opening safe radius, on the azimuth the player
+    // faces on arrival), facing the arena centre. Faction 35/friendly with no AI hooks in
+    // scope here: the storm tick only bites contestants (player + bots), the PvE pack is
+    // neutral, and rivals chase the player — so the leave surface survives the whole match.
+    {
+        float const gateX = ArenaX + Gate::ArenaGateOffsetX;
+        float const gateY = ArenaY + Gate::ArenaGateOffsetY;
+        if (Creature* gate = player->SummonCreature(Gate::NpcEntry, gateX, gateY,
+            ArenaGroundZ(player, gateX, gateY),
+            Position::NormalizeOrientation(std::atan2(ArenaY - gateY, ArenaX - gateX)),
+            TEMPSUMMON_MANUAL_DESPAWN))
+            it->second.gateWarden = gate->GetGUID();
+    }
     // C18 (AC-08 "≥12 normal creatures, two elites, and five caches instantiate"): an additive
     // match-start census of what actually summoned, counted from the tracked GUID lists — not
     // the requested constants — so a failed summon is visible in the record, never papered over.
@@ -1140,6 +1163,17 @@ static void Cleanup(Player* player, bool restore)
             mote->DespawnOrUnsummon();
             ++despawnedMotes;
         }
+    // P1.1: the arena-side Warden gatekeeper is a session summon like the rest — despawn it
+    // here so no gossip surface outlives its match. Safe when Cleanup is invoked from the
+    // gate's own OnGossipSelect: removal is deferred to the map's remove list, and the gossip
+    // menu was already closed before LeaveStormbreak ran.
+    uint32 despawnedGate = 0;
+    if (state.gateWarden)
+        if (Creature* gate = ObjectAccessor::GetCreature(*player, state.gateWarden))
+        {
+            gate->DespawnOrUnsummon();
+            ++despawnedGate;
+        }
     uint32 trackedBots = 0;
     for (ObjectGuid botGuid : state.bots)
         if (botGuid)
@@ -1148,10 +1182,11 @@ static void Cleanup(Player* player, bool restore)
     ClearBoundary(player, state);
     Sessions.erase(it);
     LogMatch(player->GetGUID(), state.generation, Acore::StringFormat(
-        "CLEANUP session_erased=1 restore={} despawned bots={}/{} wisps={}/{} pve={}/{} caches={}/{} motes={}/{} boundary={}",
+        "CLEANUP session_erased=1 restore={} despawned bots={}/{} wisps={}/{} pve={}/{} caches={}/{} motes={}/{} gate={}/{} boundary={}",
         restore ? 1 : 0, despawnedBots, trackedBots, despawnedWisps, state.wisps.size(),
         despawnedPve, state.pveMobs.size(), despawnedCaches, state.caches.size(),
-        despawnedMotes, state.motes.size(), boundaryMarkers));
+        despawnedMotes, state.motes.size(), despawnedGate, state.gateWarden ? 1 : 0,
+        boundaryMarkers));
 
     // A rival-cast Rootsnare may have left the player below normal run speed; the deferred restore
     // no-ops now the session is gone, so force the baseline unconditionally — no teardown (match end,
@@ -2314,6 +2349,10 @@ public:
         for (ObjectGuid moteGuid : it->second.motes)
             if (Creature* mote = ObjectAccessor::GetCreature(*player, moteGuid))
                 mote->DespawnOrUnsummon();
+        // P1.1: the arena-side gate Warden belongs to the finished match — despawn it too;
+        // StartMatch summons a fresh one for the replayed match.
+        if (Creature* gate = ObjectAccessor::GetCreature(*player, it->second.gateWarden))
+            gate->DespawnOrUnsummon();
         ClearBoundary(player, it->second);
         // Clear any live Rootsnare slow from the finished match: the deferred restore is dropped by the
         // generation bump below, so force the player's run speed back to normal here — the same
@@ -2326,6 +2365,7 @@ public:
         it->second.botAbilities.clear();
         it->second.caches.clear();
         it->second.motes.clear();
+        it->second.gateWarden = ObjectGuid::Empty;
         it->second.radius = 0.0f;
         it->second.ended = false;
         it->second.stormPhase = Storm::GracePhase;

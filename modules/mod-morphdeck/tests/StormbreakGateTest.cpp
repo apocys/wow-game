@@ -17,9 +17,11 @@
 
 #include "stormbreak_gate.h"
 #include "stormbreak_protocol.h"
+#include "stormbreak_storm.h"
 #include "gtest/gtest.h"
 
 #include <algorithm>
+#include <cmath>
 #include <string>
 
 using namespace Stormbreak;
@@ -82,4 +84,29 @@ TEST(StormbreakGate, GossipContractIsDistinctAndStable)
     EXPECT_FALSE(std::string(Gate::EnterLabel).empty());
     EXPECT_FALSE(std::string(Gate::LeaveLabel).empty());
     EXPECT_STRNE(Gate::EnterLabel, Gate::LeaveLabel);
+}
+
+TEST(StormbreakGate, ArenaGatePlacementIsInsideEveryStormRadius)
+{
+    // P1.1 explicit Leave: the arena-side gate Warden must stand strictly inside the
+    // opening safe radius AND every shrink phase's radius — including the final core —
+    // so the leave surface is reachable without ever crossing the storm boundary. It
+    // must also sit within gossip interaction range (~5 yd) of the arrival anchor so
+    // the player can click Leave without taking a step. The offset is measured from
+    // the arena anchor, the same origin the storm's dist² check uses.
+    float const dist = std::sqrt(Gate::ArenaGateOffsetX * Gate::ArenaGateOffsetX +
+        Gate::ArenaGateOffsetY * Gate::ArenaGateOffsetY);
+    EXPECT_GT(dist, 0.0f); // never on top of the player's spawn point
+    EXPECT_LT(dist, 5.0f); // inside default NPC gossip interaction range of the anchor
+    EXPECT_LT(dist, Storm::InitialRadius);
+    for (uint32 phase = 1; phase <= Storm::PhaseCount; ++phase)
+        EXPECT_LT(dist, Storm::RadiusForPhase(phase));
+}
+
+TEST(StormbreakGate, ArenaGateReusesTheOneGatekeeperTemplate)
+{
+    // The in-arena leave surface is the SAME NpcEntry the map-0 gatekeeper uses — one
+    // template, one ScriptName, one gossip contract. If a second entry ever appears
+    // for the arena side, the single-surface architecture has been broken.
+    EXPECT_EQ(Gate::NpcEntry, 900111u);
 }

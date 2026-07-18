@@ -37,6 +37,18 @@ constexpr char const* LeaveLabel = "Leave the Stormbreak.";
 constexpr uint32 GossipActionEnter = 1;
 constexpr uint32 GossipActionLeave = 2;
 
+// In-arena gatekeeper placement (P1.1 explicit Leave): StartMatch summons the SAME Warden
+// template (NpcEntry, same 'stormbreak_warden_gate' script) into the arena as a
+// session-tracked summon, so the identical gossip surface — which already offers
+// LeaveLabel to a player with a live session — exists on the arena map with zero new
+// content or script. The offset is from the arena anchor along +Y (the Zephyr Ring
+// direction the player faces on arrival): visible immediately, within NPC interaction
+// range of the arrival point, and strictly inside every shrink phase's storm radius
+// (pinned by StormbreakGateTest) so the leave surface is reachable without crossing the
+// boundary at any point in the match.
+constexpr float ArenaGateOffsetX = 0.0f;
+constexpr float ArenaGateOffsetY = 4.0f;
+
 enum class Request : uint8
 {
     Enter,
