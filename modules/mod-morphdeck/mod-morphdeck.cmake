@@ -14,6 +14,7 @@
 # src/test/CMakeLists.txt reads these global properties, so no core file changes.
 if (BUILD_TESTING)
   set_property(GLOBAL APPEND PROPERTY ACORE_MODULE_TEST_SOURCES
+    "${CMAKE_CURRENT_LIST_DIR}/tests/MorphDeckProtocolTest.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/tests/StormbreakProgressionTest.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/tests/StormbreakLedgerTest.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/tests/StormbreakAttributionTest.cpp"
@@ -25,5 +26,6 @@ if (BUILD_TESTING)
     "${CMAKE_CURRENT_LIST_DIR}/tests/StormbreakRewardTest.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/tests/StormbreakWardenTest.cpp")
   set_property(GLOBAL APPEND PROPERTY ACORE_MODULE_TEST_INCLUDES
+    "${CMAKE_CURRENT_LIST_DIR}/src"
     "${CMAKE_CURRENT_LIST_DIR}/src/stormbreak")
 endif()
