@@ -2259,6 +2259,82 @@ static Gate::Verdict LeaveStormbreak(Player* player)
     return verdict;
 }
 
+// P1.1 (Warden gate): the single replay transition — the accepted `.stormbreak replay` body
+// extracted verbatim (despawn the finished match's summons, reset the session in place, mint a
+// fresh generation, re-teleport + countdown), gated by the same pure contract. Callers (gossip
+// NPC, QA command) only translate the verdict into the frozen feedback line.
+static Gate::Verdict ReplayStormbreak(Player* player)
+{
+    Gate::Verdict const verdict =
+        Gate::Decide(Gate::Request::Replay, Sessions.contains(player->GetGUID()));
+    if (!Gate::Replays(verdict))
+        return verdict;
+
+    auto it = Sessions.find(player->GetGUID());
+
+    for (ObjectGuid botGuid : it->second.bots)
+        if (Creature* bot = ObjectAccessor::GetCreature(*player, botGuid))
+            bot->DespawnOrUnsummon();
+    for (ObjectGuid wispGuid : it->second.wisps)
+        if (Creature* wisp = ObjectAccessor::GetCreature(*player, wispGuid))
+            wisp->DespawnOrUnsummon();
+    for (PveMob const& mob : it->second.pveMobs)
+        if (Creature* creature = ObjectAccessor::GetCreature(*player, mob.guid))
+            creature->DespawnOrUnsummon();
+    for (ObjectGuid cacheGuid : it->second.caches)
+        if (Creature* cache = ObjectAccessor::GetCreature(*player, cacheGuid))
+            cache->DespawnOrUnsummon();
+    for (ObjectGuid moteGuid : it->second.motes)
+        if (Creature* mote = ObjectAccessor::GetCreature(*player, moteGuid))
+            mote->DespawnOrUnsummon();
+    // P1.1: the arena-side gate Warden belongs to the finished match — despawn it too;
+    // StartMatch summons a fresh one for the replayed match.
+    if (Creature* gate = ObjectAccessor::GetCreature(*player, it->second.gateWarden))
+        gate->DespawnOrUnsummon();
+    ClearBoundary(player, it->second);
+    // Clear any live Rootsnare slow from the finished match: the deferred restore is dropped by the
+    // generation bump below, so force the player's run speed back to normal here — the same
+    // unconditional teardown restore Cleanup performs (replay does not route through Cleanup).
+    RestorePlayerRunSpeed(player);
+    it->second.bots.fill(ObjectGuid::Empty);
+    it->second.wisps.clear();
+    it->second.pveMobs.clear();
+    it->second.pveKillers.clear();
+    it->second.botAbilities.clear();
+    it->second.caches.clear();
+    it->second.motes.clear();
+    it->second.gateWarden = ObjectGuid::Empty;
+    it->second.radius = 0.0f;
+    it->second.ended = false;
+    it->second.stormPhase = Storm::GracePhase;
+    it->second.breakTicks = 0;
+    it->second.resolution = {};
+    it->second.rivalKillers.clear();
+    it->second.creaturesDefeated = 0;
+    it->second.fightStart = {};
+    SeedGaleArc(it->second);
+    it->second.lastCast = {};
+    it->second.shield = 0;
+    it->second.level = 1;
+    it->second.xp = 0;
+    it->second.hp = Progression::BaseMaxHp;
+    it->second.maxHp = Progression::BaseMaxHp;
+    it->second.stormglass = 0;
+    // Same pure reset the ledger takes on teardown: bump its generation (stale
+    // reward tokens from the finished match are now rejected), forget claimed ids,
+    // and clear every slot. StartMatch re-registers the owners for the fresh match.
+    Ledger::Reset(it->second.ledger);
+    uint32 const priorGeneration = it->second.generation;
+    uint32 generation = NextGeneration++;
+    it->second.generation = generation;
+    LogMatch(player->GetGUID(), priorGeneration,
+        Acore::StringFormat("REPLAY next_generation={}", generation));
+
+    player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
+    ScheduleCountdown(player, player->GetGUID(), generation);
+    return verdict;
+}
+
 class Commands final : public CommandScript
 {
 public:
@@ -2322,79 +2398,15 @@ public:
         return true;
     }
 
+    // QA wrapper (P1.1): the command route now only calls the shared ReplayStormbreak
+    // transition and echoes the frozen Gate feedback line — behaviour and chat output are
+    // byte-identical to the pre-extraction `.stormbreak replay`.
     static bool HandleReplay(ChatHandler* handler)
     {
         Player* player = handler->GetPlayer();
         if (!player)
             return false;
-        auto it = Sessions.find(player->GetGUID());
-        if (it == Sessions.end())
-        {
-            handler->PSendSysMessage("Stormbreak: not inside.");
-            return true;
-        }
-
-        for (ObjectGuid botGuid : it->second.bots)
-            if (Creature* bot = ObjectAccessor::GetCreature(*player, botGuid))
-                bot->DespawnOrUnsummon();
-        for (ObjectGuid wispGuid : it->second.wisps)
-            if (Creature* wisp = ObjectAccessor::GetCreature(*player, wispGuid))
-                wisp->DespawnOrUnsummon();
-        for (PveMob const& mob : it->second.pveMobs)
-            if (Creature* creature = ObjectAccessor::GetCreature(*player, mob.guid))
-                creature->DespawnOrUnsummon();
-        for (ObjectGuid cacheGuid : it->second.caches)
-            if (Creature* cache = ObjectAccessor::GetCreature(*player, cacheGuid))
-                cache->DespawnOrUnsummon();
-        for (ObjectGuid moteGuid : it->second.motes)
-            if (Creature* mote = ObjectAccessor::GetCreature(*player, moteGuid))
-                mote->DespawnOrUnsummon();
-        // P1.1: the arena-side gate Warden belongs to the finished match — despawn it too;
-        // StartMatch summons a fresh one for the replayed match.
-        if (Creature* gate = ObjectAccessor::GetCreature(*player, it->second.gateWarden))
-            gate->DespawnOrUnsummon();
-        ClearBoundary(player, it->second);
-        // Clear any live Rootsnare slow from the finished match: the deferred restore is dropped by the
-        // generation bump below, so force the player's run speed back to normal here — the same
-        // unconditional teardown restore Cleanup performs (replay does not route through Cleanup).
-        RestorePlayerRunSpeed(player);
-        it->second.bots.fill(ObjectGuid::Empty);
-        it->second.wisps.clear();
-        it->second.pveMobs.clear();
-        it->second.pveKillers.clear();
-        it->second.botAbilities.clear();
-        it->second.caches.clear();
-        it->second.motes.clear();
-        it->second.gateWarden = ObjectGuid::Empty;
-        it->second.radius = 0.0f;
-        it->second.ended = false;
-        it->second.stormPhase = Storm::GracePhase;
-        it->second.breakTicks = 0;
-        it->second.resolution = {};
-        it->second.rivalKillers.clear();
-        it->second.creaturesDefeated = 0;
-        it->second.fightStart = {};
-        SeedGaleArc(it->second);
-        it->second.lastCast = {};
-        it->second.shield = 0;
-        it->second.level = 1;
-        it->second.xp = 0;
-        it->second.hp = Progression::BaseMaxHp;
-        it->second.maxHp = Progression::BaseMaxHp;
-        it->second.stormglass = 0;
-        // Same pure reset the ledger takes on teardown: bump its generation (stale
-        // reward tokens from the finished match are now rejected), forget claimed ids,
-        // and clear every slot. StartMatch re-registers the owners for the fresh match.
-        Ledger::Reset(it->second.ledger);
-        uint32 const priorGeneration = it->second.generation;
-        uint32 generation = NextGeneration++;
-        it->second.generation = generation;
-        LogMatch(player->GetGUID(), priorGeneration,
-            Acore::StringFormat("REPLAY next_generation={}", generation));
-
-        player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
-        ScheduleCountdown(player, player->GetGUID(), generation);
-        handler->PSendSysMessage("Stormbreak: replaying — fresh match.");
+        handler->PSendSysMessage(Gate::Feedback(ReplayStormbreak(player)));
         return true;
     }
 
@@ -2752,8 +2764,15 @@ public:
     {
         ClearGossipMenuFor(player);
         if (Sessions.contains(player->GetGUID()))
+        {
+            // P1.1: inside a session the arena-side Warden is the full command-free
+            // surface — leave (restore + cleanup) or replay (fresh match, same
+            // shared transition the QA command uses).
             AddGossipItemFor(player, GOSSIP_ICON_CHAT, Gate::LeaveLabel,
                 GOSSIP_SENDER_MAIN, Gate::GossipActionLeave);
+            AddGossipItemFor(player, GOSSIP_ICON_BATTLE, Gate::ReplayLabel,
+                GOSSIP_SENDER_MAIN, Gate::GossipActionReplay);
+        }
         else
             AddGossipItemFor(player, GOSSIP_ICON_BATTLE, Gate::EnterLabel,
                 GOSSIP_SENDER_MAIN, Gate::GossipActionEnter);
@@ -2772,6 +2791,8 @@ public:
             verdict = EnterStormbreak(player);
         else if (action == Gate::GossipActionLeave)
             verdict = LeaveStormbreak(player);
+        else if (action == Gate::GossipActionReplay)
+            verdict = ReplayStormbreak(player);
         else
             return true;
 

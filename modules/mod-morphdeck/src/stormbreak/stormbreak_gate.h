@@ -34,8 +34,10 @@ constexpr uint32 NpcEntry = 900111;
 // need to be distinct and stable within this menu.
 constexpr char const* EnterLabel = "Enter the Stormbreak.";
 constexpr char const* LeaveLabel = "Leave the Stormbreak.";
+constexpr char const* ReplayLabel = "Replay the Stormbreak.";
 constexpr uint32 GossipActionEnter = 1;
 constexpr uint32 GossipActionLeave = 2;
+constexpr uint32 GossipActionReplay = 3;
 
 // In-arena gatekeeper placement (P1.1 explicit Leave): StartMatch summons the SAME Warden
 // template (NpcEntry, same 'stormbreak_warden_gate' script) into the arena as a
@@ -53,6 +55,7 @@ enum class Request : uint8
 {
     Enter,
     Leave,
+    Replay,
 };
 
 enum class Verdict : uint8
@@ -61,15 +64,18 @@ enum class Verdict : uint8
     AlreadyInside,
     LeaveOk,
     NotInside,
+    ReplayOk,
 };
 
 // The whole admission rule: one live session per GUID, enter only from outside,
-// leave only from inside. `inside` is the single runtime input (a live session
-// exists for the requesting player).
+// leave and replay only from inside. `inside` is the single runtime input (a
+// live session exists for the requesting player).
 constexpr Verdict Decide(Request request, bool inside)
 {
     if (request == Request::Enter)
         return inside ? Verdict::AlreadyInside : Verdict::EnterOk;
+    if (request == Request::Replay)
+        return inside ? Verdict::ReplayOk : Verdict::NotInside;
     return inside ? Verdict::LeaveOk : Verdict::NotInside;
 }
 
@@ -83,6 +89,13 @@ constexpr bool Admits(Verdict verdict)
 constexpr bool Releases(Verdict verdict)
 {
     return verdict == Verdict::LeaveOk;
+}
+
+// Does this verdict authorise the replay transition (reset session state, mint a
+// fresh match generation, re-teleport + countdown)?
+constexpr bool Replays(Verdict verdict)
+{
+    return verdict == Verdict::ReplayOk;
 }
 
 // Frozen player-facing feedback, one line per verdict — byte-identical to the
@@ -99,6 +112,8 @@ constexpr char const* Feedback(Verdict verdict)
             return "Stormbreak: returned.";
         case Verdict::NotInside:
             return "Stormbreak: not inside.";
+        case Verdict::ReplayOk:
+            return "Stormbreak: replaying — fresh match.";
     }
     return "Stormbreak: unknown.";
 }

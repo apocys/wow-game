@@ -30,11 +30,13 @@ using namespace Stormbreak;
 
 TEST(StormbreakGate, DecisionTableIsComplete)
 {
-    // Enter: only from outside. Leave: only from inside. Four cells, no fifth state.
+    // Enter: only from outside. Leave/Replay: only from inside. Six cells, no seventh state.
     EXPECT_EQ(Gate::Decide(Gate::Request::Enter, false), Gate::Verdict::EnterOk);
     EXPECT_EQ(Gate::Decide(Gate::Request::Enter, true), Gate::Verdict::AlreadyInside);
     EXPECT_EQ(Gate::Decide(Gate::Request::Leave, true), Gate::Verdict::LeaveOk);
     EXPECT_EQ(Gate::Decide(Gate::Request::Leave, false), Gate::Verdict::NotInside);
+    EXPECT_EQ(Gate::Decide(Gate::Request::Replay, true), Gate::Verdict::ReplayOk);
+    EXPECT_EQ(Gate::Decide(Gate::Request::Replay, false), Gate::Verdict::NotInside);
 }
 
 TEST(StormbreakGate, OnlyEnterOkAdmitsAndOnlyLeaveOkReleases)
@@ -45,11 +47,19 @@ TEST(StormbreakGate, OnlyEnterOkAdmitsAndOnlyLeaveOkReleases)
     EXPECT_FALSE(Gate::Admits(Gate::Verdict::AlreadyInside));
     EXPECT_FALSE(Gate::Admits(Gate::Verdict::LeaveOk));
     EXPECT_FALSE(Gate::Admits(Gate::Verdict::NotInside));
+    EXPECT_FALSE(Gate::Admits(Gate::Verdict::ReplayOk));
 
     EXPECT_TRUE(Gate::Releases(Gate::Verdict::LeaveOk));
     EXPECT_FALSE(Gate::Releases(Gate::Verdict::EnterOk));
     EXPECT_FALSE(Gate::Releases(Gate::Verdict::AlreadyInside));
     EXPECT_FALSE(Gate::Releases(Gate::Verdict::NotInside));
+    EXPECT_FALSE(Gate::Releases(Gate::Verdict::ReplayOk));
+
+    EXPECT_TRUE(Gate::Replays(Gate::Verdict::ReplayOk));
+    EXPECT_FALSE(Gate::Replays(Gate::Verdict::EnterOk));
+    EXPECT_FALSE(Gate::Replays(Gate::Verdict::AlreadyInside));
+    EXPECT_FALSE(Gate::Replays(Gate::Verdict::LeaveOk));
+    EXPECT_FALSE(Gate::Replays(Gate::Verdict::NotInside));
 }
 
 TEST(StormbreakGate, FeedbackLinesAreTheFrozenC25ChatOutputs)
@@ -61,6 +71,9 @@ TEST(StormbreakGate, FeedbackLinesAreTheFrozenC25ChatOutputs)
     EXPECT_STREQ(Gate::Feedback(Gate::Verdict::AlreadyInside), "Stormbreak: already inside.");
     EXPECT_STREQ(Gate::Feedback(Gate::Verdict::LeaveOk), "Stormbreak: returned.");
     EXPECT_STREQ(Gate::Feedback(Gate::Verdict::NotInside), "Stormbreak: not inside.");
+    // The replay line is pinned to the exact string `.stormbreak replay` printed in the
+    // accepted C1..C25 evidence (em dash included) — both routes now share it via Feedback.
+    EXPECT_STREQ(Gate::Feedback(Gate::Verdict::ReplayOk), "Stormbreak: replaying — fresh match.");
 }
 
 TEST(StormbreakGate, NpcEntryIsOutsideEveryMatchSummonAndRivalEntry)
@@ -81,9 +94,14 @@ TEST(StormbreakGate, GossipContractIsDistinctAndStable)
     // Two distinct, stable action ids and two non-empty distinct labels — the whole
     // menu surface the client renders.
     EXPECT_NE(Gate::GossipActionEnter, Gate::GossipActionLeave);
+    EXPECT_NE(Gate::GossipActionEnter, Gate::GossipActionReplay);
+    EXPECT_NE(Gate::GossipActionLeave, Gate::GossipActionReplay);
     EXPECT_FALSE(std::string(Gate::EnterLabel).empty());
     EXPECT_FALSE(std::string(Gate::LeaveLabel).empty());
+    EXPECT_FALSE(std::string(Gate::ReplayLabel).empty());
     EXPECT_STRNE(Gate::EnterLabel, Gate::LeaveLabel);
+    EXPECT_STRNE(Gate::EnterLabel, Gate::ReplayLabel);
+    EXPECT_STRNE(Gate::LeaveLabel, Gate::ReplayLabel);
 }
 
 TEST(StormbreakGate, ArenaGatePlacementIsInsideEveryStormRadius)
