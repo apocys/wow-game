@@ -7,12 +7,14 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
+#include "ScriptedGossip.h"
 #include "StringFormat.h"
 #include "TemporarySummon.h"
 #include "UpdateTime.h"
 #include "WorldSession.h"
 #include "stormbreak_ability.h"
 #include "stormbreak_attribution.h"
+#include "stormbreak_gate.h"
 #include "stormbreak_ledger.h"
 #include "stormbreak_loadout.h"
 #include "stormbreak_progression.h"
@@ -2186,6 +2188,42 @@ static void RivalCastDecision(Creature* bot)
     CastAbility(ctx, equipped.ability, equipped.rank);
 }
 
+// P1.1 (Warden gate): the single enter transition every player route shares. The body is the
+// accepted C1..C25 `.stormbreak enter` sequence, extracted verbatim — admission check via the
+// pure Gate contract, then mint session -> ENTER LogMatch -> teleport -> countdown, in that
+// exact order. Callers (gossip NPC, QA command) only translate the verdict into feedback.
+static Gate::Verdict EnterStormbreak(Player* player)
+{
+    Gate::Verdict const verdict =
+        Gate::Decide(Gate::Request::Enter, Sessions.contains(player->GetGUID()));
+    if (!Gate::Admits(verdict))
+        return verdict;
+
+    uint32 generation = NextGeneration++;
+    Sessions.emplace(player->GetGUID(), State{ player->GetMapId(), player->GetPositionX(),
+        player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, {}, {}, {}, {}, 0.0f,
+        generation, false, {}, {} });
+    LogMatch(player->GetGUID(), generation, Acore::StringFormat(
+        "ENTER return_map={} return_pos=({:.1f},{:.1f},{:.1f})", player->GetMapId(),
+        player->GetPositionX(), player->GetPositionY(), player->GetPositionZ()));
+    player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
+
+    ObjectGuid guid = player->GetGUID();
+    ScheduleCountdown(player, guid, generation);
+    return verdict;
+}
+
+// P1.1 (Warden gate): the single leave transition — the accepted `.stormbreak leave` body
+// (voluntary exit: full Cleanup with return-snapshot restore), gated by the same pure contract.
+static Gate::Verdict LeaveStormbreak(Player* player)
+{
+    Gate::Verdict const verdict =
+        Gate::Decide(Gate::Request::Leave, Sessions.contains(player->GetGUID()));
+    if (Gate::Releases(verdict))
+        Cleanup(player, true);
+    return verdict;
+}
+
 class Commands final : public CommandScript
 {
 public:
@@ -2210,44 +2248,24 @@ public:
         return root;
     }
 
+    // QA wrapper (P1.1): the command route now only calls the shared transition and echoes
+    // the frozen Gate feedback line — behaviour and chat output are byte-identical to C1..C25.
     static bool HandleEnter(ChatHandler* handler)
     {
         Player* player = handler->GetPlayer();
         if (!player)
             return false;
-        if (Sessions.contains(player->GetGUID()))
-        {
-            handler->PSendSysMessage("Stormbreak: already inside.");
-            return true;
-        }
-
-        uint32 generation = NextGeneration++;
-        Sessions.emplace(player->GetGUID(), State{ player->GetMapId(), player->GetPositionX(),
-            player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, {}, {}, {}, {}, 0.0f,
-            generation, false, {}, {} });
-        LogMatch(player->GetGUID(), generation, Acore::StringFormat(
-            "ENTER return_map={} return_pos=({:.1f},{:.1f},{:.1f})", player->GetMapId(),
-            player->GetPositionX(), player->GetPositionY(), player->GetPositionZ()));
-        player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
-
-        ObjectGuid guid = player->GetGUID();
-        ScheduleCountdown(player, guid, generation);
-        handler->PSendSysMessage("Stormbreak: entering arena.");
+        handler->PSendSysMessage(Gate::Feedback(EnterStormbreak(player)));
         return true;
     }
 
+    // QA wrapper (P1.1): see HandleEnter.
     static bool HandleLeave(ChatHandler* handler)
     {
         Player* player = handler->GetPlayer();
         if (!player)
             return false;
-        if (!Sessions.contains(player->GetGUID()))
-        {
-            handler->PSendSysMessage("Stormbreak: not inside.");
-            return true;
-        }
-        Cleanup(player, true);
-        handler->PSendSysMessage("Stormbreak: returned.");
+        handler->PSendSysMessage(Gate::Feedback(LeaveStormbreak(player)));
         return true;
     }
 
@@ -2678,6 +2696,49 @@ public:
             absorbed, it->second.shield);
     }
 };
+
+// P1.1: the Stormbreak Warden gatekeeper NPC — the first command-free player entry route.
+// Pure presentation over the shared transitions: the gossip menu offers the one action the
+// Gate contract would authorise for this player's current state (enter from outside, leave
+// from inside), and selecting it runs the exact same EnterStormbreak/LeaveStormbreak bodies
+// the QA commands use. No match logic lives here; the NPC template binds via ScriptName
+// 'stormbreak_warden_gate' (module SQL, entry Gate::NpcEntry).
+class WardenGate final : public CreatureScript
+{
+public:
+    WardenGate() : CreatureScript("stormbreak_warden_gate") { }
+
+    bool OnGossipHello(Player* player, Creature* creature) override
+    {
+        ClearGossipMenuFor(player);
+        if (Sessions.contains(player->GetGUID()))
+            AddGossipItemFor(player, GOSSIP_ICON_CHAT, Gate::LeaveLabel,
+                GOSSIP_SENDER_MAIN, Gate::GossipActionLeave);
+        else
+            AddGossipItemFor(player, GOSSIP_ICON_BATTLE, Gate::EnterLabel,
+                GOSSIP_SENDER_MAIN, Gate::GossipActionEnter);
+        SendGossipMenuFor(player, DEFAULT_GOSSIP_MESSAGE, creature->GetGUID());
+        return true;
+    }
+
+    bool OnGossipSelect(Player* player, Creature* /*creature*/, uint32 sender, uint32 action) override
+    {
+        CloseGossipMenuFor(player);
+        if (sender != GOSSIP_SENDER_MAIN)
+            return true;
+
+        Gate::Verdict verdict;
+        if (action == Gate::GossipActionEnter)
+            verdict = EnterStormbreak(player);
+        else if (action == Gate::GossipActionLeave)
+            verdict = LeaveStormbreak(player);
+        else
+            return true;
+
+        ChatHandler(player->GetSession()).PSendSysMessage(Gate::Feedback(verdict));
+        return true;
+    }
+};
 }
 
 void AddStormbreakPhaseAScripts()
@@ -2686,4 +2747,5 @@ void AddStormbreakPhaseAScripts()
     new Stormbreak::Commands();
     new Stormbreak::Lifecycle();
     new Stormbreak::Shield();
+    new Stormbreak::WardenGate();
 }
