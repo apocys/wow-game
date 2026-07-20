@@ -1,0 +1,10 @@
+{
+  "asset": "lumoth",
+  "tris": 4968,
+  "animations": [
+    "MD_IDLE_LOOP",
+    "MD_WALK_LOOP"
+  ],
+  "preview": "dist/previews/lumoth.png",
+  "glb": "dist/assets/lumoth.glb"
+}

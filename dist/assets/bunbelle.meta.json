@@ -1,0 +1,10 @@
+{
+  "asset": "bunbelle",
+  "tris": 5000,
+  "animations": [
+    "MD_IDLE_LOOP",
+    "MD_WALK_LOOP"
+  ],
+  "preview": "dist/previews/bunbelle.png",
+  "glb": "dist/assets/bunbelle.glb"
+}

@@ -1,0 +1,10 @@
+{
+  "asset": "pengi",
+  "tris": 3912,
+  "animations": [
+    "MD_IDLE_LOOP",
+    "MD_WALK_LOOP"
+  ],
+  "preview": "dist/previews/pengi.png",
+  "glb": "dist/assets/pengi.glb"
+}

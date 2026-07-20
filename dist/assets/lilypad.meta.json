@@ -1,0 +1,10 @@
+{
+  "asset": "lilypad",
+  "tris": 3780,
+  "animations": [
+    "MD_IDLE_LOOP",
+    "MD_WALK_LOOP"
+  ],
+  "preview": "dist/previews/lilypad.png",
+  "glb": "dist/assets/lilypad.glb"
+}

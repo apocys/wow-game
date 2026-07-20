@@ -1,0 +1,10 @@
+{
+  "asset": "aqualotl",
+  "tris": 5600,
+  "animations": [
+    "MD_IDLE_LOOP",
+    "MD_WALK_LOOP"
+  ],
+  "preview": "dist/previews/aqualotl.png",
+  "glb": "dist/assets/aqualotl.glb"
+}

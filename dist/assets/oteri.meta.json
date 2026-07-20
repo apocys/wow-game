@@ -1,0 +1,10 @@
+{
+  "asset": "oteri",
+  "tris": 6240,
+  "animations": [
+    "MD_IDLE_LOOP",
+    "MD_WALK_LOOP"
+  ],
+  "preview": "dist/previews/oteri.png",
+  "glb": "dist/assets/oteri.glb"
+}
