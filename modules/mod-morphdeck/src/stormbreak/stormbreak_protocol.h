@@ -53,13 +53,15 @@ constexpr std::array<uint32, 5> RivalEntries = {{ 900100, 900107, 900108, 900109
 // (a rival burned by the storm), and AIESCAPE (a rival's ESCAPE_STORM run); the C20
 // match-resolution additions (AC-04/AC-05) are ELIM (a contestant's exactly-once
 // elimination with placement and remaining count) and RESULT (the settled placement/
-// eliminations/creatures-defeated/Stormglass/survival-time summary). All are additive
-// at v=1 — an older parser ignores an unknown phase.
-constexpr std::array<std::string_view, 28> RecordPhases = {{
+// eliminations/creatures-defeated/Stormglass/survival-time summary); the P1.4 stage-2B
+// addition is ROSTER (the match id, the recipient's own slot, and the full slot->kind:name
+// layout, emitted at match start). All are additive at v=1 — an older parser ignores an
+// unknown phase.
+constexpr std::array<std::string_view, 29> RecordPhases = {{
     "HELLO", "LOADOUT", "RANKUP", "FIGHT", "SHRINK", "EMBER", "BURN", "DEW", "DEWEND",
     "ROOT", "ROOTEND", "ABSORB", "KILL", "CACHE", "MOTE", "LEVELUP", "VICTORY", "DEFEAT",
     "FORFEIT", "POPULATION", "AIDODGE", "AIDISENGAGE", "AISTUCK", "BREAK", "AISTORM", "AIESCAPE",
-    "ELIM", "RESULT"
+    "ELIM", "RESULT", "ROSTER"
 }};
 
 // Pure remaining-cooldown arithmetic shared by the "on cooldown — N.N s" HUD line and its

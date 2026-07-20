@@ -292,15 +292,22 @@ static uint32 OwnerSlotOf(State const& state, ObjectGuid guid)
 }
 
 // C24 (AC-14): server-log correlation seam. Every match-lifecycle transition writes one
-// LOG_INFO line keyed by the match identity (host player GUID + generation — the same pair
-// every scheduled closure gates on, and the pair the FIGHT record's reward_seed is minted
-// from), so the worldserver log alone correlates match ID, participant GUIDs, action/result,
-// and cleanup outcome against the client-observed SBREC stream. Purely additive observability:
-// no gameplay read/write, no wire change. The `morphdeck` logger is enabled at runtime in the
-// (gitignored) env/dist/etc/worldserver.conf; without it these lines fall to the root logger.
+// LOG_INFO line keyed by the match identity, so the worldserver log alone correlates match
+// ID, participant GUIDs, action/result, and cleanup outcome against the client-observed
+// SBREC stream. P1.4 stage 2B: when the directory knows the GUID the key is the GUID-free
+// Roster::MatchKey ("M<id>:<generation>" — the id the ROSTER wire record states, so both
+// humans' evidence greps agree without knowing either GUID); a GUID no longer enrolled
+// (e.g. FORFEIT logged after Close) falls back to the legacy guid:generation key. Purely
+// additive observability: no gameplay read/write, no wire change. The `morphdeck` logger is
+// enabled at runtime in the (gitignored) env/dist/etc/worldserver.conf; without it these
+// lines fall to the root logger.
 static void LogMatch(ObjectGuid guid, uint32 generation, std::string_view what)
 {
-    LOG_INFO("morphdeck.stormbreak", "match={}:{} {}", guid.ToString(), generation, what);
+    if (Roster::Match const* match = MatchOf(guid))
+        LOG_INFO("morphdeck.stormbreak", "match={} owner={} {}",
+            Roster::MatchKey(match->id, generation), guid.ToString(), what);
+    else
+        LOG_INFO("morphdeck.stormbreak", "match={}:{} {}", guid.ToString(), generation, what);
 }
 
 // C24 (AC-14): rival-AI update cost accumulator — the "AI decision cost" half of the
@@ -990,12 +997,26 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
     if (!player || it == Sessions.end() || it->second.generation != generation)
         return;
 
+    // P1.4 stage 2B: the directory is authoritative for match identity from here on —
+    // the reward seed, the ROSTER record, and the rival enrollments all read it. A live
+    // session whose human is not enrolled is a bookkeeping desync, not a playable match:
+    // hard-fail and tear the session down rather than start an uncorrelatable match.
+    Roster::Match* match = MatchOf(guid);
+    if (!match)
+    {
+        LOG_ERROR("morphdeck.stormbreak",
+            "stormbreak: session {} gen {} has no directory match — aborting match start",
+            guid.ToString(), generation);
+        Cleanup(player, true);
+        return;
+    }
+
     it->second.radius = Storm::InitialRadius;
     SeedGaleArc(it->second);
-    // C21 (AC-09): mint this match's reward seed — reproducible from (player, generation),
-    // fresh per replay because Cleanup bumps the generation. Every reward roll this match
+    // C21 (AC-09): mint this match's reward seed — reproducible from (matchId, generation),
+    // fresh per replay because Replay bumps the generation. Every reward roll this match
     // reads it, so the whole payout stream is replayable from the FIGHT record alone.
-    it->second.rewardSeed = (static_cast<uint64>(guid.GetCounter()) << 32) ^ generation;
+    it->second.rewardSeed = Roster::RewardSeed(match->id, generation);
     RenderBoundary(player, it->second);
     // FIGHT keeps its frozen `radius` field and additively declares the opening grace (C19)
     // and the match reward seed (C21), so the no-damage window and the payout stream are
@@ -1026,11 +1047,13 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
             // wire names against a stale/drifted world DB.
             bot->SetName(std::string(Protocol::RivalNames[i]));
             it->second.bots[i] = bot->GetGUID();
-            // Stage 2A bookkeeping: enroll the rival under its owning match at the
-            // slot OwnerSlotOf derives (bots[i] -> i + 1), so GUID -> match lookup
-            // covers summons before stage 2B moves owner resolution onto it.
-            if (Roster::Match const* match = MatchOf(guid))
-                MatchDirectory.Enroll(match->id, bot->GetGUID().GetRawValue(), Roster::BotSlot(1, i), false);
+            // Enroll the rival under its owning match at the slot OwnerSlotOf derives
+            // (bots[i] -> i + 1). A refusal means a stale index entry is desynchronizing
+            // the directory from Sessions — loudly logged, never silent (design NB-6).
+            if (!MatchDirectory.Enroll(match->id, bot->GetGUID().GetRawValue(), Roster::BotSlot(1, i), false))
+                LOG_ERROR("morphdeck.stormbreak",
+                    "stormbreak: directory enroll refused for rival {} slot {} in match {}",
+                    bot->GetGUID().ToString(), i + 1, match->id);
             // Seed the rival's ability loadout (Phase 4 Gate C13) so the AI casts through the shared seam:
             // Rootsnare (slot 0) + Ember Bloom (slot 1). Both are offensive, both target the player, and
             // both emit an SBREC record, so the AI demonstrably invokes two distinct validated abilities
@@ -1075,6 +1098,19 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
                     it->second.bots[i].ToString());
         LogMatch(guid, generation, Acore::StringFormat("FIGHT reward_seed={} participants=[{}]",
             it->second.rewardSeed, participants));
+    }
+    // P1.4 stage 2B (design §5): the additive ROSTER wire record — the directory's match id,
+    // the recipient's own slot, and the slot->kind:name layout of the ACTUAL field (only
+    // rivals that really summoned), so the client sees the same roster the ledger registered.
+    // Solo is the one-human form of the shared record: you=0, humans=1.
+    {
+        std::array<std::string_view, 1> const humans = {{ player->GetName() }};
+        std::vector<std::string_view> botNames;
+        for (uint32 i = 0; i < RivalCount; ++i)
+            if (it->second.bots[i])
+                botNames.push_back(Protocol::RivalNames[i]);
+        ChatHandler(player->GetSession()).PSendSysMessage("{}",
+            Roster::RosterRecord(Protocol::ProtocolVersion, match->id, 0, humans, botNames));
     }
     EnsureWisps(player, it->second);
     SummonPveMobs(player, it->second);
@@ -2319,7 +2355,12 @@ static Gate::Verdict EnterStormbreak(Player* player)
     // the human at the solo layout's slot 0. Same generation as the session, so
     // both guards answer identically.
     Roster::Match const& match = MatchDirectory.Open(generation);
-    MatchDirectory.Enroll(match.id, player->GetGUID().GetRawValue(), Roster::HumanSlot(1, 0), true);
+    // A refused enroll means a stale index entry is desynchronizing the directory from
+    // Sessions — loudly logged, never silent (design NB-6); StartMatch hard-fails on it.
+    if (!MatchDirectory.Enroll(match.id, player->GetGUID().GetRawValue(), Roster::HumanSlot(1, 0), true))
+        LOG_ERROR("morphdeck.stormbreak",
+            "stormbreak: directory enroll refused for player {} in match {}",
+            player->GetGUID().ToString(), match.id);
     LogMatch(player->GetGUID(), generation, Acore::StringFormat(
         "ENTER return_map={} return_pos=({:.1f},{:.1f},{:.1f})", player->GetMapId(),
         player->GetPositionX(), player->GetPositionY(), player->GetPositionZ()));

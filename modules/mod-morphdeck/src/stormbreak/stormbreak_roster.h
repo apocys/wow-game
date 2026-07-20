@@ -13,6 +13,9 @@
 
 #include "stormbreak_resolution.h"
 
+#include <span>
+#include <string>
+#include <string_view>
 #include <unordered_map>
 #include <vector>
 
@@ -94,6 +97,40 @@ constexpr bool GuardHolds(uint32 liveId, uint32 liveGeneration, uint32 capturedI
 constexpr uint64 RewardSeed(uint32 matchId, uint32 generation)
 {
     return (uint64{matchId} << 32) ^ uint64{generation};
+}
+
+// P1.4 stage 2B: the cross-log correlation key. Server log lines key a match by
+// "M<id>:<generation>" — GUID-free, so both humans' evidence greps agree.
+inline std::string MatchKey(uint32 matchId, uint32 generation)
+{
+    return "M" + std::to_string(matchId) + ":" + std::to_string(generation);
+}
+
+// The additive ROSTER wire record: match identity, the recipient's own slot,
+// and the full slot->kind:name layout. Pure formatting — the protocol version
+// is passed in so this header stays free of stormbreak_protocol.h.
+inline std::string RosterRecord(uint32 version, uint32 matchId, uint32 youSlot,
+    std::span<std::string_view const> humanNames, std::span<std::string_view const> botNames)
+{
+    std::string record = "SBREC|v=" + std::to_string(version) + "|phase=ROSTER|match=M" +
+        std::to_string(matchId) + "|you=" + std::to_string(youSlot) + "|humans=" +
+        std::to_string(humanNames.size()) + "|slots=";
+    uint32 slot = 0;
+    for (std::string_view name : humanNames)
+    {
+        if (slot)
+            record += ',';
+        record += std::to_string(slot++) + ":player:";
+        record.append(name);
+    }
+    for (std::string_view name : botNames)
+    {
+        if (slot)
+            record += ',';
+        record += std::to_string(slot++) + ":bot:";
+        record.append(name);
+    }
+    return record;
 }
 
 // P1.4 stage 2A: one contestant's membership in a match — the raw GUID it is

@@ -235,12 +235,13 @@ TEST(StormbreakAbility, ProtocolVersionContract)
     // the POPULATION census (AC-08) and the AIDODGE/AIDISENGAGE/AISTUCK observations (AC-10);
     // C19 adds the storm-production trio BREAK/AISTORM/AIESCAPE (AC-11); C20 adds the
     // match-resolution pair ELIM (a contestant's exactly-once elimination with placement)
-    // and RESULT (the settled placement/eliminations/kills/Stormglass/survival summary) (AC-04).
-    static constexpr std::array<std::string_view, 28> expected = {{
+    // and RESULT (the settled placement/eliminations/kills/Stormglass/survival summary) (AC-04);
+    // P1.4 stage 2B adds ROSTER (match id + own slot + full slot->kind:name layout at match start).
+    static constexpr std::array<std::string_view, 29> expected = {{
         "HELLO", "LOADOUT", "RANKUP", "FIGHT", "SHRINK", "EMBER", "BURN", "DEW", "DEWEND",
         "ROOT", "ROOTEND", "ABSORB", "KILL", "CACHE", "MOTE", "LEVELUP", "VICTORY", "DEFEAT",
         "FORFEIT", "POPULATION", "AIDODGE", "AIDISENGAGE", "AISTUCK", "BREAK", "AISTORM", "AIESCAPE",
-        "ELIM", "RESULT"
+        "ELIM", "RESULT", "ROSTER"
     }};
     EXPECT_EQ(Protocol::RecordPhases.size(), expected.size());
     for (std::string_view phase : expected)

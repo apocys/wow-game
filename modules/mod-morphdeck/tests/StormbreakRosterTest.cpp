@@ -18,7 +18,9 @@
 #include "stormbreak_roster.h"
 #include "gtest/gtest.h"
 
+#include <array>
 #include <set>
+#include <string_view>
 
 using namespace Stormbreak;
 
@@ -378,4 +380,33 @@ TEST(StormbreakRoster, SoloDirectoryLifecycleIsEquivalentToTheLegacySession)
     legacySessionLive = false;
     directory.Close(match.id);
     EXPECT_EQ(directory.GuardHolds(match.id, 8), legacySessionLive);
+}
+
+// --- P1.4 stage 2B: match-keyed correlation and the additive ROSTER wire record ---
+
+TEST(StormbreakRoster, MatchKeyIsTheCrossLogCorrelationKey)
+{
+    // Every server log line keys the match by "M<id>:<generation>" so one grep
+    // correlates both humans' streams without knowing either GUID.
+    EXPECT_EQ(Roster::MatchKey(7, 3), "M7:3");
+    EXPECT_EQ(Roster::MatchKey(1, 0), "M1:0");
+    EXPECT_EQ(Roster::MatchKey(4294967295u, 4294967295u), "M4294967295:4294967295");
+}
+
+TEST(StormbreakRoster, RosterRecordPinsTheSoloWireFormat)
+{
+    std::array<std::string_view, 1> const humans = {{ "Apo" }};
+    std::array<std::string_view, 5> const bots = {{ "Brin", "Cinder", "Luma", "Moss", "Vale" }};
+    EXPECT_EQ(Roster::RosterRecord(1, 7, 0, humans, bots),
+        "SBREC|v=1|phase=ROSTER|match=M7|you=0|humans=1|"
+        "slots=0:player:Apo,1:bot:Brin,2:bot:Cinder,3:bot:Luma,4:bot:Moss,5:bot:Vale");
+}
+
+TEST(StormbreakRoster, RosterRecordPinsTheDuoWireFormat)
+{
+    std::array<std::string_view, 2> const humans = {{ "Apo", "Kel" }};
+    std::array<std::string_view, 4> const bots = {{ "Brin", "Cinder", "Luma", "Moss" }};
+    EXPECT_EQ(Roster::RosterRecord(1, 9, 1, humans, bots),
+        "SBREC|v=1|phase=ROSTER|match=M9|you=1|humans=2|"
+        "slots=0:player:Apo,1:player:Kel,2:bot:Brin,3:bot:Cinder,4:bot:Luma,5:bot:Moss");
 }
