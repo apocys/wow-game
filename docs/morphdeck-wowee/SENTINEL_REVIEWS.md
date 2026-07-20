@@ -247,3 +247,14 @@ Verdict: **P7 APPROVED WITH EXPLICIT RUNTIME BLOCKERS**.
 Evidence: `scripts/morphdeck-wowee/e2e_local.sh`, `dist/reports/e2e_local_report.md`, `docs/morphdeck-wowee/evidence/P7/e2e-local.log`, `docs/morphdeck-wowee/evidence/P7/sentinel-review.md`.
 
 The one-command artifact factory builds and verifies clean assets, catalog candidate, and SQL. Docker/Compose checks ran, but no AzerothCore DB/worldserver stack is active, so DB import/start and worldserver readiness are blocked. WoWee prep is verified as catalog output only; runtime/playability remains blocked by absence of trusted local WoWee runtime and P1 claim boundaries.
+
+## SR-2026-07-20-012 — P1.4 shared-match design gate review
+
+- **Date:** 2026-07-20
+- **Reviewer:** adversarial Sentinel-style subagent (non-human), independent read-only review
+- **Scope:** `p1.4-shared-match-design.md` against MORPHDECK_MMO_PROGRESS.md Phase 1 acceptance lines and committed foundations `ceda897`/`0794650` at HEAD `be94fb3`.
+- **Verdict:** **PASS — implementation-ready design gate holds; 0 blockers.**
+
+Evidence: `docs/morphdeck-wowee/evidence/morphdeck-mmo/p1-stormbreak-two-client/p1.4-design/sentinel-design-verdict-20260720.md` (verbatim verdict; session-record reconstruction, repository-verified).
+
+One design-vs-implementation divergence (D-1: Replay retains MatchId while design §6.1/§9 require a fresh one) must be reconciled at the stage-2B replay-site migration. Non-blocking notes NB-1/NB-4 (doc-only), NB-5 (restored-participant invariant), NB-6 (Enroll return ignored), NB-7 (§9 reward-classification checklist gap); NB-2/NB-3 confirmed addressed in committed code. This entry closes CONTINUATION_HANDOFF.md Step 3.
