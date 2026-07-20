@@ -10,6 +10,7 @@
 #include "Optional.h"
 #include "Player.h"
 #include "RBAC.h"
+#include "morphdeck_mote.h"
 #include "morphdeck_state.h"
 
 using namespace Acore::ChatCommands;
@@ -29,6 +30,7 @@ public:
         static ChatCommandTable morphdeckCommandTable =
         {
             { "status", HandleMorphdeckStatusCommand, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::Yes },
+            { "form",   HandleMorphdeckFormCommand,   rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "grant",  morphdeckGrantCommandTable },
             { "",       HandleMorphdeckStatusCommand, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::Yes }
         };
@@ -59,6 +61,16 @@ public:
             summary.windCurlEnergy,
             summary.hasPurrli ? "owned" : "missing");
         handler->PSendSysMessage("Visual rule: reuse AzerothCore/WoW models/spells first; preserve cute card-creature identity.");
+        return true;
+    }
+
+    static bool HandleMorphdeckFormCommand(ChatHandler* handler)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+
+        MorphDeck::ToggleForm(player);
         return true;
     }
 

@@ -77,4 +77,19 @@ namespace MorphDeck
 
         return granted;
     }
+
+    FormModel::Form LoadActiveForm(ObjectGuid::LowType guid)
+    {
+        if (QueryResult result = CharacterDatabase.Query("SELECT active_form FROM character_morphdeck_state WHERE guid = {}", guid))
+            return FormModel::ParseForm((*result)[0].Get<std::string>());
+        return FormModel::Form::Slime;
+    }
+
+    void SaveActiveForm(ObjectGuid::LowType guid, FormModel::Form form)
+    {
+        EnsurePlayerStateByGuid(guid);
+        CharacterDatabase.Execute(
+            "UPDATE character_morphdeck_state SET active_form = '{}' WHERE guid = {}",
+            FormModel::FormToken(form), guid);
+    }
 }
