@@ -258,3 +258,14 @@ The one-command artifact factory builds and verifies clean assets, catalog candi
 Evidence: `docs/morphdeck-wowee/evidence/morphdeck-mmo/p1-stormbreak-two-client/p1.4-design/sentinel-design-verdict-20260720.md` (verbatim verdict; session-record reconstruction, repository-verified).
 
 One design-vs-implementation divergence (D-1: Replay retains MatchId while design §6.1/§9 require a fresh one) must be reconciled at the stage-2B replay-site migration. Non-blocking notes NB-1/NB-4 (doc-only), NB-5 (restored-participant invariant), NB-6 (Enroll return ignored), NB-7 (§9 reward-classification checklist gap); NB-2/NB-3 confirmed addressed in committed code. This entry closes CONTINUATION_HANDOFF.md Step 3.
+
+## SR-2026-07-21-012 — P1.4 shared-match design gate review (parallel independent verdict)
+
+- **Date:** self-dated 2026-07-21 (committed 2026-07-20, `c5a5ccf`)
+- **Reviewer:** independent Sentinel adversarial review (parallel continuation session)
+- **Scope:** `p1.4-shared-match-design.md` claim-level audit against the design's stated `db80090` anchor; acceptance-coverage mapping D1–D9/§9 against Phase 1 P1.4–P1.7.
+- **Verdict:** **PASS with conditions** — no blockers; implementation (§8 stage 1) may begin.
+
+Evidence: `docs/morphdeck-wowee/evidence/morphdeck-mmo/p1-stormbreak-two-client/p1.4-design/sentinel-design-verdict.md`.
+
+Binding conditions: **F1** queue-fitness guard + gate-table tests before stage 3 goes live; **F2** friendly-faction human→human damage proof before the §9 live matrix; **F3** P1.5 evidence notes must document the restored-participant fan-out cutoff. Reconciliation: this review and SR-2026-07-20-012 were produced independently in parallel sessions and agree the design gate holds with zero blockers; both artifacts stand, and D-1 (fresh MatchId on replay) plus F1–F3 all bind before their respective later stages. The stage 2B-core slice does not reach any conditioned surface.
