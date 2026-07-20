@@ -23,6 +23,7 @@
 #include "stormbreak_reconnect.h"
 #include "stormbreak_resolution.h"
 #include "stormbreak_reward.h"
+#include "stormbreak_roster.h"
 #include "stormbreak_storm.h"
 #include "stormbreak_warden.h"
 
@@ -263,6 +264,21 @@ struct State
 
 static std::unordered_map<ObjectGuid, State> Sessions;
 static uint32 NextGeneration = 1;
+
+// P1.4 stage 2A: the match directory — the internal ownership structure the shared
+// match hangs off (design §3's Matches/PlayerMatch/BotMatch/NextMatchId collapsed
+// into one pure, tested registry). Kept in lockstep with Sessions at every lifecycle
+// transition (enter, rival summon, replay, cleanup); nothing reads it for gameplay
+// yet, so the H=1 practice runtime is byte-identical. Stage 2B moves the deferred
+// guards and summon-owner resolution onto it.
+static Roster::Directory MatchDirectory;
+
+// GUID -> owning match (a human's or a tracked rival summon's), through the
+// directory's participant index.
+static Roster::Match* MatchOf(ObjectGuid guid)
+{
+    return MatchDirectory.FindByParticipant(guid.GetRawValue());
+}
 
 // Resolve a rival bot's ledger slot (1..RivalCount) from its GUID, or Ledger::InvalidSlot
 // when the GUID is not one of this match's rivals. Shared by the AI cast decision and the
@@ -1010,6 +1026,11 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
             // wire names against a stale/drifted world DB.
             bot->SetName(std::string(Protocol::RivalNames[i]));
             it->second.bots[i] = bot->GetGUID();
+            // Stage 2A bookkeeping: enroll the rival under its owning match at the
+            // slot OwnerSlotOf derives (bots[i] -> i + 1), so GUID -> match lookup
+            // covers summons before stage 2B moves owner resolution onto it.
+            if (Roster::Match const* match = MatchOf(guid))
+                MatchDirectory.Enroll(match->id, bot->GetGUID().GetRawValue(), Roster::BotSlot(1, i), false);
             // Seed the rival's ability loadout (Phase 4 Gate C13) so the AI casts through the shared seam:
             // Rootsnare (slot 0) + Ember Bloom (slot 1). Both are offensive, both target the player, and
             // both emit an SBREC record, so the AI demonstrably invokes two distinct validated abilities
@@ -1187,6 +1208,10 @@ static void Cleanup(Player* player, bool restore)
             ++trackedBots;
     uint32 const boundaryMarkers = static_cast<uint32>(state.boundary.size());
     ClearBoundary(player, state);
+    // Stage 2A bookkeeping: the match dies with the session — close it so every
+    // participant (human and rivals) leaves the directory's index.
+    if (Roster::Match const* match = MatchOf(player->GetGUID()))
+        MatchDirectory.Close(match->id);
     Sessions.erase(it);
     LogMatch(player->GetGUID(), state.generation, Acore::StringFormat(
         "CLEANUP session_erased=1 restore={} despawned bots={}/{} wisps={}/{} pve={}/{} caches={}/{} motes={}/{} gate={}/{} boundary={}",
@@ -2290,6 +2315,11 @@ static Gate::Verdict EnterStormbreak(Player* player)
     Sessions.emplace(player->GetGUID(), State{ player->GetMapId(), player->GetPositionX(),
         player->GetPositionY(), player->GetPositionZ(), player->GetOrientation(), {}, {}, {}, {}, {}, {}, 0.0f,
         generation, false, {}, {} });
+    // Stage 2A bookkeeping: open this session's match in the directory and enroll
+    // the human at the solo layout's slot 0. Same generation as the session, so
+    // both guards answer identically.
+    Roster::Match const& match = MatchDirectory.Open(generation);
+    MatchDirectory.Enroll(match.id, player->GetGUID().GetRawValue(), Roster::HumanSlot(1, 0), true);
     LogMatch(player->GetGUID(), generation, Acore::StringFormat(
         "ENTER return_map={} return_pos=({:.1f},{:.1f},{:.1f})", player->GetMapId(),
         player->GetPositionX(), player->GetPositionY(), player->GetPositionZ()));
@@ -2379,6 +2409,11 @@ static Gate::Verdict ReplayStormbreak(Player* player)
     uint32 const priorGeneration = it->second.generation;
     uint32 generation = NextGeneration++;
     it->second.generation = generation;
+    // Stage 2A bookkeeping: renew the match alongside the session reset — the
+    // finished match's rivals leave the index, the human stays enrolled, and the
+    // directory guard moves to the fresh generation with the session's.
+    if (Roster::Match const* match = MatchOf(player->GetGUID()))
+        MatchDirectory.Renew(match->id, generation);
     LogMatch(player->GetGUID(), priorGeneration,
         Acore::StringFormat("REPLAY next_generation={}", generation));
 

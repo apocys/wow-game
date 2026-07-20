@@ -238,3 +238,144 @@ TEST(StormbreakRoster, RewardSeedKeepsMatchIdInTheHighWord)
     EXPECT_NE(Roster::RewardSeed(1, 1), Roster::RewardSeed(2, 1));
     EXPECT_NE(Roster::RewardSeed(1, 1), Roster::RewardSeed(1, 2));
 }
+
+// --- P1.4 stage 2A: the match directory — GUID -> participant -> match ownership ---
+
+namespace
+{
+// The canonical solo shape: one human at slot 0, five bots at slots 1..5 —
+// the exact field StartMatch summons today.
+Roster::Match& OpenSoloMatch(Roster::Directory& directory, uint32 generation,
+    uint64 humanGuid, uint64 firstBotGuid)
+{
+    Roster::Match& match = directory.Open(generation);
+    directory.Enroll(match.id, humanGuid, Roster::HumanSlot(1, 0), true);
+    for (uint32 bot = 0; bot < Roster::AiCount(1); ++bot)
+        directory.Enroll(match.id, firstBotGuid + bot, Roster::BotSlot(1, bot), false);
+    return match;
+}
+}
+
+TEST(StormbreakRoster, DirectoryMintsDistinctMatchIdsStartingAtOne)
+{
+    Roster::Directory directory;
+    EXPECT_EQ(directory.Open(5).id, 1u);
+    EXPECT_EQ(directory.Open(6).id, 2u);
+    EXPECT_NE(directory.Find(1), nullptr);
+    EXPECT_NE(directory.Find(2), nullptr);
+    EXPECT_EQ(directory.Find(3), nullptr);
+}
+
+TEST(StormbreakRoster, DirectoryResolvesGuidToParticipantToMatch)
+{
+    Roster::Directory directory;
+    Roster::Match& match = OpenSoloMatch(directory, 4, 100, 201);
+
+    // Any enrolled GUID — human or bot — resolves to the owning match...
+    EXPECT_EQ(directory.FindByParticipant(100), &match);
+    EXPECT_EQ(directory.FindByParticipant(203), &match);
+    // ...and to its own participant record with the ledger slot and kind.
+    Roster::Participant const* human = directory.ParticipantOf(100);
+    ASSERT_NE(human, nullptr);
+    EXPECT_EQ(human->slot, 0u);
+    EXPECT_TRUE(human->human);
+    Roster::Participant const* bot = directory.ParticipantOf(203);
+    ASSERT_NE(bot, nullptr);
+    EXPECT_EQ(bot->slot, 3u);
+    EXPECT_FALSE(bot->human);
+    // A GUID nobody enrolled resolves to nothing.
+    EXPECT_EQ(directory.FindByParticipant(999), nullptr);
+    EXPECT_EQ(directory.ParticipantOf(999), nullptr);
+}
+
+TEST(StormbreakRoster, DirectoryEnrollRejectsUnknownMatchAndDoubleEnroll)
+{
+    Roster::Directory directory;
+    Roster::Match& match = directory.Open(1);
+    EXPECT_FALSE(directory.Enroll(99, 100, 0, true));
+    EXPECT_TRUE(directory.Enroll(match.id, 100, 0, true));
+    // A GUID may own at most one participant record — re-enrolling is refused
+    // and the first record is untouched.
+    EXPECT_FALSE(directory.Enroll(match.id, 100, 3, false));
+    ASSERT_EQ(match.participants.size(), 1u);
+    EXPECT_EQ(match.participants[0].slot, 0u);
+}
+
+TEST(StormbreakRoster, DirectoryGenerationGuardMatchesTheLiveMatchOnly)
+{
+    Roster::Directory directory;
+    Roster::Match& match = OpenSoloMatch(directory, 7, 100, 201);
+
+    EXPECT_TRUE(directory.GuardHolds(match.id, 7));
+    EXPECT_FALSE(directory.GuardHolds(match.id, 6));
+    EXPECT_FALSE(directory.GuardHolds(match.id + 1, 7));
+    // Replay renews the match under a fresh generation: captures from the
+    // finished generation are dropped, captures from the new one hold.
+    directory.Renew(match.id, 8);
+    EXPECT_FALSE(directory.GuardHolds(match.id, 7));
+    EXPECT_TRUE(directory.GuardHolds(match.id, 8));
+    // Cleanup closes the match: nothing holds any more.
+    directory.Close(match.id);
+    EXPECT_FALSE(directory.GuardHolds(match.id, 8));
+}
+
+TEST(StormbreakRoster, DirectoryRenewDropsBotsAndKeepsHumans)
+{
+    Roster::Directory directory;
+    Roster::Match& match = OpenSoloMatch(directory, 3, 100, 201);
+    directory.Renew(match.id, 4);
+
+    // The finished match's summons are gone from the index; the human remains
+    // enrolled for the replayed match, exactly like the legacy replay reset
+    // (bots.fill(Empty) while the session survives).
+    for (uint64 guid = 201; guid <= 205; ++guid)
+        EXPECT_EQ(directory.FindByParticipant(guid), nullptr);
+    ASSERT_EQ(match.participants.size(), 1u);
+    EXPECT_EQ(directory.FindByParticipant(100), &match);
+    // The freed slots are reusable by the replayed match's fresh summons.
+    EXPECT_TRUE(directory.Enroll(match.id, 301, Roster::BotSlot(1, 0), false));
+}
+
+TEST(StormbreakRoster, DirectoryCloseForgetsEveryParticipant)
+{
+    Roster::Directory directory;
+    Roster::Match& match = OpenSoloMatch(directory, 2, 100, 201);
+    uint32 const id = match.id;
+    directory.Close(id);
+
+    EXPECT_EQ(directory.Find(id), nullptr);
+    EXPECT_EQ(directory.FindByParticipant(100), nullptr);
+    EXPECT_EQ(directory.FindByParticipant(201), nullptr);
+    // Closing twice is harmless — the second call finds nothing to forget.
+    directory.Close(id);
+}
+
+TEST(StormbreakRoster, SoloDirectoryLifecycleIsEquivalentToTheLegacySession)
+{
+    // The legacy solo model is Sessions[guid].generation plus OwnerSlotOf's
+    // bots[i] -> slot i+1 rule. The directory must agree with it at every
+    // lifecycle step, so swapping the authority later cannot change behavior.
+    Roster::Directory directory;
+    uint32 legacyGeneration = 7;
+    bool legacySessionLive = true;
+
+    Roster::Match& match = OpenSoloMatch(directory, legacyGeneration, 100, 201);
+
+    // Live session, current generation: legacy IsCurrent(guid, gen) == guard.
+    EXPECT_EQ(directory.GuardHolds(match.id, 7), legacySessionLive && legacyGeneration == 7);
+    // Slot layout: the human is the ledger's player slot 0; bots[i] is slot i+1.
+    EXPECT_EQ(directory.ParticipantOf(100)->slot, 0u);
+    for (uint32 i = 0; i < Roster::AiCount(1); ++i)
+        EXPECT_EQ(directory.ParticipantOf(201 + i)->slot, i + 1);
+
+    // Replay: the legacy generation bump drops every deferred capture.
+    legacyGeneration = 8;
+    directory.Renew(match.id, 8);
+    EXPECT_EQ(directory.GuardHolds(match.id, 7), legacySessionLive && legacyGeneration == 7);
+    EXPECT_EQ(directory.GuardHolds(match.id, 8), legacySessionLive && legacyGeneration == 8);
+
+    // Cleanup: Sessions.erase — nothing is current any more.
+    legacySessionLive = false;
+    directory.Close(match.id);
+    EXPECT_EQ(directory.GuardHolds(match.id, 8), legacySessionLive);
+}

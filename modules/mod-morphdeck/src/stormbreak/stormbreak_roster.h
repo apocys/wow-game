@@ -13,6 +13,9 @@
 
 #include "stormbreak_resolution.h"
 
+#include <unordered_map>
+#include <vector>
+
 namespace Stormbreak::Roster
 {
 // The field is always the ledger's fixed six slots, however many are human.
@@ -92,6 +95,127 @@ constexpr uint64 RewardSeed(uint32 matchId, uint32 generation)
 {
     return (uint64{matchId} << 32) ^ uint64{generation};
 }
+
+// P1.4 stage 2A: one contestant's membership in a match — the raw GUID it is
+// known by, the ledger slot it occupies, and whether it is a human. Pure model
+// numbers only; the GUID is opaque here (the game side passes ObjectGuid's raw
+// 64-bit value).
+struct Participant
+{
+    uint64 guid = 0;
+    uint32 slot = Ledger::InvalidSlot;
+    bool human = false;
+};
+
+// A live match: the minted id, the generation every deferred capture gates on,
+// and the enrolled participants (humans and tracked summons alike).
+struct Match
+{
+    uint32 id = 0;
+    uint32 generation = 0;
+    std::vector<Participant> participants;
+};
+
+// The match registry — the single ownership structure the design's
+// Matches/PlayerMatch/BotMatch/NextMatchId statics collapse into. It owns every
+// live Match, mints ids, and keeps the GUID -> match index consistent with the
+// participant lists, so "who is in which match" has exactly one authority.
+// Match pointers stay valid until Close (node-based storage).
+class Directory
+{
+public:
+    // Mint the next match id (starting at 1 — 0 is never a live match) and
+    // open an empty match under `generation`.
+    Match& Open(uint32 generation)
+    {
+        uint32 const id = _nextId++;
+        Match& match = _matches[id];
+        match.id = id;
+        match.generation = generation;
+        return match;
+    }
+
+    Match* Find(uint32 matchId)
+    {
+        auto it = _matches.find(matchId);
+        return it != _matches.end() ? &it->second : nullptr;
+    }
+
+    Match* FindByParticipant(uint64 guid)
+    {
+        auto it = _index.find(guid);
+        return it != _index.end() ? Find(it->second) : nullptr;
+    }
+
+    Participant const* ParticipantOf(uint64 guid)
+    {
+        Match* match = FindByParticipant(guid);
+        if (!match)
+            return nullptr;
+        for (Participant const& participant : match->participants)
+            if (participant.guid == guid)
+                return &participant;
+        return nullptr;
+    }
+
+    // Enroll `guid` into a live match. Refused when the match does not exist or
+    // the GUID already belongs to a match — one GUID, one participant record.
+    bool Enroll(uint32 matchId, uint64 guid, uint32 slot, bool human)
+    {
+        Match* match = Find(matchId);
+        if (!match || _index.contains(guid))
+            return false;
+        match->participants.push_back({ guid, slot, human });
+        _index[guid] = matchId;
+        return true;
+    }
+
+    // The stateful face of the pure guard: a captured (matchId, generation)
+    // pair holds only while that match is still open under that exact
+    // generation.
+    bool GuardHolds(uint32 matchId, uint32 generation) const
+    {
+        auto it = _matches.find(matchId);
+        return it != _matches.end() &&
+            Roster::GuardHolds(it->second.id, it->second.generation, matchId, generation);
+    }
+
+    // Replay: keep the match (and its humans) but drop every non-human
+    // participant from the index and move to the fresh generation — the pure
+    // mirror of the legacy bots.fill(Empty) + generation bump.
+    void Renew(uint32 matchId, uint32 generation)
+    {
+        Match* match = Find(matchId);
+        if (!match)
+            return;
+        auto keep = match->participants.begin();
+        for (Participant const& participant : match->participants)
+        {
+            if (participant.human)
+                *keep++ = participant;
+            else
+                _index.erase(participant.guid);
+        }
+        match->participants.erase(keep, match->participants.end());
+        match->generation = generation;
+    }
+
+    // Cleanup: forget the match and unindex every participant it still holds.
+    void Close(uint32 matchId)
+    {
+        auto it = _matches.find(matchId);
+        if (it == _matches.end())
+            return;
+        for (Participant const& participant : it->second.participants)
+            _index.erase(participant.guid);
+        _matches.erase(it);
+    }
+
+private:
+    std::unordered_map<uint32, Match> _matches;
+    std::unordered_map<uint64, uint32> _index;
+    uint32 _nextId = 1;
+};
 }
 
 #endif // STORMBREAK_ROSTER_H
