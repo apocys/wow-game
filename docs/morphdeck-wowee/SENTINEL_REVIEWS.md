@@ -313,3 +313,14 @@ Verified at review time: focused `StormbreakRoster.*:StormbreakAbility.*` 46/46,
 stage 2B-2 first slice commit (see the P1.4 status line of 2026-07-20 in
 MORPHDECK_MMO_PROGRESS.md); stage-2A note (4) is enforced by the same slice (a renew that finds
 no match now hard-fails at match start instead of silently proceeding).
+
+## SR-2026-07-20-014 — P1.4 stage 2B-2 arrival/cleanup acceptance review (`afacf15`)
+
+- **Date:** 2026-07-20
+- **Reviewer:** independent native Sentinel adversarial review (read-only)
+- **Scope:** arrival-aware match-owned countdown and teardown fixes `0c5c814..afacf15`.
+- **Verdict:** initial **FAIL** on two lifecycle blockers, then **PASS — 0 blockers** after `afacf15`.
+
+Resolved blockers: (1) countdown probes now derive from `TaskContext::GetRepeatCounter()`, giving an exact bounded sequence of probes 1–30 and aborting at 30; (2) stale generation callbacks return `ArrivalAction::Drop` and exit before `Sessions.erase` or `MatchDirectory.Close`, so they cannot destroy a replay-renewed successor match. `COUNTDOWN_DROP` and `COUNTDOWN_ABORT` provide distinct diagnostic records.
+
+Verification: fresh `unit_tests` build PASS; focused countdown/stale tests 4/4; `StormbreakRoster.*` 31/31; full unit binary 11,517 enumerated / 6,031 passed / 0 failed; `worldserver` build PASS; `git diff --check` clean. Non-blocking: the scheduler counter contract is proven by source inspection plus pure boundary tests rather than a clock-driven scheduler integration test.
