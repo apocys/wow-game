@@ -438,17 +438,41 @@ TEST(StormbreakRoster, CountdownWaitsForMaterialArenaArrival)
     EXPECT_EQ(Roster::DecideArrivalAction(true, true, true, true, true, 5), Action::Advance);
 }
 
+TEST(StormbreakRoster, CountdownProbeProgressionReachesTheExactBound)
+{
+    EXPECT_EQ(Roster::ArrivalProbeNumber(0), 1u);
+    EXPECT_EQ(Roster::ArrivalProbeNumber(Roster::ArrivalProbeLimit - 2),
+        Roster::ArrivalProbeLimit - 1);
+    EXPECT_EQ(Roster::ArrivalProbeNumber(Roster::ArrivalProbeLimit - 1),
+        Roster::ArrivalProbeLimit);
+}
+
 TEST(StormbreakRoster, CountdownAbortPathsAreBoundedAndSessionAware)
 {
     using Action = Roster::ArrivalAction;
 
-    EXPECT_EQ(Roster::DecideArrivalAction(false, true, true, true, true, 1), Action::Abort);
-    EXPECT_EQ(Roster::DecideArrivalAction(true, false, true, true, true, 1), Action::Abort);
+    EXPECT_EQ(Roster::DecideArrivalAction(false, true, true, true, true, 1), Action::Drop);
+    EXPECT_EQ(Roster::DecideArrivalAction(true, false, true, true, true, 1), Action::Drop);
     EXPECT_EQ(Roster::DecideArrivalAction(true, true, false, false, false, 1), Action::Abort);
     EXPECT_EQ(Roster::DecideArrivalAction(true, true, true, false, false,
         Roster::ArrivalProbeLimit - 1), Action::Wait);
     EXPECT_EQ(Roster::DecideArrivalAction(true, true, true, false, false,
         Roster::ArrivalProbeLimit), Action::Abort);
+}
+
+TEST(StormbreakRoster, StaleCountdownCannotDestroyTheSuccessorGeneration)
+{
+    Roster::Directory directory;
+    Roster::Match& match = directory.Open(7);
+    ASSERT_TRUE(directory.Enroll(match.id, 100, 0, true));
+    uint32 const matchId = match.id;
+
+    directory.Renew(matchId, 8);
+    EXPECT_EQ(Roster::DecideArrivalAction(directory.GuardHolds(matchId, 7), false,
+        true, true, true, 1), Roster::ArrivalAction::Drop);
+    ASSERT_NE(directory.Find(matchId), nullptr);
+    EXPECT_TRUE(directory.GuardHolds(matchId, 8));
+    EXPECT_EQ(directory.FindByParticipant(100), directory.Find(matchId));
 }
 
 TEST(StormbreakRoster, StaleIndexEntryRecoversByClosingTheStaleMatch)

@@ -34,15 +34,28 @@ constexpr uint32 ArrivalProbeLimit = 30;
 
 enum class ArrivalAction : uint8
 {
+    Drop,
     Wait,
     Advance,
     Abort
 };
 
+// TaskContext increments its repeat counter whenever Repeat() requeues the same
+// closure. Converting it here makes the timeout progression pure and testable:
+// first invocation = probe 1, final permitted invocation = probe 30.
+constexpr uint32 ArrivalProbeNumber(uint32 repeatCounter)
+{
+    return repeatCounter + 1;
+}
+
 constexpr ArrivalAction DecideArrivalAction(bool guardHolds, bool sessionCurrent,
     bool connected, bool inWorld, bool onArenaMap, uint32 probes)
 {
-    if (!guardHolds || !sessionCurrent || !connected)
+    // A stale callback owns nothing. In particular, replay renews the same match
+    // id under a successor generation, so stale work must never close that match.
+    if (!guardHolds || !sessionCurrent)
+        return ArrivalAction::Drop;
+    if (!connected)
         return ArrivalAction::Abort;
     if (inWorld && onArenaMap)
         return ArrivalAction::Advance;

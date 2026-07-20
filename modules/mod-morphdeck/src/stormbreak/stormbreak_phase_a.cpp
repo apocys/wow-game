@@ -357,12 +357,19 @@ static void StartMatch(ObjectGuid guid, uint32 generation);
 // `!player` return to leak the session/directory match. This single repeating task probes once
 // per second, consumes a cue only after arrival, and aborts loudly after a bounded wait.
 static void Countdown(ObjectGuid guid, uint32 matchId, uint32 generation, uint32 number,
-    uint32 probes, TaskContext context)
+    TaskContext context)
 {
+    uint32 const probes = Roster::ArrivalProbeNumber(context.GetRepeatCounter());
     Player* connected = ObjectAccessor::FindConnectedPlayer(guid);
     Roster::ArrivalAction const action = Roster::DecideArrivalAction(
         MatchDirectory.GuardHolds(matchId, generation), IsCurrent(guid, generation), connected,
         connected && connected->IsInWorld(), connected && connected->GetMapId() == ArenaMap, probes);
+    if (action == Roster::ArrivalAction::Drop)
+    {
+        LOG_INFO("morphdeck.stormbreak", "{} COUNTDOWN_DROP step={} probes={} reason=stale",
+            Roster::MatchKey(matchId, generation), number, probes);
+        return;
+    }
     if (action == Roster::ArrivalAction::Abort)
     {
         LOG_ERROR("morphdeck.stormbreak",
@@ -390,8 +397,8 @@ static void Countdown(ObjectGuid guid, uint32 matchId, uint32 generation, uint32
     if (number)
     {
         connected->GetSession()->SendAreaTriggerMessage("Stormbreak — {}", number);
-        context.Schedule(1s, [guid, matchId, generation, number, probes](TaskContext next)
-            { Countdown(guid, matchId, generation, number - 1, probes, next); });
+        context.Schedule(1s, [guid, matchId, generation, number](TaskContext next)
+            { Countdown(guid, matchId, generation, number - 1, next); });
         return;
     }
 
@@ -1229,7 +1236,7 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
 static void ScheduleCountdown(ObjectGuid guid, uint32 matchId, uint32 generation)
 {
     MatchScheduler.Schedule(1s, [guid, matchId, generation](TaskContext context)
-        { Countdown(guid, matchId, generation, 3, 1, context); });
+        { Countdown(guid, matchId, generation, 3, context); });
 }
 
 // Reset the player's run speed to the normal baseline (C13 speed cleanup). A rival-cast Rootsnare drives
