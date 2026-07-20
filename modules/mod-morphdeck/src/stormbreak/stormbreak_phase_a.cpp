@@ -9,6 +9,7 @@
 #include "ScriptedCreature.h"
 #include "ScriptedGossip.h"
 #include "StringFormat.h"
+#include "TaskScheduler.h"
 #include "TemporarySummon.h"
 #include "UpdateTime.h"
 #include "WorldSession.h"
@@ -273,6 +274,16 @@ static uint32 NextGeneration = 1;
 // guards and summon-owner resolution onto it.
 static Roster::Directory MatchDirectory;
 
+// P1.4 stage 2B-2: the match-owned timer pump. Deferred match actions migrate off
+// player->m_Events — which dies with its host player, so a match timer could never
+// outlive one human's exit — onto this module-owned scheduler, pumped once per world
+// tick by the MatchPump WorldScript below. Every migrated closure captures
+// (matchId, generation) and re-checks MatchDirectory.GuardHolds when it fires, so a
+// stale capture is dropped, never applied to a successor match (design §4/§8 stage 2).
+// First migrated family: the countdown chain; the in-match tick chains follow in
+// later 2B-2 slices.
+static TaskScheduler MatchScheduler;
+
 // GUID -> owning match (a human's or a tracked rival summon's), through the
 // directory's participant index.
 static Roster::Match* MatchOf(ObjectGuid guid)
@@ -301,13 +312,22 @@ static uint32 OwnerSlotOf(State const& state, ObjectGuid guid)
 // additive observability: no gameplay read/write, no wire change. The `morphdeck` logger is
 // enabled at runtime in the (gitignored) env/dist/etc/worldserver.conf; without it these
 // lines fall to the root logger.
-static void LogMatch(ObjectGuid guid, uint32 generation, std::string_view what)
+// The "match=..." prefix of one correlation line, resolved from the directory
+// while the GUID is still enrolled. Split from LogMatch so Cleanup can capture
+// the MatchKey-form prefix BEFORE Directory::Close — the CLEANUP line must
+// carry the same "M<id>:<gen>" key as every other line of its match (2B-core
+// review N-1), not the legacy fallback Close would force.
+static std::string MatchLogKey(ObjectGuid guid, uint32 generation)
 {
     if (Roster::Match const* match = MatchOf(guid))
-        LOG_INFO("morphdeck.stormbreak", "match={} owner={} {}",
-            Roster::MatchKey(match->id, generation), guid.ToString(), what);
-    else
-        LOG_INFO("morphdeck.stormbreak", "match={}:{} {}", guid.ToString(), generation, what);
+        return Acore::StringFormat("match={} owner={}",
+            Roster::MatchKey(match->id, generation), guid.ToString());
+    return Acore::StringFormat("match={}:{}", guid.ToString(), generation);
+}
+
+static void LogMatch(ObjectGuid guid, uint32 generation, std::string_view what)
+{
+    LOG_INFO("morphdeck.stormbreak", "{} {}", MatchLogKey(guid, generation), what);
 }
 
 // C24 (AC-14): rival-AI update cost accumulator — the "AI decision cost" half of the
@@ -328,9 +348,13 @@ static bool IsCurrent(ObjectGuid guid, uint32 generation)
     return it != Sessions.end() && it->second.generation == generation;
 }
 
-static void Countdown(ObjectGuid guid, uint32 generation, uint32 number)
+// P1.4 stage 2B-2: the countdown cues are the first deferred family gated by the
+// DIRECTORY guard instead of the session generation — a stale (matchId, generation)
+// capture (replay, leave, or the N-5 recovery closing the match) drops silently,
+// exactly as the legacy IsCurrent gate did while the two stayed in lockstep.
+static void Countdown(ObjectGuid guid, uint32 matchId, uint32 generation, uint32 number)
 {
-    if (!IsCurrent(guid, generation))
+    if (!MatchDirectory.GuardHolds(matchId, generation))
         return;
     if (Player* player = ObjectAccessor::FindPlayer(guid))
     {
@@ -1018,14 +1042,6 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
     // reads it, so the whole payout stream is replayable from the FIGHT record alone.
     it->second.rewardSeed = Roster::RewardSeed(match->id, generation);
     RenderBoundary(player, it->second);
-    // FIGHT keeps its frozen `radius` field and additively declares the opening grace (C19)
-    // and the match reward seed (C21), so the no-damage window and the payout stream are
-    // server-stated on the wire, not client-guessed.
-    ChatHandler(player->GetSession()).PSendSysMessage(
-        "SBREC|v={}|phase=FIGHT|radius={:.0f}|grace_ms={}|reward_seed={}", Protocol::ProtocolVersion,
-        it->second.radius, Storm::GraceMs, it->second.rewardSeed);
-    SendHandshake(player);
-    SendLoadoutRecord(player, it->second);
     uint32 spawnedCount = 0;
     for (uint32 i = 0; i < RivalCount; ++i)
     {
@@ -1100,18 +1116,28 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
             it->second.rewardSeed, participants));
     }
     // P1.4 stage 2B (design §5): the additive ROSTER wire record — the directory's match id,
-    // the recipient's own slot, and the slot->kind:name layout of the ACTUAL field (only
-    // rivals that really summoned), so the client sees the same roster the ledger registered.
+    // the recipient's own slot, and the slot->kind:name layout of the ACTUAL field, emitted
+    // before FIGHT exactly as the design orders the formation records. Entries carry their
+    // REAL ledger slots (2B-core review N-2): a rival that failed to summon leaves a gap, so
+    // the wire slots always match the ELIM/KILL numbers and the participants log line above.
     // Solo is the one-human form of the shared record: you=0, humans=1.
     {
-        std::array<std::string_view, 1> const humans = {{ player->GetName() }};
-        std::vector<std::string_view> botNames;
+        std::vector<Roster::RosterEntry> entries;
+        entries.push_back({ Roster::HumanSlot(1, 0), true, player->GetName() });
         for (uint32 i = 0; i < RivalCount; ++i)
             if (it->second.bots[i])
-                botNames.push_back(Protocol::RivalNames[i]);
+                entries.push_back({ i + 1, false, Protocol::RivalNames[i] });
         ChatHandler(player->GetSession()).PSendSysMessage("{}",
-            Roster::RosterRecord(Protocol::ProtocolVersion, match->id, 0, humans, botNames));
+            Roster::RosterRecord(Protocol::ProtocolVersion, match->id, 0, entries));
     }
+    // FIGHT keeps its frozen `radius` field and additively declares the opening grace (C19)
+    // and the match reward seed (C21), so the no-damage window and the payout stream are
+    // server-stated on the wire, not client-guessed.
+    ChatHandler(player->GetSession()).PSendSysMessage(
+        "SBREC|v={}|phase=FIGHT|radius={:.0f}|grace_ms={}|reward_seed={}", Protocol::ProtocolVersion,
+        it->second.radius, Storm::GraceMs, it->second.rewardSeed);
+    SendHandshake(player);
+    SendLoadoutRecord(player, it->second);
     EnsureWisps(player, it->second);
     SummonPveMobs(player, it->second);
     SummonCaches(player, it->second);
@@ -1163,16 +1189,25 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
         std::chrono::milliseconds(Storm::SuddenBreakStartMs()));
 }
 
-static void ScheduleCountdown(Player* player, ObjectGuid guid, uint32 generation)
+// P1.4 stage 2B-2: the countdown chain is match-owned — scheduled on MatchScheduler
+// (pumped by the MatchPump WorldScript), not on the host player's m_Events, so the
+// match's opening timeline no longer dies with one player object. The cues gate on
+// the directory guard; the final closure deliberately does NOT — StartMatch is the
+// enforcement point that hard-fails and tears down a session whose match is gone
+// (the N-5 unrecoverable path and the renew-on-unknown-match desync both land there).
+static void ScheduleCountdown(ObjectGuid guid, uint32 matchId, uint32 generation)
 {
-    player->m_Events.AddEventAtOffset([guid, generation] { Countdown(guid, generation, 3); }, 1s);
-    player->m_Events.AddEventAtOffset([guid, generation] { Countdown(guid, generation, 2); }, 2s);
-    player->m_Events.AddEventAtOffset([guid, generation] { Countdown(guid, generation, 1); }, 3s);
-    player->m_Events.AddEventAtOffset([guid, generation]
+    MatchScheduler.Schedule(1s, [guid, matchId, generation](TaskContext)
+        { Countdown(guid, matchId, generation, 3); });
+    MatchScheduler.Schedule(2s, [guid, matchId, generation](TaskContext)
+        { Countdown(guid, matchId, generation, 2); });
+    MatchScheduler.Schedule(3s, [guid, matchId, generation](TaskContext)
+        { Countdown(guid, matchId, generation, 1); });
+    MatchScheduler.Schedule(4s, [guid, matchId, generation](TaskContext)
     {
-        Countdown(guid, generation, 0);
+        Countdown(guid, matchId, generation, 0);
         StartMatch(guid, generation);
-    }, 4s);
+    });
 }
 
 // Reset the player's run speed to the normal baseline (C13 speed cleanup). A rival-cast Rootsnare drives
@@ -1244,12 +1279,17 @@ static void Cleanup(Player* player, bool restore)
             ++trackedBots;
     uint32 const boundaryMarkers = static_cast<uint32>(state.boundary.size());
     ClearBoundary(player, state);
+    // Capture the correlation prefix BEFORE Close (2B-core review N-1): once the
+    // match is closed the GUID is no longer enrolled and the key would fall back
+    // to the legacy guid:generation form, so a `match=M<id>` grep would miss the
+    // cleanup outcome (design §5 "every LogMatch line"; AC-14).
+    std::string const matchLogKey = MatchLogKey(player->GetGUID(), state.generation);
     // Stage 2A bookkeeping: the match dies with the session — close it so every
     // participant (human and rivals) leaves the directory's index.
     if (Roster::Match const* match = MatchOf(player->GetGUID()))
         MatchDirectory.Close(match->id);
     Sessions.erase(it);
-    LogMatch(player->GetGUID(), state.generation, Acore::StringFormat(
+    LOG_INFO("morphdeck.stormbreak", "{} {}", matchLogKey, Acore::StringFormat(
         "CLEANUP session_erased=1 restore={} despawned bots={}/{} wisps={}/{} pve={}/{} caches={}/{} motes={}/{} gate={}/{} boundary={}",
         restore ? 1 : 0, despawnedBots, trackedBots, despawnedWisps, state.wisps.size(),
         despawnedPve, state.pveMobs.size(), despawnedCaches, state.caches.size(),
@@ -2354,20 +2394,37 @@ static Gate::Verdict EnterStormbreak(Player* player)
     // Stage 2A bookkeeping: open this session's match in the directory and enroll
     // the human at the solo layout's slot 0. Same generation as the session, so
     // both guards answer identically.
-    Roster::Match const& match = MatchDirectory.Open(generation);
+    // Only the minted id is kept: Close (the unrecoverable branch below) erases the
+    // Match record, so holding a reference across this block would dangle.
+    uint32 const matchId = MatchDirectory.Open(generation).id;
     // A refused enroll means a stale index entry is desynchronizing the directory from
-    // Sessions — loudly logged, never silent (design NB-6); StartMatch hard-fails on it.
-    if (!MatchDirectory.Enroll(match.id, player->GetGUID().GetRawValue(), Roster::HumanSlot(1, 0), true))
+    // Sessions (the Gate just admitted this player, so no live session owns the GUID).
+    // Recover instead of leaking (2B-core review N-5): close the match the stale entry
+    // points at — freeing the GUID — and retry once, loudly logged (design NB-6). If even
+    // the retry is refused, close the fresh match too so neither match leaks; StartMatch
+    // then hard-fails the uncorrelatable session and tears it down.
+    if (!MatchDirectory.Enroll(matchId, player->GetGUID().GetRawValue(), Roster::HumanSlot(1, 0), true))
+    {
+        Roster::Match const* stale = MatchOf(player->GetGUID());
         LOG_ERROR("morphdeck.stormbreak",
-            "stormbreak: directory enroll refused for player {} in match {}",
-            player->GetGUID().ToString(), match.id);
+            "stormbreak: directory enroll refused for player {} in match {} — closing stale match {}",
+            player->GetGUID().ToString(), matchId, stale ? stale->id : 0);
+        if (stale)
+            MatchDirectory.Close(stale->id);
+        if (!MatchDirectory.Enroll(matchId, player->GetGUID().GetRawValue(), Roster::HumanSlot(1, 0), true))
+        {
+            MatchDirectory.Close(matchId);
+            LOG_ERROR("morphdeck.stormbreak",
+                "stormbreak: directory enroll for player {} refused again — match {} closed, "
+                "session will hard-fail at match start", player->GetGUID().ToString(), matchId);
+        }
+    }
     LogMatch(player->GetGUID(), generation, Acore::StringFormat(
         "ENTER return_map={} return_pos=({:.1f},{:.1f},{:.1f})", player->GetMapId(),
         player->GetPositionX(), player->GetPositionY(), player->GetPositionZ()));
     player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
 
-    ObjectGuid guid = player->GetGUID();
-    ScheduleCountdown(player, guid, generation);
+    ScheduleCountdown(player->GetGUID(), matchId, generation);
     return verdict;
 }
 
@@ -2452,14 +2509,21 @@ static Gate::Verdict ReplayStormbreak(Player* player)
     it->second.generation = generation;
     // Stage 2A bookkeeping: renew the match alongside the session reset — the
     // finished match's rivals leave the index, the human stays enrolled, and the
-    // directory guard moves to the fresh generation with the session's.
+    // directory guard moves to the fresh generation with the session's. A session
+    // with no directory match keeps id 0: no guard ever holds for it, so the
+    // countdown stays silent and StartMatch hard-fails the desync (stage-2A
+    // review NB(4) — Renew on an unknown match is no longer a silent free pass).
+    uint32 renewedMatchId = 0;
     if (Roster::Match const* match = MatchOf(player->GetGUID()))
+    {
         MatchDirectory.Renew(match->id, generation);
+        renewedMatchId = match->id;
+    }
     LogMatch(player->GetGUID(), priorGeneration,
         Acore::StringFormat("REPLAY next_generation={}", generation));
 
     player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
-    ScheduleCountdown(player, player->GetGUID(), generation);
+    ScheduleCountdown(player->GetGUID(), renewedMatchId, generation);
     return verdict;
 }
 
@@ -2762,6 +2826,21 @@ public:
     }
 };
 
+// P1.4 stage 2B-2: the world-tick pump behind MatchScheduler — one Update per world
+// tick, following the design's match-owned timer seam (§8 stage 2 "MatchScheduler
+// with (matchId, generation) guards", new WorldScript OnUpdate). Scheduling stays
+// cheap: with no live match the scheduler holds no tasks and Update is a no-op.
+class MatchPump final : public WorldScript
+{
+public:
+    MatchPump() : WorldScript("StormbreakMatchPump", { WORLDHOOK_ON_UPDATE }) { }
+
+    void OnUpdate(uint32 diff) override
+    {
+        MatchScheduler.Update(diff);
+    }
+};
+
 class Lifecycle final : public PlayerScript
 {
 public:
@@ -2941,6 +3020,7 @@ void AddStormbreakPhaseAScripts()
 {
     new Stormbreak::Rival();
     new Stormbreak::Commands();
+    new Stormbreak::MatchPump();
     new Stormbreak::Lifecycle();
     new Stormbreak::Shield();
     new Stormbreak::WardenGate();

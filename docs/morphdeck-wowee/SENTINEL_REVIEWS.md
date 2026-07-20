@@ -269,3 +269,47 @@ One design-vs-implementation divergence (D-1: Replay retains MatchId while desig
 Evidence: `docs/morphdeck-wowee/evidence/morphdeck-mmo/p1-stormbreak-two-client/p1.4-design/sentinel-design-verdict.md`.
 
 Binding conditions: **F1** queue-fitness guard + gate-table tests before stage 3 goes live; **F2** friendly-faction human→human damage proof before the §9 live matrix; **F3** P1.5 evidence notes must document the restored-participant fan-out cutoff. Reconciliation: this review and SR-2026-07-20-012 were produced independently in parallel sessions and agree the design gate holds with zero blockers; both artifacts stand, and D-1 (fresh MatchId on replay) plus F1–F3 all bind before their respective later stages. The stage 2B-core slice does not reach any conditioned surface.
+
+## SR-2026-07-20-013 — P1.4 stage 2B-core acceptance review (c67df0e..5398a95 + fix 0c35fd1)
+
+- **Date:** 2026-07-20
+- **Reviewer:** adversarial Sentinel-style subagent (non-human); session-record reconstruction, repository-verified
+- **Scope:** stage 2B-core commit range `c67df0e..5398a95` (core slice `f72a4e3`) against design §5/§8 stage 2 and MORPHDECK_MMO_PROGRESS.md.
+- **Verdict:** initial **FAIL** on blocker B-1, then **PASS — stage 2B-core ACCEPTED** after fix `0c35fd1`.
+
+**B-1 (blocker, resolved):** `f72a4e3` deleted the `- [ ] **P1.5** …` acceptance line from
+MORPHDECK_MMO_PROGRESS.md (the P1.4 status bullet replaced it). Fix `0c35fd1` restored the line
+byte-identically in the correct position; net doc diff `c67df0e..0c35fd1` is exactly the one
+intended P1.4 status line.
+
+**Non-blocking notes (bind before P1.5 / at 2B-2):**
+
+- **N-1:** `Cleanup` called `MatchDirectory.Close` before its `LogMatch`, so the CLEANUP line
+  always fell back to the legacy guid:generation key — a `match=M<id>` grep missed the cleanup
+  outcome (design §5 "every LogMatch line"; AC-14).
+- **N-2:** the ROSTER wire record compacted slots consecutively; on a partial rival-summon
+  failure the wire slots diverged from the ledger slots that ELIM/KILL and the server-log
+  participants line use. `RosterRecord`'s API could not express gaps.
+- **N-3:** ROSTER was emitted AFTER FIGHT; design §5 states it is emitted before FIGHT —
+  an undocumented divergence (reorder or record as D-2).
+- **N-4 (citation hygiene):** `f72a4e3`'s commit message cites "design NB-2" for the StartMatch
+  hard-fail, but the committed design verdict's NB-2 (bots[5] bounding) is unrelated and already
+  addressed. The real referent is the **stage-2A code review's** note (2), which had not been
+  recorded in this file. For the record, that review (of `0794650`, 2026-07-20, session-record
+  reconstruction) returned stage-1-spec PASS / stage-2-quality PASS, 0 blockers, with notes:
+  (1) `Enroll` return ignored at both call sites — assert/log once the directory becomes
+  authoritative; (2) StartMatch's `MatchOf(guid)` guard silently skipped rival enrolls when the
+  human was absent — hard-fail in 2B; (3) `Directory::GuardHolds` id compare tautological
+  (deliberate reuse, accepted); (4) `Renew` on an unknown match is a silent no-op — revisit when
+  reads begin. This entry makes the citation resolvable from the repository.
+- **N-5:** a refused human `Enroll` at `EnterStormbreak` leaked the freshly opened match (never
+  closed — `Cleanup` closes the `MatchOf` match, i.e. the stale one) and `StartMatch` proceeded
+  under the stale id instead of hard-failing. Desync-only path.
+
+Verified at review time: focused `StormbreakRoster.*:StormbreakAbility.*` 46/46, full suite
+11,500 enumerated / 6,014 passed / 0 failed, codestyle clean. No live/two-client claims made.
+
+**Resolution:** N-4 is resolved by this entry itself. N-1, N-2, N-3 and N-5 are resolved by the
+stage 2B-2 first slice commit (see the P1.4 status line of 2026-07-20 in
+MORPHDECK_MMO_PROGRESS.md); stage-2A note (4) is enforced by the same slice (a renew that finds
+no match now hard-fails at match start instead of silently proceeding).

@@ -106,29 +106,40 @@ inline std::string MatchKey(uint32 matchId, uint32 generation)
     return "M" + std::to_string(matchId) + ":" + std::to_string(generation);
 }
 
-// The additive ROSTER wire record: match identity, the recipient's own slot,
-// and the full slot->kind:name layout. Pure formatting — the protocol version
-// is passed in so this header stays free of stormbreak_protocol.h.
-inline std::string RosterRecord(uint32 version, uint32 matchId, uint32 youSlot,
-    std::span<std::string_view const> humanNames, std::span<std::string_view const> botNames)
+// One ROSTER wire line's worth of a contestant: the REAL ledger slot it holds
+// (gaps allowed — a rival that failed to summon leaves its slot out entirely),
+// whether it is a human, and its display name.
+struct RosterEntry
 {
+    uint32 slot;
+    bool human;
+    std::string_view name;
+};
+
+// The additive ROSTER wire record: match identity, the recipient's own slot,
+// and the slot->kind:name layout of the ACTUAL field. Entries carry their real
+// ledger slots so the record can never compact a partially-summoned field —
+// the wire slots always match the ELIM/KILL slot numbers and the server-log
+// participants line. Pure formatting — the protocol version is passed in so
+// this header stays free of stormbreak_protocol.h.
+inline std::string RosterRecord(uint32 version, uint32 matchId, uint32 youSlot,
+    std::span<RosterEntry const> entries)
+{
+    uint32 humans = 0;
+    for (RosterEntry const& entry : entries)
+        if (entry.human)
+            ++humans;
     std::string record = "SBREC|v=" + std::to_string(version) + "|phase=ROSTER|match=M" +
         std::to_string(matchId) + "|you=" + std::to_string(youSlot) + "|humans=" +
-        std::to_string(humanNames.size()) + "|slots=";
-    uint32 slot = 0;
-    for (std::string_view name : humanNames)
+        std::to_string(humans) + "|slots=";
+    bool first = true;
+    for (RosterEntry const& entry : entries)
     {
-        if (slot)
+        if (!first)
             record += ',';
-        record += std::to_string(slot++) + ":player:";
-        record.append(name);
-    }
-    for (std::string_view name : botNames)
-    {
-        if (slot)
-            record += ',';
-        record += std::to_string(slot++) + ":bot:";
-        record.append(name);
+        first = false;
+        record += std::to_string(entry.slot) + (entry.human ? ":player:" : ":bot:");
+        record.append(entry.name);
     }
     return record;
 }

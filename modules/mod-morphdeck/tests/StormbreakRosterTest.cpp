@@ -395,18 +395,57 @@ TEST(StormbreakRoster, MatchKeyIsTheCrossLogCorrelationKey)
 
 TEST(StormbreakRoster, RosterRecordPinsTheSoloWireFormat)
 {
-    std::array<std::string_view, 1> const humans = {{ "Apo" }};
-    std::array<std::string_view, 5> const bots = {{ "Brin", "Cinder", "Luma", "Moss", "Vale" }};
-    EXPECT_EQ(Roster::RosterRecord(1, 7, 0, humans, bots),
+    std::array<Roster::RosterEntry, 6> const entries = {{
+        { 0, true, "Apo" }, { 1, false, "Brin" }, { 2, false, "Cinder" },
+        { 3, false, "Luma" }, { 4, false, "Moss" }, { 5, false, "Vale" },
+    }};
+    EXPECT_EQ(Roster::RosterRecord(1, 7, 0, entries),
         "SBREC|v=1|phase=ROSTER|match=M7|you=0|humans=1|"
         "slots=0:player:Apo,1:bot:Brin,2:bot:Cinder,3:bot:Luma,4:bot:Moss,5:bot:Vale");
 }
 
 TEST(StormbreakRoster, RosterRecordPinsTheDuoWireFormat)
 {
-    std::array<std::string_view, 2> const humans = {{ "Apo", "Kel" }};
-    std::array<std::string_view, 4> const bots = {{ "Brin", "Cinder", "Luma", "Moss" }};
-    EXPECT_EQ(Roster::RosterRecord(1, 9, 1, humans, bots),
+    std::array<Roster::RosterEntry, 6> const entries = {{
+        { 0, true, "Apo" }, { 1, true, "Kel" }, { 2, false, "Brin" },
+        { 3, false, "Cinder" }, { 4, false, "Luma" }, { 5, false, "Moss" },
+    }};
+    EXPECT_EQ(Roster::RosterRecord(1, 9, 1, entries),
         "SBREC|v=1|phase=ROSTER|match=M9|you=1|humans=2|"
         "slots=0:player:Apo,1:player:Kel,2:bot:Brin,3:bot:Cinder,4:bot:Luma,5:bot:Moss");
+}
+
+TEST(StormbreakRoster, RosterRecordStatesRealSlotsAcrossSummonGaps)
+{
+    // A rival that failed to summon leaves its ledger slot empty. The wire
+    // record states the REAL slots — the same numbers ELIM/KILL and the
+    // server-log participants line use — never a survivors-compacted layout
+    // that would desynchronize the client's slot map from the ledger.
+    std::array<Roster::RosterEntry, 3> const entries = {{
+        { 0, true, "Apo" }, { 1, false, "Brin" }, { 3, false, "Luma" },
+    }};
+    EXPECT_EQ(Roster::RosterRecord(1, 7, 0, entries),
+        "SBREC|v=1|phase=ROSTER|match=M7|you=0|humans=1|"
+        "slots=0:player:Apo,1:bot:Brin,3:bot:Luma");
+}
+
+TEST(StormbreakRoster, StaleIndexEntryRecoversByClosingTheStaleMatch)
+{
+    // 2B-core review N-5: a human whose GUID is still indexed under a dead
+    // match refuses the fresh Enroll. The recovery is to close the match the
+    // stale index entry points at — freeing the GUID — and retry: the fresh
+    // match then holds the participant and the stale one is gone, so neither
+    // match leaks.
+    Roster::Directory directory;
+    Roster::Match& stale = directory.Open(1);
+    ASSERT_TRUE(directory.Enroll(stale.id, 100, 0, true));
+    uint32 const staleId = stale.id;
+
+    Roster::Match& fresh = directory.Open(2);
+    EXPECT_FALSE(directory.Enroll(fresh.id, 100, 0, true));
+    ASSERT_NE(directory.FindByParticipant(100), nullptr);
+    directory.Close(directory.FindByParticipant(100)->id);
+    EXPECT_TRUE(directory.Enroll(fresh.id, 100, 0, true));
+    EXPECT_EQ(directory.Find(staleId), nullptr);
+    EXPECT_EQ(directory.FindByParticipant(100), &fresh);
 }
