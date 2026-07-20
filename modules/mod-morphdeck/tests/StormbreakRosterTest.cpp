@@ -227,6 +227,27 @@ TEST(StormbreakRoster, GuardHoldsOnlyForTheLiveMatchAndGeneration)
     EXPECT_FALSE(Roster::GuardHolds(7, 4, 7, 3));
 }
 
+TEST(StormbreakRoster, DeferredCallbacksRunOnlyWhileTheirCapturedGuardHolds)
+{
+    using Action = Roster::DeferredAction;
+
+    EXPECT_EQ(Roster::DecideDeferredAction(true), Action::Run);
+    EXPECT_EQ(Roster::DecideDeferredAction(false), Action::Drop);
+}
+
+TEST(StormbreakRoster, StaleDeferredCallbackDropsWithoutClosingSuccessor)
+{
+    Roster::Directory directory;
+    Roster::Match& match = directory.Open(7);
+    uint32 const matchId = match.id;
+
+    directory.Renew(matchId, 8);
+    EXPECT_EQ(Roster::DecideDeferredAction(directory.GuardHolds(matchId, 7)),
+        Roster::DeferredAction::Drop);
+    ASSERT_NE(directory.Find(matchId), nullptr);
+    EXPECT_TRUE(directory.GuardHolds(matchId, 8));
+}
+
 TEST(StormbreakRoster, RewardSeedKeepsMatchIdInTheHighWord)
 {
     // The reward seed packs the match id into the high 32 bits and folds the

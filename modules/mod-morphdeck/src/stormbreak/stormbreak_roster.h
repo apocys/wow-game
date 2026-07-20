@@ -40,6 +40,20 @@ enum class ArrivalAction : uint8
     Abort
 };
 
+enum class DeferredAction : uint8
+{
+    Drop,
+    Run
+};
+
+// Every match-owned timer asks this before touching runtime state. Keeping the
+// policy pure pins the safety contract: stale work only drops; it never performs
+// cleanup that could close or mutate a successor match.
+constexpr DeferredAction DecideDeferredAction(bool guardHolds)
+{
+    return guardHolds ? DeferredAction::Run : DeferredAction::Drop;
+}
+
 // TaskContext increments its repeat counter whenever Repeat() requeues the same
 // closure. Converting it here makes the timeout progression pure and testable:
 // first invocation = probe 1, final permitted invocation = probe 30.

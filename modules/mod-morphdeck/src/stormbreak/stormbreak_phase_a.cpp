@@ -280,8 +280,8 @@ static Roster::Directory MatchDirectory;
 // tick by the MatchPump WorldScript below. Every migrated closure captures
 // (matchId, generation) and re-checks MatchDirectory.GuardHolds when it fires, so a
 // stale capture is dropped, never applied to a successor match (design §4/§8 stage 2).
-// First migrated family: the countdown chain; the in-match tick chains follow in
-// later 2B-2 slices.
+// Migrated families: countdown, storm phase/damage, result/end cleanup, and
+// Rootsnare restore. Map-owned summons and replay identity remain later slices.
 static TaskScheduler MatchScheduler;
 
 // GUID -> owning match (a human's or a tracked rival summon's), through the
@@ -414,8 +414,12 @@ static void Countdown(ObjectGuid guid, uint32 matchId, uint32 generation, uint32
 // surface — "The storm burns!" + environmental fire damage — so the client's outside-danger HUD
 // state is untouched; a burned rival additionally emits an additive AISTORM record so AI storm
 // damage is observable from the same record stream every other proof uses.
-static void StormTick(ObjectGuid guid, uint32 generation)
+static void StormTick(ObjectGuid guid, uint32 matchId, uint32 generation, TaskContext context)
 {
+    if (Roster::DecideDeferredAction(MatchDirectory.GuardHolds(matchId, generation)) ==
+        Roster::DeferredAction::Drop)
+        return;
+
     Player* player = ObjectAccessor::FindPlayer(guid);
     auto it = Sessions.find(guid);
     if (!player || it == Sessions.end() || it->second.generation != generation || it->second.radius <= 0.0f ||
@@ -454,8 +458,7 @@ static void StormTick(ObjectGuid guid, uint32 generation)
         }
     }
 
-    player->m_Events.AddEventAtOffset([guid, generation] { StormTick(guid, generation); },
-        std::chrono::milliseconds(Storm::TickIntervalMs));
+    context.Repeat(std::chrono::milliseconds(Storm::TickIntervalMs));
 }
 
 static void SendRecord(Player* player, State const& state, char const* phase)
@@ -904,8 +907,12 @@ static void ConsumeMotes(Player* player, State& state)
 // documented phase constants are visible on the wire. Storm::SuddenBreakPhase does NOT move
 // the boundary — the safe zone FAILS: a BREAK record announces the escalation and StormTick
 // burns every contestant from the next tick on, forcing the match to resolve.
-static void StormPhaseAdvance(ObjectGuid guid, uint32 generation, uint32 phase)
+static void StormPhaseAdvance(ObjectGuid guid, uint32 matchId, uint32 generation, uint32 phase)
 {
+    if (Roster::DecideDeferredAction(MatchDirectory.GuardHolds(matchId, generation)) ==
+        Roster::DeferredAction::Drop)
+        return;
+
     Player* player = ObjectAccessor::FindPlayer(guid);
     auto it = Sessions.find(guid);
     if (!player || it == Sessions.end() || it->second.generation != generation || it->second.ended)
@@ -929,8 +936,13 @@ static void StormPhaseAdvance(ObjectGuid guid, uint32 generation, uint32 phase)
 
 static void Cleanup(Player* player, bool restore);
 
-static void EndMatch(ObjectGuid guid, uint32 generation, char const* result)
+static void EndMatch(ObjectGuid guid, uint32 matchId, uint32 generation, char const* result,
+    TaskContext context)
 {
+    if (Roster::DecideDeferredAction(MatchDirectory.GuardHolds(matchId, generation)) ==
+        Roster::DeferredAction::Drop)
+        return;
+
     Player* player = ObjectAccessor::FindPlayer(guid);
     auto it = Sessions.find(guid);
     if (!player || it == Sessions.end() || it->second.generation != generation || it->second.ended)
@@ -959,12 +971,15 @@ static void EndMatch(ObjectGuid guid, uint32 generation, char const* result)
     SendHud(player, "Placement {} — {} eliminations, {} creatures",
         state.resolution.placement[Resolution::PlayerSlot],
         state.resolution.eliminations[Resolution::PlayerSlot], state.creaturesDefeated);
-    player->m_Events.AddEventAtOffset([guid, generation]
+    context.Schedule(3s, [guid, matchId, generation](TaskContext /*cleanup*/)
     {
+        if (Roster::DecideDeferredAction(MatchDirectory.GuardHolds(matchId, generation)) ==
+            Roster::DeferredAction::Drop)
+            return;
         Player* current = ObjectAccessor::FindPlayer(guid);
         if (current && IsCurrent(guid, generation))
             Cleanup(current, true);
-    }, 3s);
+    });
 }
 
 // C20 (AC-04/AC-05): settle rival eliminations exactly once through the pure resolution model.
@@ -1011,8 +1026,12 @@ static void ConsumeEliminatedRivals(Player* player, State& state)
     }
 }
 
-static void ResultTick(ObjectGuid guid, uint32 generation)
+static void ResultTick(ObjectGuid guid, uint32 matchId, uint32 generation, TaskContext context)
 {
+    if (Roster::DecideDeferredAction(MatchDirectory.GuardHolds(matchId, generation)) ==
+        Roster::DeferredAction::Drop)
+        return;
+
     Player* player = ObjectAccessor::FindPlayer(guid);
     auto it = Sessions.find(guid);
     if (!player || it == Sessions.end() || it->second.generation != generation || it->second.ended)
@@ -1042,17 +1061,17 @@ static void ResultTick(ObjectGuid guid, uint32 generation)
                 "ELIM slot=0 guid={} placement={} remaining={} by=none", guid.ToString(),
                 elim.placement, elim.remaining));
         }
-        EndMatch(guid, generation, "DEFEAT");
+        EndMatch(guid, matchId, generation, "DEFEAT", context);
     }
     else if (Resolution::SoleSurvivor(state.resolution, Resolution::PlayerSlot))
     {
         // Victory settles through the same model: the crown assigns placement 1 exactly
         // once (a repeat returns NoPlacement, and EndMatch is latched by `ended` anyway).
         Resolution::Crown(state.resolution, Resolution::PlayerSlot);
-        EndMatch(guid, generation, "VICTORY");
+        EndMatch(guid, matchId, generation, "VICTORY", context);
     }
     else
-        player->m_Events.AddEventAtOffset([guid, generation] { ResultTick(guid, generation); }, 1s);
+        context.Repeat(1s);
 }
 
 static void StartMatch(ObjectGuid guid, uint32 generation)
@@ -1215,19 +1234,23 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
             Protocol::ProtocolVersion, spawnedCount, normals, elites, it->second.caches.size(),
             it->second.motes.size(), it->second.wisps.size());
     }
-    player->m_Events.AddEventAtOffset([guid, generation] { ResultTick(guid, generation); }, 1s);
+    uint32 const matchId = match->id;
+    MatchScheduler.Schedule(1s, [guid, matchId, generation](TaskContext context)
+        { ResultTick(guid, matchId, generation, context); });
     // C19 (AC-11): the production storm schedule, all offsets from the pure Storm timeline —
     // the damage tick chain (a no-op through the grace window), the four documented shrink
     // phases, and the final sudden break. Accelerating a test can never touch these defaults:
     // there is no override; the runtime and the unit tests read the same constants.
-    player->m_Events.AddEventAtOffset([guid, generation] { StormTick(guid, generation); },
-        std::chrono::milliseconds(Storm::TickIntervalMs));
+    MatchScheduler.Schedule(std::chrono::milliseconds(Storm::TickIntervalMs),
+        [guid, matchId, generation](TaskContext context)
+        { StormTick(guid, matchId, generation, context); });
     for (uint32 phase = 1; phase <= Storm::PhaseCount; ++phase)
-        player->m_Events.AddEventAtOffset([guid, generation, phase] { StormPhaseAdvance(guid, generation, phase); },
-            std::chrono::milliseconds(Storm::PhaseStartMs(phase)));
-    player->m_Events.AddEventAtOffset(
-        [guid, generation] { StormPhaseAdvance(guid, generation, Storm::SuddenBreakPhase); },
-        std::chrono::milliseconds(Storm::SuddenBreakStartMs()));
+        MatchScheduler.Schedule(std::chrono::milliseconds(Storm::PhaseStartMs(phase)),
+            [guid, matchId, generation, phase](TaskContext /*context*/)
+            { StormPhaseAdvance(guid, matchId, generation, phase); });
+    MatchScheduler.Schedule(std::chrono::milliseconds(Storm::SuddenBreakStartMs()),
+        [guid, matchId, generation](TaskContext /*context*/)
+        { StormPhaseAdvance(guid, matchId, generation, Storm::SuddenBreakPhase); });
 }
 
 // P1.4 stage 2B-2: one match-owned task drives the countdown. Unlike four independent
@@ -2204,8 +2227,13 @@ static bool CastDewguard(CastContext const& ctx, uint32 rank)
 // C13: caster-generic. `victimGuid` is resolved as a Unit (a rival Creature for a player cast, the
 // player for a bot cast), so the run-speed restore works for either snare target. Player output is
 // byte-identical to C11/C12 (botSlot == PlayerSlot -> the unattributed ROOTEND line).
-static void RootsnareRestoreTick(ObjectGuid hostGuid, uint32 generation, ObjectGuid victimGuid, uint32 botSlot)
+static void RootsnareRestoreTick(ObjectGuid hostGuid, uint32 matchId, uint32 generation,
+    ObjectGuid victimGuid, uint32 botSlot)
 {
+    if (Roster::DecideDeferredAction(MatchDirectory.GuardHolds(matchId, generation)) ==
+        Roster::DeferredAction::Drop)
+        return;
+
     Player* player = ObjectAccessor::FindPlayer(hostGuid);
     auto it = Sessions.find(hostGuid);
     if (!player || it == Sessions.end() || it->second.generation != generation || it->second.ended)
@@ -2266,19 +2294,24 @@ static bool CastRootsnare(CastContext const& ctx, uint32 rank)
         return true;
     }
 
+    ObjectGuid const hostGuid = ctx.reporter->GetGUID();
+    uint32 const generation = ctx.state->generation;
+    Roster::Match const* match = MatchOf(hostGuid);
+    if (!match || !MatchDirectory.GuardHolds(match->id, generation))
+        return true;
+
     (*ctx.lastCast)[idx] = now;
     uint32 const dmg = AbilitySpec::RootsnareDamage + LevelDamageBonus * (ctx.level - 1);
     Unit::DealDamage(ctx.caster, target, dmg, nullptr, DIRECT_DAMAGE, SPELL_SCHOOL_MASK_NATURE);
     target->SetSpeed(MOVE_RUN, AbilitySpec::RootsnareSlowRate, true);
 
     uint32 const dur = AbilitySpec::RootsnareDurationForRank(rank);
-    ObjectGuid const hostGuid = ctx.reporter->GetGUID();
     ObjectGuid const victimGuid = target->GetGUID();
-    uint32 const generation = ctx.state->generation;
     uint32 const botSlot = ctx.botSlot;
-    ctx.reporter->m_Events.AddEventAtOffset(
-        [hostGuid, generation, victimGuid, botSlot] { RootsnareRestoreTick(hostGuid, generation, victimGuid, botSlot); },
-        std::chrono::milliseconds(dur));
+    uint32 const matchId = match->id;
+    MatchScheduler.Schedule(std::chrono::milliseconds(dur),
+        [hostGuid, matchId, generation, victimGuid, botSlot](TaskContext /*context*/)
+        { RootsnareRestoreTick(hostGuid, matchId, generation, victimGuid, botSlot); });
 
     SendRootRecord(ctx.reporter, ctx.botSlot, rank, dmg, AbilitySpec::RootsnareSlowRate, dur, 1);
     if (ctx.handler)
