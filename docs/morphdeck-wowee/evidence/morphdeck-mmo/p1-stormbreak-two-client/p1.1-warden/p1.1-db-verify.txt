@@ -1,0 +1,21 @@
+*************************** 1. row ***************************
+     entry: 900111
+      name: Stormbreak Warden
+   subname: Gatekeeper of the Stormbreak
+   faction: 35
+   npcflag: 1
+ScriptName: stormbreak_warden_gate
+*************************** 1. row ***************************
+       CreatureID: 900111
+CreatureDisplayID: 1141
+     DisplayScale: 1.25
+*************************** 1. row ***************************
+       guid: 9000011
+         id: 900111
+        map: 0
+     zoneId: 12
+     areaId: 87
+ position_x: -8949.95
+ position_y: -132.49
+ position_z: 83.53
+orientation: 3.14159

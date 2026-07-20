@@ -1,0 +1,27 @@
+WoWee Phase 0 private artifact safety scan
+Scan date: 2026-07-17
+Artifact basename: wowee-macos-arm64-p0-20260717-client-9ffd254-server-62115d0.zip
+
+COMMAND 1 (archive member names):
+zipinfo -1 <artifact> | grep -Eic '(^|/)(login\.cfg|\.env([^/]*|$)|credentials?([^/]*|$)|id_(rsa|ed25519)(\.pub)?$|\.ssh(/|$)|secrets?([^/]*|$))'
+RESULT member_name_matches=0
+
+COMMAND 2 (payload content; release metadata/checksum files excluded, values never printed):
+grep each payload file for private-key, credential-assignment, and private-absolute-path patterns; count filenames only
+RESULT content_or_private_path_file_matches=0
+
+COMMAND 3 (Mach-O string table private paths; values never printed):
+strings <wowee binaries> | grep -Ec '/Users/[^/[:space:]]+|/home/[^/[:space:]]+'
+RESULT binary_private_path_strings=0
+
+COMMAND 4 (checksums/inventory):
+(cd <extracted> && shasum -a 256 -c SHA256SUMS.txt)
+RESULT internal_checksums=PASS
+shasum -a 256 <artifact> compared with sidecar
+RESULT archive_checksum=PASS
+OVERALL=PASS
+
+COMMAND 5 (additional identity/local-endpoint patterns; payload values never printed):
+scan payload files for email-address patterns and `127.0.0.1|localhost`; count filenames only
+RESULT email_pattern_file_matches=0
+RESULT local_endpoint_file_matches=0

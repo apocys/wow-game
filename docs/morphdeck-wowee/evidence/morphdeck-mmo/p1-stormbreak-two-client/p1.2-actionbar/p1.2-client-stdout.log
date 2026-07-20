@@ -1,0 +1,123 @@
+[2026-07-18 21:17:52.205] [WARN ] Failed to set main thread affinity tag (error 46)
+[2026-07-18 21:18:08.596] [WARN ] Integrity hash not computed (missing: /Users/apocys/twmoa_1180/wow.exe). Server may reject classic clients without it. Set WOWEE_INTEGRITY_DIR to your client folder.
+[2026-07-18 21:18:18.916] [WARN ] DBC not found: CharTitles.dbc
+[2026-07-18 21:18:18.916] [WARN ] AnimationData.dbc validation: 244 animation constants are absent from this client DBC (first=208 EMOTE_STATE_WORK_NO_SHEATHE, last=451 FLY_GUILD_CHAMPION_2); suppressing per-ID warnings
+[2026-07-18 21:18:18.916] [WARN ] SLOW queued packet handling: 8.11012ms
+[2026-07-18 21:18:19.159] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-18 21:18:20.483] [WARN ] Main-loop stall detected (1575ms) — requesting mouse capture release
+[2026-07-18 21:18:24.034] [WARN ] DBC not found: Achievement.dbc
+[2026-07-18 21:18:24.069] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-18 21:18:28.091] [WARN ] Texture not found: interface\gossipframe\incompletequesticon.blp
+[2026-07-18 21:18:28.091] [WARN ] Failed to load quest marker texture: Interface\GossipFrame\IncompleteQuestIcon.blp
+[2026-07-18 21:18:29.018] [WARN ] Failed to load quest marker texture: Interface\GossipFrame\IncompleteQuestIcon.blp
+[2026-07-18 21:18:29.079] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-18 21:19:05.044] [WARN ] DBC not found: GlyphProperties.dbc
+[2026-07-18 21:20:24.863] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-18 21:21:10.809] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-18 21:21:10.809] [WARN ] SLOW packet handler: 11.955ms wire=0x3e logical=SMSG_NEW_WORLD size=20 state=IN_WORLD
+[2026-07-18 21:21:10.809] [WARN ] SLOW queued packet handling: 12.0282ms
+[2026-07-18 21:21:10.849] [WARN ] Map change: cleaning up old map 0 before loading map 44
+[2026-07-18 21:21:11.431] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-18 21:21:12.487] [WARN ] Main-loop stall detected (1690ms) — requesting mouse capture release
+[2026-07-18 21:21:14.576] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-18 21:21:15.813] [WARN ] Animation 24 not found in model 5021, using default
+[2026-07-18 21:21:19.256] [WARN ] Animation 10 not found in model 5021, using default
+[2026-07-18 21:23:05.839] [WARN ] RX SILENCE: No packets from server for 10001ms — possible soft disconnect
+[2026-07-18 21:24:28.089] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-18 21:24:28.118] [WARN ] Map change: cleaning up old map 44 before loading map 0
+[2026-07-18 21:24:28.131] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-18 21:24:29.763] [WARN ] Main-loop stall detected (1675ms) — requesting mouse capture release
+[2026-07-18 21:24:37.065] [WARN ] sendMovement: BLOCKED near-origin heartbeat canonical=(-266.667, -266.667, 99.6641) onTransport=0 transportGuid=0x0 flags=0x0
+[2026-07-18 21:24:39.228] [WARN ] sendMovement: BLOCKED near-origin heartbeat canonical=(-266.667, -266.667, 99.6641) onTransport=0 transportGuid=0x0 flags=0x0
+[2026-07-18 21:24:40.050] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-18 21:24:56.678] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-18 21:25:26.198] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-18 21:27:09.335] [WARN ] SLOW update stage 'creature render sync': 5.10154ms (30 creatures)
+[2026-07-18 21:29:00.735] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-18 21:29:28.496] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-18 21:29:34.168] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+[2026-07-18 21:32:35.319] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-18 21:32:39.201] [WARN ] SLOW queued packet handling: 3.18725ms
+[2026-07-18 21:34:00.316] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-18 21:35:11.729] [WARN ] SLOW update stage 'gameHandler->update': 52.7517ms
+[2026-07-18 21:35:13.857] [WARN ] SLOW update-object block apply: 11.037ms index=0 type=2 guid=0x1fc0000000000004 objectType=5 fieldCount=11 hasMovement=1
+[2026-07-18 21:35:13.858] [WARN ] SLOW queued packet handling: 11.1336ms
+[2026-07-18 21:36:09.837] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-18 21:36:25.570] [WARN ] SLOW queued packet handling: 3.91517ms
+[2026-07-18 21:36:59.218] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+[2026-07-18 21:38:04.568] [WARN ] SLOW update stage 'creature render sync': 5.354ms (30 creatures)
+[2026-07-18 21:38:32.154] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-18 21:39:13.322] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-18 21:39:13.323] [WARN ] SLOW packet handler: 14.7233ms wire=0x3e logical=SMSG_NEW_WORLD size=20 state=IN_WORLD
+[2026-07-18 21:39:13.323] [WARN ] SLOW queued packet handling: 14.765ms
+[2026-07-18 21:39:13.340] [WARN ] Map change: cleaning up old map 0 before loading map 44
+[2026-07-18 21:39:14.013] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-18 21:39:14.933] [WARN ] Main-loop stall detected (1625ms) — requesting mouse capture release
+[2026-07-18 21:39:17.644] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-18 21:39:20.232] [WARN ] Animation 10 not found in model 5038, using default
+[2026-07-18 21:39:27.431] [WARN ] Animation 24 not found in model 5038, using default
+[2026-07-18 21:42:32.636] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-18 21:42:32.652] [WARN ] Map change: cleaning up old map 44 before loading map 0
+[2026-07-18 21:42:32.657] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-18 21:42:34.281] [WARN ] Main-loop stall detected (1645ms) — requesting mouse capture release
+[2026-07-18 21:42:40.351] [WARN ] sendMovement: BLOCKED near-origin heartbeat canonical=(-266.667, -266.667, 99.6641) onTransport=0 transportGuid=0x0 flags=0x0
+[2026-07-18 21:42:42.597] [WARN ] sendMovement: BLOCKED near-origin heartbeat canonical=(-266.667, -266.667, 99.6641) onTransport=0 transportGuid=0x0 flags=0x0
+[2026-07-18 21:42:43.433] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-18 21:42:45.496] [WARN ] SLOW terrainManager->update: 64.0654ms
+[2026-07-18 21:42:45.503] [WARN ] SLOW update stage 'renderer->update': 70.6918ms
+[2026-07-18 21:42:46.422] [WARN ] M2 model has no renderable content: id=1502083222 name=<unnamed>
+[2026-07-18 21:42:46.709] [WARN ] SLOW terrainManager->update: 51.0529ms
+[2026-07-18 21:42:46.710] [WARN ] SLOW update stage 'renderer->update': 51.8618ms
+[2026-07-18 21:42:49.285] [WARN ] SLOW terrainManager->update: 104.159ms
+[2026-07-18 21:42:49.286] [WARN ] SLOW update stage 'renderer->update': 105.026ms
+[2026-07-18 21:42:49.354] [WARN ] SLOW terrainManager->update: 53.0678ms
+[2026-07-18 21:42:49.355] [WARN ] SLOW update stage 'renderer->update': 53.975ms
+[2026-07-18 21:42:50.838] [WARN ] SLOW terrainManager->update: 50.572ms
+[2026-07-18 21:42:50.839] [WARN ] SLOW update stage 'renderer->update': 51.4398ms
+[2026-07-18 21:42:51.573] [WARN ] SLOW terrainManager->update: 59.6135ms
+[2026-07-18 21:42:51.574] [WARN ] SLOW update stage 'renderer->update': 60.4821ms
+[2026-07-18 21:43:03.973] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-18 21:43:18.947] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-18 21:44:24.299] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+[2026-07-18 21:45:21.661] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-18 21:45:21.661] [WARN ] SLOW packet handler: 39.1995ms wire=0x3e logical=SMSG_NEW_WORLD size=20 state=IN_WORLD
+[2026-07-18 21:45:21.662] [WARN ] SLOW queued packet handling: 40.0268ms
+[2026-07-18 21:45:21.679] [WARN ] Map change: cleaning up old map 0 before loading map 44
+[2026-07-18 21:45:23.406] [WARN ] Main-loop stall detected (1784ms) — requesting mouse capture release
+[2026-07-18 21:45:24.149] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-18 21:45:32.797] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-18 21:45:32.875] [WARN ] Animation 24 not found in model 5062, using default
+[2026-07-18 21:45:32.978] [WARN ] Animation 10 not found in model 5062, using default
+[2026-07-18 21:46:26.677] [WARN ] RX SILENCE: No packets from server for 10001ms — possible soft disconnect
+[2026-07-18 21:46:46.852] [WARN ] SLOW update stage 'creature render sync': 5.85696ms (41 creatures)
+[2026-07-18 21:47:20.172] [WARN ] SLOW update stage 'creature render sync': 6.89767ms (41 creatures)
+[2026-07-18 21:48:16.699] [WARN ] RX SILENCE: No packets from server for 10002ms — possible soft disconnect
+[2026-07-18 21:48:40.941] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-18 21:48:40.959] [WARN ] Map change: cleaning up old map 44 before loading map 0
+[2026-07-18 21:48:40.967] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-18 21:48:42.613] [WARN ] Main-loop stall detected (1672ms) — requesting mouse capture release
+[2026-07-18 21:48:47.119] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-18 21:48:47.228] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-18 21:48:49.378] [WARN ] sendMovement: BLOCKED near-origin heartbeat canonical=(-266.667, -266.667, 99.6641) onTransport=0 transportGuid=0x0 flags=0x0
+[2026-07-18 21:48:51.464] [WARN ] sendMovement: BLOCKED near-origin heartbeat canonical=(-266.667, -266.667, 99.6641) onTransport=0 transportGuid=0x0 flags=0x0
+[2026-07-18 21:48:52.180] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-18 21:49:53.664] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-18 21:49:53.664] [WARN ] SLOW packet handler: 10.8237ms wire=0x3e logical=SMSG_NEW_WORLD size=20 state=IN_WORLD
+[2026-07-18 21:49:53.664] [WARN ] SLOW queued packet handling: 10.8445ms
+[2026-07-18 21:49:53.679] [WARN ] Map change: cleaning up old map 0 before loading map 44
+[2026-07-18 21:49:54.326] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-18 21:49:55.289] [WARN ] Main-loop stall detected (1636ms) — requesting mouse capture release
+[2026-07-18 21:49:59.125] [WARN ] Animation 24 not found in model 5080, using default
+[2026-07-18 21:49:59.425] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-18 21:50:05.664] [WARN ] Animation 10 not found in model 5080, using default
+[2026-07-18 21:52:08.670] [WARN ] RX SILENCE: No packets from server for 10001ms — possible soft disconnect
+[2026-07-18 21:53:10.966] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-18 21:53:10.983] [WARN ] Map change: cleaning up old map 44 before loading map 0
+[2026-07-18 21:53:10.990] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-18 21:53:12.748] [WARN ] Main-loop stall detected (1782ms) — requesting mouse capture release
+[2026-07-18 21:53:20.643] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-18 21:53:20.643] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+[2026-07-18 21:53:22.498] [WARN ] sendMovement: BLOCKED near-origin heartbeat canonical=(-266.667, -266.667, 99.6641) onTransport=0 transportGuid=0x0 flags=0x0
+[2026-07-18 21:53:24.227] [WARN ] sendMovement: BLOCKED near-origin heartbeat canonical=(-266.667, -266.667, 99.6641) onTransport=0 transportGuid=0x0 flags=0x0
+[2026-07-18 21:53:25.715] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-18 21:5

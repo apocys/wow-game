@@ -1,0 +1,7 @@
+before-state 2026-07-18T04:32:21Z
+1	Morphhero	0	40	-9807.94	840.803	29.123	0
+during-state (in arena, in-memory) 2026-07-18T04:59:31Z
+1	Morphhero	0	12	-8951.5	-132.49	83.4154	1
+note: DB row holds the SAVED return position; live session is on arena map 44 (memory-only)
+after-state 2026-07-18T05:01:13Z
+1	Morphhero	0	12	-8951.5	-132.49	83.4154	1

@@ -1,0 +1,26 @@
+Sat Jul 18 18:46:17 CEST 2026
+cmd=docker compose up -d --force-recreate ac-worldserver
+ Container ac-database Running 
+ Container ac-authserver Running 
+ Container ac-worldserver Recreate 
+ Container ac-worldserver Recreated 
+ Container ac-database Waiting 
+ Container ac-client-data-init Starting 
+ Container ac-client-data-init Started 
+ Container ac-database Healthy 
+ Container ac-db-import Starting 
+ Container ac-db-import Started 
+ Container ac-database Waiting 
+ Container ac-db-import Waiting 
+ Container ac-client-data-init Waiting 
+ Container ac-database Healthy 
+ Container ac-client-data-init Exited 
+ Container ac-db-import Exited 
+ Container ac-worldserver Starting 
+ Container ac-worldserver Started 
+recreate_exit=0
+[0m[36m 
+[0m[36mWORLD: World Initialized In 0 Minutes 3 Seconds
+[0m[36m 
+[0m[36mAzerothCore rev. cd70d5f30387+ 2026-07-18 17:57:20 +0200 (apomac/stormbreak-arena branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon) ready...
+[0m[?2004hAC> [36mCalendar deletion of old events.

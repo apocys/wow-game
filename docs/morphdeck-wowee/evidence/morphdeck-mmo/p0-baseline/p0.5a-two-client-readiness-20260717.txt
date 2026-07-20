@@ -1,0 +1,22 @@
+WoWee Phase 0 P0.5a readiness — 2026-07-17 21:08 Europe/Paris
+Status: BLOCKED on second independently authenticated account/client session; runtime infrastructure is ready.
+
+Fresh safe checks:
+- ac-database healthy; ac-authserver and ac-worldserver running; ports 3724/8085 published.
+- One real WoWee client remains live (PID recorded locally in process inspection) and P0.5 already proved world entry.
+- Client source handles SMSG_UPDATE_OBJECT, entity creation, SMSG_NAME_QUERY_RESPONSE and player-name caching; the actual visibility path exists.
+- Auth UI accepts interactive credentials and stores configuration under HOME/.wowee/login.cfg.
+
+Safety boundary:
+- No login.cfg content, username, password, password hash, DB credential or secret environment value was read, copied, printed or modified.
+- A second client cannot be accepted using the first session/account; P0.5a explicitly requires two accounts and two simultaneously authenticated real clients.
+
+Exact completion path:
+1. Keep the current authenticated client in-world.
+2. Launch a second real WoWee process with an isolated HOME/config directory so it cannot overwrite or reuse the first client's login profile.
+3. Enter the second account credentials interactively in the client UI.
+4. Select a second character and place both players in the same normal-world zone and visual range.
+5. Capture both clients' SMSG_LOGIN_VERIFY_WORLD state=IN_WORLD markers, established auth/world sockets, update-object/name-query evidence for the opposite player GUID/name, and one internal framebuffer screenshot from each client showing the other avatar/nameplate.
+6. Record sanitized process/socket correlation and screenshot SHA-256 values; never record credentials or login.cfg content.
+
+Acceptance remains OPEN until step 5 is evidenced from both clients.

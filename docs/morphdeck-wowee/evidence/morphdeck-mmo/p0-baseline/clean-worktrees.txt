@@ -1,0 +1,18 @@
+# Phase 0 clean worktree creation
+verified_utc=2026-07-17T11:32Z
+
+SERVER_SOURCE=/Users/apocys/.openclaw/workspace/tmp/wow-game
+SERVER_WORKTREE=/Users/apocys/.openclaw/workspace/tmp/wow-game-p0-clean
+SERVER_HEAD=62115d0594d4224df98f2a1fcde266dad903f1e4
+SERVER_MODE=detached
+SERVER_STATUS=clean
+
+CLIENT_SOURCE=/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee
+CLIENT_WORKTREE=/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean
+CLIENT_HEAD=9ffd254d36b69576c6a584ded597ffcb6f313544
+CLIENT_MODE=detached
+CLIENT_STATUS=clean
+
+Method: `git worktree add --detach <new-path> <pinned-commit>` followed by `git rev-parse HEAD` and `git status --short` in each new worktree.
+
+No existing modified or untracked path was deleted, overwritten, staged or committed. These worktrees isolate fresh P0 build evidence from the pre-existing dirty server/client checkouts. Absolute paths are operational evidence only and must not be included in a distributable artifact.

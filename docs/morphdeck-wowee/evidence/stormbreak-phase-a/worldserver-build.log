@@ -1,0 +1,1454 @@
+Tue Jul 14 18:20:09 CEST 2026
+$ docker compose build ac-worldserver
+ Image acore/ac-wotlk-worldserver:master Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.00kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 8.58kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04
+#3 ...
+
+#4 [auth] library/ubuntu:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04
+#3 DONE 1.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 261B 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [skeleton 1/4] FROM docker.io/library/ubuntu:24.04@sha256:4fbb8e6a8395de5a7550b33509421a2bafbc0aab6c06ba2cef9ebffbc7092d90
+#7 resolve docker.io/library/ubuntu:24.04@sha256:4fbb8e6a8395de5a7550b33509421a2bafbc0aab6c06ba2cef9ebffbc7092d90 done
+#7 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 397.18MB 3.9s done
+#6 DONE 3.9s
+
+#8 [skeleton 3/4] RUN apt-get update                                                           && apt-get install -y --no-install-recommends tzdata ca-certificates     && ln -snf "/usr/share/zoneinfo/Etc/UTC" /etc/localtime                      && echo "Etc/UTC" > /etc/timezone                                              && dpkg-reconfigure --frontend noninteractive tzdata                     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [skeleton 4/4] WORKDIR /azerothcore
+#9 CACHED
+
+#10 [skeleton 2/4] RUN mkdir -pv         /azerothcore/bin                           /azerothcore/data                          /azerothcore/deps                          /azerothcore/env/dist/bin                  /azerothcore/env/dist/data/Cameras         /azerothcore/env/dist/data/dbc             /azerothcore/env/dist/data/maps            /azerothcore/env/dist/data/mmaps           /azerothcore/env/dist/data/vmaps           /azerothcore/env/dist/logs                 /azerothcore/env/dist/temp                 /azerothcore/env/dist/etc                  /azerothcore/modules                       /azerothcore/src                           /azerothcore/build
+#10 CACHED
+
+#11 [build 1/8] RUN apt-get update                                                         && apt-get install -y --no-install-recommends                                 build-essential ccache libtool cmake-data make cmake clang            git lsb-base curl unzip default-mysql-client openssl                          default-libmysqlclient-dev libboost-all-dev libssl-dev libmysql++-dev         libreadline-dev zlib1g-dev libbz2-dev libncurses5-dev liblzma-dev      && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [build 2/8] COPY CMakeLists.txt /azerothcore/CMakeLists.txt
+#12 CACHED
+
+#13 [build 3/8] COPY conf /azerothcore/conf
+#13 CACHED
+
+#14 [build 4/8] COPY deps /azerothcore/deps
+#14 CACHED
+
+#15 [build 5/8] COPY src /azerothcore/src
+#15 CACHED
+
+#16 [build 6/8] COPY modules /azerothcore/modules
+#16 DONE 0.4s
+
+#17 [build 7/8] WORKDIR /azerothcore/build
+#17 DONE 0.0s
+
+#18 [build 8/8] RUN --mount=type=cache,target=/ccache,sharing=locked     --mount=type=bind,target=/azerothcore/.git,source=.git     git config --global --add safe.directory /azerothcore     && cmake /azerothcore        -DCMAKE_INSTALL_PREFIX="/azerothcore/env/dist"         -DAPPS_BUILD="all"                                     -DTOOLS_BUILD="all"                          -DSCRIPTS="static"                                  -DMODULES="static"                                  -DWITH_WARNINGS="ON"                      -DCMAKE_BUILD_TYPE="RelWithDebInfo"                            -DCMAKE_CXX_COMPILER="clang++"                         -DCMAKE_C_COMPILER="clang"                             -DCMAKE_CXX_COMPILER_LAUNCHER="ccache"                 -DCMAKE_C_COMPILER_LAUNCHER="ccache"                   -DBoost_USE_STATIC_LIBS="ON"                        && cmake --build . --config "RelWithDebInfo" -j $(($(nproc) + 1))     && cmake --install . --config "RelWithDebInfo"
+#18 0.531 -- CMake version: 3.28.3
+#18 1.076 -- The CXX compiler identification is Clang 18.1.3
+#18 1.214 -- The C compiler identification is Clang 18.1.3
+#18 1.239 -- Detecting CXX compiler ABI info
+#18 1.431 -- Detecting CXX compiler ABI info - done
+#18 1.435 -- Check for working CXX compiler: /usr/bin/clang++ - skipped
+#18 1.436 -- Detecting CXX compile features
+#18 1.437 -- Detecting CXX compile features - done
+#18 1.451 -- Detecting C compiler ABI info
+#18 1.647 -- Detecting C compiler ABI info - done
+#18 1.651 -- Check for working C compiler: /usr/bin/clang - skipped
+#18 1.651 -- Detecting C compile features
+#18 1.651 -- Detecting C compile features - done
+#18 1.674 -- Running cmake hook: AFTER_LOAD_CONF
+#18 1.674 -- No hooks registered for AFTER_LOAD_CONF
+#18 1.674 -- Enabled С++20 standard
+#18 1.674 -- Detected 64-bit platform
+#18 1.674 -- Detected arm64 processor architecture
+#18 1.674 -- UNIX: Using jemalloc
+#18 1.674 -- UNIX: Using default configuration directory
+#18 1.674 -- UNIX: Using default library directory
+#18 1.675 -- UNIX: Configuring uninstall target
+#18 1.675 -- UNIX: Created uninstall target
+#18 1.675 -- UNIX: Detected compiler: /usr/bin/clang
+#18 1.675 -- Clang: disable pch timestamp when ccache and pch enabled
+#18 1.675 -- Clang: Minimum version required is 10.0.0, found 18.1.3 - ok!
+#18 1.675 -- Performing Test CLANG_HAVE_PROPER_CHARCONV
+#18 1.897 -- Performing Test CLANG_HAVE_PROPER_CHARCONV - Success
+#18 1.897 -- Clang: All warnings enabled
+#18 1.897 -- Running cmake hook: AFTER_LOAD_CMAKE_MODULES
+#18 1.897 -- No hooks registered for AFTER_LOAD_CMAKE_MODULES
+#18 1.898 -- Using mysql-config: /usr/bin/mysql_config
+#18 1.910 -- Found MySQL:    
+#18 1.915 -- Found MySQL version: 8.0.46
+#18 1.916 -- Found git binary : /usr/bin/git
+#18 2.383 
+#18 2.383 * AzerothCore revision            : f3f19453645e+ 2026-07-14 15:25:11 +0200 (apomac/stormbreak-arena branch)
+#18 2.383 * AzerothCore buildtype           : RelWithDebInfo
+#18 2.383 
+#18 2.383 * Install core to                 : /azerothcore/env/dist
+#18 2.383 * Install libraries to            : /azerothcore/env/dist/lib
+#18 2.383 * Install configs to              : /azerothcore/env/dist/etc
+#18 2.383 
+#18 2.383 * Build applications              : Yes (all)
+#18 2.383 * Build tools                     : Yes (all)
+#18 2.383 * Build with scripts              : Yes (static)
+#18 2.383 * Build with modules              : Yes (static)
+#18 2.383 * Build unit tests                : No  (default)
+#18 2.383 * Build core w/PCH                : Yes (default)
+#18 2.383 * Build scripts w/PCH             : Yes (default)
+#18 2.383 * Show all warnings               : Yes
+#18 2.383 * Use coreside debug              : No  (default)
+#18 2.384 * Use unix gperftools             : No  (default)
+#18 2.384 * Use GIT revision hash           : Yes (default)
+#18 2.384 * Enable vmap DisableMgr checks   : Yes (default)
+#18 2.384 * Show source tree                : No (For UNIX default)
+#18 2.384 
+#18 2.385 -- Performing Test HAVE_NEON
+#18 2.460 -- Performing Test HAVE_NEON - Success
+#18 2.475 -- Found Boost: /usr/lib/aarch64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found suitable version "1.83.0", minimum required is "1.74") found components: filesystem program_options iostreams regex 
+#18 2.477 -- Looking for MADV_FREE
+#18 2.539 -- Looking for MADV_FREE - found
+#18 2.544 -- Found OpenSSL: /usr/lib/aarch64-linux-gnu/libcrypto.so (found version "3.0.13") found components: Crypto SSL 
+#18 2.545 -- Looking for C++ include filesystem
+#18 3.046 -- Looking for C++ include filesystem - found
+#18 3.046 -- Performing Test CXX_FILESYSTEM_NO_LINK_NEEDED
+#18 3.459 -- Performing Test CXX_FILESYSTEM_NO_LINK_NEEDED - Success
+#18 3.461 -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+#18 3.512 -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+#18 3.513 -- Found Threads: TRUE  
+#18 3.517 -- Found ZLIB: /usr/lib/aarch64-linux-gnu/libz.so (found version "1.3")  
+#18 3.519 -- Found Readline library: /usr/lib/aarch64-linux-gnu/libreadline.so
+#18 3.519 -- Include dir is: /usr/include
+#18 3.522 -- Found BZip2: /usr/lib/aarch64-linux-gnu/libbz2.so (found version "1.0.8") 
+#18 3.522 -- Looking for BZ2_bzCompressInit
+#18 3.570 -- Looking for BZ2_bzCompressInit - found
+#18 3.579 -- Running cmake hook: BEFORE_SRC_LOAD
+#18 3.579 -- No hooks registered for BEFORE_SRC_LOAD
+#18 3.580 
+#18 3.580 * Apps build list (all):
+#18 3.580   |
+#18 3.580   +- apps
+#18 3.580   |   +- authserver
+#18 3.580   |   +- worldserver
+#18 3.580   |
+#18 3.580 
+#18 3.584 -- Running cmake hook: BEFORE_GAME_LIBRARY
+#18 3.584 -- No hooks registered for BEFORE_GAME_LIBRARY
+#18 3.608 -- Running cmake hook: AFTER_GAME_LIBRARY
+#18 3.608 -- No hooks registered for AFTER_GAME_LIBRARY
+#18 3.609 -- Running cmake hook: BEFORE_SCRIPTS_LIBRARY
+#18 3.609 -- No hooks registered for BEFORE_SCRIPTS_LIBRARY
+#18 3.609 * Script configuration (static):
+#18 3.609   |
+#18 3.609   +- worldserver
+#18 3.609   |   +- Commands
+#18 3.609   |   +- Custom
+#18 3.609   |   +- EasternKingdoms
+#18 3.609   |   +- Events
+#18 3.609   |   +- Kalimdor
+#18 3.609   |   +- Northrend
+#18 3.609   |   +- OutdoorPvP
+#18 3.609   |   +- Outland
+#18 3.609   |   +- Pet
+#18 3.609   |   +- Spells
+#18 3.609   |   +- World
+#18 3.609   |
+#18 3.637 
+#18 3.637 
+#18 3.637 * Tools build list (all):
+#18 3.637   |
+#18 3.637   +- tools
+#18 3.637   |   +- dbimport
+#18 3.637   |   +- map_extractor
+#18 3.637   |   +- mmaps_generator
+#18 3.637   |   +- vmap4_assembler
+#18 3.637   |   +- vmap4_extractor
+#18 3.637   |
+#18 3.637 
+#18 3.640 * Modules configuration (static):
+#18 3.640   |
+#18 3.640   +- worldserver
+#18 3.640   |   +- mod-morphdeck
+#18 3.640   |
+#18 3.640 
+#18 3.641 -- * Modules config list:
+#18 3.641   |
+#18 3.641 --   +- mod-morphdeck
+#18 3.641 --   |  * morphdeck.conf
+#18 3.641 
+#18 3.641 -- Running cmake hook: AFTER_SRC_LOAD
+#18 3.641 -- No hooks registered for AFTER_SRC_LOAD
+#18 3.642 -- Configuring done (3.1s)
+#18 3.799 -- Generating done (0.1s)
+#18 3.806 -- Build files have been written to: /azerothcore/build
+#18 3.833 [  0%] Building CXX object deps/fmt/CMakeFiles/fmt.dir/src/os.cc.o
+#18 3.833 [  0%] Building C object deps/argon2/CMakeFiles/argon2.dir/argon2/core.c.o
+#18 3.833 [  0%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/AABox.cpp.o
+#18 3.833 [  0%] Building C object deps/argon2/CMakeFiles/argon2.dir/argon2/argon2.c.o
+#18 3.834 [  0%] Building C object deps/argon2/CMakeFiles/argon2.dir/argon2/blake2/blake2b.c.o
+#18 3.834 [  0%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Any.cpp.o
+#18 3.835 [  0%] Building CXX object deps/recastnavigation/Recast/CMakeFiles/Recast.dir/Source/Recast.cpp.o
+#18 3.836 [  1%] Building C object deps/argon2/CMakeFiles/argon2.dir/argon2/encoding.c.o
+#18 3.836 [  1%] Building C object deps/libmpq/CMakeFiles/mpq.dir/libmpq/common.c.o
+#18 3.837 [  1%] Building CXX object deps/fmt/CMakeFiles/fmt.dir/src/format.cc.o
+#18 3.839 [  1%] Building C object deps/SFMT/CMakeFiles/sfmt.dir/SFMT.c.o
+#18 3.844 [  1%] Building CXX object deps/gsoap/CMakeFiles/gsoap.dir/soapC.cpp.o
+#18 3.844 [  1%] Building CXX object deps/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourAlloc.cpp.o
+#18 3.845 [  1%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/arena.c.o
+#18 3.945 [  1%] Building CXX object deps/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourAssert.cpp.o
+#18 3.975 [  1%] Building C object deps/libmpq/CMakeFiles/mpq.dir/libmpq/explode.c.o
+#18 3.983 [  1%] Building C object deps/libmpq/CMakeFiles/mpq.dir/libmpq/extract.c.o
+#18 3.985 [  1%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/background_thread.c.o
+#18 3.992 [  2%] Building C object deps/libmpq/CMakeFiles/mpq.dir/libmpq/huffman.c.o
+#18 3.997 [  2%] Building C object deps/argon2/CMakeFiles/argon2.dir/argon2/ref.c.o
+#18 4.003 [  2%] Building CXX object deps/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourCommon.cpp.o
+#18 4.015 [  2%] Built target revision.h
+#18 4.085 [  2%] Building CXX object deps/recastnavigation/Recast/CMakeFiles/Recast.dir/Source/RecastAlloc.cpp.o
+#18 4.139 [  2%] Linking CXX static library libsfmt.a
+#18 4.217 [  2%] Building C object deps/libmpq/CMakeFiles/mpq.dir/libmpq/mpq.c.o
+#18 4.226 [  2%] Building CXX object deps/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourNavMesh.cpp.o
+#18 4.245 [  2%] Built target sfmt
+#18 4.255 [  2%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/BinaryFormat.cpp.o
+#18 4.280 [  3%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/AnyTableReader.cpp.o
+#18 4.283 [  3%] Building CXX object deps/recastnavigation/Recast/CMakeFiles/Recast.dir/Source/RecastAssert.cpp.o
+#18 4.285 [  3%] Building C object deps/argon2/CMakeFiles/argon2.dir/argon2/thread.c.o
+#18 4.322 [  3%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/base.c.o
+#18 4.367 [  4%] Building CXX object deps/recastnavigation/Recast/CMakeFiles/Recast.dir/Source/RecastArea.cpp.o
+#18 4.419 [  4%] Building C object deps/libmpq/CMakeFiles/mpq.dir/libmpq/wave.c.o
+#18 4.446 [  4%] Linking CXX static library libargon2.a
+#18 4.463 [  4%] Linking CXX static library libmpq.a
+#18 4.511 [  4%] Built target mpq
+#18 4.518 [  4%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/bin.c.o
+#18 4.522 [  4%] Built target argon2
+#18 4.546 [  4%] Building CXX object deps/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourNavMeshQuery.cpp.o
+#18 4.564 [  4%] Building CXX object deps/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourNavMeshBuilder.cpp.o
+#18 4.610 [  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/BinaryInput.cpp.o
+#18 4.699 [  4%] Building CXX object deps/recastnavigation/Recast/CMakeFiles/Recast.dir/Source/RecastContour.cpp.o
+#18 4.822 [  4%] Building CXX object deps/gsoap/CMakeFiles/gsoap.dir/soapServer.cpp.o
+#18 4.854 [  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/BinaryOutput.cpp.o
+#18 4.869 [  4%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/bitmap.c.o
+#18 4.898 [  4%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/ckh.c.o
+#18 4.918 [  4%] Building CXX object deps/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourNode.cpp.o
+#18 4.931 [  4%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/ctl.c.o
+#18 5.011 [  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Box.cpp.o
+#18 5.116 [  4%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/div.c.o
+#18 5.128 [  4%] Building CXX object deps/gsoap/CMakeFiles/gsoap.dir/stdsoap2.cpp.o
+#18 5.162 [  4%] Building CXX object deps/recastnavigation/Recast/CMakeFiles/Recast.dir/Source/RecastFilter.cpp.o
+#18 5.180 [  4%] Building CXX object deps/recastnavigation/Recast/CMakeFiles/Recast.dir/Source/RecastLayers.cpp.o
+#18 5.196 [  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Capsule.cpp.o
+#18 5.206 [  4%] Building CXX object deps/recastnavigation/Recast/CMakeFiles/Recast.dir/Source/RecastMesh.cpp.o
+#18 5.248 [  4%] Building CXX object deps/recastnavigation/Recast/CMakeFiles/Recast.dir/Source/RecastMeshDetail.cpp.o
+#18 5.308 [  4%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/extent.c.o
+#18 5.413 [  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/CollisionDetection.cpp.o
+#18 5.499 [  4%] Building CXX object deps/recastnavigation/Recast/CMakeFiles/Recast.dir/Source/RecastRasterization.cpp.o
+#18 5.510 [  4%] Linking CXX static library libDetour.a
+#18 5.602 [  4%] Built target Detour
+#18 5.609 [  4%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/extent_dss.c.o
+#18 5.627 [  4%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/extent_mmap.c.o
+#18 5.629 [  5%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/hash.c.o
+#18 5.901 [  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/CoordinateFrame.cpp.o
+#18 5.942 [  5%] Building CXX object deps/recastnavigation/Recast/CMakeFiles/Recast.dir/Source/RecastRegion.cpp.o
+#18 5.968 [  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Crypto.cpp.o
+#18 5.998 [  5%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/hook.c.o
+#18 6.036 [  5%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/jemalloc.c.o
+#18 6.081 [  5%] Building CXX object deps/jemalloc/CMakeFiles/jemalloc.dir/src/jemalloc_cpp.cpp.o
+#18 6.093 [  5%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/large.c.o
+#18 6.109 [  5%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/log.c.o
+#18 6.135 [  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Cylinder.cpp.o
+#18 6.162 [  5%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/malloc_io.c.o
+#18 6.278 [  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/debugAssert.cpp.o
+#18 6.295 [  5%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/mutex.c.o
+#18 6.341 [  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/FileSystem.cpp.o
+#18 6.445 [  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/format.cpp.o
+#18 6.458 [  6%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/fileutils.cpp.o
+#18 6.579 [  6%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/mutex_pool.c.o
+#18 6.590 [  6%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/g3dfnmatch.cpp.o
+#18 6.596 [  6%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/g3dmath.cpp.o
+#18 6.648 [  6%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/GThread.cpp.o
+#18 6.712 [  6%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/nstime.c.o
+#18 6.730 [  6%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/pages.c.o
+#18 6.855 [  6%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Line.cpp.o
+#18 6.861 [  7%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/prng.c.o
+#18 6.912 [  7%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/prof.c.o
+#18 6.976 [  7%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/LineSegment.cpp.o
+#18 7.016 [  7%] Linking CXX static library libfmt.a
+#18 7.047 [  7%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/rtree.c.o
+#18 7.055 [  7%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Log.cpp.o
+#18 7.091 [  7%] Built target fmt
+#18 7.096 [  7%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Matrix3.cpp.o
+#18 7.100 [  7%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Matrix4.cpp.o
+#18 7.104 [  7%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/safety_check.c.o
+#18 7.171 [  7%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/stats.c.o
+#18 7.181 [  7%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/MemoryManager.cpp.o
+#18 7.228 [  7%] Linking CXX static library libRecast.a
+#18 7.289 [  7%] Built target Recast
+#18 7.293 [  7%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/sc.c.o
+#18 7.333 [  7%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/PhysicsFrame.cpp.o
+#18 7.408 [  8%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Plane.cpp.o
+#18 7.412 [  8%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/sz.c.o
+#18 7.471 [  8%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/prompt.cpp.o
+#18 7.485 [  8%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/tcache.c.o
+#18 7.486 [  8%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/test_hooks.c.o
+#18 7.493 [  8%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Quat.cpp.o
+#18 7.523 [  8%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Random.cpp.o
+#18 7.599 [  8%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/ticker.c.o
+#18 7.623 [  8%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/tsd.c.o
+#18 7.645 [  8%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Ray.cpp.o
+#18 7.685 [  8%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/RegistryUtil.cpp.o
+#18 7.689 [  8%] Building C object deps/jemalloc/CMakeFiles/jemalloc.dir/src/witness.c.o
+#18 7.816 [  8%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Sphere.cpp.o
+#18 7.884 [  8%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/stringutils.cpp.o
+#18 7.902 [  8%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/System.cpp.o
+#18 7.927 [  9%] Linking CXX static library libgsoap.a
+#18 7.951 [  9%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/TextInput.cpp.o
+#18 7.968 [  9%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/TextOutput.cpp.o
+#18 7.975 [  9%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Triangle.cpp.o
+#18 7.981 [ 10%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/uint128.cpp.o
+#18 8.002 [ 10%] Built target gsoap
+#18 8.011 [ 10%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/UprightFrame.cpp.o
+#18 8.037 [ 10%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Vector2.cpp.o
+#18 8.051 [ 10%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Vector3.cpp.o
+#18 8.072 [ 10%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Vector4.cpp.o
+#18 8.080 [ 11%] Linking CXX static library libjemalloc.a
+#18 8.131 [ 11%] Built target jemalloc
+#18 8.930 [ 11%] Linking CXX static library libg3dlib.a
+#18 8.980 [ 11%] Built target g3dlib
+#18 8.989 [ 11%] Building CXX object src/common/CMakeFiles/common.dir/cmake_pch.hxx.pch
+#18 10.38 [ 12%] Building CXX object src/common/CMakeFiles/common.dir/Collision/DynamicTree.cpp.o
+#18 10.38 [ 12%] Building CXX object src/common/CMakeFiles/common.dir/Banner.cpp.o
+#18 10.38 [ 12%] Building CXX object src/common/CMakeFiles/common.dir/Common.cpp.o
+#18 10.38 [ 12%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Management/WorldModelStore.cpp.o
+#18 10.38 [ 12%] Building CXX object src/common/CMakeFiles/common.dir/Collision/BoundingIntervalHierarchy.cpp.o
+#18 10.38 [ 12%] Building CXX object src/common/CMakeFiles/common.dir/GitRevision.cpp.o
+#18 10.38 [ 12%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Management/MMapMgr.cpp.o
+#18 10.38 [ 12%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Maps/TileAssembler.cpp.o
+#18 10.38 [ 12%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Management/VMapFactory.cpp.o
+#18 10.38 [ 12%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Maps/MapTree.cpp.o
+#18 10.38 [ 12%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Management/VMapMgr2.cpp.o
+#18 10.39 [ 12%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Models/GameObjectModel.cpp.o
+#18 10.39 [ 13%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Models/WorldModel.cpp.o
+#18 10.39 [ 13%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Models/ModelInstance.cpp.o
+#18 10.39 [ 13%] Building CXX object src/common/CMakeFiles/common.dir/Configuration/BuiltInConfig.cpp.o
+#18 10.63 [ 13%] Building CXX object src/common/CMakeFiles/common.dir/Configuration/Config.cpp.o
+#18 10.65 [ 13%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/AES.cpp.o
+#18 10.71 [ 13%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/ARC4.cpp.o
+#18 10.74 [ 13%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/Argon2.cpp.o
+#18 10.74 [ 13%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/BigNumber.cpp.o
+#18 11.01 [ 13%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/CryptoRandom.cpp.o
+#18 11.01 [ 13%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/OpenSSLCrypto.cpp.o
+#18 11.02 [ 13%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/TOTP.cpp.o
+#18 11.16 [ 13%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/Authentication/AuthCrypt.cpp.o
+#18 11.17 [ 13%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/Authentication/SRP6.cpp.o
+#18 11.19 [ 14%] Building CXX object src/common/CMakeFiles/common.dir/DataStores/DBCFileLoader.cpp.o
+#18 11.20 [ 14%] Building CXX object src/common/CMakeFiles/common.dir/Encoding/Base32.cpp.o
+#18 11.22 [ 14%] Building CXX object src/common/CMakeFiles/common.dir/Encoding/Base64.cpp.o
+#18 11.28 [ 14%] Building CXX object src/common/CMakeFiles/common.dir/IPLocation/IPLocation.cpp.o
+#18 11.30 [ 14%] Building CXX object src/common/CMakeFiles/common.dir/Logging/Appender.cpp.o
+#18 11.36 [ 14%] Building CXX object src/common/CMakeFiles/common.dir/Logging/AppenderConsole.cpp.o
+#18 11.39 [ 14%] Building CXX object src/common/CMakeFiles/common.dir/Logging/AppenderFile.cpp.o
+#18 11.40 [ 14%] Building CXX object src/common/CMakeFiles/common.dir/Logging/Log.cpp.o
+#18 11.43 [ 14%] Building CXX object src/common/CMakeFiles/common.dir/Logging/LogMessage.cpp.o
+#18 11.45 [ 14%] Building CXX object src/common/CMakeFiles/common.dir/Logging/LogOperation.cpp.o
+#18 11.47 [ 14%] Building CXX object src/common/CMakeFiles/common.dir/Logging/Logger.cpp.o
+#18 11.52 [ 14%] Building CXX object src/common/CMakeFiles/common.dir/Logging/enuminfo_AppenderConsole.cpp.o
+#18 11.61 [ 15%] Building CXX object src/common/CMakeFiles/common.dir/Logging/enuminfo_LogCommon.cpp.o
+#18 11.62 [ 15%] Building CXX object src/common/CMakeFiles/common.dir/Metric/Metric.cpp.o
+#18 11.65 [ 15%] Building CXX object src/common/CMakeFiles/common.dir/Navigation/DetourExtended.cpp.o
+#18 11.67 [ 15%] Building CXX object src/common/CMakeFiles/common.dir/Threading/ProcessPriority.cpp.o
+#18 11.72 [ 15%] Building CXX object src/common/CMakeFiles/common.dir/Threading/Threading.cpp.o
+#18 11.77 [ 15%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/EventMap.cpp.o
+#18 11.83 [ 15%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/EventProcessor.cpp.o
+#18 11.84 [ 15%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/Random.cpp.o
+#18 11.87 [ 15%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/SFMTRand.cpp.o
+#18 11.93 [ 15%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/StartProcess.cpp.o
+#18 11.94 [ 15%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/StringFormat.cpp.o
+#18 11.98 [ 15%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/Systemd.cpp.o
+#18 12.06 [ 16%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/TaskScheduler.cpp.o
+#18 12.07 [ 16%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/Timer.cpp.o
+#18 12.14 [ 16%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/Tokenize.cpp.o
+#18 12.23 [ 16%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/Util.cpp.o
+#18 12.26 [ 16%] Building CXX object src/common/CMakeFiles/common.dir/Debugging/Errors.cpp.o
+#18 15.80 [ 16%] Linking CXX static library libcommon.a
+#18 15.86 [ 16%] Built target common
+#18 15.87 [ 16%] Building CXX object src/tools/CMakeFiles/map_extractor.dir/map_extractor/dbcfile.cpp.o
+#18 15.87 [ 16%] Building CXX object src/tools/CMakeFiles/mmaps_generator.dir/mmaps_generator/Config.cpp.o
+#18 15.87 [ 16%] Building CXX object src/tools/CMakeFiles/vmap4_extractor.dir/vmap4_extractor/dbcfile.cpp.o
+#18 15.87 [ 16%] Building CXX object src/tools/CMakeFiles/mmaps_generator.dir/mmaps_generator/MapBuilder.cpp.o
+#18 15.87 [ 16%] Building CXX object src/tools/CMakeFiles/map_extractor.dir/map_extractor/System.cpp.o
+#18 15.87 [ 16%] Building CXX object src/tools/CMakeFiles/mmaps_generator.dir/mmaps_generator/IntermediateValues.cpp.o
+#18 15.87 [ 16%] Building CXX object src/server/database/CMakeFiles/database.dir/cmake_pch.hxx.pch
+#18 15.87 [ 16%] Building CXX object src/tools/CMakeFiles/vmap4_extractor.dir/vmap4_extractor/gameobject_extract.cpp.o
+#18 15.87 [ 16%] Building CXX object src/tools/CMakeFiles/map_extractor.dir/map_extractor/adt.cpp.o
+#18 15.87 [ 16%] Building CXX object src/tools/CMakeFiles/map_extractor.dir/map_extractor/loadlib.cpp.o
+#18 15.87 [ 17%] Building CXX object src/tools/CMakeFiles/mmaps_generator.dir/mmaps_generator/TerrainBuilder.cpp.o
+#18 15.87 [ 17%] Building CXX object src/tools/CMakeFiles/mmaps_generator.dir/mmaps_generator/PathGenerator.cpp.o
+#18 15.87 [ 18%] Building CXX object src/tools/CMakeFiles/vmap4_extractor.dir/vmap4_extractor/model.cpp.o
+#18 15.87 [ 18%] Building CXX object src/tools/CMakeFiles/vmap4_assembler.dir/vmap4_assembler/VMapAssembler.cpp.o
+#18 15.88 [ 18%] Building CXX object src/tools/CMakeFiles/vmap4_extractor.dir/vmap4_extractor/adtfile.cpp.o
+#18 16.12 [ 18%] Building CXX object src/tools/CMakeFiles/map_extractor.dir/map_extractor/mpq_libmpq.cpp.o
+#18 16.20 [ 18%] Building CXX object src/tools/CMakeFiles/vmap4_extractor.dir/vmap4_extractor/mpq_libmpq.cpp.o
+#18 16.21 [ 18%] Building CXX object src/tools/CMakeFiles/map_extractor.dir/map_extractor/wdt.cpp.o
+#18 16.23 [ 18%] Building CXX object src/tools/CMakeFiles/vmap4_extractor.dir/vmap4_extractor/vmapexport.cpp.o
+#18 16.46 [ 18%] Building CXX object src/tools/CMakeFiles/vmap4_extractor.dir/vmap4_extractor/wdtfile.cpp.o
+#18 16.50 [ 18%] Building CXX object src/tools/CMakeFiles/vmap4_extractor.dir/vmap4_extractor/wmo.cpp.o
+#18 16.52 [ 18%] Linking CXX executable vmap4_assembler
+#18 16.69 [ 18%] Built target vmap4_assembler
+#18 17.43 [ 18%] Linking CXX executable vmap4_extractor
+#18 17.55 [ 18%] Built target vmap4_extractor
+#18 17.62 [ 18%] Linking CXX executable map_extractor
+#18 17.72 [ 18%] Built target map_extractor
+#18 18.13 [ 18%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/DatabaseLoader.cpp.o
+#18 18.13 [ 18%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/DatabaseWorkerPool.cpp.o
+#18 18.13 [ 18%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/AdhocStatement.cpp.o
+#18 18.13 [ 18%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/DatabaseEnv.cpp.o
+#18 18.13 [ 18%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/MySQLPreparedStatement.cpp.o
+#18 18.13 [ 18%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/DatabaseWorker.cpp.o
+#18 18.13 [ 19%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/Field.cpp.o
+#18 18.13 [ 19%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/MySQLConnection.cpp.o
+#18 18.13 [ 19%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/QueryCallback.cpp.o
+#18 18.13 [ 19%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/PreparedStatement.cpp.o
+#18 18.14 [ 19%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/MySQLThreading.cpp.o
+#18 18.37 [ 19%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/QueryHolder.cpp.o
+#18 18.40 [ 19%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/QueryResult.cpp.o
+#18 18.47 [ 19%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/Transaction.cpp.o
+#18 18.48 [ 19%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/Implementation/CharacterDatabase.cpp.o
+#18 18.61 [ 19%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/Implementation/LoginDatabase.cpp.o
+#18 18.67 [ 19%] Building CXX object src/server/database/CMakeFiles/database.dir/Database/Implementation/WorldDatabase.cpp.o
+#18 18.79 [ 20%] Building CXX object src/server/database/CMakeFiles/database.dir/Logging/AppenderDB.cpp.o
+#18 18.84 [ 20%] Building CXX object src/server/database/CMakeFiles/database.dir/Updater/DBUpdater.cpp.o
+#18 18.84 [ 20%] Building CXX object src/server/database/CMakeFiles/database.dir/Updater/UpdateFetcher.cpp.o
+#18 20.18 [ 20%] Linking CXX executable mmaps_generator
+#18 20.34 [ 20%] Built target mmaps_generator
+#18 20.52 [ 20%] Linking CXX static library libdatabase.a
+#18 20.58 [ 20%] Built target database
+#18 20.58 [ 20%] Building CXX object src/server/shared/CMakeFiles/shared.dir/SharedDefines.cpp.o
+#18 20.58 [ 20%] Building CXX object src/server/shared/CMakeFiles/shared.dir/enuminfo_SharedDefines.cpp.o
+#18 20.59 [ 21%] Building CXX object src/server/shared/CMakeFiles/shared.dir/DataStores/DBCStore.cpp.o
+#18 20.59 [ 21%] Building CXX object src/server/shared/CMakeFiles/shared.dir/DataStores/DBCDatabaseLoader.cpp.o
+#18 20.59 [ 21%] Building CXX object src/server/shared/CMakeFiles/shared.dir/Secrets/SecretMgr.cpp.o
+#18 20.59 [ 21%] Building CXX object src/server/shared/CMakeFiles/shared.dir/Realms/RealmList.cpp.o
+#18 20.59 [ 21%] Building CXX object src/server/shared/CMakeFiles/shared.dir/Packets/ByteBuffer.cpp.o
+#18 20.59 [ 21%] Building CXX object src/server/shared/CMakeFiles/shared.dir/Realms/Realm.cpp.o
+#18 23.01 [ 21%] Linking CXX static library libshared.a
+#18 23.04 [ 21%] Built target shared
+#18 23.05 [ 21%] Building CXX object src/server/apps/CMakeFiles/authserver.dir/cmake_pch.hxx.pch
+#18 23.05 [ 21%] Building CXX object modules/CMakeFiles/modules.dir/gen_scriptloader/static/ModulesLoader.cpp.o
+#18 23.05 [ 21%] Building CXX object modules/CMakeFiles/modules.dir/mod-morphdeck/src/mod_morphdeck_loader.cpp.o
+#18 23.05 [ 21%] Building CXX object modules/CMakeFiles/modules.dir/mod-morphdeck/src/morphdeck_commands.cpp.o
+#18 23.05 [ 21%] Building CXX object modules/CMakeFiles/modules.dir/mod-morphdeck/src/morphdeck_state.cpp.o
+#18 23.05 [ 21%] Building CXX object modules/CMakeFiles/modules.dir/mod-morphdeck/src/morphdeck_player.cpp.o
+#18 23.05 [ 21%] Building CXX object modules/CMakeFiles/modules.dir/mod-morphdeck/src/stormbreak/stormbreak_phase_a.cpp.o
+#18 23.06 [ 21%] Building CXX object src/server/game/CMakeFiles/game.dir/cmake_pch.hxx.pch
+#18 23.07 [ 21%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/cmake_pch.hxx.pch
+#18 25.50 [ 21%] Building CXX object src/server/apps/CMakeFiles/authserver.dir/authserver/Main.cpp.o
+#18 25.50 [ 21%] Building CXX object src/server/apps/CMakeFiles/authserver.dir/authserver/Server/AuthSession.cpp.o
+#18 25.50 [ 21%] Building CXX object src/server/apps/CMakeFiles/authserver.dir/authserver/Authentication/AuthCodes.cpp.o
+#18 27.50 [ 21%] Linking CXX static library libmodules.a
+#18 27.54 [ 21%] Built target modules
+#18 28.20 [ 21%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/CreatureAI.cpp.o
+#18 28.20 [ 21%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/CoreAI/CombatAI.cpp.o
+#18 28.20 [ 21%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/CreatureAISelector.cpp.o
+#18 28.20 [ 22%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/CoreAI/GuardAI.cpp.o
+#18 28.20 [ 22%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/CoreAI/GameObjectAI.cpp.o
+#18 28.20 [ 21%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/CreatureAIRegistry.cpp.o
+#18 28.22 [ 22%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/enuminfo_CreatureAI.cpp.o
+#18 28.22 [ 22%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/CoreAI/PassiveAI.cpp.o
+#18 28.22 [ 22%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/CoreAI/ReactorAI.cpp.o
+#18 28.22 [ 22%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/CoreAI/PetAI.cpp.o
+#18 28.24 [ 22%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/CoreAI/UnitAI.cpp.o
+#18 28.24 [ 22%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/CoreAI/TotemAI.cpp.o
+#18 28.24 [ 22%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/ScriptedAI/ScriptedCreature.cpp.o
+#18 29.15 [ 22%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/ScriptedAI/ScriptedEscortAI.cpp.o
+#18 29.35 [ 22%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/ScriptedAI/ScriptedFollowerAI.cpp.o
+#18 29.40 [ 22%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/ScriptedAI/ScriptedGossip.cpp.o
+#18 29.42 [ 22%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/gen_scriptloader/static/ScriptLoader.cpp.o
+#18 29.48 [ 22%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/PlayerCommand.cpp.o
+#18 30.23 [ 23%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/SmartScripts/SmartAI.cpp.o
+#18 30.34 [ 23%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/SmartScripts/SmartScript.cpp.o
+#18 30.41 [ 23%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_account.cpp.o
+#18 30.48 [ 23%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_achievement.cpp.o
+#18 30.65 [ 23%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_arena.cpp.o
+#18 30.90 [ 23%] Building CXX object src/server/game/CMakeFiles/game.dir/AI/SmartScripts/SmartScriptMgr.cpp.o
+#18 30.95 [ 23%] Building CXX object src/server/game/CMakeFiles/game.dir/Accounts/AccountMgr.cpp.o
+#18 31.14 [ 23%] Building CXX object src/server/game/CMakeFiles/game.dir/Accounts/RBAC.cpp.o
+#18 31.20 [ 23%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_autobroadcast.cpp.o
+#18 31.30 [ 23%] Linking CXX executable authserver
+#18 31.55 [ 23%] Building CXX object src/server/game/CMakeFiles/game.dir/Achievements/AchievementMgr.cpp.o
+#18 31.71 [ 23%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_bag.cpp.o
+#18 31.78 [ 23%] Building CXX object src/server/game/CMakeFiles/game.dir/Addons/AddonMgr.cpp.o
+#18 31.82 [ 23%] Building CXX object src/server/game/CMakeFiles/game.dir/ArenaSpectator/ArenaSpectator.cpp.o
+#18 31.84 [ 23%] Built target authserver
+#18 31.85 [ 23%] Building CXX object src/server/game/CMakeFiles/game.dir/AuctionHouse/AuctionHouseMgr.cpp.o
+#18 31.90 [ 23%] Building CXX object src/server/game/CMakeFiles/game.dir/AuctionHouse/AuctionHouseSearcher.cpp.o
+#18 32.00 [ 24%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_ban.cpp.o
+#18 32.07 [ 24%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_bf.cpp.o
+#18 32.49 [ 24%] Building CXX object src/server/game/CMakeFiles/game.dir/Autobroadcast/AutobroadcastMgr.cpp.o
+#18 32.58 [ 24%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_cache.cpp.o
+#18 32.63 [ 24%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_cast.cpp.o
+#18 32.86 [ 24%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlefield/Battlefield.cpp.o
+#18 33.19 [ 24%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_character.cpp.o
+#18 33.65 [ 24%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_chatfilter.cpp.o
+#18 33.68 [ 24%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_cheat.cpp.o
+#18 33.79 [ 24%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_debug.cpp.o
+#18 33.82 [ 24%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_deserter.cpp.o
+#18 33.97 [ 25%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlefield/BattlefieldHandler.cpp.o
+#18 34.09 [ 25%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_disable.cpp.o
+#18 34.09 [ 25%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlefield/BattlefieldMgr.cpp.o
+#18 34.65 [ 25%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlefield/Zones/BattlefieldWG.cpp.o
+#18 34.74 [ 25%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_event.cpp.o
+#18 34.88 [ 25%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/Arena.cpp.o
+#18 35.18 [ 26%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_gear.cpp.o
+#18 35.34 [ 26%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_gm.cpp.o
+#18 35.36 [ 26%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/ArenaTeam.cpp.o
+#18 35.45 [ 26%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_go.cpp.o
+#18 35.49 [ 26%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/ArenaTeamMgr.cpp.o
+#18 35.92 [ 26%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_gobject.cpp.o
+#18 35.98 [ 26%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/Battleground.cpp.o
+#18 36.25 [ 26%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/BattlegroundMgr.cpp.o
+#18 36.30 [ 26%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_group.cpp.o
+#18 36.57 [ 26%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/BattlegroundQueue.cpp.o
+#18 36.61 [ 26%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_guild.cpp.o
+#18 36.78 [ 26%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_honor.cpp.o
+#18 37.07 [ 26%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_instance.cpp.o
+#18 37.62 [ 26%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_inventory.cpp.o
+#18 37.63 [ 26%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/BattlegroundSpamProtect.cpp.o
+#18 37.68 [ 26%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/BattlegroundUtils.cpp.o
+#18 37.78 [ 26%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_item.cpp.o
+#18 37.96 [ 26%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/enuminfo_ArenaTeam.cpp.o
+#18 37.98 [ 27%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/ArenaSeason/ArenaSeasonMgr.cpp.o
+#18 38.06 [ 27%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/ArenaSeason/ArenaSeasonRewardsDistributor.cpp.o
+#18 38.80 [ 27%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/Zones/BattlegroundAB.cpp.o
+#18 38.81 [ 27%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_learn.cpp.o
+#18 38.89 [ 27%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_lfg.cpp.o
+#18 39.02 [ 28%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_list.cpp.o
+#18 39.32 [ 28%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_lookup.cpp.o
+#18 39.38 [ 28%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_mail.cpp.o
+#18 39.60 [ 28%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_message.cpp.o
+#18 39.74 [ 28%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/Zones/BattlegroundAV.cpp.o
+#18 39.76 [ 28%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/Zones/BattlegroundBE.cpp.o
+#18 39.80 [ 28%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/Zones/BattlegroundDS.cpp.o
+#18 39.87 [ 28%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_misc.cpp.o
+#18 40.11 [ 28%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/Zones/BattlegroundEY.cpp.o
+#18 40.26 [ 28%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/Zones/BattlegroundIC.cpp.o
+#18 40.42 [ 28%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/Zones/BattlegroundNA.cpp.o
+#18 40.55 [ 28%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_mmaps.cpp.o
+#18 41.22 [ 28%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_modify.cpp.o
+#18 41.25 [ 28%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/Zones/BattlegroundRL.cpp.o
+#18 41.54 [ 28%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/Zones/BattlegroundRV.cpp.o
+#18 41.72 [ 28%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_npc.cpp.o
+#18 41.73 [ 28%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_pet.cpp.o
+#18 41.95 [ 28%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/Zones/BattlegroundSA.cpp.o
+#18 41.98 [ 28%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_player.cpp.o
+#18 42.08 [ 28%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_player_settings.cpp.o
+#18 42.13 [ 28%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_pool.cpp.o
+#18 42.17 [ 29%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_pooltools.cpp.o
+#18 42.18 [ 29%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_quest.cpp.o
+#18 42.45 [ 30%] Building CXX object src/server/game/CMakeFiles/game.dir/Battlegrounds/Zones/BattlegroundWS.cpp.o
+#18 42.60 [ 30%] Building CXX object src/server/game/CMakeFiles/game.dir/Cache/CharacterCache.cpp.o
+#18 42.65 [ 30%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_rbac.cpp.o
+#18 42.99 [ 30%] Building CXX object src/server/game/CMakeFiles/game.dir/Cache/WhoListCacheMgr.cpp.o
+#18 43.07 [ 30%] Building CXX object src/server/game/CMakeFiles/game.dir/Calendar/CalendarMgr.cpp.o
+#18 43.07 [ 30%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_reload.cpp.o
+#18 43.11 [ 30%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_reset.cpp.o
+#18 43.41 [ 30%] Building CXX object src/server/game/CMakeFiles/game.dir/Chat/Chat.cpp.o
+#18 43.51 [ 30%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_script_loader.cpp.o
+#18 44.09 [ 30%] Building CXX object src/server/game/CMakeFiles/game.dir/Chat/HyperlinkTags.cpp.o
+#18 44.12 [ 30%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_send.cpp.o
+#18 44.14 [ 30%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_server.cpp.o
+#18 44.16 [ 30%] Building CXX object src/server/game/CMakeFiles/game.dir/Chat/Hyperlinks.cpp.o
+#18 44.25 [ 30%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_spectator.cpp.o
+#18 44.41 [ 30%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_spellinfo.cpp.o
+#18 44.45 [ 30%] Building CXX object src/server/game/CMakeFiles/game.dir/Chat/Channels/Channel.cpp.o
+#18 45.00 [ 30%] Building CXX object src/server/game/CMakeFiles/game.dir/Chat/Channels/ChannelMgr.cpp.o
+#18 45.07 [ 30%] Building CXX object src/server/game/CMakeFiles/game.dir/Chat/Channels/enuminfo_Channel.cpp.o
+#18 45.42 [ 30%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_tele.cpp.o
+#18 45.48 [ 30%] Building CXX object src/server/game/CMakeFiles/game.dir/Chat/ChatCommands/ChatCommand.cpp.o
+#18 45.63 [ 30%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_ticket.cpp.o
+#18 45.74 [ 30%] Building CXX object src/server/game/CMakeFiles/game.dir/Chat/ChatCommands/ChatCommandArgs.cpp.o
+#18 45.74 [ 31%] Building CXX object src/server/game/CMakeFiles/game.dir/Chat/ChatCommands/ChatCommandHelpers.cpp.o
+#18 45.77 [ 31%] Building CXX object src/server/game/CMakeFiles/game.dir/Chat/ChatCommands/ChatCommandTags.cpp.o
+#18 45.83 [ 32%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_titles.cpp.o
+#18 46.00 [ 32%] Building CXX object src/server/game/CMakeFiles/game.dir/Combat/CombatManager.cpp.o
+#18 46.17 [ 32%] Building CXX object src/server/game/CMakeFiles/game.dir/Combat/ThreatManager.cpp.o
+#18 46.27 [ 32%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_worldstate.cpp.o
+#18 46.59 [ 32%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Commands/cs_wp.cpp.o
+#18 46.78 [ 32%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Custom/custom_script_loader.cpp.o
+#18 47.19 [ 32%] Building CXX object src/server/game/CMakeFiles/game.dir/Conditions/ConditionMgr.cpp.o
+#18 47.21 [ 32%] Building CXX object src/server/game/CMakeFiles/game.dir/Conditions/DisableMgr.cpp.o
+#18 47.25 [ 32%] Building CXX object src/server/game/CMakeFiles/game.dir/DataStores/DBCStores.cpp.o
+#18 47.32 [ 32%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/eastern_kingdoms_script_loader.cpp.o
+#18 47.44 [ 32%] Building CXX object src/server/game/CMakeFiles/game.dir/DataStores/M2Stores.cpp.o
+#18 47.49 [ 32%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_arathi_highlands.cpp.o
+#18 47.62 [ 32%] Building CXX object src/server/game/CMakeFiles/game.dir/DungeonFinding/LFG.cpp.o
+#18 47.70 [ 32%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_blasted_lands.cpp.o
+#18 47.82 [ 32%] Building CXX object src/server/game/CMakeFiles/game.dir/DungeonFinding/LFGGroupData.cpp.o
+#18 47.83 [ 32%] Building CXX object src/server/game/CMakeFiles/game.dir/DungeonFinding/LFGMgr.cpp.o
+#18 47.94 [ 33%] Building CXX object src/server/game/CMakeFiles/game.dir/DungeonFinding/LFGPlayerData.cpp.o
+#18 48.07 [ 33%] Building CXX object src/server/game/CMakeFiles/game.dir/DungeonFinding/LFGQueue.cpp.o
+#18 48.28 [ 33%] Building CXX object src/server/game/CMakeFiles/game.dir/DungeonFinding/LFGScripts.cpp.o
+#18 48.35 [ 33%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Corpse/Corpse.cpp.o
+#18 48.41 [ 33%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_duskwood.cpp.o
+#18 48.63 [ 33%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Creature/Creature.cpp.o
+#18 48.64 [ 33%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_eastern_plaguelands.cpp.o
+#18 48.69 [ 33%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_elwynn_forest.cpp.o
+#18 48.74 [ 33%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_eversong_woods.cpp.o
+#18 48.77 [ 33%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Creature/CreatureGroups.cpp.o
+#18 48.86 [ 33%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_ghostlands.cpp.o
+#18 49.39 [ 33%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Creature/GossipDef.cpp.o
+#18 49.41 [ 33%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Creature/TemporarySummon.cpp.o
+#18 49.43 [ 34%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_hinterlands.cpp.o
+#18 49.52 [ 34%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_ironforge.cpp.o
+#18 49.81 [ 34%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Creature/Trainer.cpp.o
+#18 50.11 [ 34%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_isle_of_queldanas.cpp.o
+#18 50.11 [ 34%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_redridge_mountains.cpp.o
+#18 50.37 [ 34%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Creature/enuminfo_CreatureData.cpp.o
+#18 50.39 [ 34%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/DynamicObject/DynamicObject.cpp.o
+#18 50.51 [ 34%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_silverpine_forest.cpp.o
+#18 50.54 [ 34%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_stormwind_city.cpp.o
+#18 50.60 [ 34%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_undercity.cpp.o
+#18 50.88 [ 34%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_western_plaguelands.cpp.o
+#18 51.03 [ 34%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_westfall.cpp.o
+#18 51.62 [ 34%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/GameObject/GameObject.cpp.o
+#18 51.63 [ 34%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/zone_wetlands.cpp.o
+#18 51.68 [ 34%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/AlteracValley/alterac_valley.cpp.o
+#18 51.82 [ 35%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Item/Item.cpp.o
+#18 51.82 [ 36%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/AlteracValley/boss_balinda.cpp.o
+#18 51.83 [ 36%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Item/ItemEnchantmentMgr.cpp.o
+#18 52.26 [ 36%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Item/enuminfo_Item.cpp.o
+#18 52.29 [ 36%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/AlteracValley/boss_drekthar.cpp.o
+#18 52.52 [ 36%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/AlteracValley/boss_galvangar.cpp.o
+#18 52.67 [ 36%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Item/Container/Bag.cpp.o
+#18 52.68 [ 36%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/AlteracValley/boss_vanndar.cpp.o
+#18 52.71 [ 36%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Object/Object.cpp.o
+#18 52.75 [ 36%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/blackrock_depths.cpp.o
+#18 52.81 [ 36%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/boss_ambassador_flamelash.cpp.o
+#18 53.09 [ 36%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/boss_anubshiah.cpp.o
+#18 53.20 [ 36%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/boss_emperor_dagran_thaurissan.cpp.o
+#18 53.26 [ 36%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Object/ObjectGuid.cpp.o
+#18 53.33 [ 36%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/boss_eviscerator.cpp.o
+#18 53.68 [ 36%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Object/ObjectPosSelector.cpp.o
+#18 53.79 [ 36%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Object/ObjectVisibilityContainer.cpp.o
+#18 53.83 [ 36%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/boss_gorosh_the_dervish.cpp.o
+#18 53.83 [ 36%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/boss_general_angerforge.cpp.o
+#18 54.05 [ 36%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/boss_grizzle.cpp.o
+#18 54.07 [ 37%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/boss_hedrum.cpp.o
+#18 54.23 [ 37%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/boss_high_interrogator_gerstahn.cpp.o
+#18 54.25 [ 37%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/boss_magmus.cpp.o
+#18 54.32 [ 37%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/boss_moira_bronzebeard.cpp.o
+#18 54.39 [ 37%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Object/Position.cpp.o
+#18 54.50 [ 37%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Object/Updates/UpdateData.cpp.o
+#18 54.51 [ 37%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/boss_okthor.cpp.o
+#18 54.71 [ 37%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Object/Updates/UpdateFieldFlags.cpp.o
+#18 54.78 [ 37%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/boss_tomb_of_seven.cpp.o
+#18 54.79 [ 37%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Pet/Pet.cpp.o
+#18 54.82 [ 38%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Player/CinematicMgr.cpp.o
+#18 54.90 [ 38%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Player/KillRewarder.cpp.o
+#18 54.99 [ 38%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockDepths/instance_blackrock_depths.cpp.o
+#18 55.00 [ 38%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/boss_drakkisath.cpp.o
+#18 55.05 [ 38%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Player/Player.cpp.o
+#18 55.11 [ 38%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Player/PlayerGossip.cpp.o
+#18 55.16 [ 38%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/boss_gyth.cpp.o
+#18 55.20 [ 38%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Player/PlayerMisc.cpp.o
+#18 55.24 [ 38%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/boss_halycon.cpp.o
+#18 55.31 [ 38%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Player/PlayerQuest.cpp.o
+#18 55.32 [ 38%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Player/PlayerSettings.cpp.o
+#18 55.66 [ 38%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/boss_highlord_omokk.cpp.o
+#18 55.92 [ 38%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/boss_lord_valthalak.cpp.o
+#18 55.99 [ 39%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/boss_mor_grayhoof.cpp.o
+#18 56.17 [ 39%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Player/PlayerStorage.cpp.o
+#18 56.41 [ 39%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Player/PlayerTaxi.cpp.o
+#18 56.42 [ 39%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/boss_overlord_wyrmthalak.cpp.o
+#18 56.48 [ 39%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Player/PlayerUpdates.cpp.o
+#18 56.67 [ 39%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Player/RaceMgr.cpp.o
+#18 56.88 [ 39%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Player/SocialMgr.cpp.o
+#18 56.91 [ 40%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Player/TradeData.cpp.o
+#18 57.31 [ 40%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/boss_pyroguard_emberseer.cpp.o
+#18 57.37 [ 40%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/boss_quartermaster_zigris.cpp.o
+#18 57.73 [ 40%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Totem/Totem.cpp.o
+#18 57.80 [ 40%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/boss_rend_blackhand.cpp.o
+#18 57.86 [ 40%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/boss_solakar_flamewreath.cpp.o
+#18 57.89 [ 40%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Transport/Transport.cpp.o
+#18 57.92 [ 40%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Unit/CharmInfo.cpp.o
+#18 57.94 [ 40%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/boss_the_beast.cpp.o
+#18 58.14 [ 40%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Unit/StatSystem.cpp.o
+#18 58.34 [ 40%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/boss_urok_doomhowl.cpp.o
+#18 58.37 [ 40%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Unit/Unit.cpp.o
+#18 58.72 [ 40%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Unit/enuminfo_Unit.cpp.o
+#18 58.85 [ 40%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/boss_warmaster_voone.cpp.o
+#18 58.95 [ 40%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackrockSpire/instance_blackrock_spire.cpp.o
+#18 58.99 [ 40%] Building CXX object src/server/game/CMakeFiles/game.dir/Entities/Vehicle/Vehicle.cpp.o
+#18 59.05 [ 40%] Building CXX object src/server/game/CMakeFiles/game.dir/Events/GameEventMgr.cpp.o
+#18 59.15 [ 40%] Building CXX object src/server/game/CMakeFiles/game.dir/Events/HolidayDateCalculator.cpp.o
+#18 59.27 [ 40%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackwingLair/boss_broodlord_lashlayer.cpp.o
+#18 59.36 [ 40%] Building CXX object src/server/game/CMakeFiles/game.dir/Globals/ObjectAccessor.cpp.o
+#18 59.51 [ 41%] Building CXX object src/server/game/CMakeFiles/game.dir/Globals/ObjectMgr.cpp.o
+#18 59.61 [ 41%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackwingLair/boss_chromaggus.cpp.o
+#18 59.85 [ 42%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackwingLair/boss_ebonroc.cpp.o
+#18 59.96 [ 42%] Building CXX object src/server/game/CMakeFiles/game.dir/Globals/WorldGlobals.cpp.o
+#18 60.37 [ 42%] Building CXX object src/server/game/CMakeFiles/game.dir/Grids/GridObjectLoader.cpp.o
+#18 60.48 [ 42%] Building CXX object src/server/game/CMakeFiles/game.dir/Grids/GridTerrainData.cpp.o
+#18 60.55 [ 42%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackwingLair/boss_firemaw.cpp.o
+#18 60.81 [ 42%] Building CXX object src/server/game/CMakeFiles/game.dir/Grids/GridTerrainLoader.cpp.o
+#18 61.23 [ 42%] Building CXX object src/server/game/CMakeFiles/game.dir/Grids/MapGridManager.cpp.o
+#18 61.28 [ 42%] Building CXX object src/server/game/CMakeFiles/game.dir/Grids/Notifiers/GridNotifiers.cpp.o
+#18 61.36 [ 42%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackwingLair/boss_flamegor.cpp.o
+#18 61.59 [ 42%] Building CXX object src/server/game/CMakeFiles/game.dir/Groups/Group.cpp.o
+#18 61.61 [ 42%] Building CXX object src/server/game/CMakeFiles/game.dir/Groups/GroupMgr.cpp.o
+#18 61.83 [ 42%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackwingLair/boss_nefarian.cpp.o
+#18 61.83 [ 42%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackwingLair/boss_razorgore.cpp.o
+#18 61.92 [ 42%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackwingLair/boss_vaelastrasz.cpp.o
+#18 62.14 [ 42%] Building CXX object src/server/game/CMakeFiles/game.dir/Groups/GroupReference.cpp.o
+#18 62.28 [ 42%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/BlackwingLair/instance_blackwing_lair.cpp.o
+#18 62.35 [ 42%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/MoltenCore/boss_baron_geddon.cpp.o
+#18 62.74 [ 42%] Building CXX object src/server/game/CMakeFiles/game.dir/Guilds/Guild.cpp.o
+#18 62.75 [ 42%] Building CXX object src/server/game/CMakeFiles/game.dir/Guilds/GuildMgr.cpp.o
+#18 63.13 [ 42%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/MoltenCore/boss_garr.cpp.o
+#18 63.24 [ 42%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/MoltenCore/boss_gehennas.cpp.o
+#18 63.27 [ 43%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/AddonHandler.cpp.o
+#18 63.28 [ 43%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/ArenaTeamHandler.cpp.o
+#18 63.66 [ 43%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/AuctionHouseHandler.cpp.o
+#18 64.12 [ 43%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/BankHandler.cpp.o
+#18 64.12 [ 43%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/AuthHandler.cpp.o
+#18 64.29 [ 43%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/BattleGroundHandler.cpp.o
+#18 64.34 [ 43%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/CalendarHandler.cpp.o
+#18 64.53 [ 43%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/MoltenCore/boss_golemagg.cpp.o
+#18 64.69 [ 43%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/MoltenCore/boss_lucifron.cpp.o
+#18 64.83 [ 43%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/ChannelHandler.cpp.o
+#18 64.90 [ 44%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/MoltenCore/boss_magmadar.cpp.o
+#18 64.99 [ 44%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/CharacterHandler.cpp.o
+#18 65.11 [ 44%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/ChatHandler.cpp.o
+#18 65.33 [ 44%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/MoltenCore/boss_majordomo_executus.cpp.o
+#18 65.50 [ 44%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/CombatHandler.cpp.o
+#18 65.58 [ 44%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/DuelHandler.cpp.o
+#18 65.59 [ 44%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/MoltenCore/boss_ragnaros.cpp.o
+#18 66.00 [ 45%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/GroupHandler.cpp.o
+#18 66.57 [ 45%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/GuildHandler.cpp.o
+#18 66.68 [ 45%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/ItemHandler.cpp.o
+#18 66.81 [ 45%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/LFGHandler.cpp.o
+#18 66.90 [ 45%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/LootHandler.cpp.o
+#18 67.02 [ 45%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/MailHandler.cpp.o
+#18 67.02 [ 45%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/MoltenCore/boss_shazzrah.cpp.o
+#18 67.35 [ 45%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/MiscHandler.cpp.o
+#18 67.87 [ 45%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/MoltenCore/boss_sulfuron_harbinger.cpp.o
+#18 68.09 [ 45%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/MoltenCore/instance_molten_core.cpp.o
+#18 68.11 [ 45%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/MovementHandler.cpp.o
+#18 68.49 [ 45%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/BlackrockMountain/MoltenCore/molten_core.cpp.o
+#18 68.52 [ 45%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Deadmines/boss_mr_smite.cpp.o
+#18 68.74 [ 45%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/NPCHandler.cpp.o
+#18 69.22 [ 45%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/PetHandler.cpp.o
+#18 69.25 [ 45%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Deadmines/instance_deadmines.cpp.o
+#18 69.39 [ 45%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Gnomeregan/instance_gnomeregan.cpp.o
+#18 69.58 [ 45%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/boss_chess_event.cpp.o
+#18 69.86 [ 45%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/PetitionsHandler.cpp.o
+#18 69.91 [ 46%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/boss_curator.cpp.o
+#18 70.03 [ 46%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/boss_maiden_of_virtue.cpp.o
+#18 70.19 [ 46%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/QueryHandler.cpp.o
+#18 70.28 [ 46%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/boss_midnight.cpp.o
+#18 70.46 [ 47%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/QuestHandler.cpp.o
+#18 70.59 [ 47%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/ReferAFriendHandler.cpp.o
+#18 70.66 [ 47%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/boss_moroes.cpp.o
+#18 71.10 [ 47%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/boss_netherspite.cpp.o
+#18 71.13 [ 47%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/boss_nightbane.cpp.o
+#18 71.20 [ 47%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/SkillHandler.cpp.o
+#18 71.26 [ 47%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/boss_prince_malchezaar.cpp.o
+#18 71.50 [ 47%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/Socialhandler.cpp.o
+#18 71.56 [ 47%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/boss_servant_quarters.cpp.o
+#18 71.78 [ 47%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/SpellHandler.cpp.o
+#18 71.85 [ 47%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/boss_shade_of_aran.cpp.o
+#18 71.88 [ 47%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/boss_tenris_mirkblood.cpp.o
+#18 72.16 [ 47%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/boss_terestian_illhoof.cpp.o
+#18 72.24 [ 47%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/bosses_opera.cpp.o
+#18 72.29 [ 48%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/instance_karazhan.cpp.o
+#18 72.32 [ 48%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/TaxiHandler.cpp.o
+#18 72.62 [ 48%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Karazhan/karazhan.cpp.o
+#18 72.82 [ 48%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/TicketHandler.cpp.o
+#18 72.85 [ 48%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/TradeHandler.cpp.o
+#18 72.85 [ 48%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/VehicleHandler.cpp.o
+#18 73.06 [ 48%] Building CXX object src/server/game/CMakeFiles/game.dir/Handlers/VoiceChatHandler.cpp.o
+#18 73.23 [ 48%] Building CXX object src/server/game/CMakeFiles/game.dir/Instances/InstanceSaveMgr.cpp.o
+#18 73.27 [ 48%] Building CXX object src/server/game/CMakeFiles/game.dir/Instances/InstanceScript.cpp.o
+#18 73.37 [ 48%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/MagistersTerrace/boss_felblood_kaelthas.cpp.o
+#18 73.39 [ 48%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/MagistersTerrace/boss_priestess_delrissa.cpp.o
+#18 73.80 [ 48%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/MagistersTerrace/boss_selin_fireheart.cpp.o
+#18 73.89 [ 49%] Building CXX object src/server/game/CMakeFiles/game.dir/Loot/LootItemStorage.cpp.o
+#18 73.97 [ 49%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/MagistersTerrace/boss_vexallus.cpp.o
+#18 74.01 [ 49%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/MagistersTerrace/instance_magisters_terrace.cpp.o
+#18 74.25 [ 49%] Building CXX object src/server/game/CMakeFiles/game.dir/Loot/LootMgr.cpp.o
+#18 74.49 [ 49%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ScarletEnclave/chapter1.cpp.o
+#18 74.55 [ 49%] Building CXX object src/server/game/CMakeFiles/game.dir/Mails/Mail.cpp.o
+#18 74.57 [ 49%] Building CXX object src/server/game/CMakeFiles/game.dir/Mails/ServerMailMgr.cpp.o
+#18 74.78 [ 49%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ScarletEnclave/chapter2.cpp.o
+#18 74.82 [ 49%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ScarletEnclave/chapter3.cpp.o
+#18 75.00 [ 49%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ScarletEnclave/chapter5.cpp.o
+#18 75.05 [ 49%] Building CXX object src/server/game/CMakeFiles/game.dir/Maps/AreaBoundary.cpp.o
+#18 75.23 [ 49%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ScarletEnclave/zone_the_scarlet_enclave.cpp.o
+#18 75.26 [ 49%] Building CXX object src/server/game/CMakeFiles/game.dir/Maps/Map.cpp.o
+#18 75.58 [ 50%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ScarletMonastery/instance_scarlet_monastery.cpp.o
+#18 75.78 [ 50%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Scholomance/boss_darkmaster_gandling.cpp.o
+#18 75.84 [ 50%] Building CXX object src/server/game/CMakeFiles/game.dir/Maps/MapCollisionData.cpp.o
+#18 75.96 [ 50%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Scholomance/boss_kirtonos_the_herald.cpp.o
+#18 76.26 [ 50%] Building CXX object src/server/game/CMakeFiles/game.dir/Maps/MapInstanced.cpp.o
+#18 76.30 [ 50%] Building CXX object src/server/game/CMakeFiles/game.dir/Maps/MapMgr.cpp.o
+#18 76.58 [ 50%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Scholomance/boss_kormok.cpp.o
+#18 76.63 [ 50%] Building CXX object src/server/game/CMakeFiles/game.dir/Maps/MapUpdater.cpp.o
+#18 76.65 [ 50%] Building CXX object src/server/game/CMakeFiles/game.dir/Maps/TransportMgr.cpp.o
+#18 76.66 [ 51%] Building CXX object src/server/game/CMakeFiles/game.dir/Misc/BanMgr.cpp.o
+#18 76.67 [ 51%] Building CXX object src/server/game/CMakeFiles/game.dir/Misc/DynamicVisibility.cpp.o
+#18 76.68 [ 51%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Scholomance/instance_scholomance.cpp.o
+#18 76.71 [ 51%] Building CXX object src/server/game/CMakeFiles/game.dir/Misc/GameGraveyard.cpp.o
+#18 76.81 [ 51%] Building CXX object src/server/game/CMakeFiles/game.dir/Miscellaneous/Formulas.cpp.o
+#18 76.89 [ 51%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ShadowfangKeep/boss_apothecary_hummel.cpp.o
+#18 76.93 [ 51%] Building CXX object src/server/game/CMakeFiles/game.dir/Modules/ModuleMgr.cpp.o
+#18 77.27 [ 51%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ShadowfangKeep/instance_shadowfang_keep.cpp.o
+#18 77.72 [ 51%] Building CXX object src/server/game/CMakeFiles/game.dir/Motd/MotdMgr.cpp.o
+#18 77.84 [ 51%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Stratholme/boss_baroness_anastari.cpp.o
+#18 78.32 [ 51%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Stratholme/boss_jarien_and_sothos.cpp.o
+#18 78.40 [ 51%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Stratholme/instance_stratholme.cpp.o
+#18 78.47 [ 51%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/AbstractFollower.cpp.o
+#18 78.50 [ 51%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/SunkenTemple/instance_sunken_temple.cpp.o
+#18 78.65 [ 51%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/MotionMaster.cpp.o
+#18 78.72 [ 51%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/MovementGenerator.cpp.o
+#18 78.73 [ 51%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/MovementGenerators/ConfusedMovementGenerator.cpp.o
+#18 78.97 [ 51%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/MovementGenerators/EscortMovementGenerator.cpp.o
+#18 79.00 [ 51%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/SunwellPlateau/boss_brutallus.cpp.o
+#18 79.02 [ 52%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/SunwellPlateau/boss_eredar_twins.cpp.o
+#18 79.05 [ 52%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/MovementGenerators/FleeingMovementGenerator.cpp.o
+#18 79.22 [ 52%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/SunwellPlateau/boss_felmyst.cpp.o
+#18 79.33 [ 53%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/MovementGenerators/FormationMovementGenerator.cpp.o
+#18 79.53 [ 53%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/SunwellPlateau/boss_kalecgos.cpp.o
+#18 79.55 [ 53%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/MovementGenerators/HomeMovementGenerator.cpp.o
+#18 79.76 [ 53%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/SunwellPlateau/boss_kiljaeden.cpp.o
+#18 80.14 [ 53%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/MovementGenerators/IdleMovementGenerator.cpp.o
+#18 80.17 [ 53%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/MovementGenerators/PathGenerator.cpp.o
+#18 80.19 [ 53%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/SunwellPlateau/boss_muru.cpp.o
+#18 80.38 [ 53%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/MovementGenerators/PointMovementGenerator.cpp.o
+#18 80.56 [ 53%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/SunwellPlateau/instance_sunwell_plateau.cpp.o
+#18 80.61 [ 53%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/MovementGenerators/RandomMovementGenerator.cpp.o
+#18 80.64 [ 53%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/MovementGenerators/TargetedMovementGenerator.cpp.o
+#18 80.68 [ 53%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/TheStockade/instance_the_stockade.cpp.o
+#18 80.89 [ 53%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/Uldaman/instance_uldaman.cpp.o
+#18 81.05 [ 53%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulAman/boss_akilzon.cpp.o
+#18 81.07 [ 53%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/MovementGenerators/WaypointMovementGenerator.cpp.o
+#18 81.40 [ 53%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulAman/boss_halazzi.cpp.o
+#18 81.51 [ 53%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/Spline/MoveSpline.cpp.o
+#18 81.75 [ 53%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulAman/boss_hexlord.cpp.o
+#18 81.88 [ 54%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulAman/boss_janalai.cpp.o
+#18 82.11 [ 54%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/Spline/MoveSplineInit.cpp.o
+#18 82.30 [ 54%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulAman/boss_nalorakk.cpp.o
+#18 82.40 [ 54%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/Spline/MovementPacketBuilder.cpp.o
+#18 82.46 [ 54%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulAman/boss_zuljin.cpp.o
+#18 82.46 [ 54%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/Spline/MovementUtil.cpp.o
+#18 82.54 [ 55%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/Spline/Spline.cpp.o
+#18 82.56 [ 55%] Building CXX object src/server/game/CMakeFiles/game.dir/Movement/Waypoints/WaypointMgr.cpp.o
+#18 82.63 [ 55%] Building CXX object src/server/game/CMakeFiles/game.dir/OutdoorPvP/OutdoorPvP.cpp.o
+#18 82.69 [ 55%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulAman/instance_zulaman.cpp.o
+#18 82.91 [ 55%] Building CXX object src/server/game/CMakeFiles/game.dir/OutdoorPvP/OutdoorPvPMgr.cpp.o
+#18 82.96 [ 55%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulAman/zulaman.cpp.o
+#18 82.97 [ 55%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/boss_arlokk.cpp.o
+#18 83.14 [ 55%] Building CXX object src/server/game/CMakeFiles/game.dir/Petitions/PetitionMgr.cpp.o
+#18 83.31 [ 55%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/boss_gahzranka.cpp.o
+#18 83.46 [ 55%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/boss_grilek.cpp.o
+#18 83.65 [ 55%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/boss_hakkar.cpp.o
+#18 83.78 [ 55%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/boss_hazzarah.cpp.o
+#18 84.05 [ 55%] Building CXX object src/server/game/CMakeFiles/game.dir/Pools/PoolMgr.cpp.o
+#18 84.11 [ 55%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/boss_jeklik.cpp.o
+#18 84.14 [ 55%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/boss_jindo.cpp.o
+#18 84.14 [ 55%] Building CXX object src/server/game/CMakeFiles/game.dir/Quests/QuestDef.cpp.o
+#18 84.18 [ 55%] Building CXX object src/server/game/CMakeFiles/game.dir/Quests/enuminfo_QuestDef.cpp.o
+#18 84.34 [ 55%] Building CXX object src/server/game/CMakeFiles/game.dir/Reputation/ReputationMgr.cpp.o
+#18 84.39 [ 56%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/boss_mandokir.cpp.o
+#18 84.59 [ 56%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/MapScripts.cpp.o
+#18 84.92 [ 56%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptMgr.cpp.o
+#18 85.13 [ 56%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/boss_marli.cpp.o
+#18 85.21 [ 56%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptObject.cpp.o
+#18 85.24 [ 56%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/boss_renataki.cpp.o
+#18 85.29 [ 57%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptSystem.cpp.o
+#18 85.35 [ 57%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/boss_thekal.cpp.o
+#18 85.62 [ 57%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/ALEScript.cpp.o
+#18 85.96 [ 57%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/boss_venoxis.cpp.o
+#18 86.05 [ 57%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/AccountScript.cpp.o
+#18 86.06 [ 57%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/boss_wushoolay.cpp.o
+#18 86.17 [ 57%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/instance_zulgurub.cpp.o
+#18 86.43 [ 57%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/AchievementCriteriaScript.cpp.o
+#18 86.45 [ 57%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/EasternKingdoms/ZulGurub/zulgurub.cpp.o
+#18 86.82 [ 57%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Events/brewfest.cpp.o
+#18 87.07 [ 57%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/AchievementScript.cpp.o
+#18 87.09 [ 57%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/AllBattlegroundScript.cpp.o
+#18 87.31 [ 57%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Events/childrens_week.cpp.o
+#18 87.33 [ 57%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/AllCommandScript.cpp.o
+#18 87.36 [ 57%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/AllCreatureScript.cpp.o
+#18 87.37 [ 57%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/AllGameObjectScript.cpp.o
+#18 87.45 [ 57%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/AllItemScript.cpp.o
+#18 87.70 [ 57%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Events/events_script_loader.cpp.o
+#18 87.93 [ 57%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/AllMapScript.cpp.o
+#18 87.97 [ 57%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Events/hallows_end.cpp.o
+#18 88.30 [ 58%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Events/love_in_air.cpp.o
+#18 88.31 [ 58%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Events/midsummer.cpp.o
+#18 88.43 [ 58%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/AllSpellScript.cpp.o
+#18 88.57 [ 58%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Events/noblegarden.cpp.o
+#18 88.62 [ 59%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/AreaTriggerScript.cpp.o
+#18 89.52 [ 59%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/ArenaScript.cpp.o
+#18 89.52 [ 59%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/ArenaTeamScript.cpp.o
+#18 89.57 [ 59%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Events/pilgrims_bounty.cpp.o
+#18 89.62 [ 59%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Events/winter_veil.cpp.o
+#18 89.65 [ 59%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/AuctionHouseScript.cpp.o
+#18 90.41 [ 59%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/BattlefieldScript.cpp.o
+#18 90.49 [ 59%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/BattlegroundMapScript.cpp.o
+#18 90.53 [ 59%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Events/firework_show/firework_show.cpp.o
+#18 90.94 [ 59%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/boss_azuregos.cpp.o
+#18 90.99 [ 59%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/BattlegroundScript.cpp.o
+#18 91.08 [ 59%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/CommandScript.cpp.o
+#18 91.19 [ 59%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/kalimdor_script_loader.cpp.o
+#18 91.31 [ 59%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/ConditionScript.cpp.o
+#18 91.59 [ 59%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_ashenvale.cpp.o
+#18 91.59 [ 59%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/CreatureScript.cpp.o
+#18 91.65 [ 59%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_azuremyst_isle.cpp.o
+#18 92.00 [ 59%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_bloodmyst_isle.cpp.o
+#18 92.03 [ 59%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/DatabaseScript.cpp.o
+#18 92.11 [ 59%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_darkshore.cpp.o
+#18 92.36 [ 60%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_desolace.cpp.o
+#18 92.37 [ 61%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/DynamicObjectScript.cpp.o
+#18 92.42 [ 61%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/FormulaScript.cpp.o
+#18 92.53 [ 61%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/GameEventScript.cpp.o
+#18 92.65 [ 61%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/GameObjectScript.cpp.o
+#18 92.69 [ 61%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/GlobalScript.cpp.o
+#18 92.90 [ 61%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_durotar.cpp.o
+#18 93.05 [ 61%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/GroupScript.cpp.o
+#18 93.29 [ 61%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_dustwallow_marsh.cpp.o
+#18 93.61 [ 61%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/GuildScript.cpp.o
+#18 93.67 [ 61%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_felwood.cpp.o
+#18 93.68 [ 61%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/InstanceMapScript.cpp.o
+#18 93.75 [ 61%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_feralas.cpp.o
+#18 93.86 [ 61%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/LootScript.cpp.o
+#18 94.29 [ 61%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_moonglade.cpp.o
+#18 94.53 [ 61%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_orgrimmar.cpp.o
+#18 94.58 [ 61%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/MailScript.cpp.o
+#18 94.60 [ 61%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_silithus.cpp.o
+#18 94.65 [ 61%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_stonetalon_mountains.cpp.o
+#18 94.74 [ 61%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_tanaris.cpp.o
+#18 94.87 [ 61%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_teldrassil.cpp.o
+#18 94.89 [ 61%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/MiscScript.cpp.o
+#18 94.90 [ 61%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/ModuleScript.cpp.o
+#18 95.33 [ 62%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/MovementHandlerScript.cpp.o
+#18 95.34 [ 62%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_the_barrens.cpp.o
+#18 95.48 [ 63%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_thousand_needles.cpp.o
+#18 95.55 [ 63%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/OutdoorPvPScript.cpp.o
+#18 95.65 [ 63%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/PetScript.cpp.o
+#18 95.74 [ 63%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_thunder_bluff.cpp.o
+#18 95.80 [ 63%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/PlayerScript.cpp.o
+#18 95.82 [ 63%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/ServerScript.cpp.o
+#18 95.90 [ 63%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/SpellScriptLoader.cpp.o
+#18 95.98 [ 63%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_ungoro_crater.cpp.o
+#18 96.02 [ 63%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/TicketScript.cpp.o
+#18 96.02 [ 63%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/zone_winterspring.cpp.o
+#18 96.69 [ 63%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/BlackfathomDeeps/instance_blackfathom_deeps.cpp.o
+#18 96.79 [ 63%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/BattleForMountHyjal/boss_anetheron.cpp.o
+#18 96.80 [ 63%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/TransportScript.cpp.o
+#18 96.87 [ 63%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/BattleForMountHyjal/boss_archimonde.cpp.o
+#18 97.21 [ 63%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/UnitScript.cpp.o
+#18 97.23 [ 63%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/VehicleScript.cpp.o
+#18 97.36 [ 63%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/BattleForMountHyjal/boss_azgalor.cpp.o
+#18 97.48 [ 63%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/BattleForMountHyjal/boss_kazrogal.cpp.o
+#18 97.60 [ 63%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/BattleForMountHyjal/boss_rage_winterchill.cpp.o
+#18 97.61 [ 63%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/WeatherScript.cpp.o
+#18 97.64 [ 63%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/WorldMapScript.cpp.o
+#18 97.77 [ 63%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/BattleForMountHyjal/hyjal.cpp.o
+#18 98.02 [ 64%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/BattleForMountHyjal/instance_hyjal.cpp.o
+#18 98.02 [ 65%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/WorldObjectScript.cpp.o
+#18 98.53 [ 65%] Building CXX object src/server/game/CMakeFiles/game.dir/Scripting/ScriptDefines/WorldScript.cpp.o
+#18 98.60 [ 65%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packet.cpp.o
+#18 98.65 [ 65%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/WorldSession.cpp.o
+#18 98.88 [ 65%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/CullingOfStratholme/boss_epoch.cpp.o
+#18 98.89 [ 65%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/WorldSessionMgr.cpp.o
+#18 98.92 [ 65%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/WorldSocket.cpp.o
+#18 99.03 [ 65%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/WorldSocketMgr.cpp.o
+#18 99.12 [ 65%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/BankPackets.cpp.o
+#18 99.37 [ 65%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/CullingOfStratholme/boss_infinite.cpp.o
+#18 99.41 [ 65%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/CalendarPackets.cpp.o
+#18 99.44 [ 65%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/CullingOfStratholme/boss_mal_ganis.cpp.o
+#18 99.59 [ 65%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/CharacterPackets.cpp.o
+#18 99.63 [ 65%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/CullingOfStratholme/boss_meathook.cpp.o
+#18 99.71 [ 65%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/CullingOfStratholme/boss_salramm.cpp.o
+#18 99.73 [ 65%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/ChatPackets.cpp.o
+#18 99.89 [ 65%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/CullingOfStratholme/culling_of_stratholme.cpp.o
+#18 99.93 [ 65%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/CullingOfStratholme/instance_culling_of_stratholme.cpp.o
+#18 100.2 [ 65%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/CombatLogPackets.cpp.o
+#18 100.3 [ 66%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/EscapeFromDurnholdeKeep/boss_captain_skarloc.cpp.o
+#18 100.3 [ 66%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/CombatPackets.cpp.o
+#18 100.4 [ 66%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/GuildPackets.cpp.o
+#18 100.4 [ 66%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/InstancePackets.cpp.o
+#18 100.5 [ 66%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/EscapeFromDurnholdeKeep/boss_epoch_hunter.cpp.o
+#18 100.7 [ 66%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/ItemPackets.cpp.o
+#18 100.9 [ 66%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/LFGPackets.cpp.o
+#18 100.9 [ 66%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/EscapeFromDurnholdeKeep/boss_lieutenant_drake.cpp.o
+#18 101.0 [ 66%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/EscapeFromDurnholdeKeep/instance_old_hillsbrad.cpp.o
+#18 101.1 [ 67%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/EscapeFromDurnholdeKeep/old_hillsbrad.cpp.o
+#18 101.5 [ 67%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/MiscPackets.cpp.o
+#18 101.5 [ 67%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/NPCPackets.cpp.o
+#18 101.5 [ 67%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/PacketUtilities.cpp.o
+#18 101.6 [ 67%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/TheBlackMorass/boss_aeonus.cpp.o
+#18 101.7 [ 67%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/PetPackets.cpp.o
+#18 101.7 [ 67%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/TheBlackMorass/boss_chrono_lord_deja.cpp.o
+#18 101.9 [ 67%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/QueryPackets.cpp.o
+#18 102.1 [ 67%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/QuestPackets.cpp.o
+#18 102.1 [ 67%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/TotemPackets.cpp.o
+#18 102.1 [ 67%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/TheBlackMorass/boss_temporus.cpp.o
+#18 102.2 [ 68%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Packets/WorldStatePackets.cpp.o
+#18 102.3 [ 68%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/TheBlackMorass/instance_the_black_morass.cpp.o
+#18 102.4 [ 68%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Protocol/Opcodes.cpp.o
+#18 102.5 [ 68%] Building CXX object src/server/game/CMakeFiles/game.dir/Server/Protocol/PacketLog.cpp.o
+#18 102.5 [ 68%] Building CXX object src/server/game/CMakeFiles/game.dir/Skills/SkillDiscovery.cpp.o
+#18 102.6 [ 68%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/CavernsOfTime/TheBlackMorass/the_black_morass.cpp.o
+#18 102.7 [ 68%] Building CXX object src/server/game/CMakeFiles/game.dir/Skills/SkillExtraItems.cpp.o
+#18 102.7 [ 68%] Building CXX object src/server/game/CMakeFiles/game.dir/Spells/Spell.cpp.o
+#18 102.8 [ 68%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/DireMaul/boss_isalien.cpp.o
+#18 102.8 [ 68%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/DireMaul/instance_dire_maul.cpp.o
+#18 102.9 [ 68%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/Maraudon/instance_maraudon.cpp.o
+#18 102.9 [ 68%] Building CXX object src/server/game/CMakeFiles/game.dir/Spells/SpellEffects.cpp.o
+#18 103.0 [ 68%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/OnyxiasLair/boss_onyxia.cpp.o
+#18 103.2 [ 68%] Building CXX object src/server/game/CMakeFiles/game.dir/Spells/SpellInfo.cpp.o
+#18 103.4 [ 68%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/OnyxiasLair/instance_onyxias_lair.cpp.o
+#18 103.6 [ 68%] Building CXX object src/server/game/CMakeFiles/game.dir/Spells/SpellInfoCorrections.cpp.o
+#18 103.9 [ 68%] Building CXX object src/server/game/CMakeFiles/game.dir/Spells/SpellMgr.cpp.o
+#18 104.0 [ 68%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/RagefireChasm/instance_ragefire_chasm.cpp.o
+#18 104.0 [ 68%] Building CXX object src/server/game/CMakeFiles/game.dir/Spells/SpellScript.cpp.o
+#18 104.1 [ 69%] Building CXX object src/server/game/CMakeFiles/game.dir/Spells/Auras/SpellAuraEffects.cpp.o
+#18 104.3 [ 69%] Building CXX object src/server/game/CMakeFiles/game.dir/Spells/Auras/SpellAuras.cpp.o
+#18 104.3 [ 69%] Building CXX object src/server/game/CMakeFiles/game.dir/Texts/ChatTextBuilder.cpp.o
+#18 104.4 [ 70%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/RazorfenDowns/instance_razorfen_downs.cpp.o
+#18 104.6 [ 70%] Building CXX object src/server/game/CMakeFiles/game.dir/Texts/CreatureTextMgr.cpp.o
+#18 104.7 [ 70%] Building CXX object src/server/game/CMakeFiles/game.dir/Tickets/TicketMgr.cpp.o
+#18 104.7 [ 70%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/RazorfenDowns/razorfen_downs.cpp.o
+#18 105.1 [ 70%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/RazorfenKraul/instance_razorfen_kraul.cpp.o
+#18 105.3 [ 70%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/RuinsOfAhnQiraj/boss_ayamiss.cpp.o
+#18 106.0 [ 70%] Building CXX object src/server/game/CMakeFiles/game.dir/Time/GameTime.cpp.o
+#18 106.1 [ 70%] Building CXX object src/server/game/CMakeFiles/game.dir/Time/UpdateTime.cpp.o
+#18 106.6 [ 70%] Building CXX object src/server/game/CMakeFiles/game.dir/Tools/CharacterDatabaseCleaner.cpp.o
+#18 106.7 [ 70%] Building CXX object src/server/game/CMakeFiles/game.dir/Tools/PlayerDump.cpp.o
+#18 106.8 [ 70%] Building CXX object src/server/game/CMakeFiles/game.dir/Warden/Warden.cpp.o
+#18 106.9 [ 70%] Building CXX object src/server/game/CMakeFiles/game.dir/Warden/WardenCheckMgr.cpp.o
+#18 107.1 [ 70%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/RuinsOfAhnQiraj/boss_buru.cpp.o
+#18 107.4 [ 70%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/RuinsOfAhnQiraj/boss_kurinnaxx.cpp.o
+#18 108.0 [ 70%] Building CXX object src/server/game/CMakeFiles/game.dir/Warden/WardenMac.cpp.o
+#18 108.0 [ 71%] Building CXX object src/server/game/CMakeFiles/game.dir/Warden/WardenPayloadMgr.cpp.o
+#18 108.2 [ 71%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/RuinsOfAhnQiraj/boss_moam.cpp.o
+#18 108.3 [ 71%] Building CXX object src/server/game/CMakeFiles/game.dir/Warden/WardenWin.cpp.o
+#18 108.3 [ 71%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/RuinsOfAhnQiraj/boss_ossirian.cpp.o
+#18 109.0 [ 71%] Building CXX object src/server/game/CMakeFiles/game.dir/Warden/enuminfo_WardenCheckMgr.cpp.o
+#18 109.1 [ 71%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/RuinsOfAhnQiraj/boss_rajaxx.cpp.o
+#18 109.1 [ 71%] Building CXX object src/server/game/CMakeFiles/game.dir/Weather/Weather.cpp.o
+#18 109.4 [ 71%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/RuinsOfAhnQiraj/instance_ruins_of_ahnqiraj.cpp.o
+#18 109.4 [ 71%] Building CXX object src/server/game/CMakeFiles/game.dir/Weather/WeatherMgr.cpp.o
+#18 109.4 [ 71%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/RuinsOfAhnQiraj/ruins_of_ahnqiraj.cpp.o
+#18 109.5 [ 71%] Building CXX object src/server/game/CMakeFiles/game.dir/World/World.cpp.o
+#18 109.7 [ 71%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/TempleOfAhnQiraj/boss_bug_trio.cpp.o
+#18 110.0 [ 71%] Building CXX object src/server/game/CMakeFiles/game.dir/World/WorldConfig.cpp.o
+#18 110.0 [ 71%] Building CXX object src/server/game/CMakeFiles/game.dir/World/WorldState.cpp.o
+#18 110.1 [ 72%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/TempleOfAhnQiraj/boss_cthun.cpp.o
+#18 110.5 [ 72%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/TempleOfAhnQiraj/boss_fankriss.cpp.o
+#18 110.5 [ 72%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/TempleOfAhnQiraj/boss_huhuran.cpp.o
+#18 110.6 [ 72%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/TempleOfAhnQiraj/boss_ouro.cpp.o
+#18 110.8 [ 72%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/TempleOfAhnQiraj/boss_sartura.cpp.o
+#18 110.9 [ 72%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/TempleOfAhnQiraj/boss_skeram.cpp.o
+#18 111.4 [ 72%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/TempleOfAhnQiraj/boss_twinemperors.cpp.o
+#18 111.6 [ 72%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/TempleOfAhnQiraj/boss_viscidus.cpp.o
+#18 111.7 [ 72%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/TempleOfAhnQiraj/instance_temple_of_ahnqiraj.cpp.o
+#18 111.7 [ 72%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/TempleOfAhnQiraj/mob_anubisath_sentinel.cpp.o
+#18 111.8 [ 72%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/TempleOfAhnQiraj/temple_of_ahnqiraj.cpp.o
+#18 112.0 [ 72%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/WailingCaverns/instance_wailing_caverns.cpp.o
+#18 112.5 [ 73%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/ZulFarrak/instance_zulfarrak.cpp.o
+#18 112.6 [ 73%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Kalimdor/ZulFarrak/zulfarrak.cpp.o
+#18 112.7 [ 73%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/isle_of_conquest.cpp.o
+#18 113.2 [ 73%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/northrend_script_loader.cpp.o
+#18 113.2 [ 73%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/zone_borean_tundra.cpp.o
+#18 113.2 [ 73%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/zone_crystalsong_forest.cpp.o
+#18 113.4 [ 73%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/zone_dalaran.cpp.o
+#18 113.5 [ 73%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/zone_dragonblight.cpp.o
+#18 113.5 [ 73%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/zone_grizzly_hills.cpp.o
+#18 113.8 [ 73%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/zone_howling_fjord.cpp.o
+#18 113.9 [ 73%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/zone_icecrown.cpp.o
+#18 114.2 [ 74%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/zone_sholazar_basin.cpp.o
+#18 114.3 [ 74%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/zone_storm_peaks.cpp.o
+#18 114.5 [ 74%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/zone_wintergrasp.cpp.o
+#18 114.6 [ 74%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/zone_zuldrak.cpp.o
+#18 114.7 [ 74%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/AzjolNerub/AzjolNerub/boss_anubarak.cpp.o
+#18 114.9 [ 74%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/AzjolNerub/AzjolNerub/boss_hadronox.cpp.o
+#18 115.6 [ 74%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/AzjolNerub/AzjolNerub/boss_krikthir_the_gatewatcher.cpp.o
+#18 115.7 [ 74%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/AzjolNerub/AzjolNerub/instance_azjol_nerub.cpp.o
+#18 115.8 [ 74%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/AzjolNerub/ahnkahet/boss_amanitar.cpp.o
+#18 115.9 [ 74%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/AzjolNerub/ahnkahet/boss_elder_nadox.cpp.o
+#18 116.3 [ 74%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/AzjolNerub/ahnkahet/boss_herald_volazj.cpp.o
+#18 116.4 [ 74%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/AzjolNerub/ahnkahet/boss_jedoga_shadowseeker.cpp.o
+#18 116.7 [ 75%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/AzjolNerub/ahnkahet/boss_prince_taldaram.cpp.o
+#18 116.7 [ 75%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/AzjolNerub/ahnkahet/instance_ahnkahet.cpp.o
+#18 116.9 [ 75%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/ChamberOfAspects/ObsidianSanctum/boss_sartharion.cpp.o
+#18 116.9 [ 75%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/ChamberOfAspects/ObsidianSanctum/instance_obsidian_sanctum.cpp.o
+#18 117.1 [ 75%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/ChamberOfAspects/RubySanctum/boss_baltharus_the_warborn.cpp.o
+#18 117.3 [ 75%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/ChamberOfAspects/RubySanctum/boss_general_zarithrian.cpp.o
+#18 117.3 [ 75%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/ChamberOfAspects/RubySanctum/boss_halion.cpp.o
+#18 117.4 [ 75%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/ChamberOfAspects/RubySanctum/boss_saviana_ragefire.cpp.o
+#18 117.4 [ 75%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/ChamberOfAspects/RubySanctum/instance_ruby_sanctum.cpp.o
+#18 117.4 [ 75%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/CrusadersColiseum/TrialOfTheChampion/boss_argent_challenge.cpp.o
+#18 117.7 [ 75%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/CrusadersColiseum/TrialOfTheChampion/boss_black_knight.cpp.o
+#18 117.9 [ 75%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/CrusadersColiseum/TrialOfTheChampion/boss_grand_champions.cpp.o
+#18 118.2 [ 76%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/CrusadersColiseum/TrialOfTheChampion/instance_trial_of_the_champion.cpp.o
+#18 118.3 [ 76%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/CrusadersColiseum/TrialOfTheChampion/trial_of_the_champion.cpp.o
+#18 118.3 [ 76%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/CrusadersColiseum/TrialOfTheCrusader/boss_anubarak_trial.cpp.o
+#18 118.4 [ 76%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/CrusadersColiseum/TrialOfTheCrusader/boss_faction_champions.cpp.o
+#18 118.4 [ 76%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/CrusadersColiseum/TrialOfTheCrusader/boss_lord_jaraxxus.cpp.o
+#18 118.6 [ 76%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/CrusadersColiseum/TrialOfTheCrusader/boss_northrend_beasts.cpp.o
+#18 118.7 [ 76%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/CrusadersColiseum/TrialOfTheCrusader/instance_trial_of_the_crusader.cpp.o
+#18 118.7 [ 76%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/CrusadersColiseum/TrialOfTheCrusader/trial_of_the_crusader.cpp.o
+#18 118.7 [ 76%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/CrusadersColiseum/TrialOfTheCrusader/boss_twin_valkyr.cpp.o
+#18 119.1 [ 76%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/DraktharonKeep/boss_dred.cpp.o
+#18 119.1 [ 76%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/DraktharonKeep/boss_novos.cpp.o
+#18 119.3 [ 76%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/DraktharonKeep/boss_tharon_ja.cpp.o
+#18 119.4 [ 77%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/DraktharonKeep/boss_trollgore.cpp.o
+#18 119.4 [ 77%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/DraktharonKeep/instance_drak_tharon_keep.cpp.o
+#18 119.7 [ 77%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/FrozenHalls/ForgeOfSouls/boss_bronjahm.cpp.o
+#18 120.0 [ 77%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/FrozenHalls/ForgeOfSouls/boss_devourer_of_souls.cpp.o
+#18 120.0 [ 77%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/FrozenHalls/ForgeOfSouls/forge_of_souls.cpp.o
+#18 120.1 [ 77%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/FrozenHalls/ForgeOfSouls/instance_forge_of_souls.cpp.o
+#18 120.2 [ 77%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/FrozenHalls/HallsOfReflection/boss_falric.cpp.o
+#18 120.3 [ 77%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/FrozenHalls/HallsOfReflection/boss_marwyn.cpp.o
+#18 120.5 [ 77%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/FrozenHalls/HallsOfReflection/halls_of_reflection.cpp.o
+#18 120.5 [ 77%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/FrozenHalls/HallsOfReflection/instance_halls_of_reflection.cpp.o
+#18 120.7 [ 77%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/FrozenHalls/PitOfSaron/boss_forgemaster_garfrost.cpp.o
+#18 120.9 [ 77%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/FrozenHalls/PitOfSaron/boss_krickandick.cpp.o
+#18 121.0 [ 78%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/FrozenHalls/PitOfSaron/boss_scourgelord_tyrannus.cpp.o
+#18 121.3 [ 78%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/FrozenHalls/PitOfSaron/instance_pit_of_saron.cpp.o
+#18 121.3 [ 78%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/FrozenHalls/PitOfSaron/pit_of_saron.cpp.o
+#18 121.4 [ 78%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Gundrak/boss_drakkari_colossus.cpp.o
+#18 121.4 [ 78%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Gundrak/boss_eck.cpp.o
+#18 121.4 [ 78%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Gundrak/boss_moorabi.cpp.o
+#18 121.4 [ 78%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Gundrak/boss_gal_darah.cpp.o
+#18 121.5 [ 78%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Gundrak/boss_slad_ran.cpp.o
+#18 121.6 [ 78%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Gundrak/instance_gundrak.cpp.o
+#18 121.8 [ 78%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/boss_blood_prince_council.cpp.o
+#18 122.1 [ 78%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/boss_blood_queen_lana_thel.cpp.o
+#18 122.1 [ 79%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/boss_deathbringer_saurfang.cpp.o
+#18 122.2 [ 79%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/boss_festergut.cpp.o
+#18 122.4 [ 79%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/boss_icecrown_gunship_battle.cpp.o
+#18 122.5 [ 79%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/boss_lady_deathwhisper.cpp.o
+#18 122.5 [ 79%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/boss_lord_marrowgar.cpp.o
+#18 122.6 [ 79%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/boss_professor_putricide.cpp.o
+#18 122.7 [ 79%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/boss_rotface.cpp.o
+#18 122.8 [ 79%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/boss_sindragosa.cpp.o
+#18 122.9 [ 79%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/boss_the_lich_king.cpp.o
+#18 123.0 [ 79%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/boss_valithria_dreamwalker.cpp.o
+#18 123.1 [ 79%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/icecrown_citadel.cpp.o
+#18 123.9 [ 79%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/icecrown_citadel_teleport.cpp.o
+#18 124.4 [ 80%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/IcecrownCitadel/instance_icecrown_citadel.cpp.o
+#18 124.4 [ 80%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_anubrekhan.cpp.o
+#18 124.4 [ 80%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_faerlina.cpp.o
+#18 124.5 [ 80%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_four_horsemen.cpp.o
+#18 124.9 [ 80%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_gothik.cpp.o
+#18 124.9 [ 80%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_gluth.cpp.o
+#18 125.2 [ 80%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_grobbulus.cpp.o
+#18 125.3 [ 80%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_heigan.cpp.o
+#18 125.4 [ 80%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_kelthuzad.cpp.o
+#18 125.6 [ 80%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_loatheb.cpp.o
+#18 125.6 [ 80%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_maexxna.cpp.o
+#18 125.7 [ 80%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_noth.cpp.o
+#18 125.9 [ 81%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_patchwerk.cpp.o
+#18 126.0 [ 81%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_razuvious.cpp.o
+#18 126.2 [ 81%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_sapphiron.cpp.o
+#18 126.3 [ 81%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/boss_thaddius.cpp.o
+#18 126.5 [ 81%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Naxxramas/instance_naxxramas.cpp.o
+#18 126.5 [ 81%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Nexus/EyeOfEternity/boss_malygos.cpp.o
+#18 126.7 [ 81%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Nexus/EyeOfEternity/instance_eye_of_eternity.cpp.o
+#18 126.8 [ 81%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Nexus/Nexus/boss_anomalus.cpp.o
+#18 127.0 [ 81%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Nexus/Nexus/boss_commander_stoutbeard_kolurg.cpp.o
+#18 127.1 [ 81%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Nexus/Nexus/boss_keristrasza.cpp.o
+#18 127.4 [ 81%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Nexus/Nexus/boss_magus_telestra.cpp.o
+#18 127.4 [ 81%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Nexus/Nexus/boss_ormorok.cpp.o
+#18 127.4 [ 82%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Nexus/Nexus/instance_nexus.cpp.o
+#18 127.5 [ 82%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Nexus/Oculus/boss_drakos.cpp.o
+#18 127.5 [ 82%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Nexus/Oculus/boss_eregos.cpp.o
+#18 127.8 [ 82%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Nexus/Oculus/boss_urom.cpp.o
+#18 128.0 [ 82%] Linking CXX static library libgame.a
+#18 128.1 [ 82%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Nexus/Oculus/boss_varos.cpp.o
+#18 128.2 [ 82%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Nexus/Oculus/instance_oculus.cpp.o
+#18 128.4 [ 82%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Nexus/Oculus/oculus.cpp.o
+#18 128.5 [ 82%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/HallsOfLightning/boss_bjarngrim.cpp.o
+#18 128.5 [ 82%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/HallsOfLightning/boss_ionar.cpp.o
+#18 128.5 [ 82%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/HallsOfLightning/boss_loken.cpp.o
+#18 128.6 [ 82%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/HallsOfLightning/boss_volkhan.cpp.o
+#18 128.6 [ 83%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/HallsOfLightning/instance_halls_of_lightning.cpp.o
+#18 128.7 [ 83%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/HallsOfStone/boss_krystallus.cpp.o
+#18 128.8 [ 83%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/HallsOfStone/boss_maiden_of_grief.cpp.o
+#18 128.8 [ 83%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/HallsOfStone/boss_sjonnir.cpp.o
+#18 129.2 [ 83%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/HallsOfStone/brann_bronzebeard.cpp.o
+#18 129.5 [ 83%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/HallsOfStone/instance_halls_of_stone.cpp.o
+#18 129.6 [ 83%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/boss_algalon_the_observer.cpp.o
+#18 129.6 [ 83%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/boss_assembly_of_iron.cpp.o
+#18 129.9 [ 83%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/boss_auriaya.cpp.o
+#18 130.0 [ 83%] Built target game
+#18 130.0 [ 83%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/boss_flame_leviathan.cpp.o
+#18 130.0 [ 83%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/boss_freya.cpp.o
+#18 130.1 [ 83%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/boss_general_vezax.cpp.o
+#18 130.2 [ 84%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/boss_hodir.cpp.o
+#18 130.3 [ 84%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/boss_ignis.cpp.o
+#18 130.3 [ 84%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/boss_kologarn.cpp.o
+#18 130.4 [ 84%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/boss_mimiron.cpp.o
+#18 130.5 [ 84%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/boss_razorscale.cpp.o
+#18 130.7 [ 84%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/boss_thorim.cpp.o
+#18 130.8 [ 84%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/boss_xt002.cpp.o
+#18 130.9 [ 84%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/boss_yoggsaron.cpp.o
+#18 131.5 [ 84%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/instance_ulduar.cpp.o
+#18 131.6 [ 84%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/Ulduar/Ulduar/ulduar.cpp.o
+#18 131.9 [ 84%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/UtgardeKeep/UtgardeKeep/boss_ingvar_the_plunderer.cpp.o
+#18 132.0 [ 84%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/UtgardeKeep/UtgardeKeep/boss_keleseth.cpp.o
+#18 132.0 [ 85%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/UtgardeKeep/UtgardeKeep/boss_skarvald_dalronn.cpp.o
+#18 132.2 [ 85%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/UtgardeKeep/UtgardeKeep/instance_utgarde_keep.cpp.o
+#18 132.3 [ 85%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/UtgardeKeep/UtgardeKeep/utgarde_keep.cpp.o
+#18 132.3 [ 85%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/UtgardeKeep/UtgardePinnacle/boss_palehoof.cpp.o
+#18 132.9 [ 85%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/UtgardeKeep/UtgardePinnacle/boss_skadi.cpp.o
+#18 132.9 [ 85%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/UtgardeKeep/UtgardePinnacle/boss_svala.cpp.o
+#18 133.0 [ 85%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/UtgardeKeep/UtgardePinnacle/boss_ymiron.cpp.o
+#18 133.0 [ 85%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/UtgardeKeep/UtgardePinnacle/instance_utgarde_pinnacle.cpp.o
+#18 133.1 [ 85%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/UtgardeKeep/UtgardePinnacle/utgarde_pinnacle.cpp.o
+#18 133.1 [ 85%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/VaultOfArchavon/boss_archavon.cpp.o
+#18 133.4 [ 85%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/VaultOfArchavon/boss_emalon.cpp.o
+#18 133.4 [ 85%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/VaultOfArchavon/boss_koralon.cpp.o
+#18 133.4 [ 86%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/VaultOfArchavon/boss_toravon.cpp.o
+#18 133.6 [ 86%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/VaultOfArchavon/instance_vault_of_archavon.cpp.o
+#18 133.7 [ 86%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/VioletHold/boss_cyanigosa.cpp.o
+#18 133.8 [ 86%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/VioletHold/boss_erekem.cpp.o
+#18 133.9 [ 86%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/VioletHold/boss_ichoron.cpp.o
+#18 134.1 [ 86%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/VioletHold/boss_lavanthor.cpp.o
+#18 134.1 [ 86%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/VioletHold/boss_moragg.cpp.o
+#18 134.2 [ 86%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/VioletHold/boss_xevozz.cpp.o
+#18 134.3 [ 86%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/VioletHold/boss_zuramat.cpp.o
+#18 134.5 [ 86%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/VioletHold/instance_violet_hold.cpp.o
+#18 134.6 [ 86%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Northrend/VioletHold/violet_hold.cpp.o
+#18 134.7 [ 86%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/OutdoorPvP/OutdoorPvPEP.cpp.o
+#18 134.7 [ 87%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/OutdoorPvP/OutdoorPvPGH.cpp.o
+#18 134.7 [ 87%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/OutdoorPvP/OutdoorPvPHP.cpp.o
+#18 134.9 [ 87%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/OutdoorPvP/OutdoorPvPNA.cpp.o
+#18 134.9 [ 87%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/OutdoorPvP/OutdoorPvPSI.cpp.o
+#18 134.9 [ 87%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/OutdoorPvP/OutdoorPvPTF.cpp.o
+#18 135.1 [ 87%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/OutdoorPvP/OutdoorPvPZM.cpp.o
+#18 135.1 [ 87%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/OutdoorPvP/outdoorpvp_script_loader.cpp.o
+#18 135.2 [ 87%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/boss_doomlord_kazzak.cpp.o
+#18 135.2 [ 87%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/boss_doomwalker.cpp.o
+#18 135.2 [ 87%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/outland_script_loader.cpp.o
+#18 135.6 [ 87%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/zone_blades_edge_mountains.cpp.o
+#18 135.8 [ 88%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/zone_hellfire_peninsula.cpp.o
+#18 135.9 [ 88%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/zone_nagrand.cpp.o
+#18 135.9 [ 88%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/zone_netherstorm.cpp.o
+#18 136.1 [ 88%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/zone_shadowmoon_valley.cpp.o
+#18 136.2 [ 88%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/zone_shattrath_city.cpp.o
+#18 136.2 [ 88%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/zone_terokkar_forest.cpp.o
+#18 136.3 [ 88%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/AuchenaiCrypts/boss_exarch_maladaar.cpp.o
+#18 136.3 [ 88%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/AuchenaiCrypts/boss_shirrak_the_dead_watcher.cpp.o
+#18 136.5 [ 88%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/AuchenaiCrypts/instance_auchenai_crypts.cpp.o
+#18 136.6 [ 88%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/ManaTombs/boss_nexusprince_shaffar.cpp.o
+#18 136.6 [ 88%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/ManaTombs/boss_pandemonius.cpp.o
+#18 136.8 [ 88%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/ManaTombs/boss_tavarok.cpp.o
+#18 137.1 [ 89%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/ManaTombs/instance_mana_tombs.cpp.o
+#18 137.4 [ 89%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/SethekkHalls/boss_anzu.cpp.o
+#18 137.6 [ 89%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/SethekkHalls/boss_darkweaver_syth.cpp.o
+#18 137.7 [ 89%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/SethekkHalls/boss_talon_king_ikiss.cpp.o
+#18 137.8 [ 89%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/SethekkHalls/instance_sethekk_halls.cpp.o
+#18 137.8 [ 89%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/ShadowLabyrinth/boss_ambassador_hellmaw.cpp.o
+#18 137.8 [ 89%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/ShadowLabyrinth/boss_blackheart_the_inciter.cpp.o
+#18 137.9 [ 89%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/ShadowLabyrinth/boss_grandmaster_vorpil.cpp.o
+#18 137.9 [ 89%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/ShadowLabyrinth/boss_murmur.cpp.o
+#18 138.0 [ 89%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/Auchindoun/ShadowLabyrinth/instance_shadow_labyrinth.cpp.o
+#18 138.2 [ 89%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/BlackTemple/boss_bloodboil.cpp.o
+#18 138.2 [ 89%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/BlackTemple/boss_illidan.cpp.o
+#18 138.3 [ 90%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/BlackTemple/boss_illidari_council.cpp.o
+#18 138.4 [ 90%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/BlackTemple/boss_mother_shahraz.cpp.o
+#18 138.5 [ 90%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/BlackTemple/boss_reliquary_of_souls.cpp.o
+#18 138.8 [ 90%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/BlackTemple/boss_shade_of_akama.cpp.o
+#18 138.8 [ 90%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/BlackTemple/boss_supremus.cpp.o
+#18 139.0 [ 90%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/BlackTemple/boss_teron_gorefiend.cpp.o
+#18 139.0 [ 90%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/BlackTemple/boss_warlord_najentus.cpp.o
+#18 139.3 [ 90%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/BlackTemple/instance_black_temple.cpp.o
+#18 139.4 [ 90%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SerpentShrine/boss_fathomlord_karathress.cpp.o
+#18 139.4 [ 90%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SerpentShrine/boss_hydross_the_unstable.cpp.o
+#18 139.4 [ 90%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SerpentShrine/boss_lady_vashj.cpp.o
+#18 139.8 [ 90%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SerpentShrine/boss_leotheras_the_blind.cpp.o
+#18 139.9 [ 91%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SerpentShrine/boss_lurker_below.cpp.o
+#18 140.0 [ 91%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SerpentShrine/boss_morogrim_tidewalker.cpp.o
+#18 140.3 [ 91%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SerpentShrine/instance_serpent_shrine.cpp.o
+#18 140.5 [ 91%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SlavePens/boss_ahune.cpp.o
+#18 140.7 [ 91%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SlavePens/boss_mennu_the_betrayer.cpp.o
+#18 140.8 [ 91%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SlavePens/boss_quagmirran.cpp.o
+#18 141.0 [ 91%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SlavePens/boss_rokmar_the_crackler.cpp.o
+#18 141.1 [ 91%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SlavePens/instance_the_slave_pens.cpp.o
+#18 141.1 [ 91%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SlavePens/the_slave_pens.cpp.o
+#18 141.4 [ 91%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SteamVault/boss_hydromancer_thespia.cpp.o
+#18 141.5 [ 91%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SteamVault/boss_mekgineer_steamrigger.cpp.o
+#18 141.7 [ 91%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SteamVault/boss_warlord_kalithresh.cpp.o
+#18 141.8 [ 92%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/SteamVault/instance_steam_vault.cpp.o
+#18 141.8 [ 92%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/underbog/boss_ghazan.cpp.o
+#18 141.9 [ 92%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/underbog/boss_hungarfen.cpp.o
+#18 142.0 [ 92%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/underbog/boss_swamplord_muselek.cpp.o
+#18 142.0 [ 92%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/underbog/boss_the_black_stalker.cpp.o
+#18 142.1 [ 92%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/underbog/instance_the_underbog.cpp.o
+#18 142.2 [ 92%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/CoilfangReservoir/underbog/underbog.cpp.o
+#18 142.3 [ 92%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/GruulsLair/boss_gruul.cpp.o
+#18 142.3 [ 92%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/GruulsLair/boss_high_king_maulgar.cpp.o
+#18 142.4 [ 92%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/GruulsLair/instance_gruuls_lair.cpp.o
+#18 142.6 [ 92%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/BloodFurnace/boss_broggok.cpp.o
+#18 142.8 [ 93%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/BloodFurnace/boss_kelidan_the_breaker.cpp.o
+#18 142.9 [ 93%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/BloodFurnace/boss_the_maker.cpp.o
+#18 143.0 [ 93%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/BloodFurnace/instance_blood_furnace.cpp.o
+#18 143.0 [ 93%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/HellfireRamparts/boss_omor_the_unscarred.cpp.o
+#18 143.1 [ 93%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/HellfireRamparts/boss_vazruden_the_herald.cpp.o
+#18 143.2 [ 93%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/HellfireRamparts/boss_watchkeeper_gargolmar.cpp.o
+#18 143.4 [ 93%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/HellfireRamparts/instance_hellfire_ramparts.cpp.o
+#18 143.6 [ 93%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/MagtheridonsLair/boss_magtheridon.cpp.o
+#18 143.7 [ 93%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/MagtheridonsLair/instance_magtheridons_lair.cpp.o
+#18 143.7 [ 93%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/ShatteredHalls/boss_nethekurse.cpp.o
+#18 144.1 [ 93%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/ShatteredHalls/boss_porung.cpp.o
+#18 144.2 [ 93%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/ShatteredHalls/boss_warbringer_omrogg.cpp.o
+#18 144.2 [ 94%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/ShatteredHalls/boss_warchief_kargath_bladefist.cpp.o
+#18 144.3 [ 94%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/HellfireCitadel/ShatteredHalls/instance_shattered_halls.cpp.o
+#18 144.3 [ 94%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/Eye/boss_alar.cpp.o
+#18 144.4 [ 94%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/Eye/boss_astromancer.cpp.o
+#18 144.5 [ 94%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/Eye/boss_kaelthas.cpp.o
+#18 144.6 [ 94%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/Eye/boss_void_reaver.cpp.o
+#18 144.6 [ 94%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/Eye/instance_the_eye.cpp.o
+#18 144.7 [ 94%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/Mechanar/boss_gatewatcher_gyrokill.cpp.o
+#18 144.9 [ 94%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/Mechanar/boss_gatewatcher_ironhand.cpp.o
+#18 145.0 [ 94%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/Mechanar/boss_mechano_lord_capacitus.cpp.o
+#18 145.3 [ 94%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/Mechanar/boss_nethermancer_sepethrea.cpp.o
+#18 145.7 [ 94%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/Mechanar/boss_pathaleon_the_calculator.cpp.o
+#18 145.8 [ 95%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/Mechanar/instance_mechanar.cpp.o
+#18 146.0 [ 95%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/arcatraz/boss_dalliah_the_doomsayer.cpp.o
+#18 146.0 [ 95%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/arcatraz/arcatraz.cpp.o
+#18 146.0 [ 95%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/arcatraz/boss_harbinger_skyriss.cpp.o
+#18 146.0 [ 95%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/arcatraz/boss_wrath_scryer_soccothrates.cpp.o
+#18 146.0 [ 95%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/arcatraz/boss_zereketh_the_unbound.cpp.o
+#18 146.2 [ 95%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/arcatraz/instance_arcatraz.cpp.o
+#18 146.2 [ 95%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/botanica/boss_commander_sarannis.cpp.o
+#18 146.3 [ 95%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/botanica/boss_high_botanist_freywinn.cpp.o
+#18 146.6 [ 95%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/botanica/boss_laj.cpp.o
+#18 146.6 [ 95%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/botanica/boss_thorngrin_the_tender.cpp.o
+#18 146.9 [ 95%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/botanica/boss_warp_splinter.cpp.o
+#18 147.0 [ 96%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Outland/TempestKeep/botanica/instance_the_botanica.cpp.o
+#18 147.1 [ 96%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Pet/pet_dk.cpp.o
+#18 147.2 [ 96%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Pet/pet_generic.cpp.o
+#18 147.3 [ 96%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Pet/pet_hunter.cpp.o
+#18 147.3 [ 96%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Pet/pet_mage.cpp.o
+#18 147.4 [ 96%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Pet/pet_priest.cpp.o
+#18 147.5 [ 96%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Pet/pet_shaman.cpp.o
+#18 147.6 [ 96%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Pet/pets_script_loader.cpp.o
+#18 147.7 [ 96%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Spells/spell_dk.cpp.o
+#18 147.8 [ 96%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Spells/spell_druid.cpp.o
+#18 147.8 [ 96%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Spells/spell_generic.cpp.o
+#18 147.9 [ 96%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Spells/spell_hunter.cpp.o
+#18 147.9 [ 97%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Spells/spell_item.cpp.o
+#18 148.1 [ 97%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Spells/spell_mage.cpp.o
+#18 148.1 [ 97%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Spells/spell_paladin.cpp.o
+#18 148.2 [ 97%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Spells/spell_priest.cpp.o
+#18 148.3 [ 97%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Spells/spell_quest.cpp.o
+#18 148.5 [ 97%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Spells/spell_rogue.cpp.o
+#18 148.7 [ 97%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Spells/spell_shaman.cpp.o
+#18 148.8 [ 97%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Spells/spell_warlock.cpp.o
+#18 148.8 [ 97%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Spells/spell_warrior.cpp.o
+#18 149.2 [ 97%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/Spells/spells_script_loader.cpp.o
+#18 149.2 [ 97%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/achievement_scripts.cpp.o
+#18 149.8 [ 98%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/action_ip_logger.cpp.o
+#18 151.0 [ 98%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/areatrigger_scripts.cpp.o
+#18 151.0 [ 98%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/boss_emerald_dragons.cpp.o
+#18 151.1 [ 98%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/chat_log.cpp.o
+#18 151.4 [ 98%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/go_scripts.cpp.o
+#18 151.4 [ 98%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/guards.cpp.o
+#18 151.5 [ 98%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/item_scripts.cpp.o
+#18 151.5 [ 98%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/mob_generic_creature.cpp.o
+#18 151.6 [ 98%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/npc_innkeeper.cpp.o
+#18 151.7 [ 98%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/npc_professions.cpp.o
+#18 151.8 [ 98%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/npc_stave_of_ancients.cpp.o
+#18 151.9 [ 98%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/npc_taxi.cpp.o
+#18 152.1 [ 99%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/npcs_special.cpp.o
+#18 152.3 [ 99%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/player_scripts.cpp.o
+#18 152.4 [ 99%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/scourge_invasion.cpp.o
+#18 152.4 [ 99%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/server_mail.cpp.o
+#18 152.4 [ 99%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/suns_reach_reclamation.cpp.o
+#18 152.5 [ 99%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/transport_zeppelins.cpp.o
+#18 152.7 [ 99%] Building CXX object src/server/scripts/CMakeFiles/scripts.dir/World/world_script_loader.cpp.o
+#18 155.1 [ 99%] Linking CXX static library libscripts.a
+#18 157.4 [ 99%] Built target scripts
+#18 157.4 [ 99%] Building CXX object src/tools/CMakeFiles/dbimport.dir/dbimport/Main.cpp.o
+#18 157.4 [ 99%] Building CXX object src/server/apps/CMakeFiles/worldserver.dir/cmake_pch.hxx.pch
+#18 159.9 [ 99%] Building CXX object src/server/apps/CMakeFiles/worldserver.dir/worldserver/CommandLine/CliRunnable.cpp.o
+#18 159.9 [ 99%] Building CXX object src/server/apps/CMakeFiles/worldserver.dir/worldserver/ACSoap/ACSoap.cpp.o
+#18 159.9 [ 99%] Building CXX object src/server/apps/CMakeFiles/worldserver.dir/worldserver/Main.cpp.o
+#18 159.9 [ 99%] Building CXX object src/server/apps/CMakeFiles/worldserver.dir/worldserver/RemoteAccess/RASession.cpp.o
+#18 160.0 [ 99%] Linking CXX executable dbimport
+#18 160.3 [ 99%] Built target dbimport
+#18 165.4 [100%] Linking CXX executable worldserver
+#18 168.4 [100%] Built target worldserver
+#18 168.4 -- Installing: /azerothcore/env/dist/etc/authserver.conf.dist
+#18 168.4 -- Installing: /azerothcore/env/dist/bin/authserver
+#18 168.4 -- Set non-toolchain portion of runtime path of "/azerothcore/env/dist/bin/authserver" to "/azerothcore/env/dist/lib"
+#18 168.4 -- Installing: /azerothcore/env/dist/etc/worldserver.conf.dist
+#18 168.4 -- Installing: /azerothcore/env/dist/bin/worldserver
+#18 168.5 -- Set non-toolchain portion of runtime path of "/azerothcore/env/dist/bin/worldserver" to "/azerothcore/env/dist/lib"
+#18 168.5 -- Installing: /azerothcore/env/dist/etc/dbimport.conf.dist
+#18 168.5 -- Installing: /azerothcore/env/dist/bin/dbimport
+#18 168.5 -- Set non-toolchain portion of runtime path of "/azerothcore/env/dist/bin/dbimport" to "/azerothcore/env/dist/lib"
+#18 168.5 -- Installing: /azerothcore/env/dist/bin/map_extractor
+#18 168.5 -- Set non-toolchain portion of runtime path of "/azerothcore/env/dist/bin/map_extractor" to "/azerothcore/env/dist/lib"
+#18 168.5 -- Installing: /azerothcore/env/dist/bin/mmaps_generator
+#18 168.5 -- Set non-toolchain portion of runtime path of "/azerothcore/env/dist/bin/mmaps_generator" to "/azerothcore/env/dist/lib"
+#18 168.5 -- Installing: /azerothcore/env/dist/bin/mmaps-config.yaml
+#18 168.5 -- Installing: /azerothcore/env/dist/bin/vmap4_assembler
+#18 168.6 -- Set non-toolchain portion of runtime path of "/azerothcore/env/dist/bin/vmap4_assembler" to "/azerothcore/env/dist/lib"
+#18 168.6 -- Installing: /azerothcore/env/dist/bin/vmap4_extractor
+#18 168.6 -- Set non-toolchain portion of runtime path of "/azerothcore/env/dist/bin/vmap4_extractor" to "/azerothcore/env/dist/lib"
+#18 168.6 -- Installing: /azerothcore/env/dist/etc/modules/morphdeck.conf.dist
+#18 DONE 168.8s
+
+#19 [runtime 2/4] COPY --from=build /azerothcore/env/dist/etc/ /azerothcore/env/ref/etc
+#19 CACHED
+
+#20 [runtime 3/4] RUN userdel --remove ubuntu   && addgroup --gid "1000" "acore"   && adduser --disabled-password --gecos '' --uid "1000" --gid "1000" "acore"   && passwd -d "acore"   && chown -R "acore:acore" /azerothcore
+#20 CACHED
+
+#21 [runtime 1/4] RUN apt-get update     && apt-get install -y --no-install-recommends       libmysqlclient21 libreadline8 libicu74 libncurses5-dev       gettext-base default-mysql-client       adduser     && rm -rf /var/lib/apt/lists/*
+#21 CACHED
+
+#22 [runtime 4/4] COPY --chown=1000:1000      --chmod=755      apps/docker/entrypoint.sh /azerothcore/entrypoint.sh
+#22 CACHED
+
+#23 [worldserver 1/1] COPY --chown=acore:acore      --from=build      /azerothcore/env/dist/bin/worldserver /azerothcore/env/dist/bin/worldserver
+#23 DONE 0.2s
+
+#24 exporting to image
+#24 exporting layers
+#24 exporting layers 5.7s done
+#24 exporting manifest sha256:bb0ff68fcac7aa38f71ba91b11289bd1b9d203c907e56191ec461da3d095d729 done
+#24 exporting config sha256:e4c45b6c6f2a1a1cc27260e3e6ed8f826007e0e917a609e0ad708fa1c7371c58 done
+#24 exporting attestation manifest sha256:a02628edb3ceb529ef2ee24a0819aa8f102b9edb294ed89cc1ca418778bfb4fa done
+#24 exporting manifest list sha256:06d7a94bfeeae79d72f6b91e693cc1d03ce5a1d31a371189ac6992dac8a00ff9 done
+#24 naming to docker.io/acore/ac-wotlk-worldserver:master done
+#24 unpacking to docker.io/acore/ac-wotlk-worldserver:master
+#24 unpacking to docker.io/acore/ac-wotlk-worldserver:master 0.9s done
+#24 DONE 6.6s
+
+#25 resolving provenance for metadata file
+#25 DONE 0.0s
+ Image acore/ac-wotlk-worldserver:master Built 

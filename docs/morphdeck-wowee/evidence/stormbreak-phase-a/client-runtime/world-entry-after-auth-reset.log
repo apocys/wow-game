@@ -1,0 +1,12 @@
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0x5be19cc5
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Morphhero' guid=1 map=0 pos=-8949.95,-132.493,83.5312
+CHARENUM PASS found='Morphhero' guid=1
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+VERIFY_WORLD PASS map=0 pos=-8949.95,-132.493,83.5312 orientation=1.5708
+IN-WORLD, observing update stream for 8000 ms...
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+packets: update_object=1 compressed_update_object=7 watched_entry_refs=0 unique_guids=0
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=NOT-SEEN

@@ -1,0 +1,48 @@
+[  0%] Built target sfmt
+[  2%] Built target argon2
+[  2%] Built target gtest
+[  2%] Built target fmt
+[  2%] Built target Detour
+[  2%] Built target gtest_main
+[  2%] Built target gmock
+[  2%] Built target revision.h
+[  2%] Built target gmock_main
+[ 10%] Built target g3dlib
+[ 21%] Built target common
+[ 26%] Built target database
+[ 28%] Built target shared
+[ 30%] Built target modules
+[ 89%] Built target game
+[ 89%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakProgressionTest.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakAttributionTest.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/MorphDeckProtocolTest.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakLedgerTest.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakReconnectTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakLoadoutTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakAbilityTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakStormTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakResolutionTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakRewardTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakWardenTest.cpp.o
+[ 91%] Linking CXX executable unit_tests
+[100%] Built target unit_tests
+BUILD_EXIT=0
+Running main() from /Users/apocys/.openclaw/workspace/tmp/wow-game-p0-clean/build-p0-macos-r2/googletest/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = MorphDeckProtocol.*
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from MorphDeckProtocol
+[ RUN      ] MorphDeckProtocol.VersionAndVocabularyArePinned
+[       OK ] MorphDeckProtocol.VersionAndVocabularyArePinned (0 ms)
+[ RUN      ] MorphDeckProtocol.DummyRoundTripPreservesSharedActionBarBinding
+[       OK ] MorphDeckProtocol.DummyRoundTripPreservesSharedActionBarBinding (0 ms)
+[ RUN      ] MorphDeckProtocol.StormbreakUsesSameActionBarRoute
+[       OK ] MorphDeckProtocol.StormbreakUsesSameActionBarRoute (0 ms)
+[ RUN      ] MorphDeckProtocol.RejectsVersionDriftUnknownMessagesAndInvalidSlots
+[       OK ] MorphDeckProtocol.RejectsVersionDriftUnknownMessagesAndInvalidSlots (0 ms)
+[----------] 4 tests from MorphDeckProtocol (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 4 tests.
+TEST_EXIT=0

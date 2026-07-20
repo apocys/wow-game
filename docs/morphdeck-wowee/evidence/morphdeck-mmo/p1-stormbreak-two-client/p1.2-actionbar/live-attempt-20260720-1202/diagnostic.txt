@@ -1,0 +1,7 @@
+2026-07-20 12:02 Europe/Paris — fixed client local reproduction.
+Local macOS Screen Recording and Accessibility permissions: granted.
+WoWee authentication UI rendered normally with masked credentials and local server 127.0.0.1:3724.
+Physical mouse click on Connect via Peekaboo succeeded.
+After 4 seconds the WoWee client content was uniformly dark with no visible text or controls.
+Process remained alive; ac-authserver, ac-worldserver and ac-database remained up.
+Result: reproducible client rendering blocker before character/world UI. No key-2, replay, or out-of-match proof claimed.

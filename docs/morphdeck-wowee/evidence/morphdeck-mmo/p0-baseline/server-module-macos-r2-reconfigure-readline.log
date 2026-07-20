@@ -1,0 +1,152 @@
+== reconfigure with explicit Homebrew readline ==
+PATH=/opt/homebrew/opt/mysql-client/bin:$PATH cmake -S . -B build-p0-macos-r2 -DREADLINE_INCLUDE_DIR=/opt/homebrew/opt/readline/include -DREADLINE_LIBRARY=/opt/homebrew/opt/readline/lib/libreadline.dylib
+-- CMake version: 4.3.2
+-- Running cmake hook: AFTER_LOAD_CONF
+-- No hooks registered for AFTER_LOAD_CONF
+-- Enabled С++20 standard
+-- Detected 64-bit platform
+-- Detected arm64 processor architecture
+-- UNIX: Using default configuration directory
+-- UNIX: Using default library directory
+-- UNIX: Configuring uninstall target
+-- UNIX: Created uninstall target
+-- UNIX: Detected compiler: /usr/bin/cc
+-- Clang: Minimum version required is 10.0.0, found 17.0.0.17000604 - ok!
+-- Running cmake hook: AFTER_LOAD_CMAKE_MODULES
+-- No hooks registered for AFTER_LOAD_CMAKE_MODULES
+-- Using mysql-config: /opt/homebrew/opt/mysql-client/bin/mysql_config
+-- Found MySQL version: 9.7.1
+-- Found git binary : /usr/bin/git
+
+* AzerothCore revision            : 62115d0594d4 2026-07-17 06:04:10 +0200 (HEAD branch)
+* AzerothCore buildtype           : RelWithDebInfo
+
+* Install core to                 : /Users/apocys/.openclaw/workspace/tmp/wow-game-p0-clean/install-p0-macos-r2
+* Install libraries to            : /Users/apocys/.openclaw/workspace/tmp/wow-game-p0-clean/install-p0-macos-r2/lib
+* Install configs to              : /Users/apocys/.openclaw/workspace/tmp/wow-game-p0-clean/install-p0-macos-r2/etc
+
+* Build applications              : Yes (all)
+* Build tools                     : No
+* Build with scripts              : Yes (static)
+* Build with modules              : Yes (static)
+* Build unit tests                : Yes
+* Build core w/PCH                : No
+* Build scripts w/PCH             : No
+* Show compile-warnings           : No  (default)
+* Use coreside debug              : No  (default)
+* Use unix gperftools             : No  (default)
+* Use GIT revision hash           : Yes (default)
+* Enable vmap DisableMgr checks   : Yes (default)
+* Show source tree                : No (For UNIX default)
+
+CMake Warning (dev) at deps/boost/CMakeLists.txt:35 (find_package):
+  Policy CMP0167 is not set: The FindBoost module is removed.  Run "cmake
+  --help-policy CMP0167" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found Readline library: /opt/homebrew/opt/readline/lib/libreadline.dylib
+-- Include dir is: /opt/homebrew/opt/readline/include
+-- Running cmake hook: BEFORE_SRC_LOAD
+-- No hooks registered for BEFORE_SRC_LOAD
+
+* Apps build list (all):
+  |
+  +- apps
+  |   +- authserver
+  |   +- worldserver
+  |
+
+-- Running cmake hook: BEFORE_GAME_LIBRARY
+-- No hooks registered for BEFORE_GAME_LIBRARY
+-- Running cmake hook: AFTER_GAME_LIBRARY
+-- No hooks registered for AFTER_GAME_LIBRARY
+-- Running cmake hook: BEFORE_SCRIPTS_LIBRARY
+-- No hooks registered for BEFORE_SCRIPTS_LIBRARY
+* Script configuration (static):
+  |
+  +- worldserver
+  |   +- Commands
+  |   +- Custom
+  |   +- EasternKingdoms
+  |   +- Events
+  |   +- Kalimdor
+  |   +- Northrend
+  |   +- OutdoorPvP
+  |   +- Outland
+  |   +- Pet
+  |   +- Spells
+  |   +- World
+  |
+
+* Modules configuration (static):
+  |
+  +- worldserver
+  |   +- mod-morphdeck
+  |
+
+-- * Modules config list:
+  |
+--   +- mod-morphdeck
+--   |  * morphdeck.conf
+
+-- Running cmake hook: AFTER_SRC_LOAD
+-- No hooks registered for AFTER_SRC_LOAD
+Unit tests code coverage: enabling -fprofile-arcs -ftest-coverage -fno-inline
+CMake Deprecation Warning at CMakeLists.txt:14 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/apocys/.openclaw/workspace/tmp/wow-game-p0-clean/build-p0-macos-r2/googletest
+[ 11%] Performing update step for 'googletest'
+-- Already at requested tag: release-1.12.1
+[ 22%] No patch step for 'googletest'
+[ 33%] No configure step for 'googletest'
+[ 44%] No build step for 'googletest'
+[ 55%] No install step for 'googletest'
+[ 66%] No test step for 'googletest'
+[ 77%] Completed 'googletest'
+[100%] Built target googletest
+CMake Deprecation Warning at build-p0-macos-r2/googletest/googletest-src/CMakeLists.txt:4 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+CMake Deprecation Warning at build-p0-macos-r2/googletest/googletest-src/googlemock/CMakeLists.txt:39 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+CMake Deprecation Warning at build-p0-macos-r2/googletest/googletest-src/googletest/CMakeLists.txt:49 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Added module tests to unit_tests target
+-- Added module test includes to unit_tests target
+-- Configuring done (1.5s)
+-- Generating done (0.4s)
+-- Build files have been written to: /Users/apocys/.openclaw/workspace/tmp/wow-game-p0-clean/build-p0-macos-r2
+RECONFIGURE_EXIT=0
+READLINE_INCLUDE_DIR:PATH=/opt/homebrew/opt/readline/include
+READLINE_LIBRARY:FILEPATH=/opt/homebrew/opt/readline/lib/libreadline.dylib

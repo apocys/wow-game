@@ -1,0 +1,127 @@
+{
+  "goal": "Finish the WoWee MorphDeck MMORPG first-release mission from the accepted Phase 0 baseline through a private playable release candidate, preserving accepted evidence, closing Phases 1-7 with fresh tests/builds/live proof and Sentinel gates, and keeping Phase 8 as the post-RC content-scale roadmap exactly as defined by its acceptance math.",
+  "generated_at": "2026-07-20T09:55:00+02:00",
+  "canonical_progress": "docs/morphdeck-wowee/MORPHDECK_MMO_PROGRESS.md",
+  "branch": "apomac/stormbreak-arena",
+  "accepted_baseline": {
+    "phase_0": "PASS",
+    "server_head": "db80090",
+    "p1_2_implementation": "PASS",
+    "p1_2_live_fixed_binary": "OPEN"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "description": "Close the P1.2 live delta on a worldserver containing db80090: physical key 2 must activate authoritative Ember Bloom through protocol-v1 MDP:w1, while replayed and out-of-match requests are rejected. Preserve the accepted key-1 proof and do not claim success from the pre-db80090 image.",
+      "files": [
+        "modules/mod-morphdeck/src/morphdeck_protocol.h",
+        "modules/mod-morphdeck/src/stormbreak_phase_a.cpp",
+        "docs/morphdeck-wowee/evidence/morphdeck-mmo/p1-stormbreak-two-client/p1.2-actionbar/"
+      ],
+      "verify": "Rebuilt image provenance includes db80090; real WoWee framebuffer/log plus server log correlate physical key 2 to one accepted authoritative Ember Bloom cast; replay and out-of-match negatives are logged; MorphDeckProtocol, StormbreakGate, StormbreakLoadout, full unit suite and codestyle remain green; fresh Sentinel P1.2 PASS.",
+      "depends_on": []
+    },
+    {
+      "step_id": 2,
+      "description": "Finish the remaining single-client Phase 1 surfaces: live-run the command-free Warden Replay path and implement functional dash/cast/state feedback, leaving premium VFX/audio/accessibility polish to Phase 7.",
+      "files": [
+        "modules/mod-morphdeck/src/stormbreak_phase_a.cpp",
+        "docs/morphdeck-wowee/evidence/morphdeck-mmo/p1-stormbreak-two-client/p1.1-warden/",
+        "docs/morphdeck-wowee/evidence/morphdeck-mmo/p1-stormbreak-two-client/p1.3-feedback/"
+      ],
+      "verify": "Replay produces a fresh match GUID with no reward/result duplication; live screenshots show readable ability state and dash/cast feedback; focused and full tests pass.",
+      "depends_on": [1]
+    },
+    {
+      "step_id": 3,
+      "description": "Pass the early P1.4 architecture gate before shared-match code: define one server-owned match containing two authenticated human GUIDs plus four AI, roster/event fan-out, authorization, reconnect, abandon, replay and cleanup/isolation invariants.",
+      "files": [
+        "docs/morphdeck-wowee/p1.4-shared-match-design.md",
+        "docs/morphdeck-wowee/evidence/morphdeck-mmo/p1-stormbreak-two-client/p1.4-design/"
+      ],
+      "verify": "Implementation-ready design maps current functions/data to the minimum migration and covers every Phase 1 acceptance line; Sentinel design verdict PASS is committed before implementation.",
+      "depends_on": [1]
+    },
+    {
+      "step_id": 4,
+      "description": "Implement and live-prove P1.4-P1.7: two separate accounts on two real WoWee clients share one six-contestant Stormbreak match with four AI, traverse ready/countdown/fight/elimination/result/replay/return, then disconnect/reconnect and explicit abandon without normal-world state leakage.",
+      "files": [
+        "modules/mod-morphdeck/src/stormbreak_phase_a.cpp",
+        "modules/mod-morphdeck/src/morphdeck_protocol.h",
+        "docs/morphdeck-wowee/evidence/morphdeck-mmo/p1-stormbreak-two-client/"
+      ],
+      "verify": "Both client/session logs correlate the same match GUID and roster/events; A can eliminate B only through authorized actions; stale/duplicate requests fail; replay uses a new match ID; GUID before/after diffs prove cleanup and cosmetic-only external rewards; full Phase 1 Sentinel PASS.",
+      "depends_on": [2, 3]
+    },
+    {
+      "step_id": 5,
+      "description": "Close Phase 2 Mote identity: realm-first-login Slime Form, early normal-play Human Shape unlock, server-authoritative reversible form rules and persistence across combat, equipment, death, resurrection, zoning and relog.",
+      "files": [
+        "modules/mod-morphdeck/src/",
+        "modules/mod-morphdeck/data/sql/",
+        "docs/morphdeck-wowee/evidence/morphdeck-mmo/p2-mote-human/"
+      ],
+      "verify": "Two-client visual proof; N>=3 fresh-account runs with median Human Shape learn time <=10 minutes; spoof rejection; relog/map/death persistence; focused/full tests and Sentinel Phase 2 PASS.",
+      "depends_on": [4]
+    },
+    {
+      "step_id": 6,
+      "description": "Deliver the staged Phase 3 Sky Nursery opening quest chain using temporary server-owned absorption/forge objectives where needed, with coherent Hunger versus preservation narrative, party credit, failure recovery and relog persistence.",
+      "files": [
+        "modules/mod-morphdeck/data/sql/",
+        "modules/mod-morphdeck/src/",
+        "docs/morphdeck-wowee/evidence/morphdeck-mmo/p3-sky-nursery-quests/"
+      ],
+      "verify": "Fresh character completes the ordered staged chain command-free; no double-credit/prerequisite skips; N>=2 comprehension score >=80%; timed run and Sentinel staged PASS.",
+      "depends_on": [5]
+    },
+    {
+      "step_id": 7,
+      "description": "Close Phase 4 with the first 12 curated creatures, authoritative Weakened -> Absorb flow, deterministic party eligibility, exactly-once card/fragment persistence and client collection presentation; replace Phase 3 temporary absorption objectives and rerun affected quest acceptance.",
+      "files": [
+        "modules/mod-morphdeck/src/",
+        "modules/mod-morphdeck/data/sql/",
+        "content/creatures/",
+        "docs/morphdeck-wowee/evidence/morphdeck-mmo/p4-creatures-absorb/"
+      ],
+      "verify": "Twelve creatures are distinct by silhouette/name/behavior; invalid/dead/expired/replayed absorbs fail; duplicate packets/death hooks/relog cannot duplicate grants; N>=3 usability runs meet gate; Phase 4 Sentinel PASS.",
+      "depends_on": [6]
+    },
+    {
+      "step_id": 8,
+      "description": "Close Phase 5 WoW-native spell crafting: prove the catalog/action-bar vertical slice, implement versioned fragment recipes and forge UI for Wind Curl, Pollen Pounce, Cozy Dew Guard and Sky Hop Dash, persistence/migration/refund, then rerun and fully close the Phase 3 quest chain with real absorption and crafting.",
+      "files": [
+        "modules/mod-morphdeck/src/",
+        "modules/mod-morphdeck/data/sql/",
+        "tools/wowee/",
+        "docs/morphdeck-wowee/evidence/morphdeck-mmo/p5-spell-crafting/",
+        "docs/morphdeck-wowee/evidence/morphdeck-mmo/p3-sky-nursery-quests/"
+      ],
+      "verify": "Valid crafting consumes/grants exactly once; invalid/concurrent/replayed requests are lossless; two clients see native targeting/GCD/range/LOS/resource/cooldown effects; relog/restart and migration pass; two mechanically distinct loadouts clear the same encounter; Phase 3 final and Phase 5 Sentinel PASS.",
+      "depends_on": [7]
+    },
+    {
+      "step_id": 9,
+      "description": "Close Phase 6 with the three-room Hollow Larder/Nursery, Broodmother Bunbelle, alpha preservation, solo and two-player party lifecycle, Sky-Nest Alpha payoff and discoverable non-mandatory Stormbreak unlock; run the complete fresh-account first-hour burn.",
+      "files": [
+        "modules/mod-morphdeck/src/",
+        "modules/mod-morphdeck/data/sql/",
+        "docs/morphdeck-wowee/evidence/morphdeck-mmo/p6-pve-slice/"
+      ],
+      "verify": "Solo/two-player completion, wipe/reset, disconnect/rejoin and repeat-run exactly-once rewards pass; first-hour run reaches Human Shape, one crafted spell, three absorbs, coherent story and Stormbreak discovery in the stated budget; Sentinel Phase 6 PASS.",
+      "depends_on": [8]
+    },
+    {
+      "step_id": 10,
+      "description": "Close Phase 7 and ship the private release candidate: final command-free UI/keybindings, VFX/audio/accessibility, performance budgets, clean install/upgrade/migration/rollback, fresh full tests/builds and rendered player burn. Record Phase 8 as the separately gated post-RC zone-pack roadmap; unchecked Phase 8 content is not counted as RC completion.",
+      "files": [
+        "docs/morphdeck-wowee/evidence/morphdeck-mmo/p7-polish-release/",
+        "docs/morphdeck-wowee/evidence/morphdeck-mmo/p8-content-packs/",
+        "docs/morphdeck-wowee/MORPHDECK_MMO_PROGRESS.md"
+      ],
+      "verify": "Fresh client/server builds and full tests pass; no credential/private path/QA-only control in artifact; target Mac performance budget passes; clean install and upgrade pass; live first-hour plus Stormbreak burn recorded; final Sentinel PASS; task-only commits pushed; versioned private artifact, checksum, release notes and compatibility record created. Phase 8 remains roadmap-only until each independent zone pack passes its own gate.",
+      "depends_on": [9]
+    }
+  ],
+  "final_verify": "Phases 1-7 are checked only after their fresh evidence and Sentinel PASS exist; all cross-phase MMO-AC-01 through MMO-AC-12 contracts are linked; the private playable release artifact is reproducible and credential-safe; Phase 8 is explicitly excluded from first-RC completion math until its zone packs are actually implemented and accepted."
+}

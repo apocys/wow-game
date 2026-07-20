@@ -1,0 +1,20 @@
+Sat Jul 18 15:10:12 CEST 2026
+cmd=docker compose up -d --force-recreate ac-worldserver
+ Container ac-database Running 
+ Container ac-authserver Running 
+ Container ac-worldserver Recreate 
+ Container ac-worldserver Recreated 
+ Container ac-client-data-init Starting 
+ Container ac-database Waiting 
+ Container ac-client-data-init Started 
+ Container ac-database Healthy 
+ Container ac-db-import Starting 
+ Container ac-db-import Started 
+ Container ac-db-import Waiting 
+ Container ac-client-data-init Waiting 
+ Container ac-database Waiting 
+ Container ac-client-data-init Exited 
+ Container ac-db-import Exited 
+ Container ac-database Healthy 
+ Container ac-worldserver Starting 
+ Container ac-worldserver Started 

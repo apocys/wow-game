@@ -1,0 +1,269 @@
+# Stormbreak C7 — rival-bot PvE kill attribution: RUNTIME EVIDENCE
+# Captured: 2026-07-15 (UTC times inline below)
+# Repo: /Users/apocys/.openclaw/workspace/tmp/wow-game
+# Branch: apomac/stormbreak-arena  Commit: 6d462a6a9d98b564d6739fb7a1db08bd3553a2ca
+# Runtime: docker ac-worldserver (acore/ac-wotlk-worldserver:master, image 1cda6013), authserver, mysql 8.4
+# Probe: ../wowee-mac/WoWee/build/bin/world_entry_probe (C7 build: --chat-seq / --no-swing / SBREC capture)
+# Account WOWEEPROBE (gmlevel 3), character Morphhero (guid 1).
+#
+# GOAL: enter arena, make the player unattackable (the C7 activation window), let a rival
+#       bot kill a reactive PvE mob, and capture the ledger record  SBREC|...|phase=KILL|owner=bot.
+#
+# ============================================================================
+# RESULT: FAIL — no rival-bot PvE kill could be produced in-world.
+#   Across three full-length arena runs (~30 min cumulative arena time) using the documented
+#   activation, NOT ONE  SBREC|phase=KILL|owner=bot  (nor any  phase=KILL) record was emitted.
+#   The bots visibly drop the player when it becomes unattackable (SMSG_ATTACKSTOP), then never
+#   kill a PvE mob. Root cause is a faction gap (see DIAGNOSIS) — the reward LEDGER math is
+#   unit-test-proven (see phase3-c7-ctest.log, 32/32), but the in-world combat path that would
+#   feed it never fires.
+# ============================================================================
+#
+# --------------------------------------------------------------------------
+# ATTEMPTS (all: auth PASS, world entry PASS, arena FIGHT started, player made unattackable)
+# --------------------------------------------------------------------------
+#  # | window | activation (verify-relative)        | wall time              | duration | owner=bot | any phase=KILL
+# ---+--------+-------------------------------------+------------------------+----------+-----------+----------------
+#  1 |  240s  | .stormbreak enter@1500; .gm on@12000| 08:43:50 -> 08:47:52   |  ~242 s  |    NO     |      NO
+#  2 |  600s  | .stormbreak enter@1500; .gm on@12000| 08:50:57 -> 09:00:59   |  ~602 s  |    NO     |      NO
+#  3 |  600s  | .stormbreak enter@1500; .gm on@3000 | 09:07:37 -> 09:17:39   |  ~602 s  |    NO     |      NO
+#        (attempt 3 fires .gm on during the countdown, BEFORE bots spawn, so bots come up with
+#         no valid victim and scan immediately — this removes the evade/reset timing question.)
+#
+#   Notes on setup that were required to run at all (auth/session, not gameplay):
+#   - WOWEEPROBE's stored SRP6 verifier did not match the brief's password "Storm123"
+#     (a prior gate had reset it to an undocumented "known pair"). Recomputed the AC SRP6
+#     verifier for STORM123 (salt 0x01*32) and set it so the brief's credentials authenticate.
+#   - `.stormbreak enter` teleports within the arena map (44). The probe's non-kill observe loop
+#     only extends past its 25 s default when it sees a cross-map SMSG_NEW_WORLD, so before each
+#     run Morphhero's offline position was set to map 0; enter then crosses map 0 -> 44 and the
+#     full observe window applies (confirmed by "TELEPORT observation window reset" below).
+#
+# ==========================================================================
+# VERBATIM CAPTURE — Attempt 3 (600 s window, .gm on before bot spawn)   probe exit=0
+# file: scratchpad/c7-runtime-raw.log ; wall 2026-07-15T09:07:37Z -> 09:17:39Z (~602 s)
+# ==========================================================================
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0x87f1404f
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Morphhero' guid=1 map=0 pos=-8949.95,-132.493,83.5312
+CHARENUM PASS found='Morphhero' guid=1
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+VERIFY_WORLD PASS map=0 pos=-8949.95,-132.493,83.5312 orientation=1.5708
+IN-WORLD, observing update stream for 600000 ms...
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+SEQ[1500ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
+NEW_WORLD PASS map=44 pos=0,0,20 orientation=0; WORLDPORT_ACK sent
+STORMBREAK CHAT: Stormbreak: entering arena.
+TELEPORT observation window reset for 600000 ms
+SEQ[3000ms] CMSG_MESSAGECHAT sent text='.gm on'
+SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30
+SMSG_ATTACKSTART received          <- bots AttackStart(player) in StartMatch
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTOP received           <- player now unattackable (GM/friendly): bot drops player
+SBREC CHAT: SBREC|v=1|phase=SHRINK|radius=20
+#  ... remaining ~585 s of the observe window produced NO further SBREC records ...
+#  ... (no phase=KILL, no owner=bot). The match never ends (bots stay alive, player unkillable).
+packets: update_object=2 compressed_update_object=82 watched_entry_refs=0 unique_guids=0
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=NOT-SEEN
+#
+# (Attempt 1, 240 s, .gm on@12000, was byte-for-byte the same shape: FIGHT -> 5x ATTACKSTART ->
+#  ATTACKSTOP -> SHRINK -> [225 s silence] -> VERDICT, with NO phase=KILL / owner=bot.)
+#
+# ==========================================================================
+# DIAGNOSIS — why a rival bot cannot kill a reactive PvE mob in-world
+# ==========================================================================
+# Data captured live from the running server + its DBC:
+#
+### Creature factions (acore_world.creature_template)
+900100  Brin (rival bot)     faction=14
+900103  Storm Marauder (mob) faction=7
+900104  Storm Warden  (mob)  faction=7
+#
+### FactionTemplate.dbc (copied from ac-worldserver:/azerothcore/env/dist/data/dbc)
+  Template ID=14 Faction=14 ourMask=8 friendMask=0 enemyMask=1 enemies=(0,0,0,0) friends=(0,0,0,0)
+  Template ID=7  Faction=7  ourMask=0 friendMask=0 enemyMask=0 enemies=(0,0,0,0) friends=(0,0,0,0)
+  bot(14).enemyMask=1 & mob(7).ourMask=0  => 0  => bot is NOT hostile to mob
+  mob(7).enemyMask=0 & bot(14).ourMask=8  => 0  => mob is NOT hostile to bot (never retaliates)
+#
+# The PvE mobs were DELIBERATELY placed in the neutral, non-aggressive faction 7 (documented in
+# data/sql/updates/pending_db_world/2026_07_15_00_stormbreak_phase_c_pve.sql, lines 5-13:
+#   "...players read it as neutral (yellow) and can attack it ... Grandmaster's Training Dummies
+#    use faction 7 — players attack them yet they never aggro ... it replaces the former hostile
+#    monster faction 14 (EnemyGroup=1 => aggros players).")
+# That choice makes the PLAYER-attack path work, but it leaves rival bots (faction 14) neutral to
+# the mobs.
+#
+# AzerothCore combat-sustain rule — src/server/game/Entities/Creature/Creature.cpp:2594
+#   bool Creature::_IsTargetAcceptable(Unit const* target):
+#       if (IsFriendlyTo(target) || !target->isTargetableForAttack(...)) return false;
+#       ...
+#       if (IsEngagedBy(target) || IsHostileTo(target)) return true;   // <-- the only accept paths
+#       ...
+#       return false;
+# A bot's UpdateVictim()/CanCreatureAttack() therefore keeps a mob as a victim ONLY if the bot is
+# hostile to it OR the mob is already attacking the bot. The bot is not hostile to the neutral
+# mob, and the neutral mob never retaliates to bootstrap engagement, so MaybeEngagePveMob()'s
+# AttackStart() never converts into sustained combat / a landed killing blow. RivalAI::JustDied
+# (the hook that would record  state.pveKillers[mob] = botSlot ) is consequently never reached
+# for a bot, so ConsumeDeadPveMobs never emits  SBREC|phase=KILL|owner=bot.
+#
+# CONCLUSION: The C7 reward-ledger/attribution logic is correct in isolation (unit tests 32/32,
+# phase3-c7-ctest.log), but the runtime bot->mob combat path that must feed it does not occur,
+# because reactive PvE mobs (faction 7) are neutral to rival bots (faction 14). Runtime evidence
+# of "owner=bot" attribution could NOT be produced. This is a genuine, reproducible in-world gap,
+# not a probe or setup artifact (auth/entry/enter/unattackable-window all verified PASS).
+#
+#
+# ##########################################################################
+# ##########################################################################
+# FIX + RERUN — faction-hostility data fix makes rival bots kill PvE mobs
+# ##########################################################################
+# Captured: 2026-07-15T09:51:22Z -> 10:01:24Z (~602 s), probe exit=0
+# Repo: /Users/apocys/.openclaw/workspace/tmp/wow-game
+# Branch: apomac/stormbreak-arena  Commit: 6d462a6a9d98b564d6739fb7a1db08bd3553a2ca
+# Runtime: docker ac-worldserver (restarted 09:50:26Z to reload creature_template),
+#          ac-authserver, mysql 8.4. Same probe/harness/account as attempts 1-3.
+#
+# RESULT: SUCCESS. Across one 600 s window, SEVEN  SBREC|phase=KILL|owner=bot  records
+#   were emitted — the exact evidence attempts 1-3 could not produce. Rival bots killed
+#   both normal Marauders and elite Wardens; multiple bot slots (1,2,3,4,5) were credited;
+#   the ledger scaled XP/Stormglass and leveled bots up (level 1 -> 2 -> 3). The in-world
+#   bot->mob combat path that feeds the (unit-test-proven) reward ledger now fires.
+#
+# ==========================================================================
+# THE FIX — DATA ONLY (no gameplay C++ changed)
+# ==========================================================================
+# Root cause (attempts 1-3): PvE mobs were faction 7 (neutral to all) and rival bots are
+# faction template 14 (ourMask=8 MONSTER, hostileMask=1 PLAYER). Faction 7 is hostile to
+# nobody, and 14 is only hostile to the PLAYER group, so bot<->mob were mutually neutral;
+# Creature::_IsTargetAcceptable / Unit::_IsValidAttackTarget never accepted the mob as a
+# victim, so no bot ever landed a killing blow.
+#
+# Fix: set the PvE mobs to faction template 1968 ("Murloc, Winterfin"), verified live from
+# the running server's DBC before applying:
+#   FactionTemplate.dbc  ID=1968 faction=1079 flags=64 ourMask=0 friendlyMask=0
+#                        hostileMask=8 enemies=(19) friends=(1079)
+#   Faction.dbc          reputationListID(1079) = -1   (no reputation)
+# Why 1968 (derived from Unit::GetFactionReactionTo @ Unit.cpp:7218 and the CvC attack rule
+# @ Unit.cpp:10815, FactionTemplateEntry masks @ DBCStructure.h:938):
+#   * mob(1968).hostileMask=8 & bot(14).ourMask=8  => mob IS HOSTILE to the rival bot.
+#     The pack (detection_range 30) proximity-aggros bots; the bot fights back (CvC:
+#     "attack each other only when one of them is hostile") and lands the killing blow.
+#   * mob(1968).hostileMask=8 & player(human template 1, ourMask=3) => 0  => mob is NOT
+#     hostile to the player: it never proximity-aggros players (Gate C4 property kept).
+#   * player -> mob = NEUTRAL (ourMask=0, no friendly overlap) AND reputationListID=-1, so
+#     the "can't attack a neutral reputation creature" gate (Unit.cpp:10843) does NOT fire
+#     -> the player can still attack it (yellow), exactly like the old training-dummy 7.
+#   * mob -> mob (same faction) => IsFriendlyTo self-faction => FRIENDLY => the pack never
+#     infights.
+# NOTE: 1968 is not the monster faction 14 (same value as the bot => mutually friendly, the
+#   original bug) and not a reputation faction (which would block the neutral player-attack
+#   path). Every candidate was checked programmatically against the live DBC files; faction
+#   16 (the brief's example) was REJECTED — its masks equal 14's (ourMask=8/hostileMask=1),
+#   so 16 is likewise not hostile to the bot.
+#
+# Exact SQL applied (live UPDATE, then persisted in the source file):
+#   -- live, against the running server:
+#   UPDATE acore_world.creature_template SET faction=1968 WHERE entry IN (900103,900104);
+#   -- persisted in data/sql/updates/pending_db_world/2026_07_15_00_stormbreak_phase_c_pve.sql
+#   --   (INSERT faction column 7 -> 1968 for Storm Marauder 900103 and Storm Warden 900104,
+#   --    plus the rewritten rationale comment). No other Stormbreak PvE-mob entries exist.
+#   worldserver was restarted so the CreatureTemplate cache reloaded faction 1968; mobs are
+#   SummonCreature'd fresh each match, so they now spawn with the hostile faction.
+#
+# Post-fix DB verification:
+#   900100 Brin (rival bot)     faction=14
+#   900102 Storm Wisp           faction=14
+#   900103 Storm Marauder (mob) faction=1968
+#   900104 Storm Warden  (mob)  faction=1968
+#
+# ==========================================================================
+# VERBATIM CAPTURE — full run in phase3-c7-fix-rerun-raw.log (1650 lines, this dir)
+# probe: world_entry_probe 127.0.0.1 3724 WOWEEPROBE STORM123 Morphhero \
+#          --observe-ms 600000 --chat-seq "1500=.stormbreak enter;3000=.gm on" --no-swing
+# (Morphhero offline position reset to map 0 before the run, per the documented setup.)
+# ==========================================================================
+== C7 FIX RERUN start 2026-07-15T09:51:22Z ==
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0x21bca966
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Morphhero' guid=1 map=0 pos=-8949.95,-132.493,83.5312
+CHARENUM PASS found='Morphhero' guid=1
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+VERIFY_WORLD PASS map=0 pos=-8949.95,-132.493,83.5312 orientation=0
+IN-WORLD, observing update stream for 600000 ms...
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+SEQ[1500ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
+NEW_WORLD PASS map=44 pos=0,0,20 orientation=0; WORLDPORT_ACK sent
+STORMBREAK CHAT: Stormbreak: entering arena.
+TELEPORT observation window reset for 600000 ms
+SEQ[3000ms] CMSG_MESSAGECHAT sent text='.gm on'
+SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30
+#
+#  GUID -> entry decode (3.3.5 unit GUID: 0xF130 | entry<<24 | counter):
+#    0xf1300dbc04...  = entry 900100  Brin        (RIVAL BOT)
+#    0xf1300dbc06...  = entry 900102  Storm Wisp
+#    0xf1300dbc07...  = entry 900103  Storm Marauder (PvE mob, normal)
+#    0xf1300dbc08...  = entry 900104  Storm Warden   (PvE mob, elite)
+#
+#  Mutual bot<->mob combat now occurs (verbatim samples; attacker -> target):
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0400001c target=0xf1300dbc0800002e dmg=341 overkill=0   # bot 900100 -> Warden mob
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0800002e target=0xf1300dbc0400001c dmg=520 overkill=0   # Warden mob -> bot 900100 (retaliates)
+ATTACKERSTATEUPDATE attacker=0xf1300dbc04000019 target=0xf1300dbc07000021 dmg=325 overkill=0   # bot 900100 -> Marauder mob
+#
+#  First bot KILL, verbatim in context (raw lines 266-276) — a rival bot lands the killing
+#  blow (overkill>0) on a Marauder, immediately followed by the owner=bot ledger record:
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000022 target=0xf1300dbc0400001d dmg=278 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000021 target=0xf1300dbc04000019 dmg=330 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0400001a target=0xf1300dbc0800002d dmg=285 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600001f target=0xf1300dbc07000021 dmg=130 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc04000019 target=0xf1300dbc07000021 dmg=642 overkill=13   # <- BOT 900100 killing blow on Marauder mob
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=1|kind=normal|level=1|xp=10|sg=5|remaining=13   # <- SUCCESS: owner=bot
+#
+#  Further bot killing blows (overkill>0), verbatim — bots kill normals (0x..07..) AND
+#  elites (0x..08..), all dealt by rival-bot entry 900100 (attacker 0x..04..):
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0400001d target=0xf1300dbc07000022 dmg=292 overkill=128
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0400001b target=0xf1300dbc07000023 dmg=323 overkill=179
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0400001c target=0xf1300dbc0800002e dmg=338 overkill=113
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0400001c target=0xf1300dbc0800002d dmg=325 overkill=19
+#
+#  ALL SBREC records emitted this run, in order (verbatim):
+SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30
+SBREC CHAT: SBREC|v=1|phase=SHRINK|radius=20
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=1|kind=normal|level=1|xp=10|sg=5|remaining=13
+SBREC CHAT: SBREC|v=1|phase=RANKUP|radius=20
+SBREC CHAT: SBREC|v=1|phase=RANKUP|radius=20
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=5|kind=normal|level=1|xp=10|sg=5|remaining=12
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=3|kind=normal|level=1|xp=10|sg=5|remaining=11
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=3|kind=normal|level=1|xp=20|sg=10|remaining=10
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=4|kind=elite|level=2|xp=30|sg=25|remaining=9
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=4|kind=elite|level=3|xp=60|sg=50|remaining=8
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=2|kind=normal|level=1|xp=10|sg=5|remaining=7
+#
+#  Run tail (verbatim):
+packets: update_object=1199 compressed_update_object=169 watched_entry_refs=0 unique_guids=0
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=NOT-SEEN
+== probe exit=0 end 2026-07-15T10:01:24Z ==
+#
+# Observed benign side effect (expected): mobs (hostileMask=8) also one-directionally aggro
+# Storm Wisps (faction 14, same MONSTER group) — e.g. attacker 0x..08.. target 0x..06.. in
+# the raw log. Wisps are decorative GaleArc fodder that EnsureWisps respawns; this does not
+# block bot kills (7 recorded) and never touches the player (mob->player = neutral).
+#
+# ==========================================================================
+# VERDICT: PASS. C7 gate satisfied in-world. Data-only fix (creature_template.faction
+#   7 -> 1968); no gameplay C++ changed. Reward ledger unit tests still 32/32
+#   (phase3-c7-ctest.log, FIX+RERUN section). The rival-bot PvE kill attribution path
+#   ( RivalAI::JustDied -> state.pveKillers -> ConsumeDeadPveMobs -> SBREC owner=bot )
+#   is now exercised end-to-end, producing SBREC|phase=KILL|owner=bot for normals and elites.
+# ==========================================================================

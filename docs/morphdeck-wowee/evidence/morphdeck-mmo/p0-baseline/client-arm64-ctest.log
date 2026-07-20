@@ -1,0 +1,69 @@
+Test project /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/build-p0
+      Start 14: activity_fsm
+      Start 28: open_formats
+      Start 23: world_map_zone_metadata
+      Start 22: world_map_exploration_state
+      Start 21: world_map_view_state_machine
+      Start 27: gm_commands
+      Start 17: transport_components
+      Start 20: world_map_map_resolver
+      Start 29: open_format_emitter
+      Start 26: chat_tab_completer
+      Start 19: world_map_coordinate_projection
+      Start 24: chat_markup_parser
+      Start 18: world_map
+      Start 16: indoor_shadows
+ 1/32 Test #14: activity_fsm ......................   Passed    0.00 sec
+ 2/32 Test #23: world_map_zone_metadata ...........   Passed    0.00 sec
+ 3/32 Test #22: world_map_exploration_state .......   Passed    0.00 sec
+ 4/32 Test #21: world_map_view_state_machine ......   Passed    0.00 sec
+ 5/32 Test #27: gm_commands .......................   Passed    0.00 sec
+ 6/32 Test #17: transport_components ..............   Passed    0.00 sec
+      Start 32: stormbreak_hud
+      Start 31: editor_units
+      Start 30: camera
+      Start 25: macro_evaluator
+      Start 15: anim_capability
+      Start 12: locomotion_fsm
+ 7/32 Test #26: chat_tab_completer ................   Passed    0.00 sec
+ 8/32 Test #20: world_map_map_resolver ............   Passed    0.00 sec
+ 9/32 Test #19: world_map_coordinate_projection ...   Passed    0.00 sec
+10/32 Test #24: chat_markup_parser ................   Passed    0.00 sec
+11/32 Test #18: world_map .........................   Passed    0.00 sec
+12/32 Test #16: indoor_shadows ....................   Passed    0.00 sec
+13/32 Test #29: open_format_emitter ...............   Passed    0.00 sec
+      Start 11: animation_ids
+      Start  2: srp
+      Start  1: packet
+      Start 13: combat_fsm
+      Start 10: frustum
+      Start  9: blp_loader
+      Start  8: m2_structs
+14/32 Test #32: stormbreak_hud ....................   Passed    0.00 sec
+15/32 Test #30: camera ............................   Passed    0.00 sec
+16/32 Test #28: open_formats ......................   Passed    0.01 sec
+17/32 Test #15: anim_capability ...................   Passed    0.00 sec
+18/32 Test #25: macro_evaluator ...................   Passed    0.00 sec
+19/32 Test #12: locomotion_fsm ....................   Passed    0.00 sec
+      Start  3: spline
+      Start  7: dbc_loader
+      Start  5: opcode_table
+      Start  6: entity
+      Start  4: transport_path_repo
+20/32 Test  #1: packet ............................   Passed    0.00 sec
+21/32 Test #11: animation_ids .....................   Passed    0.01 sec
+22/32 Test #13: combat_fsm ........................   Passed    0.00 sec
+23/32 Test #10: frustum ...........................   Passed    0.00 sec
+24/32 Test  #9: blp_loader ........................   Passed    0.00 sec
+25/32 Test  #8: m2_structs ........................   Passed    0.00 sec
+26/32 Test #31: editor_units ......................   Passed    0.01 sec
+27/32 Test  #2: srp ...............................   Passed    0.01 sec
+28/32 Test  #3: spline ............................   Passed    0.00 sec
+29/32 Test  #7: dbc_loader ........................   Passed    0.00 sec
+30/32 Test  #6: entity ............................   Passed    0.00 sec
+31/32 Test  #4: transport_path_repo ...............   Passed    0.00 sec
+32/32 Test  #5: opcode_table ......................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 32
+
+Total Test time (real) =   0.02 sec

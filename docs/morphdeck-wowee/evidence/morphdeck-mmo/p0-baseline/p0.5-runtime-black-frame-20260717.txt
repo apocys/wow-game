@@ -1,0 +1,10 @@
+P0.5 runtime inspection — 2026-07-17 18:39 Europe/Paris
+
+Client: clean macOS arm64 build-p0/bin/wowee
+Process PID: 87926 (stable for 18 minutes at inspection)
+Native window: title Wowee, visible/on-screen, bounds 1254x738
+Framebuffer evidence: p0.5-client-window-20260717-1839.png
+SHA-256: 6d27da3588eaaf083dcabceb2ae47f01d93d8a09cea99dac9c3c2c76d1934752
+Visual inspection result: entirely black/blank frame. No login UI, character selection, menu, error message, or rendered world visible. No sensitive information visible.
+Gate verdict: P0.5 OPEN. This proves process/window creation only, not rendered world entry.
+P0.5a remains OPEN because two real rendered clients and mutual visibility are not established.

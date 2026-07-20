@@ -1,0 +1,18 @@
+2026-07-18 02:24-02:32 CEST
+- heartbeat fleet/mailbox OK; no running/missing workers
+- isolated second client process PID 33959 remains alive under isolated HOME
+- native keyboard automation attempts do not target PID 33959: macOS reports frontmost remains PID 95559 when requesting PID 33959
+- window-level capture confirms PID 33959/window 11172 is still at login
+- PID 95559/window 11073 remains in-world
+- no new WotLK spline parse failed / blocks LOST / Failed to parse update block entries observed during attempt
+- blocker: both raw executables share the same app identity/name; macOS activation routes to original PID, so reliable second-client input requires separate app identity/bundle or direct auto-login credentials, which were not read
+2026-07-18 02:47-02:50 CEST
+- built WoWeeClientB.app with unique CFBundleIdentifier ai.openclaw.wowee.clientb
+- copied binary (no symlink) and ad-hoc codesigned; signature binds Info.plist and unique identifier
+- app launch returns success but process exits immediately; original live PID 95559 remains intact
+- next: diagnose app-copy startup/resource path without reading credentials
+2026-07-18 02:52-02:57 CEST
+- root cause of bundle exit: main.cpp changes cwd to executable directory, so copied app lacked assets/shaders
+- linked runtime asset directories into bundle; unique signed Client B PID 38051 remains alive
+- verified focus isolation: requested/frontmost both PID 38051 (original PID 95559 preserved)
+- login UI still idle after click/tab attempts; next blocker narrowed to reliable SDL/ImGui Connect activation, credentials remain unread

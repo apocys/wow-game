@@ -1,0 +1,1838 @@
+retry_start_utc=2026-07-17T11:53:44Z
+head=9ffd254d36b69576c6a584ded597ffcb6f313544
+arch=arm64
+reason=First attempt stalled during recursive nested FidelityFX submodule checkout; this retry initializes only direct build-required submodules.
+Cloning into '/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/extern/imgui'...
+Cloning into '/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/extern/vk-bootstrap'...
+From https://github.com/ocornut/imgui
+ * branch              814c6a194bcb1172df8b8ac9d6520ac0e77654dc -> FETCH_HEAD
+Submodule path 'extern/imgui': checked out '814c6a194bcb1172df8b8ac9d6520ac0e77654dc'
+From https://github.com/charles-lunarg/vk-bootstrap
+ * branch            2e7c8e8323c0fe7efc96dc241610fcba35d8f530 -> FETCH_HEAD
+Submodule path 'extern/vk-bootstrap': checked out '2e7c8e8323c0fe7efc96dc241610fcba35d8f530'
+-- The C compiler identification is AppleClang 17.0.0.17000604
+-- The CXX compiler identification is AppleClang 17.0.0.17000604
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Warning at CMakeLists.txt:91 (message):
+  AMD FSR2 SDK not found at
+  /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/extern/FidelityFX-FSR2;
+  using internal fallback implementation.
+
+
+CMake Warning at CMakeLists.txt:226 (message):
+  AMD FidelityFX-SDK Kits headers not found at
+  /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/extern/FidelityFX-SDK/Kits/FidelityFX;
+  FSR3 framegen interface probe disabled.
+
+
+-- Found OpenSSL: /opt/homebrew/opt/openssl@3/lib/libcrypto.dylib (found version "3.6.2")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found ZLIB: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/libz.tbd (found version "1.2.12")
+-- Found PkgConfig: /opt/homebrew/bin/pkg-config (found version "2.5.1")
+-- Checking for modules 'libavformat;libavcodec;libswscale;libavutil'
+--   Found libavformat, version 62.3.100
+--   Found libavcodec, version 62.11.100
+--   Found libswscale, version 9.1.100
+--   Found libavutil, version 60.8.100
+-- Found Unicorn Engine: /opt/homebrew/lib/libunicorn.dylib
+-- Found glslc: /opt/homebrew/bin/glslc
+--   asset_extract tool: ENABLED
+--   wowee_editor tool: ENABLED
+-- 
+-- Wowee Configuration:
+--   C++ Standard: 20
+--   Build Type: Release
+--   SDL2: 2.32.10
+--   OpenSSL: 3.6.2
+--   ImGui: /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/extern/imgui
+--   ASAN: OFF
+-- 
+-- Configuring done (1.7s)
+-- Generating done (0.2s)
+-- Build files have been written to: /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/build-p0
+[  0%] Building CXX object CMakeFiles/asset_extract.dir/tools/asset_extract/main.cpp.o
+[  0%] Building CXX object CMakeFiles/asset_extract.dir/tools/asset_extract/extractor.cpp.o
+[  0%] Building CXX object CMakeFiles/dbc_to_csv.dir/tools/dbc_to_csv/main.cpp.o
+[  0%] Compiling SPIR-V: basic.frag.glsl -> basic.frag.spv
+[  0%] Generating opcode registry include fragments
+[  0%] Building CXX object CMakeFiles/world_entry_probe.dir/tools/world_entry_probe/main.cpp.o
+[  0%] Building CXX object CMakeFiles/auth_probe.dir/tools/auth_probe/main.cpp.o
+[  0%] Building CXX object CMakeFiles/auth_login_probe.dir/tools/auth_login_probe/main.cpp.o
+[  0%] Building CXX object CMakeFiles/imgui.dir/extern/imgui/imgui.cpp.o
+[  0%] Building CXX object CMakeFiles/vk-bootstrap.dir/extern/vk-bootstrap/src/VkBootstrap.cpp.o
+[  0%] Building CXX object CMakeFiles/asset_extract.dir/tools/asset_extract/path_mapper.cpp.o
+[  0%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lapi.c.o
+[  0%] Building CXX object tests/CMakeFiles/catch2_main.dir/__/extern/catch2/catch_amalgamated.cpp.o
+[  0%] Building CXX object CMakeFiles/blp_convert.dir/tools/blp_convert/main.cpp.o
+generated: canonical=1387 aliases=42 -> include/game/opcode_*_generated.inc
+[  0%] Built target opcodes-generate
+[  0%] Building CXX object CMakeFiles/world_entry_probe.dir/src/auth/auth_packets.cpp.o
+[  0%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lcode.c.o
+[  1%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/ldebug.c.o
+[  1%] Building CXX object CMakeFiles/asset_extract.dir/tools/asset_extract/manifest_writer.cpp.o
+[  1%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/ldo.c.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/blp_convert/main.cpp:6:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/extern/stb_image_write.h:776:13: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  776 |       len = sprintf(buffer, "EXPOSURE=          1.0000000000000\n\n-Y %d +X %d\n", y, x);
+      |             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[  1%] Compiling SPIR-V: basic.vert.glsl -> basic.vert.spv
+[  1%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/ldump.c.o
+[  1%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lfunc.c.o
+[  1%] Compiling SPIR-V: celestial.frag.glsl -> celestial.frag.spv
+[  1%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lgc.c.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/world_entry_probe/main.cpp:24:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+[  1%] Compiling SPIR-V: celestial.vert.glsl -> celestial.vert.spv
+[  1%] Compiling SPIR-V: character.frag.glsl -> character.frag.spv
+[  1%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/llex.c.o
+[  1%] Building CXX object CMakeFiles/auth_probe.dir/src/auth/auth_packets.cpp.o
+[  1%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lmem.c.o
+[  1%] Compiling SPIR-V: character.vert.glsl -> character.vert.spv
+[  1%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lobject.c.o
+[  1%] Compiling SPIR-V: character_shadow.frag.glsl -> character_shadow.frag.spv
+[  1%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lopcodes.c.o
+[  2%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lparser.c.o
+[  2%] Compiling SPIR-V: character_shadow.vert.glsl -> character_shadow.vert.spv
+[  2%] Building CXX object CMakeFiles/dbc_to_csv.dir/src/pipeline/dbc_loader.cpp.o
+[  2%] Compiling SPIR-V: charge_dust.frag.glsl -> charge_dust.frag.spv
+[  2%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lstate.c.o
+[  2%] Compiling SPIR-V: charge_dust.vert.glsl -> charge_dust.vert.spv
+[  2%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lstring.c.o
+[  2%] Compiling SPIR-V: charge_ribbon.frag.glsl -> charge_ribbon.frag.spv
+[  3%] Building CXX object CMakeFiles/asset_extract.dir/tools/asset_extract/open_format_emitter.cpp.o
+[  3%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/ltable.c.o
+[  3%] Building CXX object CMakeFiles/world_entry_probe.dir/src/auth/auth_opcodes.cpp.o
+[  3%] Building CXX object CMakeFiles/auth_login_probe.dir/src/auth/auth_packets.cpp.o
+[  3%] Compiling SPIR-V: charge_ribbon.vert.glsl -> charge_ribbon.vert.spv
+[  3%] Building CXX object CMakeFiles/world_entry_probe.dir/src/auth/crypto.cpp.o
+[  3%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/ltm.c.o
+[  3%] Compiling SPIR-V: clouds.frag.glsl -> clouds.frag.spv
+[  3%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lundump.c.o
+[  3%] Compiling SPIR-V: clouds.vert.glsl -> clouds.vert.spv
+[  3%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lvm.c.o
+[  3%] Compiling SPIR-V: editor_water.frag.glsl -> editor_water.frag.spv
+[  3%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lzio.c.o
+[  3%] Compiling SPIR-V: editor_water.vert.glsl -> editor_water.vert.spv
+[  3%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lauxlib.c.o
+[  3%] Compiling SPIR-V: fsr2_accumulate.comp.glsl -> fsr2_accumulate.comp.spv
+[  3%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lbaselib.c.o
+[  3%] Compiling SPIR-V: fsr2_motion.comp.glsl -> fsr2_motion.comp.spv
+[  3%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/ldblib.c.o
+[  3%] Compiling SPIR-V: fsr2_sharpen.frag.glsl -> fsr2_sharpen.frag.spv
+[  3%] Building CXX object CMakeFiles/world_entry_probe.dir/src/auth/big_num.cpp.o
+[  3%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/liolib.c.o
+[  4%] Compiling SPIR-V: fsr_easu.frag.glsl -> fsr_easu.frag.spv
+[  4%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lmathlib.c.o
+[  4%] Building CXX object CMakeFiles/asset_extract.dir/src/pipeline/dbc_loader.cpp.o
+[  4%] Compiling SPIR-V: fsr_rcas.frag.glsl -> fsr_rcas.frag.spv
+[  4%] Building CXX object CMakeFiles/auth_probe.dir/src/auth/auth_opcodes.cpp.o
+[  4%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/loslib.c.o
+[  4%] Building CXX object CMakeFiles/auth_probe.dir/src/auth/crypto.cpp.o
+1 warning generated.
+[  4%] Compiling SPIR-V: fxaa.frag.glsl -> fxaa.frag.spv
+[  4%] Building CXX object CMakeFiles/world_entry_probe.dir/src/auth/srp.cpp.o
+[  5%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/ltablib.c.o
+[  5%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/lstrlib.c.o
+[  5%] Compiling SPIR-V: hiz_build.comp.glsl -> hiz_build.comp.spv
+[  5%] Linking CXX static library lib/libvk-bootstrap.a
+[  5%] Compiling SPIR-V: lens_flare.frag.glsl -> lens_flare.frag.spv
+[  5%] Built target vk-bootstrap
+[  5%] Building C object CMakeFiles/lua51.dir/extern/lua-5.1.5/src/linit.c.o
+[  5%] Building CXX object CMakeFiles/imgui.dir/extern/imgui/imgui_draw.cpp.o
+[  5%] Building CXX object CMakeFiles/auth_login_probe.dir/src/auth/auth_opcodes.cpp.o
+[  5%] Compiling SPIR-V: lens_flare.vert.glsl -> lens_flare.vert.spv
+[  5%] Linking C static library lib/liblua51.a
+[  5%] Building CXX object CMakeFiles/auth_login_probe.dir/src/auth/crypto.cpp.o
+[  5%] Compiling SPIR-V: lightning_bolt.frag.glsl -> lightning_bolt.frag.spv
+[  5%] Built target lua51
+[  5%] Building CXX object CMakeFiles/dbc_to_csv.dir/src/core/logger.cpp.o
+[  5%] Compiling SPIR-V: lightning_bolt.vert.glsl -> lightning_bolt.vert.spv
+[  5%] Building CXX object CMakeFiles/auth_probe.dir/src/network/packet.cpp.o
+[  5%] Building CXX object CMakeFiles/asset_extract.dir/src/pipeline/blp_loader.cpp.o
+[  5%] Compiling SPIR-V: lightning_flash.frag.glsl -> lightning_flash.frag.spv
+[  5%] Building CXX object CMakeFiles/imgui.dir/extern/imgui/imgui_tables.cpp.o
+[  5%] Compiling SPIR-V: lightning_flash.vert.glsl -> lightning_flash.vert.spv
+[  5%] Compiling SPIR-V: m2.frag.glsl -> m2.frag.spv
+[  6%] Compiling SPIR-V: m2.vert.glsl -> m2.vert.spv
+[  6%] Compiling SPIR-V: m2_cull.comp.glsl -> m2_cull.comp.spv
+1 warning generated.
+[  6%] Compiling SPIR-V: m2_cull_hiz.comp.glsl -> m2_cull_hiz.comp.spv
+[  6%] Building CXX object CMakeFiles/blp_convert.dir/src/pipeline/blp_loader.cpp.o
+[  6%] Building CXX object CMakeFiles/auth_login_probe.dir/src/auth/integrity.cpp.o
+[  6%] Compiling SPIR-V: m2_particle.frag.glsl -> m2_particle.frag.spv
+[  6%] Building CXX object CMakeFiles/auth_probe.dir/src/network/socket.cpp.o
+[  6%] Compiling SPIR-V: m2_particle.vert.glsl -> m2_particle.vert.spv
+[  6%] Compiling SPIR-V: m2_ribbon.frag.glsl -> m2_ribbon.frag.spv
+[  6%] Building CXX object CMakeFiles/world_entry_probe.dir/src/auth/rc4.cpp.o
+[  6%] Building CXX object CMakeFiles/imgui.dir/extern/imgui/imgui_widgets.cpp.o
+[  6%] Compiling SPIR-V: m2_ribbon.vert.glsl -> m2_ribbon.vert.spv
+[  6%] Building CXX object CMakeFiles/imgui.dir/extern/imgui/imgui_demo.cpp.o
+[  6%] Building CXX object CMakeFiles/asset_extract.dir/src/pipeline/m2_loader.cpp.o
+[  6%] Compiling SPIR-V: m2_smoke.frag.glsl -> m2_smoke.frag.spv
+[  6%] Compiling SPIR-V: m2_smoke.vert.glsl -> m2_smoke.vert.spv
+[  6%] Building CXX object CMakeFiles/blp_convert.dir/src/core/logger.cpp.o
+[  6%] Compiling SPIR-V: minimap_display.frag.glsl -> minimap_display.frag.spv
+[  6%] Building CXX object CMakeFiles/auth_probe.dir/src/network/tcp_socket.cpp.o
+[  6%] Compiling SPIR-V: minimap_display.vert.glsl -> minimap_display.vert.spv
+[  7%] Linking CXX executable bin/dbc_to_csv
+[  7%] Built target dbc_to_csv
+[  7%] Building CXX object CMakeFiles/auth_login_probe.dir/src/auth/big_num.cpp.o
+[  8%] Compiling SPIR-V: minimap_tile.frag.glsl -> minimap_tile.frag.spv
+[  8%] Compiling SPIR-V: minimap_tile.vert.glsl -> minimap_tile.vert.spv
+[  8%] Building CXX object CMakeFiles/world_entry_probe.dir/src/auth/vanilla_crypt.cpp.o
+[  8%] Compiling SPIR-V: mount_dust.frag.glsl -> mount_dust.frag.spv
+[  8%] Building CXX object CMakeFiles/auth_login_probe.dir/src/auth/srp.cpp.o
+[  8%] Compiling SPIR-V: mount_dust.vert.glsl -> mount_dust.vert.spv
+[  8%] Compiling SPIR-V: overlay.frag.glsl -> overlay.frag.spv
+[  8%] Building CXX object CMakeFiles/imgui.dir/extern/imgui/backends/imgui_impl_sdl2.cpp.o
+[  8%] Compiling SPIR-V: postprocess.frag.glsl -> postprocess.frag.spv
+[  8%] Compiling SPIR-V: postprocess.vert.glsl -> postprocess.vert.spv
+[  9%] Building CXX object CMakeFiles/auth_probe.dir/src/core/logger.cpp.o
+[  9%] Compiling SPIR-V: quest_marker.frag.glsl -> quest_marker.frag.spv
+[ 10%] Building CXX object CMakeFiles/auth_login_probe.dir/src/network/packet.cpp.o
+[ 10%] Compiling SPIR-V: quest_marker.vert.glsl -> quest_marker.vert.spv
+[ 10%] Compiling SPIR-V: selection_circle.frag.glsl -> selection_circle.frag.spv
+[ 10%] Building CXX object CMakeFiles/world_entry_probe.dir/src/network/packet.cpp.o
+[ 10%] Building CXX object CMakeFiles/asset_extract.dir/src/pipeline/wmo_loader.cpp.o
+[ 10%] Compiling SPIR-V: selection_circle.vert.glsl -> selection_circle.vert.spv
+[ 10%] Compiling SPIR-V: shadow.frag.glsl -> shadow.frag.spv
+[ 10%] Linking CXX executable bin/blp_convert
+[ 11%] Compiling SPIR-V: shadow.vert.glsl -> shadow.vert.spv
+[ 11%] Built target blp_convert
+[ 11%] Building CXX object CMakeFiles/imgui.dir/extern/imgui/backends/imgui_impl_vulkan.cpp.o
+[ 11%] Building CXX object CMakeFiles/auth_login_probe.dir/src/network/socket.cpp.o
+[ 11%] Compiling SPIR-V: skybox.frag.glsl -> skybox.frag.spv
+[ 11%] Compiling SPIR-V: skybox.vert.glsl -> skybox.vert.spv
+[ 12%] Building CXX object CMakeFiles/world_entry_probe.dir/src/network/socket.cpp.o
+[ 12%] Compiling SPIR-V: starfield.frag.glsl -> starfield.frag.spv
+[ 12%] Building CXX object CMakeFiles/asset_extract.dir/src/pipeline/adt_loader.cpp.o
+[ 12%] Compiling SPIR-V: starfield.vert.glsl -> starfield.vert.spv
+[ 12%] Compiling SPIR-V: swim_bubble.frag.glsl -> swim_bubble.frag.spv
+[ 12%] Building CXX object CMakeFiles/auth_login_probe.dir/src/network/tcp_socket.cpp.o
+[ 12%] Building CXX object CMakeFiles/world_entry_probe.dir/src/network/tcp_socket.cpp.o
+[ 12%] Compiling SPIR-V: swim_bubble.vert.glsl -> swim_bubble.vert.spv
+[ 12%] Building CXX object CMakeFiles/world_entry_probe.dir/src/network/world_socket.cpp.o
+[ 12%] Compiling SPIR-V: swim_insect.frag.glsl -> swim_insect.frag.spv
+[ 12%] Compiling SPIR-V: swim_ripple.frag.glsl -> swim_ripple.frag.spv
+[ 12%] Building CXX object CMakeFiles/asset_extract.dir/src/pipeline/wowee_model.cpp.o
+[ 12%] Building CXX object CMakeFiles/auth_login_probe.dir/src/core/logger.cpp.o
+[ 12%] Compiling SPIR-V: swim_ripple.vert.glsl -> swim_ripple.vert.spv
+[ 12%] Building CXX object CMakeFiles/world_entry_probe.dir/src/game/world_packets.cpp.o
+[ 13%] Building CXX object CMakeFiles/asset_extract.dir/src/pipeline/wowee_building.cpp.o
+[ 13%] Compiling SPIR-V: terrain.frag.glsl -> terrain.frag.spv
+[ 13%] Linking CXX executable bin/auth_probe
+[ 14%] Compiling SPIR-V: terrain.vert.glsl -> terrain.vert.spv
+[ 14%] Built target auth_probe
+[ 14%] Linking CXX static library lib/libimgui.a
+[ 14%] Building CXX object CMakeFiles/world_entry_probe.dir/src/game/world_packets_entity.cpp.o
+[ 14%] Compiling SPIR-V: water.frag.glsl -> water.frag.spv
+[ 14%] Built target imgui
+[ 14%] Building CXX object CMakeFiles/asset_extract.dir/src/pipeline/wowee_collision.cpp.o
+[ 14%] Compiling SPIR-V: water.vert.glsl -> water.vert.spv
+[ 14%] Compiling SPIR-V: weather.frag.glsl -> weather.frag.spv
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/network/world_socket.cpp:1:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+[ 14%] Compiling SPIR-V: weather.vert.glsl -> weather.vert.spv
+[ 14%] Compiling SPIR-V: wmo.frag.glsl -> wmo.frag.spv
+[ 14%] Compiling SPIR-V: wmo.vert.glsl -> wmo.vert.spv
+[ 14%] Compiling SPIR-V: wmo_occlusion.frag.glsl -> wmo_occlusion.frag.spv
+[ 14%] Building CXX object CMakeFiles/world_entry_probe.dir/src/game/opcode_table.cpp.o
+[ 14%] Building CXX object CMakeFiles/world_entry_probe.dir/src/game/character.cpp.o
+[ 14%] Compiling SPIR-V: wmo_occlusion.vert.glsl -> wmo_occlusion.vert.spv
+[ 14%] Compiling SPIR-V: world_map.frag.glsl -> world_map.frag.spv
+[ 14%] Building CXX object CMakeFiles/asset_extract.dir/src/core/logger.cpp.o
+[ 14%] Compiling SPIR-V: world_map.vert.glsl -> world_map.vert.spv
+[ 14%] Linking CXX executable bin/auth_login_probe
+[ 15%] Compiling SPIR-V: world_map_fog.frag.glsl -> world_map_fog.frag.spv
+[ 15%] Built target auth_login_probe
+[ 15%] Building CXX object CMakeFiles/world_entry_probe.dir/src/game/spline_packet.cpp.o
+[ 15%] Built target wowee_shaders
+[ 15%] Building CXX object CMakeFiles/world_entry_probe.dir/src/core/logger.cpp.o
+[ 15%] Building CXX object CMakeFiles/wowee.dir/src/core/application.cpp.o
+[ 15%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/main.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee.dir/src/core/entity_spawner.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_gen_audio.cpp.o
+1 warning generated.
+[ 16%] Building CXX object CMakeFiles/wowee.dir/src/core/entity_spawner_player.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee.dir/src/core/entity_spawner_processing.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_packs.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_audits.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee.dir/src/core/appearance_composer.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee.dir/src/core/world_loader.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee.dir/src/core/npc_interaction_callback_handler.cpp.o
+[ 16%] Linking CXX executable bin/world_entry_probe
+[ 16%] Built target world_entry_probe
+[ 16%] Linking CXX executable bin/asset_extract
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_readmes.cpp.o
+[ 16%] Built target asset_extract
+[ 16%] Building CXX object CMakeFiles/wowee.dir/src/core/audio_callback_handler.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee.dir/src/core/entity_spawn_callback_handler.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/main.cpp:19:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:66:59: warning: class 'WMOModel' was previously declared as a struct; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   66 |     static bool toWMOModel(const WoweeBuilding& building, class WMOModel& outModel);
+      |                                                           ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/rendering/wmo_renderer.hpp:18:12: note: previous use is here
+   18 |     struct WMOModel;
+      |            ^
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/main.cpp:19:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:69:40: warning: class 'WMOModel' was previously declared as a struct; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   69 |     static WoweeBuilding fromWMO(const class WMOModel& wmo, const std::string& name = "");
+      |                                        ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/rendering/wmo_renderer.hpp:18:12: note: previous use is here
+   18 |     struct WMOModel;
+      |            ^
+2 warnings generated.
+[ 16%] Building CXX object CMakeFiles/wowee.dir/src/core/animation_callback_handler.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee.dir/src/core/transport_callback_handler.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_inventory.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee.dir/src/core/world_entry_callback_handler.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_project_inventory.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_help.cpp.o
+[ 16%] Building CXX object CMakeFiles/wowee.dir/src/core/ui_screen_callback_handler.cpp.o
+[ 17%] Building CXX object CMakeFiles/wowee.dir/src/core/window.cpp.o
+[ 17%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_gen_texture.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_gen_mesh.cpp.o
+[ 18%] Linking CXX static library ../lib/libcatch2_main.a
+[ 18%] Built target catch2_main
+[ 18%] Building CXX object CMakeFiles/wowee.dir/src/core/input.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee.dir/src/core/logger.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_mesh_io.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee.dir/src/core/memory_monitor.cpp.o
+[ 18%] Building CXX object tests/CMakeFiles/test_packet.dir/test_packet.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_mesh_edit.cpp.o
+[ 18%] Building CXX object tests/CMakeFiles/test_srp.dir/test_srp.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/core/world_entry_callback_handler.cpp:391:40: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  391 |     gameHandler_.setBindPointCallback([this](uint32_t mapId, float x, float y, float z) {
+      |                                        ^~~~
+[ 18%] Building CXX object tests/CMakeFiles/test_packet.dir/__/src/core/logger.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_wom_info.cpp.o
+[ 18%] Building CXX object tests/CMakeFiles/test_srp.dir/__/src/core/logger.cpp.o
+[ 18%] Building CXX object tests/CMakeFiles/test_packet.dir/__/src/network/packet.cpp.o
+[ 18%] Building CXX object tests/CMakeFiles/test_spline.dir/test_spline.cpp.o
+1 warning generated.
+[ 18%] Building CXX object CMakeFiles/wowee.dir/src/math/spline.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_format_validate.cpp.o
+[ 18%] Building CXX object tests/CMakeFiles/test_srp.dir/__/src/auth/srp.cpp.o
+[ 18%] Building CXX object tests/CMakeFiles/test_transport_path_repo.dir/test_transport_path_repo.cpp.o
+[ 18%] Linking CXX executable ../bin/test_packet
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_convert.cpp.o
+[ 18%] Built target test_packet
+[ 18%] Building CXX object tests/CMakeFiles/test_spline.dir/__/src/core/logger.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_format_info.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee.dir/src/network/socket.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_pack.cpp.o
+[ 18%] Building CXX object tests/CMakeFiles/test_srp.dir/__/src/auth/big_num.cpp.o
+[ 18%] Building CXX object tests/CMakeFiles/test_transport_path_repo.dir/__/src/core/logger.cpp.o
+[ 18%] Building CXX object CMakeFiles/wowee.dir/src/network/packet.cpp.o
+[ 18%] Building CXX object tests/CMakeFiles/test_opcode_table.dir/test_opcode_table.cpp.o
+[ 19%] Building CXX object tests/CMakeFiles/test_spline.dir/__/src/math/spline.cpp.o
+[ 19%] Building CXX object tests/CMakeFiles/test_srp.dir/__/src/auth/crypto.cpp.o
+[ 19%] Building CXX object tests/CMakeFiles/test_transport_path_repo.dir/__/src/game/transport_path_repository.cpp.o
+[ 19%] Building CXX object CMakeFiles/wowee.dir/src/network/tcp_socket.cpp.o
+[ 19%] Building CXX object tests/CMakeFiles/test_entity.dir/test_entity.cpp.o
+[ 19%] Building CXX object CMakeFiles/wowee.dir/src/network/world_socket.cpp.o
+[ 20%] Building CXX object tests/CMakeFiles/test_transport_path_repo.dir/__/src/math/spline.cpp.o
+[ 20%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_content_info.cpp.o
+[ 20%] Linking CXX executable ../bin/test_srp
+[ 20%] Building CXX object tests/CMakeFiles/test_opcode_table.dir/__/src/core/logger.cpp.o
+[ 20%] Built target test_srp
+[ 20%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_info.cpp.o
+[ 20%] Building CXX object tests/CMakeFiles/test_spline.dir/__/src/game/spline_packet.cpp.o
+[ 20%] Building CXX object tests/CMakeFiles/test_dbc_loader.dir/test_dbc_loader.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/network/world_socket.cpp:1:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+[ 20%] Building CXX object tests/CMakeFiles/test_opcode_table.dir/__/src/game/opcode_table.cpp.o
+[ 20%] Building CXX object CMakeFiles/wowee.dir/src/auth/auth_handler.cpp.o
+[ 20%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_data_tree.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/network/world_socket.cpp:34:23: warning: unused variable 'kCloseTraceEnv' [-Wunused-const-variable]
+   34 | constexpr const char* kCloseTraceEnv = "WOWEE_NET_CLOSE_TRACE";
+      |                       ^~~~~~~~~~~~~~
+[ 20%] Building CXX object tests/CMakeFiles/test_transport_path_repo.dir/__/src/pipeline/dbc_loader.cpp.o
+[ 20%] Building CXX object tests/CMakeFiles/test_spline.dir/__/src/network/packet.cpp.o
+2 warnings generated.
+[ 20%] Building CXX object CMakeFiles/wowee.dir/src/auth/auth_opcodes.cpp.o
+[ 21%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_diff.cpp.o
+[ 21%] Building CXX object tests/CMakeFiles/test_entity.dir/__/src/core/logger.cpp.o
+[ 21%] Building CXX object tests/CMakeFiles/test_entity.dir/__/src/game/entity.cpp.o
+[ 21%] Building CXX object tests/CMakeFiles/test_m2_structs.dir/test_m2_structs.cpp.o
+[ 22%] Building CXX object CMakeFiles/wowee.dir/src/auth/auth_packets.cpp.o
+[ 22%] Linking CXX executable ../bin/test_spline
+[ 22%] Built target test_spline
+[ 22%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spawn_audit.cpp.o
+[ 22%] Building CXX object tests/CMakeFiles/test_blp_loader.dir/test_blp_loader.cpp.o
+[ 22%] Linking CXX executable ../bin/test_opcode_table
+[ 22%] Building CXX object tests/CMakeFiles/test_dbc_loader.dir/__/src/core/logger.cpp.o
+[ 22%] Built target test_opcode_table
+[ 22%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_items.cpp.o
+[ 22%] Building CXX object tests/CMakeFiles/test_entity.dir/__/src/math/spline.cpp.o
+[ 22%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_extract_info.cpp.o
+[ 22%] Building CXX object tests/CMakeFiles/test_dbc_loader.dir/__/src/pipeline/dbc_loader.cpp.o
+[ 22%] Building CXX object CMakeFiles/wowee.dir/src/auth/pin_auth.cpp.o
+[ 22%] Linking CXX executable ../bin/test_entity
+[ 22%] Built target test_entity
+[ 22%] Building CXX object tests/CMakeFiles/test_frustum.dir/test_frustum.cpp.o
+[ 22%] Building CXX object tests/CMakeFiles/test_blp_loader.dir/__/src/core/logger.cpp.o
+[ 22%] Building CXX object CMakeFiles/wowee.dir/src/auth/integrity.cpp.o
+[ 22%] Building CXX object tests/CMakeFiles/test_blp_loader.dir/__/src/pipeline/blp_loader.cpp.o
+[ 23%] Linking CXX executable ../bin/test_m2_structs
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/cli_extract_info.cpp:114:17: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  113 |     std::printf("  BLP textures : %lu  (%lu PNG sidecar = %.1f%% open)\n",
+      |                                   ~~~
+      |                                   %llu
+  114 |                 blpCount, pngSidecar, pct(pngSidecar, blpCount));
+      |                 ^~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/cli_extract_info.cpp:114:27: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  113 |     std::printf("  BLP textures : %lu  (%lu PNG sidecar = %.1f%% open)\n",
+      |                                         ~~~
+      |                                         %llu
+  114 |                 blpCount, pngSidecar, pct(pngSidecar, blpCount));
+      |                           ^~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/cli_extract_info.cpp:116:17: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  115 |     std::printf("  DBC tables   : %lu  (%lu JSON sidecar = %.1f%% open)\n",
+      |                                   ~~~
+      |                                   %llu
+  116 |                 dbcCount, jsonSidecar, pct(jsonSidecar, dbcCount));
+      |                 ^~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/cli_extract_info.cpp:116:27: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  115 |     std::printf("  DBC tables   : %lu  (%lu JSON sidecar = %.1f%% open)\n",
+      |                                         ~~~
+      |                                         %llu
+  116 |                 dbcCount, jsonSidecar, pct(jsonSidecar, dbcCount));
+      |                           ^~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/cli_extract_info.cpp:118:17: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  117 |     std::printf("  M2 models    : %lu  (%lu WOM sidecar = %.1f%% open)\n",
+      |                                   ~~~
+      |                                   %llu
+  118 |                 m2Count, womSidecar, pct(womSidecar, m2Count));
+      |                 ^~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/cli_extract_info.cpp:118:26: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  117 |     std::printf("  M2 models    : %lu  (%lu WOM sidecar = %.1f%% open)\n",
+      |                                         ~~~
+      |                                         %llu
+  118 |                 m2Count, womSidecar, pct(womSidecar, m2Count));
+      |                          ^~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/cli_extract_info.cpp:120:17: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  119 |     std::printf("  WMO buildings: %lu  (%lu WOB sidecar = %.1f%% open)\n",
+      |                                   ~~~
+      |                                   %llu
+  120 |                 wmoCount, wobSidecar, pct(wobSidecar, wmoCount));
+      |                 ^~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/cli_extract_info.cpp:120:27: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  119 |     std::printf("  WMO buildings: %lu  (%lu WOB sidecar = %.1f%% open)\n",
+      |                                         ~~~
+      |                                         %llu
+  120 |                 wmoCount, wobSidecar, pct(wobSidecar, wmoCount));
+      |                           ^~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/cli_extract_info.cpp:122:17: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  121 |     std::printf("  ADT terrain  : %lu  (%lu WHM sidecar = %.1f%% open)\n",
+      |                                   ~~~
+      |                                   %llu
+  122 |                 adtCount, whmSidecar, pct(whmSidecar, adtCount));
+      |                 ^~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/cli_extract_info.cpp:122:27: warning: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Wformat]
+  121 |     std::printf("  ADT terrain  : %lu  (%lu WHM sidecar = %.1f%% open)\n",
+      |                                         ~~~
+      |                                         %llu
+  122 |                 adtCount, whmSidecar, pct(whmSidecar, adtCount));
+      |                           ^~~~~~~~~~
+[ 23%] Built target test_m2_structs
+[ 23%] Building CXX object tests/CMakeFiles/test_frustum.dir/__/src/rendering/frustum.cpp.o
+[ 23%] Building CXX object tests/CMakeFiles/test_animation_ids.dir/test_animation_ids.cpp.o
+[ 23%] Building CXX object CMakeFiles/wowee.dir/src/auth/srp.cpp.o
+[ 23%] Linking CXX executable ../bin/test_transport_path_repo
+[ 23%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_export.cpp.o
+[ 23%] Built target test_transport_path_repo
+[ 23%] Building CXX object tests/CMakeFiles/test_animation_ids.dir/__/src/core/logger.cpp.o
+[ 23%] Building CXX object CMakeFiles/wowee.dir/src/auth/big_num.cpp.o
+[ 24%] Linking CXX executable ../bin/test_frustum
+[ 24%] Built target test_frustum
+[ 24%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_migrate.cpp.o
+[ 24%] Building CXX object tests/CMakeFiles/test_animation_ids.dir/__/src/rendering/animation/animation_ids.cpp.o
+[ 24%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_bake.cpp.o
+[ 24%] Linking CXX executable ../bin/test_blp_loader
+[ 24%] Built target test_blp_loader
+[ 24%] Building CXX object CMakeFiles/wowee.dir/src/auth/crypto.cpp.o
+[ 24%] Building CXX object CMakeFiles/wowee.dir/src/auth/rc4.cpp.o
+[ 24%] Building CXX object CMakeFiles/wowee.dir/src/auth/vanilla_crypt.cpp.o
+[ 24%] Building CXX object CMakeFiles/wowee.dir/src/game/expansion_profile.cpp.o
+[ 24%] Building CXX object tests/CMakeFiles/test_locomotion_fsm.dir/test_locomotion_fsm.cpp.o
+[ 24%] Building CXX object tests/CMakeFiles/test_animation_ids.dir/__/src/pipeline/dbc_loader.cpp.o
+[ 24%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_convert_single.cpp.o
+[ 24%] Building CXX object CMakeFiles/wowee.dir/src/game/opcode_table.cpp.o
+[ 24%] Building CXX object tests/CMakeFiles/test_combat_fsm.dir/test_combat_fsm.cpp.o
+[ 24%] Linking CXX executable ../bin/test_dbc_loader
+[ 24%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_validate_interop.cpp.o
+10 warnings generated.
+[ 24%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_glb_inspect.cpp.o
+[ 24%] Built target test_dbc_loader
+[ 24%] Building CXX object tests/CMakeFiles/test_locomotion_fsm.dir/__/src/core/logger.cpp.o
+[ 24%] Building CXX object CMakeFiles/wowee.dir/src/game/update_field_table.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/cli_convert_single.cpp:6:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wmo_loader.hpp:177:1: warning: 'WMOModel' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+  177 | struct WMOModel {
+      | ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:66:59: note: did you mean struct here?
+   66 |     static bool toWMOModel(const WoweeBuilding& building, class WMOModel& outModel);
+      |                                                           ^~~~~
+      |                                                           struct
+[ 25%] Building CXX object tests/CMakeFiles/test_combat_fsm.dir/__/src/core/logger.cpp.o
+[ 26%] Building CXX object CMakeFiles/wowee.dir/src/game/game_handler.cpp.o
+[ 26%] Building CXX object CMakeFiles/wowee.dir/src/game/game_handler_packets.cpp.o
+[ 26%] Building CXX object tests/CMakeFiles/test_combat_fsm.dir/__/src/rendering/animation/combat_fsm.cpp.o
+[ 26%] Building CXX object tests/CMakeFiles/test_locomotion_fsm.dir/__/src/rendering/animation/locomotion_fsm.cpp.o
+[ 26%] Building CXX object CMakeFiles/wowee.dir/src/game/game_handler_callbacks.cpp.o
+[ 26%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_wom_io.cpp.o
+[ 26%] Linking CXX executable ../bin/test_locomotion_fsm
+[ 26%] Built target test_locomotion_fsm
+[ 26%] Building CXX object tests/CMakeFiles/test_activity_fsm.dir/test_activity_fsm.cpp.o
+[ 26%] Building CXX object CMakeFiles/wowee.dir/src/game/chat_handler.cpp.o
+[ 26%] Linking CXX executable ../bin/test_combat_fsm
+[ 26%] Built target test_combat_fsm
+[ 26%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_world_io.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_info_tree.cpp.o
+[ 27%] Linking CXX executable ../bin/test_animation_ids
+[ 27%] Built target test_animation_ids
+[ 27%] Building CXX object tests/CMakeFiles/test_activity_fsm.dir/__/src/core/logger.cpp.o
+[ 27%] Building CXX object tests/CMakeFiles/test_activity_fsm.dir/__/src/rendering/animation/activity_fsm.cpp.o
+1 warning generated.
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_info_bytes.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_info_extents.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler.cpp:27:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+[ 27%] Building CXX object CMakeFiles/wowee.dir/src/game/stormbreak_record.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_info_water.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_info_density.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler_packets.cpp:27:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler_callbacks.cpp:27:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler_packets.cpp:245:65: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  245 |     dispatchTable_[Opcode::SMSG_WORLD_STATE_UI_TIMER_UPDATE] = [this](network::Packet& packet) {
+      |                                                                 ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler_packets.cpp:355:57: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  355 |     dispatchTable_[Opcode::SMSG_LEARNED_DANCE_MOVES] = [this](network::Packet& packet) {
+      |                                                         ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler_packets.cpp:440:63: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  440 |     dispatchTable_[Opcode::SMSG_CLEAR_FAR_SIGHT_IMMEDIATE] = [this](network::Packet& /*packet*/) {
+      |                                                               ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler_packets.cpp:498:55: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  498 |     dispatchTable_[Opcode::SMSG_DEATH_RELEASE_LOC] = [this](network::Packet& packet) {
+      |                                                       ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler_packets.cpp:535:58: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  535 |     dispatchTable_[Opcode::SMSG_CHANNEL_MEMBER_COUNT] = [this](network::Packet& packet) {
+      |                                                          ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler_packets.cpp:561:54: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  561 |     dispatchTable_[Opcode::SMSG_GAMETIMEBIAS_SET] = [this](network::Packet& packet) {
+      |                                                      ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler_packets.cpp:772:59: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  772 |     dispatchTable_[Opcode::SMSG_FEATURE_SYSTEM_STATUS] = [this](network::Packet& packet) {
+      |                                                           ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler_packets.cpp:812:54: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  812 |     dispatchTable_[Opcode::SMSG_TRANSFER_PENDING] = [this](network::Packet& packet) {
+      |                                                      ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler_packets.cpp:906:54: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  906 |     dispatchTable_[Opcode::SMSG_ITEM_TIME_UPDATE] = [this](network::Packet& packet) {
+      |                                                      ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler_packets.cpp:928:56: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  928 |     dispatchTable_[Opcode::SMSG_CANCEL_AUTO_REPEAT] = [this](network::Packet& /*packet*/) {
+      |                                                        ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler_packets.cpp:1395:55: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+ 1395 |     dispatchTable_[Opcode::SMSG_MOUNTSPECIAL_ANIM] = [this](network::Packet& packet) { (void)packet.readPackedGuid(); };
+      |                                                       ^~~~
+[ 27%] Building CXX object CMakeFiles/wowee.dir/src/game/movement_handler.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/chat_handler.cpp:8:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+[ 27%] Linking CXX executable ../bin/test_activity_fsm
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_info_audio.cpp.o
+[ 27%] Built target test_activity_fsm
+[ 27%] Building CXX object tests/CMakeFiles/test_anim_capability.dir/test_anim_capability.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/game_handler_callbacks.cpp:2025:26: warning: unused variable 'kEmptyString' [-Wunused-const-variable]
+ 2025 | static const std::string kEmptyString;
+      |                          ^~~~~~~~~~~~
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_world_info.cpp.o
+[ 27%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_world_map.cpp.o
+2 warnings generated.
+[ 27%] Building CXX object CMakeFiles/wowee.dir/src/game/combat_handler.cpp.o
+[ 28%] Linking CXX executable ../bin/test_anim_capability
+[ 28%] Built target test_anim_capability
+[ 28%] Building CXX object tests/CMakeFiles/test_indoor_shadows.dir/test_indoor_shadows.cpp.o
+1 warning generated.
+[ 28%] Building CXX object CMakeFiles/wowee.dir/src/game/spell_handler.cpp.o
+[ 28%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_sound_catalog.cpp.o
+[ 28%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spawns_catalog.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/movement_handler.cpp:8:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/movement_handler.cpp:87:22: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+   87 |         table[op] = [this](network::Packet& packet) {
+      |                      ^~~~
+[ 28%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_items_catalog.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/movement_handler.cpp:234:22: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  234 |         table[op] = [this](network::Packet& packet) {
+      |                      ^~~~
+[ 29%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_loot_catalog.cpp.o
+[ 29%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_creatures_catalog.cpp.o
+1 warning generated.
+[ 29%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_quests_catalog.cpp.o
+[ 29%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_objects_catalog.cpp.o
+[ 29%] Linking CXX executable ../bin/test_indoor_shadows
+[ 29%] Built target test_indoor_shadows
+[ 29%] Building CXX object tests/CMakeFiles/test_transport_components.dir/test_transport_components.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/combat_handler.cpp:14:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/spell_handler.cpp:14:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+[ 29%] Building CXX object CMakeFiles/wowee.dir/src/game/inventory_handler.cpp.o
+[ 29%] Building CXX object tests/CMakeFiles/test_transport_components.dir/__/src/core/logger.cpp.o
+[ 29%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_factions_catalog.cpp.o
+[ 29%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_locks_catalog.cpp.o
+[ 29%] Building CXX object tests/CMakeFiles/test_transport_components.dir/__/src/game/transport_clock_sync.cpp.o
+3 warnings generated.
+[ 29%] Building CXX object CMakeFiles/wowee.dir/src/game/social_handler.cpp.o
+[ 29%] Building CXX object tests/CMakeFiles/test_world_map.dir/test_world_map.cpp.o
+1 warning generated.
+[ 29%] Building CXX object CMakeFiles/wowee.dir/src/game/quest_handler.cpp.o
+[ 29%] Building CXX object tests/CMakeFiles/test_transport_components.dir/__/src/game/transport_animator.cpp.o
+[ 29%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_skills_catalog.cpp.o
+[ 29%] Building CXX object tests/CMakeFiles/test_world_map_coordinate_projection.dir/test_world_map_coordinate_projection.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/inventory_handler.cpp:11:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/inventory_handler.cpp:208:35: warning: expression result unused [-Wunused-value]
+  208 |         /*int32_t  randProp   =*/ static_cast<int32_t>(packet.readUInt32());
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/inventory_handler.cpp:241:35: warning: expression result unused [-Wunused-value]
+  241 |         /*int32_t  randProp   =*/ static_cast<int32_t>(packet.readUInt32());
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/inventory_handler.cpp:280:46: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  280 |     table[Opcode::SMSG_LOOT_SLOT_CHANGED] = [this](network::Packet& packet) {
+      |                                              ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/inventory_handler.cpp:336:43: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  336 |     table[Opcode::SMSG_OPEN_CONTAINER] = [this](network::Packet& packet) {
+      |                                           ^~~~
+[ 29%] Building CXX object tests/CMakeFiles/test_transport_components.dir/__/src/math/spline.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/inventory_handler.cpp:567:39: warning: expression result unused [-Wunused-value]
+  567 |             /*int32_t  newCount   =*/ static_cast<int32_t>(packet.readUInt32());
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/inventory_handler.cpp:930:31: warning: expression result unused [-Wunused-value]
+  930 |     /*int32_t  randProp   =*/ static_cast<int32_t>(packet.readUInt32());
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 29%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spells_catalog.cpp.o
+[ 29%] Building CXX object CMakeFiles/wowee.dir/src/game/entity_controller.cpp.o
+12 warnings generated.
+[ 30%] Building CXX object CMakeFiles/wowee.dir/src/game/warden_handler.cpp.o
+[ 30%] Building CXX object tests/CMakeFiles/test_world_map_map_resolver.dir/test_world_map_map_resolver.cpp.o
+[ 30%] Linking CXX executable ../bin/test_transport_components
+[ 30%] Built target test_transport_components
+[ 30%] Building CXX object tests/CMakeFiles/test_world_map_coordinate_projection.dir/__/src/rendering/world_map/coordinate_projection.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/social_handler.cpp:10:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+[ 30%] Building CXX object tests/CMakeFiles/test_world_map_view_state_machine.dir/test_world_map_view_state_machine.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/social_handler.cpp:590:42: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+  590 |     table[Opcode::SMSG_DUEL_INBOUNDS] = [this](network::Packet& /*packet*/) {};
+      |                                          ^~~~
+[ 30%] Linking CXX executable ../bin/test_world_map
+[ 30%] Linking CXX executable ../bin/test_world_map_coordinate_projection
+[ 30%] Built target test_world_map
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/quest_handler.cpp:7:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+[ 30%] Building CXX object tests/CMakeFiles/test_world_map_exploration_state.dir/test_world_map_exploration_state.cpp.o
+[ 30%] Built target test_world_map_coordinate_projection
+[ 30%] Building CXX object CMakeFiles/wowee.dir/src/game/warden_crypto.cpp.o
+1 warning generated.
+[ 30%] Building CXX object tests/CMakeFiles/test_world_map_zone_metadata.dir/test_world_map_zone_metadata.cpp.o
+[ 30%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_achievements_catalog.cpp.o
+[ 30%] Building CXX object tests/CMakeFiles/test_world_map_map_resolver.dir/__/src/rendering/world_map/map_resolver.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/warden_handler.cpp:7:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/entity_controller.cpp:12:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/world_socket.hpp:56:10: warning: 'update' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   56 |     void update();
+      |          ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/network/socket.hpp:22:18: note: overridden virtual function is here
+   22 |     virtual void update() = 0;
+      |                  ^
+[ 30%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_trainers_catalog.cpp.o
+[ 30%] Building CXX object CMakeFiles/wowee.dir/src/game/warden_module.cpp.o
+[ 30%] Building CXX object tests/CMakeFiles/test_world_map_view_state_machine.dir/__/src/rendering/world_map/view_state_machine.cpp.o
+[ 30%] Building CXX object tests/CMakeFiles/test_world_map_exploration_state.dir/__/src/rendering/world_map/exploration_state.cpp.o
+[ 30%] Building CXX object tests/CMakeFiles/test_world_map_zone_metadata.dir/__/src/rendering/world_map/zone_metadata.cpp.o
+[ 30%] Building CXX object tests/CMakeFiles/test_world_map_map_resolver.dir/__/src/rendering/world_map/coordinate_projection.cpp.o
+[ 30%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_gossip_catalog.cpp.o
+[ 30%] Linking CXX executable ../bin/test_world_map_view_state_machine
+[ 30%] Built target test_world_map_view_state_machine
+[ 30%] Building CXX object CMakeFiles/wowee.dir/src/game/warden_emulator.cpp.o
+[ 30%] Building CXX object tests/CMakeFiles/test_world_map_exploration_state.dir/__/src/rendering/world_map/coordinate_projection.cpp.o
+[ 31%] Linking CXX executable ../bin/test_world_map_zone_metadata
+[ 31%] Built target test_world_map_zone_metadata
+[ 31%] Building CXX object tests/CMakeFiles/test_chat_markup_parser.dir/test_chat_markup_parser.cpp.o
+[ 31%] Building CXX object tests/CMakeFiles/test_world_map_map_resolver.dir/__/src/core/logger.cpp.o
+1 warning generated.
+[ 32%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_taxi_catalog.cpp.o
+[ 32%] Building CXX object tests/CMakeFiles/test_macro_evaluator.dir/test_macro_evaluator.cpp.o
+[ 32%] Building CXX object CMakeFiles/wowee.dir/src/game/warden_memory.cpp.o
+[ 33%] Linking CXX executable ../bin/test_world_map_exploration_state
+[ 33%] Built target test_world_map_exploration_state
+[ 33%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_talents_catalog.cpp.o
+7 warnings generated.
+[ 33%] Building CXX object CMakeFiles/wowee.dir/src/game/transport_manager.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/test_chat_markup_parser.dir/__/src/core/logger.cpp.o
+1 warning generated.
+[ 33%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_maps_catalog.cpp.o
+1 warning generated.
+[ 33%] Building CXX object tests/CMakeFiles/test_macro_evaluator.dir/__/src/core/logger.cpp.o
+[ 33%] Linking CXX executable ../bin/test_world_map_map_resolver
+[ 33%] Built target test_world_map_map_resolver
+[ 33%] Building CXX object tests/CMakeFiles/test_chat_tab_completer.dir/test_chat_tab_completer.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/test_chat_markup_parser.dir/__/src/ui/chat/chat_markup_parser.cpp.o
+[ 33%] Building CXX object CMakeFiles/wowee.dir/src/game/transport_path_repository.cpp.o
+[ 33%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_chars_catalog.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/test_chat_tab_completer.dir/__/src/core/logger.cpp.o
+[ 33%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_tokens_catalog.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/test_macro_evaluator.dir/__/src/ui/chat/macro_evaluator.cpp.o
+[ 33%] Linking CXX executable ../bin/test_chat_markup_parser
+2 warnings generated.
+[ 33%] Building CXX object CMakeFiles/wowee.dir/src/game/transport_clock_sync.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/transport_manager.cpp:23:40: warning: unused parameter 'orientation' [-Wunused-parameter]
+   23 |                                  float orientation) {
+      |                                        ^
+[ 33%] Built target test_chat_markup_parser
+[ 33%] Building CXX object tests/CMakeFiles/test_chat_tab_completer.dir/__/src/ui/chat/chat_tab_completer.cpp.o
+[ 33%] Building CXX object CMakeFiles/wowee.dir/src/game/transport_animator.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/test_gm_commands.dir/test_gm_commands.cpp.o
+1 warning generated.
+[ 33%] Building CXX object CMakeFiles/wowee.dir/src/game/world.cpp.o
+[ 33%] Building CXX object CMakeFiles/wowee.dir/src/game/player.cpp.o
+[ 33%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_triggers_catalog.cpp.o
+[ 33%] Linking CXX executable ../bin/test_macro_evaluator
+[ 33%] Built target test_macro_evaluator
+[ 33%] Building CXX object tests/CMakeFiles/test_open_formats.dir/test_open_formats.cpp.o
+[ 33%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_titles_catalog.cpp.o
+[ 33%] Linking CXX executable ../bin/test_chat_tab_completer
+[ 33%] Built target test_chat_tab_completer
+[ 33%] Building CXX object tests/CMakeFiles/test_open_format_emitter.dir/test_open_format_emitter.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/test_gm_commands.dir/__/src/core/logger.cpp.o
+[ 33%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_events_catalog.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/test_open_formats.dir/__/src/pipeline/wowee_building.cpp.o
+[ 34%] Building CXX object CMakeFiles/wowee.dir/src/game/entity.cpp.o
+[ 34%] Building CXX object tests/CMakeFiles/test_open_format_emitter.dir/__/tools/asset_extract/open_format_emitter.cpp.o
+[ 34%] Building CXX object tests/CMakeFiles/test_camera.dir/test_camera.cpp.o
+[ 34%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_mounts_catalog.cpp.o
+[ 34%] Linking CXX executable ../bin/test_gm_commands
+[ 35%] Building CXX object tests/CMakeFiles/test_open_format_emitter.dir/__/src/pipeline/dbc_loader.cpp.o
+[ 35%] Built target test_gm_commands
+[ 36%] Building CXX object tests/CMakeFiles/test_open_formats.dir/__/src/pipeline/wowee_collision.cpp.o
+[ 36%] Building CXX object CMakeFiles/wowee.dir/src/game/opcodes.cpp.o
+[ 36%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_battlegrounds_catalog.cpp.o
+[ 36%] Building CXX object CMakeFiles/wowee.dir/src/game/world_packets.cpp.o
+[ 36%] Building CXX object tests/CMakeFiles/test_camera.dir/__/src/rendering/camera.cpp.o
+[ 36%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_mail_catalog.cpp.o
+[ 36%] Building CXX object tests/CMakeFiles/test_editor_units.dir/test_editor_units.cpp.o
+[ 36%] Building CXX object tests/CMakeFiles/test_open_format_emitter.dir/__/src/pipeline/blp_loader.cpp.o
+[ 36%] Building CXX object tests/CMakeFiles/test_open_formats.dir/__/src/pipeline/wowee_terrain_loader.cpp.o
+[ 36%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_gems_catalog.cpp.o
+[ 37%] Building CXX object tests/CMakeFiles/test_camera.dir/__/src/core/logger.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/world_packets.cpp:18:21: warning: unused function 'bswap32' [-Wunused-function]
+   18 |     inline uint32_t bswap32(uint32_t v) {
+      |                     ^~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/world_packets.cpp:22:21: warning: unused function 'bswap16' [-Wunused-function]
+   22 |     inline uint16_t bswap16(uint16_t v) {
+      |                     ^~~~~~~
+[ 37%] Building CXX object CMakeFiles/wowee.dir/src/game/world_packets_social.cpp.o
+[ 37%] Building CXX object tests/CMakeFiles/test_stormbreak_hud.dir/test_stormbreak_hud.cpp.o
+[ 38%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_guilds_catalog.cpp.o
+2 warnings generated.
+[ 38%] Building CXX object CMakeFiles/wowee.dir/src/game/world_packets_entity.cpp.o
+[ 38%] Building CXX object tests/CMakeFiles/test_editor_units.dir/__/tools/editor/sql_exporter.cpp.o
+[ 38%] Linking CXX executable ../bin/test_camera
+[ 38%] Building CXX object tests/CMakeFiles/test_open_format_emitter.dir/__/src/pipeline/m2_loader.cpp.o
+[ 38%] Building CXX object tests/CMakeFiles/test_editor_units.dir/__/tools/editor/npc_spawner.cpp.o
+[ 38%] Built target test_camera
+[ 38%] Building CXX object tests/CMakeFiles/test_open_formats.dir/__/src/pipeline/wmo_loader.cpp.o
+[ 38%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_conditions_catalog.cpp.o
+[ 38%] Building CXX object CMakeFiles/wowee.dir/src/game/world_packets_world.cpp.o
+[ 39%] Building CXX object tests/CMakeFiles/test_stormbreak_hud.dir/__/src/core/logger.cpp.o
+[ 39%] Building CXX object tests/CMakeFiles/test_editor_units.dir/__/tools/editor/quest_editor.cpp.o
+[ 39%] Building CXX object tests/CMakeFiles/test_open_format_emitter.dir/__/src/pipeline/wmo_loader.cpp.o
+[ 39%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_pets_catalog.cpp.o
+[ 39%] Building CXX object tests/CMakeFiles/test_stormbreak_hud.dir/__/src/game/stormbreak_record.cpp.o
+[ 39%] Building CXX object tests/CMakeFiles/test_open_formats.dir/__/src/core/logger.cpp.o
+[ 39%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_auction_catalog.cpp.o
+[ 39%] Building CXX object CMakeFiles/wowee.dir/src/game/world_packets_economy.cpp.o
+[ 39%] Linking CXX executable ../bin/test_stormbreak_hud
+[ 39%] Built target test_stormbreak_hud
+[ 40%] Building CXX object tests/CMakeFiles/test_editor_units.dir/__/tools/editor/content_pack.cpp.o
+[ 40%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_channels_catalog.cpp.o
+[ 40%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_cinematics_catalog.cpp.o
+[ 40%] Linking CXX executable ../bin/test_open_formats
+[ 40%] Built target test_open_formats
+[ 40%] Building CXX object CMakeFiles/wowee.dir/src/game/spline_packet.cpp.o
+[ 40%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_glyphs_catalog.cpp.o
+[ 40%] Building CXX object CMakeFiles/wowee.dir/src/game/packet_parsers_tbc.cpp.o
+[ 40%] Building CXX object tests/CMakeFiles/test_editor_units.dir/__/tools/editor/editor_brush.cpp.o
+[ 40%] Building CXX object CMakeFiles/wowee.dir/src/game/packet_parsers_classic.cpp.o
+[ 40%] Building CXX object tests/CMakeFiles/test_open_format_emitter.dir/__/src/pipeline/adt_loader.cpp.o
+[ 40%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_vehicles_catalog.cpp.o
+[ 40%] Building CXX object CMakeFiles/wowee.dir/src/game/character.cpp.o
+[ 40%] Building CXX object tests/CMakeFiles/test_editor_units.dir/__/tools/editor/object_placer.cpp.o
+[ 40%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_holidays_catalog.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee.dir/src/game/zone_manager.cpp.o
+[ 41%] Building CXX object tests/CMakeFiles/test_open_format_emitter.dir/__/src/pipeline/wowee_model.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/game/packet_parsers_tbc.cpp:15:24: warning: unused variable 'FLYING' [-Wunused-const-variable]
+   15 |     constexpr uint32_t FLYING           = 0x01000000;  // WotLK: 0x02000000
+      |                        ^~~~~~
+[ 41%] Building CXX object tests/CMakeFiles/test_editor_units.dir/__/src/core/logger.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee.dir/src/game/inventory.cpp.o
+[ 41%] Building CXX object tests/CMakeFiles/test_open_format_emitter.dir/__/src/pipeline/wowee_building.cpp.o
+1 warning generated.
+[ 41%] Building CXX object CMakeFiles/wowee.dir/src/audio/audio_engine.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_liquids_catalog.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_list_formats.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee.dir/src/audio/audio_coordinator.cpp.o
+[ 41%] Building CXX object CMakeFiles/wowee.dir/src/audio/music_manager.cpp.o
+[ 41%] Building CXX object tests/CMakeFiles/test_open_format_emitter.dir/__/src/pipeline/wowee_collision.cpp.o
+[ 42%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_info_magic.cpp.o
+[ 42%] Building CXX object tests/CMakeFiles/test_open_format_emitter.dir/__/src/core/logger.cpp.o
+[ 42%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_animations_catalog.cpp.o
+[ 42%] Building CXX object CMakeFiles/wowee.dir/src/audio/footstep_manager.cpp.o
+[ 42%] Building CXX object CMakeFiles/wowee.dir/src/audio/activity_sound_manager.cpp.o
+[ 42%] Building CXX object CMakeFiles/wowee.dir/src/audio/mount_sound_manager.cpp.o
+[ 42%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_visuals_catalog.cpp.o
+[ 42%] Linking CXX executable ../bin/test_editor_units
+[ 42%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_format_table.cpp.o
+[ 42%] Built target test_editor_units
+[ 42%] Building CXX object CMakeFiles/wowee.dir/src/audio/npc_voice_manager.cpp.o
+[ 42%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_summary_dir.cpp.o
+[ 42%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_rename_magic.cpp.o
+[ 42%] Linking CXX executable ../bin/test_open_format_emitter
+[ 42%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_world_state_ui_catalog.cpp.o
+[ 42%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_player_conditions_catalog.cpp.o
+[ 42%] Built target test_open_format_emitter
+[ 42%] Building CXX object CMakeFiles/wowee.dir/src/audio/ambient_sound_manager.cpp.o
+[ 42%] Building CXX object CMakeFiles/wowee.dir/src/audio/ui_sound_manager.cpp.o
+[ 42%] Building CXX object CMakeFiles/wowee.dir/src/audio/combat_sound_manager.cpp.o
+[ 42%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_trade_skills_catalog.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/audio/ambient_sound_manager.cpp:23:21: warning: unused variable 'WIND_VOLUME' [-Wunused-const-variable]
+   23 |     constexpr float WIND_VOLUME = 0.35f;
+      |                     ^~~~~~~~~~~
+[ 42%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_creature_equipment_catalog.cpp.o
+[ 43%] Building CXX object CMakeFiles/wowee.dir/src/audio/spell_sound_manager.cpp.o
+1 warning generated.
+[ 43%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_item_sets_catalog.cpp.o
+[ 43%] Building CXX object CMakeFiles/wowee.dir/src/audio/movement_sound_manager.cpp.o
+[ 43%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/blp_loader.cpp.o
+[ 43%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/dbc_loader.cpp.o
+[ 43%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/asset_manager.cpp.o
+[ 43%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_touch_tree.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_game_tips_catalog.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/asset_manifest.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/loose_file_reader.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_companions_catalog.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_mechanics_catalog.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/m2_loader.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_keybindings_catalog.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_tree_summary_md.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wmo_loader.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_schools_catalog.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_lfg_catalog.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_catalog_grep.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/adt_loader.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_diff_headers.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wmo_loader.cpp:25:20: warning: unused variable 'MFOG' [-Wunused-const-variable]
+   25 | constexpr uint32_t MFOG = 0x4D464F47;  // Fog
+      |                    ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wmo_loader.cpp:29:20: warning: unused variable 'MOVV' [-Wunused-const-variable]
+   29 | constexpr uint32_t MOVV = 0x4D4F5656;  // Vertices
+      |                    ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wmo_loader.cpp:30:20: warning: unused variable 'MOVI' [-Wunused-const-variable]
+   30 | constexpr uint32_t MOVI = 0x4D4F5649;  // Indices
+      |                    ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wmo_loader.cpp:31:20: warning: unused variable 'MOBA' [-Wunused-const-variable]
+   31 | constexpr uint32_t MOBA = 0x4D4F4241;  // Batches
+      |                    ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wmo_loader.cpp:32:20: warning: unused variable 'MOCV' [-Wunused-const-variable]
+   32 | constexpr uint32_t MOCV = 0x4D4F4356;  // Vertex colors
+      |                    ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wmo_loader.cpp:33:20: warning: unused variable 'MONR' [-Wunused-const-variable]
+   33 | constexpr uint32_t MONR = 0x4D4F4E52;  // Normals
+      |                    ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wmo_loader.cpp:34:20: warning: unused variable 'MOTV' [-Wunused-const-variable]
+   34 | constexpr uint32_t MOTV = 0x4D4F5456;  // Texture coords
+      |                    ^~~~
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_audit_tree.cpp.o
+[ 44%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_magic_fix.cpp.o
+[ 45%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_bulk_validate.cpp.o
+7 warnings generated.
+[ 45%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wdt_loader.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/adt_loader.cpp:46:9: warning: variable 'totalChunks' set but not used [-Wunused-but-set-variable]
+   46 |     int totalChunks = 0;
+      |         ^
+1 warning generated.
+[ 45%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_bulk_json.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_terrain_loader.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wdt_loader.cpp:31:20: warning: unused variable 'MAIN' [-Wunused-const-variable]
+   31 | constexpr uint32_t MAIN = 0x4D41494E; // "MAIN"
+      |                    ^~~~
+1 warning generated.
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_diff_tree.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_model.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_orphan_jsons.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_list_by_magic.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_catalog_stats.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_macros_catalog.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_char_features_catalog.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_model_fromm2.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_pvp_catalog.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_building.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_bags_catalog.cpp.o
+[ 46%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_runes_catalog.cpp.o
+[ 47%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_loading_screens_catalog.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wowee_building.cpp:2:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wmo_loader.hpp:177:1: warning: 'WMOModel' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+  177 | struct WMOModel {
+      | ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:66:59: note: did you mean struct here?
+   66 |     static bool toWMOModel(const WoweeBuilding& building, class WMOModel& outModel);
+      |                                                           ^~~~~
+      |                                                           struct
+[ 47%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_collision.cpp.o
+[ 47%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_light.cpp.o
+[ 47%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_weather.cpp.o
+[ 47%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_item_suffixes_catalog.cpp.o
+[ 47%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_combat_ratings_catalog.cpp.o
+[ 47%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_unit_movement_catalog.cpp.o
+[ 47%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_world_map.cpp.o
+[ 47%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_sound.cpp.o
+[ 47%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spawns.cpp.o
+[ 47%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_items.cpp.o
+1 warning generated.
+[ 48%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_loot.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_quest_sorts_catalog.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_ranges_catalog.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_creatures.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_cast_times_catalog.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_quests.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_objects.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_durations_catalog.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_factions.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_locks.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_skills.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_cooldowns_catalog.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spells.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_creature_families_catalog.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_power_costs_catalog.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_glyph_slots_catalog.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_achievements.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_trainers.cpp.o
+[ 48%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_gossip.cpp.o
+[ 49%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_creature_difficulties_catalog.cpp.o
+[ 49%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_item_materials_catalog.cpp.o
+[ 49%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_player_spawn_profiles_catalog.cpp.o
+[ 49%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_taxi.cpp.o
+[ 49%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_talent_tabs_catalog.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_talents.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_currency_types_catalog.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_reagents_catalog.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_achievement_criteria_catalog.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_maps.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_effect_types_catalog.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_chars.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_aura_types_catalog.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_tokens.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_item_qualities_catalog.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_skill_costs_catalog.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_triggers.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_titles.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_events.cpp.o
+[ 50%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_mounts.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_item_flags_catalog.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_npc_services_catalog.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_battlegrounds.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_mail.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_gems.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_token_rewards_catalog.cpp.o
+[ 51%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_procs_catalog.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_guilds.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_conditions.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_creature_patrols_catalog.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_pets.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_boss_encounters_catalog.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_auction.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_channels.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_cinematics.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_instance_lockouts_catalog.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_glyphs.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_vehicles.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_stable_slots_catalog.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_holidays.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_liquids.cpp.o
+[ 52%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_animations.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_visuals.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_stat_curves_catalog.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_action_bars_catalog.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_world_state_ui.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_group_compositions_catalog.cpp.o
+[ 53%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_player_conditions.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_hearth_binds_catalog.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_trade_skills.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_creature_equipment.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_server_broadcasts_catalog.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_combat_maneuvers_catalog.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_item_sets.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_game_tips.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_realm_list_catalog.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_companions.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_emotes_catalog.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_buff_book_catalog.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_mechanics.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_keybindings.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_tabards_catalog.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_markers_catalog.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_learning_notifications_catalog.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_creature_resists_catalog.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_schools.cpp.o
+[ 54%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_lfg.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_macros.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_char_features.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_pet_talents_catalog.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_pvp.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_bags.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_runes.cpp.o
+[ 55%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_heroic_scaling_catalog.cpp.o
+[ 56%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_reputation_rewards_catalog.cpp.o
+[ 56%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_minimap_levels_catalog.cpp.o
+[ 56%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_loading_screens.cpp.o
+[ 56%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_pet_care_catalog.cpp.o
+[ 56%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_movie_credits_catalog.cpp.o
+[ 56%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_item_suffixes.cpp.o
+[ 56%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_combat_ratings.cpp.o
+[ 56%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_variants_catalog.cpp.o
+[ 56%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_voiceovers_catalog.cpp.o
+[ 56%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_unit_movement.cpp.o
+[ 56%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_quest_sorts.cpp.o
+[ 56%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_ranges.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_cast_times.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_durations.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_cooldowns.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_trade_rules_catalog.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_creature_families.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_word_filters_catalog.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_power_costs.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_glyph_slots.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_creature_difficulties.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_raid_markers_catalog.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_loot_modes_catalog.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_item_materials.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_player_spawn_profiles.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_talent_tabs.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_currency_types.cpp.o
+[ 57%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_sky_params_catalog.cpp.o
+[ 58%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_reagents.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_server_config_catalog.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_achievement_criteria.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_effect_types.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_anniversary_events_catalog.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_pvp_ranks_catalog.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_aura_types.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_item_qualities.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_skill_costs.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_item_flags.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_npc_services.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_token_rewards.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_procs.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_creature_patrols.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_boss_encounters.cpp.o
+[ 59%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_localization_catalog.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_instance_lockouts.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_global_channels_catalog.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_stable_slots.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_stat_curves.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_action_bars.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_group_compositions.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_hearth_binds.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_addon_manifest_catalog.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_server_broadcasts.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_pack_catalog.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_combat_maneuvers.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_realm_list.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_emotes.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_player_movement_anim_catalog.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_transit_schedule_catalog.cpp.o
+[ 60%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_buff_book.cpp.o
+[ 61%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_tabards.cpp.o
+[ 61%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_mage_portals_catalog.cpp.o
+[ 61%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_markers.cpp.o
+[ 61%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_learning_notifications.cpp.o
+[ 61%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_combat_stats_catalog.cpp.o
+[ 61%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_creature_resists.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_guild_bank_catalog.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_quest_graph_catalog.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_pet_talents.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_heroic_scaling.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_reputation_rewards.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_minimap_levels.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_crafting_recipes_catalog.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_pet_care.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_world_locations_catalog.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_movie_credits.cpp.o
+[ 62%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_variants.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_voiceovers.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_trade_rules.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_soulbind_rules_catalog.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_creature_behavior_catalog.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_word_filters.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_raid_markers.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_loot_modes.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_random_property_catalog.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_spell_proc_rules_catalog.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_sky_params.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_auction_houses_catalog.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_server_config.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_battleground_rewards_catalog.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_anniversary_events.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_pvp_ranks.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_sound_swap_catalog.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_localization.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_tutorial_steps_catalog.cpp.o
+[ 63%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_global_channels.cpp.o
+[ 64%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_chat_commands_catalog.cpp.o
+[ 64%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_addon_manifest.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_pack.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_camera_presets_catalog.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_player_movement_anim.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_transit_schedule.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_mage_portals.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_combat_stats.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_combat_formulas_catalog.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_chat_links_catalog.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_catalog_pluck.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_guild_bank.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_catalog_find.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_quest_graph.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_catalog_by_name.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_crafting_recipes.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_catalog_id_range.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_world_locations.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_quest_objective.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_quest_reward.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_soulbind_rules.cpp.o
+[ 65%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_creature_behavior.cpp.o
+[ 66%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_random_property.cpp.o
+[ 66%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_spell_proc_rules.cpp.o
+[ 66%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_auction_houses.cpp.o
+[ 66%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_clone.cpp.o
+[ 66%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_battleground_rewards.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_remove.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_sound_swap.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_add.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_random.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_tutorial_steps.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_chat_commands.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_items_export.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_items_mutate.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_camera_presets.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_create.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_tiles.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_combat_formulas.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/wowee_chat_links.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_mgmt.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/custom_zone_discovery.cpp.o
+[ 67%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/dbc_layout.cpp.o
+[ 68%] Building CXX object CMakeFiles/wowee.dir/src/pipeline/terrain_mesh.cpp.o
+[ 68%] Building CXX object CMakeFiles/wowee.dir/src/rendering/vk_context.cpp.o
+[ 68%] Building CXX object CMakeFiles/wowee.dir/src/rendering/vk_utils.cpp.o
+[ 68%] Building CXX object CMakeFiles/wowee.dir/src/rendering/vk_shader.cpp.o
+[ 68%] Building CXX object CMakeFiles/wowee.dir/src/rendering/vk_texture.cpp.o
+[ 68%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_strip.cpp.o
+[ 68%] Building CXX object CMakeFiles/wowee.dir/src/rendering/vk_buffer.cpp.o
+[ 68%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_repair.cpp.o
+[ 68%] Building CXX object CMakeFiles/wowee.dir/src/rendering/vk_pipeline.cpp.o
+[ 68%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_makefile.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_list.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_tilemap.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee.dir/src/rendering/vk_render_target.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_deps.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_for_each.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_check.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee.dir/src/rendering/renderer.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_introspect.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee.dir/src/rendering/amd_fsr3_runtime.cpp.o
+[ 69%] Building CXX object CMakeFiles/wowee.dir/src/rendering/camera.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee.dir/src/rendering/camera_controller.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_subprocess.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee.dir/src/rendering/material.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee.dir/src/rendering/terrain_renderer.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_texture_helpers.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee.dir/src/rendering/terrain_manager.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee.dir/src/rendering/frustum.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_mesh_info.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee.dir/src/rendering/performance_hud.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee.dir/src/rendering/water_renderer.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_data.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee.dir/src/rendering/skybox.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_project_actions.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_zone_export.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee.dir/src/rendering/celestial.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/rendering/terrain_manager.cpp:13:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:66:59: warning: class 'WMOModel' was previously declared as a struct; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   66 |     static bool toWMOModel(const WoweeBuilding& building, class WMOModel& outModel);
+      |                                                           ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wmo_loader.hpp:177:8: note: previous use is here
+  177 | struct WMOModel {
+      |        ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:66:59: note: did you mean struct here?
+   66 |     static bool toWMOModel(const WoweeBuilding& building, class WMOModel& outModel);
+      |                                                           ^~~~~
+      |                                                           struct
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:69:40: warning: class 'WMOModel' was previously declared as a struct; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   69 |     static WoweeBuilding fromWMO(const class WMOModel& wmo, const std::string& name = "");
+      |                                        ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wmo_loader.hpp:177:8: note: previous use is here
+  177 | struct WMOModel {
+      |        ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:69:40: note: did you mean struct here?
+   69 |     static WoweeBuilding fromWMO(const class WMOModel& wmo, const std::string& name = "");
+      |                                        ^~~~~
+      |                                        struct
+[ 70%] Building CXX object CMakeFiles/wowee.dir/src/rendering/starfield.cpp.o
+[ 70%] Building CXX object CMakeFiles/wowee.dir/src/rendering/clouds.cpp.o
+[ 71%] Building CXX object CMakeFiles/wowee.dir/src/rendering/lens_flare.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_arg_required.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_multi_arg_required.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_weld.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_box_emitter.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/cli_dispatch.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_app.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee.dir/src/rendering/weather.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/rendering/renderer.cpp:106:12: warning: unused function 'envIntOrDefault' [-Wunused-function]
+  106 | static int envIntOrDefault(const char* key, int defaultValue) {
+      |            ^~~~~~~~~~~~~~~
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_camera.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee.dir/src/rendering/lightning.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee.dir/src/rendering/lighting_manager.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_viewport.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_ui.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee.dir/src/rendering/sky_system.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee.dir/src/rendering/character_renderer.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee.dir/src/rendering/character_preview.cpp.o
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_brush.cpp.o
+1 warning generated.
+[ 72%] Building CXX object CMakeFiles/wowee.dir/src/rendering/wmo_renderer.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/editor_app.cpp:9:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:66:59: warning: class 'WMOModel' was previously declared as a struct; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   66 |     static bool toWMOModel(const WoweeBuilding& building, class WMOModel& outModel);
+      |                                                           ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/rendering/wmo_renderer.hpp:18:12: note: previous use is here
+   18 |     struct WMOModel;
+      |            ^
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/editor_app.cpp:9:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:69:40: warning: class 'WMOModel' was previously declared as a struct; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   69 |     static WoweeBuilding fromWMO(const class WMOModel& wmo, const std::string& name = "");
+      |                                        ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/rendering/wmo_renderer.hpp:18:12: note: previous use is here
+   18 |     struct WMOModel;
+      |            ^
+[ 72%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_history.cpp.o
+[ 73%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/terrain_editor.cpp.o
+[ 73%] Building CXX object CMakeFiles/wowee.dir/src/rendering/m2_renderer.cpp.o
+[ 73%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/texture_painter.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/editor_app.cpp:80:14: warning: variable 'lastImageIndex' set but not used [-Wunused-but-set-variable]
+   80 |     uint32_t lastImageIndex = 0;
+      |              ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/editor_app.cpp:294:14: warning: unused variable 'device' [-Wunused-variable]
+  294 |     VkDevice device = vkCtx->getDevice();
+      |              ^~~~~~
+[ 73%] Building CXX object CMakeFiles/wowee.dir/src/rendering/m2_renderer_render.cpp.o
+[ 73%] Building CXX object CMakeFiles/wowee.dir/src/rendering/m2_renderer_particles.cpp.o
+[ 73%] Building CXX object CMakeFiles/wowee.dir/src/rendering/m2_renderer_instance.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/tools/editor/editor_viewport.cpp:8:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:66:59: warning: class 'WMOModel' was previously declared as a struct; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   66 |     static bool toWMOModel(const WoweeBuilding& building, class WMOModel& outModel);
+      |                                                           ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wmo_loader.hpp:177:8: note: previous use is here
+  177 | struct WMOModel {
+      |        ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:66:59: note: did you mean struct here?
+   66 |     static bool toWMOModel(const WoweeBuilding& building, class WMOModel& outModel);
+      |                                                           ^~~~~
+      |                                                           struct
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:69:40: warning: class 'WMOModel' was previously declared as a struct; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   69 |     static WoweeBuilding fromWMO(const class WMOModel& wmo, const std::string& name = "");
+      |                                        ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wmo_loader.hpp:177:8: note: previous use is here
+  177 | struct WMOModel {
+      |        ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:69:40: note: did you mean struct here?
+   69 |     static WoweeBuilding fromWMO(const class WMOModel& wmo, const std::string& name = "");
+      |                                        ^~~~~
+      |                                        struct
+[ 74%] Building CXX object CMakeFiles/wowee.dir/src/rendering/m2_model_classifier.cpp.o
+2 warnings generated.
+[ 74%] Building CXX object CMakeFiles/wowee.dir/src/rendering/render_graph.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/object_placer.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee.dir/src/rendering/hiz_system.cpp.o
+2 warnings generated.
+[ 74%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/npc_spawner.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee.dir/src/rendering/quest_marker_renderer.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee.dir/src/rendering/minimap.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/coordinate_projection.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/npc_presets.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/map_resolver.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/sql_exporter.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/exploration_state.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/zone_metadata.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/data_repository.cpp.o
+[ 74%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/view_state_machine.cpp.o
+4 warnings generated.
+[ 75%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/composite_renderer.cpp.o
+[ 75%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/overlay_renderer.cpp.o
+[ 75%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/input_handler.cpp.o
+[ 75%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/world_map_facade.cpp.o
+[ 75%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/layers/player_marker_layer.cpp.o
+[ 75%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/server_module_gen.cpp.o
+[ 75%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/layers/party_dot_layer.cpp.o
+[ 75%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/layers/taxi_node_layer.cpp.o
+[ 75%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/layers/poi_marker_layer.cpp.o
+[ 75%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/quest_editor.cpp.o
+[ 75%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/transform_gizmo.cpp.o
+[ 75%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/layers/quest_poi_layer.cpp.o
+[ 75%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/layers/corpse_marker_layer.cpp.o
+[ 75%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/layers/zone_highlight_layer.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/layers/coordinate_display.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee.dir/src/rendering/world_map/layers/subzone_tooltip_layer.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/zone_manifest.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee.dir/src/rendering/swim_effects.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee.dir/src/rendering/mount_dust.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/content_pack.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee.dir/src/rendering/levelup_effect.cpp.o
+[ 76%] Building CXX object CMakeFiles/wowee.dir/src/rendering/charge_effect.cpp.o
+[ 77%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/wowee_terrain.cpp.o
+[ 77%] Building CXX object CMakeFiles/wowee.dir/src/rendering/spell_visual_system.cpp.o
+[ 77%] Building CXX object CMakeFiles/wowee.dir/src/rendering/post_process_pipeline.cpp.o
+[ 77%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_project.cpp.o
+[ 77%] Building CXX object CMakeFiles/wowee.dir/src/rendering/overlay_system.cpp.o
+[ 77%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/texture_exporter.cpp.o
+[ 77%] Building CXX object CMakeFiles/wowee.dir/src/rendering/animation_controller.cpp.o
+[ 77%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/dbc_exporter.cpp.o
+[ 77%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/asset_browser.cpp.o
+[ 77%] Building CXX object CMakeFiles/wowee.dir/src/rendering/animation/animation_ids.cpp.o
+[ 77%] Building CXX object CMakeFiles/wowee.dir/src/rendering/animation/emote_registry.cpp.o
+[ 77%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_water.cpp.o
+[ 78%] Building CXX object CMakeFiles/wowee.dir/src/rendering/animation/footstep_driver.cpp.o
+[ 78%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/editor_markers.cpp.o
+[ 78%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/adt_writer.cpp.o
+[ 78%] Building CXX object CMakeFiles/wowee.dir/src/rendering/animation/sfx_state_driver.cpp.o
+[ 78%] Building CXX object CMakeFiles/wowee.dir/src/rendering/animation/anim_capability_probe.cpp.o
+[ 78%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/blp_loader.cpp.o
+[ 78%] Building CXX object CMakeFiles/wowee.dir/src/rendering/animation/locomotion_fsm.cpp.o
+[ 78%] Building CXX object CMakeFiles/wowee.dir/src/rendering/animation/combat_fsm.cpp.o
+[ 78%] Building CXX object CMakeFiles/wowee.dir/src/rendering/animation/activity_fsm.cpp.o
+[ 78%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/dbc_loader.cpp.o
+[ 78%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/dbc_layout.cpp.o
+[ 78%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/asset_manager.cpp.o
+[ 78%] Building CXX object CMakeFiles/wowee.dir/src/rendering/animation/mount_fsm.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/asset_manifest.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee.dir/src/rendering/animation/character_animator.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/loose_file_reader.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee.dir/src/rendering/animation/animation_manager.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee.dir/src/rendering/loading_screen.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/m2_loader.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wmo_loader.cpp.o
+[ 79%] Building CXX object CMakeFiles/wowee.dir/src/ui/ui_manager.cpp.o
+[ 80%] Building CXX object CMakeFiles/wowee.dir/src/ui/auth_screen.cpp.o
+[ 80%] Building CXX object CMakeFiles/wowee.dir/src/ui/realm_screen.cpp.o
+[ 80%] Building CXX object CMakeFiles/wowee.dir/src/ui/character_create_screen.cpp.o
+[ 80%] Building CXX object CMakeFiles/wowee.dir/src/ui/character_screen.cpp.o
+[ 80%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/adt_loader.cpp.o
+[ 80%] Building CXX object CMakeFiles/wowee.dir/src/ui/game_screen.cpp.o
+[ 80%] Building CXX object CMakeFiles/wowee.dir/src/ui/game_screen_frames.cpp.o
+[ 80%] Building CXX object CMakeFiles/wowee.dir/src/ui/game_screen_hud.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wmo_loader.cpp:25:20: warning: unused variable 'MFOG' [-Wunused-const-variable]
+   25 | constexpr uint32_t MFOG = 0x4D464F47;  // Fog
+      |                    ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wmo_loader.cpp:29:20: warning: unused variable 'MOVV' [-Wunused-const-variable]
+   29 | constexpr uint32_t MOVV = 0x4D4F5656;  // Vertices
+      |                    ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wmo_loader.cpp:30:20: warning: unused variable 'MOVI' [-Wunused-const-variable]
+   30 | constexpr uint32_t MOVI = 0x4D4F5649;  // Indices
+      |                    ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wmo_loader.cpp:31:20: warning: unused variable 'MOBA' [-Wunused-const-variable]
+   31 | constexpr uint32_t MOBA = 0x4D4F4241;  // Batches
+      |                    ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wmo_loader.cpp:32:20: warning: unused variable 'MOCV' [-Wunused-const-variable]
+   32 | constexpr uint32_t MOCV = 0x4D4F4356;  // Vertex colors
+      |                    ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wmo_loader.cpp:33:20: warning: unused variable 'MONR' [-Wunused-const-variable]
+   33 | constexpr uint32_t MONR = 0x4D4F4E52;  // Normals
+      |                    ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wmo_loader.cpp:34:20: warning: unused variable 'MOTV' [-Wunused-const-variable]
+   34 | constexpr uint32_t MOTV = 0x4D4F5456;  // Texture coords
+      |                    ^~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/adt_loader.cpp:46:9: warning: variable 'totalChunks' set but not used [-Wunused-but-set-variable]
+   46 |     int totalChunks = 0;
+      |         ^
+[ 80%] Building CXX object CMakeFiles/wowee.dir/src/ui/game_screen_minimap.cpp.o
+1 warning generated.
+[ 80%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat_panel.cpp.o
+7 warnings generated.
+[ 80%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/chat_settings.cpp.o
+[ 80%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/chat_input.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/chat_utils.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wdt_loader.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/chat_tab_manager.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/chat_bubble_manager.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/chat_markup_parser.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_terrain_loader.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/chat_markup_renderer.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wdt_loader.cpp:31:20: warning: unused variable 'MAIN' [-Wunused-const-variable]
+   31 | constexpr uint32_t MAIN = 0x4D41494E; // "MAIN"
+      |                    ^~~~
+1 warning generated.
+[ 81%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/item_tooltip_renderer.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_model.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_model_fromm2.cpp.o
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_building.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen.cpp:59:21: warning: unused variable 'kColorGreen' [-Wunused-variable]
+   59 |     constexpr auto& kColorGreen      = kGreen;
+      |                     ^~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen.cpp:62:21: warning: unused variable 'kColorGray' [-Wunused-variable]
+   62 |     constexpr auto& kColorGray       = kGray;
+      |                     ^~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen.cpp:63:21: warning: unused variable 'kColorDarkGray' [-Wunused-variable]
+   63 |     constexpr auto& kColorDarkGray   = kDarkGray;
+      |                     ^~~~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen.cpp:66:27: warning: unused variable 'kMonthAbbrev' [-Wunused-const-variable]
+   66 |     constexpr const char* kMonthAbbrev[12] = {
+      |                           ^~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen.cpp:72:28: warning: unused variable 'kDialogFlags' [-Wunused-const-variable]
+   72 |     const ImGuiWindowFlags kDialogFlags = ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize;
+      |                            ^~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen.cpp:87:17: warning: unused function 'getEntityName' [-Wunused-function]
+   87 |     std::string getEntityName(const std::shared_ptr<wowee::game::Entity>& entity) {
+      |                 ^~~~~~~~~~~~~
+[ 81%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_collision.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_frames.cpp:63:21: warning: unused variable 'kColorYellow' [-Wunused-variable]
+   63 |     constexpr auto& kColorYellow     = kYellow;
+      |                     ^~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_frames.cpp:68:27: warning: unused variable 'kMonthAbbrev' [-Wunused-const-variable]
+   68 |     constexpr const char* kMonthAbbrev[12] = {
+      |                           ^~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_frames.cpp:74:28: warning: unused variable 'kDialogFlags' [-Wunused-const-variable]
+   74 |     const ImGuiWindowFlags kDialogFlags = ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize;
+      |                            ^~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_frames.cpp:76:10: warning: unused function 'raySphereIntersect' [-Wunused-function]
+   76 |     bool raySphereIntersect(const wowee::rendering::Ray& ray, const glm::vec3& center, float radius, float& tOut) {
+      |          ^~~~~~~~~~~~~~~~~~
+[ 81%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/chat_command_registry.cpp.o
+In file included from /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/pipeline/wowee_building.cpp:2:
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wmo_loader.hpp:177:1: warning: 'WMOModel' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+  177 | struct WMOModel {
+      | ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/include/pipeline/wowee_building.hpp:66:59: note: did you mean struct here?
+   66 |     static bool toWMOModel(const WoweeBuilding& building, class WMOModel& outModel);
+      |                                                           ^~~~~
+      |                                                           struct
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_hud.cpp:58:21: warning: unused variable 'kColorRed' [-Wunused-variable]
+   58 |     constexpr auto& kColorRed        = kRed;
+      |                     ^~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_hud.cpp:60:21: warning: unused variable 'kColorBrightGreen' [-Wunused-variable]
+   60 |     constexpr auto& kColorBrightGreen= kBrightGreen;
+      |                     ^~~~~~~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_hud.cpp:61:21: warning: unused variable 'kColorYellow' [-Wunused-variable]
+   61 |     constexpr auto& kColorYellow     = kYellow;
+      |                     ^~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_hud.cpp:63:21: warning: unused variable 'kColorDarkGray' [-Wunused-variable]
+   63 |     constexpr auto& kColorDarkGray   = kDarkGray;
+      |                     ^~~~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_hud.cpp:66:27: warning: unused variable 'kMonthAbbrev' [-Wunused-const-variable]
+   66 |     constexpr const char* kMonthAbbrev[12] = {
+      |                           ^~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_hud.cpp:72:28: warning: unused variable 'kDialogFlags' [-Wunused-const-variable]
+   72 |     const ImGuiWindowFlags kDialogFlags = ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize;
+      |                            ^~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_hud.cpp:74:10: warning: unused function 'raySphereIntersect' [-Wunused-function]
+   74 |     bool raySphereIntersect(const wowee::rendering::Ray& ray, const glm::vec3& center, float radius, float& tOut) {
+      |          ^~~~~~~~~~~~~~~~~~
+[ 82%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_light.cpp.o
+6 warnings generated.
+[ 82%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/chat_tab_completer.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/chat_panel.cpp:48:21: warning: unused variable 'kColorGreen' [-Wunused-variable]
+   48 |     constexpr auto& kColorGreen      = kGreen;
+      |                     ^~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/chat_panel.cpp:50:21: warning: unused variable 'kColorYellow' [-Wunused-variable]
+   50 |     constexpr auto& kColorYellow     = kYellow;
+      |                     ^~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/chat_panel.cpp:51:21: warning: unused variable 'kColorGray' [-Wunused-variable]
+   51 |     constexpr auto& kColorGray       = kGray;
+      |                     ^~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/chat_panel.cpp:52:21: warning: unused variable 'kColorDarkGray' [-Wunused-variable]
+   52 |     constexpr auto& kColorDarkGray   = kDarkGray;
+      |                     ^~~~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/chat_panel.cpp:55:28: warning: unused variable 'kDialogFlags' [-Wunused-const-variable]
+   55 |     const ImGuiWindowFlags kDialogFlags = ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize;
+      |                            ^~~~~~~~~~~~
+4 warnings generated.
+[ 82%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/macro_evaluator.cpp.o
+[ 82%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/macro_eval_convenience.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_minimap.cpp:60:21: warning: unused variable 'kColorRed' [-Wunused-variable]
+   60 |     constexpr auto& kColorRed        = kRed;
+      |                     ^~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_minimap.cpp:61:21: warning: unused variable 'kColorGreen' [-Wunused-variable]
+   61 |     constexpr auto& kColorGreen      = kGreen;
+      |                     ^~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_minimap.cpp:62:21: warning: unused variable 'kColorBrightGreen' [-Wunused-variable]
+   62 |     constexpr auto& kColorBrightGreen= kBrightGreen;
+      |                     ^~~~~~~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_minimap.cpp:63:21: warning: unused variable 'kColorYellow' [-Wunused-variable]
+   63 |     constexpr auto& kColorYellow     = kYellow;
+      |                     ^~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_minimap.cpp:64:21: warning: unused variable 'kColorGray' [-Wunused-variable]
+   64 |     constexpr auto& kColorGray       = kGray;
+      |                     ^~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_minimap.cpp:65:21: warning: unused variable 'kColorDarkGray' [-Wunused-variable]
+   65 |     constexpr auto& kColorDarkGray   = kDarkGray;
+      |                     ^~~~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_minimap.cpp:68:27: warning: unused variable 'kMonthAbbrev' [-Wunused-const-variable]
+   68 |     constexpr const char* kMonthAbbrev[12] = {
+      |                           ^~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_minimap.cpp:74:28: warning: unused variable 'kDialogFlags' [-Wunused-const-variable]
+   74 |     const ImGuiWindowFlags kDialogFlags = ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize;
+      |                            ^~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_minimap.cpp:76:10: warning: unused function 'raySphereIntersect' [-Wunused-function]
+   76 |     bool raySphereIntersect(const wowee::rendering::Ray& ray, const glm::vec3& center, float radius, float& tOut) {
+      |          ^~~~~~~~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/game_screen_minimap.cpp:89:17: warning: unused function 'getEntityName' [-Wunused-function]
+   89 |     std::string getEntityName(const std::shared_ptr<wowee::game::Entity>& entity) {
+      |                 ^~~~~~~~~~~~~
+[ 82%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/game_state_adapter.cpp.o
+[ 82%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/input_modifier_adapter.cpp.o
+7 warnings generated.
+[ 83%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/commands/system_commands.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/commands/social_commands.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_weather.cpp.o
+10 warnings generated.
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_world_map.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/commands/channel_commands.cpp.o
+5 warnings generated.
+[ 83%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/commands/combat_commands.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/commands/group_commands.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/commands/guild_commands.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_sound.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/commands/target_commands.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spawns.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_items.cpp.o
+1 warning generated.
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_loot.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_creatures.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_quests.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/commands/emote_commands.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/commands/misc_commands.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_objects.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/commands/help_commands.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee.dir/src/ui/chat/commands/gm_commands.cpp.o
+[ 83%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_factions.cpp.o
+[ 84%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_locks.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee.dir/src/ui/toast_manager.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee.dir/src/ui/dialog_manager.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee.dir/src/ui/settings_panel.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee.dir/src/ui/combat_ui.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee.dir/src/ui/social_panel.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee.dir/src/ui/action_bar_panel.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee.dir/src/ui/stormbreak_hud.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_skills.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spells.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_achievements.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_trainers.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee.dir/src/ui/window_manager.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_gossip.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_taxi.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee.dir/src/ui/inventory_screen.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_talents.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_maps.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee.dir/src/ui/quest_log_screen.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_chars.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_tokens.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/social_panel.cpp:34:21: warning: unused variable 'kColorGreen' [-Wunused-variable]
+   34 |     constexpr auto& kColorGreen       = kGreen;
+      |                     ^~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/social_panel.cpp:35:21: warning: unused variable 'kColorBrightGreen' [-Wunused-variable]
+   35 |     constexpr auto& kColorBrightGreen = kBrightGreen;
+      |                     ^~~~~~~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/social_panel.cpp:36:21: warning: unused variable 'kColorYellow' [-Wunused-variable]
+   36 |     constexpr auto& kColorYellow      = kYellow;
+      |                     ^~~~~~~~~~~~
+[ 85%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_triggers.cpp.o
+[ 85%] Building CXX object CMakeFiles/wowee.dir/src/ui/spellbook_screen.cpp.o
+[ 86%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_titles.cpp.o
+[ 86%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_events.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/action_bar_panel.cpp:34:21: warning: unused variable 'kColorGreen' [-Wunused-variable]
+   34 |     constexpr auto& kColorGreen       = kGreen;
+      |                     ^~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/action_bar_panel.cpp:35:21: warning: unused variable 'kColorBrightGreen' [-Wunused-variable]
+   35 |     constexpr auto& kColorBrightGreen = kBrightGreen;
+      |                     ^~~~~~~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/action_bar_panel.cpp:36:21: warning: unused variable 'kColorYellow' [-Wunused-variable]
+   36 |     constexpr auto& kColorYellow      = kYellow;
+      |                     ^~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/action_bar_panel.cpp:37:21: warning: unused variable 'kColorGray' [-Wunused-variable]
+   37 |     constexpr auto& kColorGray        = kGray;
+      |                     ^~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/action_bar_panel.cpp:38:21: warning: unused variable 'kColorDarkGray' [-Wunused-variable]
+   38 |     constexpr auto& kColorDarkGray    = kDarkGray;
+      |                     ^~~~~~~~~~~~~~
+[ 87%] Building CXX object CMakeFiles/wowee.dir/src/ui/talent_screen.cpp.o
+[ 87%] Building CXX object CMakeFiles/wowee.dir/src/ui/keybinding_manager.cpp.o
+[ 87%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_mounts.cpp.o
+3 warnings generated.
+[ 87%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_battlegrounds.cpp.o
+[ 87%] Building CXX object CMakeFiles/wowee.dir/src/addons/addon_manager.cpp.o
+[ 87%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_mail.cpp.o
+5 warnings generated.
+[ 87%] Building CXX object CMakeFiles/wowee.dir/src/addons/lua_engine.cpp.o
+[ 87%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_gems.cpp.o
+[ 87%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_guilds.cpp.o
+[ 87%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_conditions.cpp.o
+[ 87%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_pets.cpp.o
+[ 87%] Building CXX object CMakeFiles/wowee.dir/src/addons/lua_unit_api.cpp.o
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/window_manager.cpp:42:21: warning: unused variable 'kColorBrightGreen' [-Wunused-variable]
+   42 |     constexpr auto& kColorBrightGreen = kBrightGreen;
+      |                     ^~~~~~~~~~~~~~~~~
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/quest_log_screen.cpp:62:9: warning: variable 'alphaCount' set but not used [-Wunused-but-set-variable]
+   62 |     int alphaCount = 0;
+      |         ^
+/Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/src/ui/quest_log_screen.cpp:63:9: warning: variable 'spaceCount' set but not used [-Wunused-but-set-variable]
+   63 |     int spaceCount = 0;
+      |         ^
+[ 87%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_auction.cpp.o
+[ 87%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_channels.cpp.o
+[ 87%] Building CXX object CMakeFiles/wowee.dir/src/addons/lua_spell_api.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_cinematics.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee.dir/src/addons/lua_inventory_api.cpp.o
+2 warnings generated.
+[ 88%] Building CXX object CMakeFiles/wowee.dir/src/addons/lua_quest_api.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee.dir/src/addons/lua_social_api.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee.dir/src/addons/lua_system_api.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee.dir/src/addons/lua_action_api.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee.dir/src/addons/toc_parser.cpp.o
+1 warning generated.
+[ 88%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_glyphs.cpp.o
+[ 88%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_vehicles.cpp.o
+[ 89%] Building CXX object CMakeFiles/wowee.dir/src/main.cpp.o
+[ 89%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_holidays.cpp.o
+[ 89%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_liquids.cpp.o
+[ 89%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_animations.cpp.o
+[ 89%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_visuals.cpp.o
+[ 89%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_world_state_ui.cpp.o
+[ 89%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_player_conditions.cpp.o
+[ 89%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_trade_skills.cpp.o
+[ 89%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_creature_equipment.cpp.o
+[ 89%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_item_sets.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_game_tips.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_companions.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_mechanics.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_keybindings.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_schools.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_lfg.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_macros.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_char_features.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_pvp.cpp.o
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_bags.cpp.o
+[ 90%] Linking CXX executable bin/wowee
+[ 90%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_runes.cpp.o
+[ 91%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_item_suffixes.cpp.o
+[ 91%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_loading_screens.cpp.o
+[ 91%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_combat_ratings.cpp.o
+[ 91%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_unit_movement.cpp.o
+[ 91%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_quest_sorts.cpp.o
+[ 91%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_ranges.cpp.o
+[ 91%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_cast_times.cpp.o
+[ 91%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_durations.cpp.o
+[ 91%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_cooldowns.cpp.o
+[ 91%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_creature_families.cpp.o
+[ 91%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_power_costs.cpp.o
+[ 92%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_glyph_slots.cpp.o
+[ 92%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_creature_difficulties.cpp.o
+[ 92%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_item_materials.cpp.o
+[ 92%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_player_spawn_profiles.cpp.o
+[ 92%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_talent_tabs.cpp.o
+[ 92%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_currency_types.cpp.o
+[ 92%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_reagents.cpp.o
+[ 92%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_achievement_criteria.cpp.o
+[ 92%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_effect_types.cpp.o
+[ 92%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_aura_types.cpp.o
+[ 92%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_item_qualities.cpp.o
+[ 92%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_skill_costs.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_item_flags.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_npc_services.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_token_rewards.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_procs.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_creature_patrols.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_boss_encounters.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_instance_lockouts.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_stable_slots.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_stat_curves.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_action_bars.cpp.o
+[ 93%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_group_compositions.cpp.o
+[ 94%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_hearth_binds.cpp.o
+[ 94%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_server_broadcasts.cpp.o
+[ 94%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_combat_maneuvers.cpp.o
+[ 94%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_realm_list.cpp.o
+[ 94%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_emotes.cpp.o
+[ 94%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_buff_book.cpp.o
+[ 94%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_tabards.cpp.o
+[ 94%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_markers.cpp.o
+[ 94%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_learning_notifications.cpp.o
+[ 94%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_creature_resists.cpp.o
+[ 94%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_pet_talents.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_heroic_scaling.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_reputation_rewards.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_minimap_levels.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_pet_care.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_movie_credits.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_variants.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_voiceovers.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_trade_rules.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_word_filters.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_raid_markers.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_loot_modes.cpp.o
+[ 95%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_sky_params.cpp.o
+[ 96%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_server_config.cpp.o
+[ 96%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_anniversary_events.cpp.o
+[ 96%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_pvp_ranks.cpp.o
+[ 96%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_localization.cpp.o
+[ 96%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_global_channels.cpp.o
+[ 96%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_addon_manifest.cpp.o
+[ 96%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_pack.cpp.o
+[ 96%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_player_movement_anim.cpp.o
+[ 96%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_transit_schedule.cpp.o
+[ 96%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_mage_portals.cpp.o
+[ 96%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_combat_stats.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_guild_bank.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_quest_graph.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_crafting_recipes.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_world_locations.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_soulbind_rules.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_creature_behavior.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_random_property.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_spell_proc_rules.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_auction_houses.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_battleground_rewards.cpp.o
+[ 97%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_sound_swap.cpp.o
+[ 98%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_tutorial_steps.cpp.o
+[ 98%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_chat_commands.cpp.o
+[ 98%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_camera_presets.cpp.o
+[ 98%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_combat_formulas.cpp.o
+[ 98%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/wowee_chat_links.cpp.o
+[ 98%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/custom_zone_discovery.cpp.o
+[ 98%] Building CXX object CMakeFiles/wowee_editor.dir/src/pipeline/terrain_mesh.cpp.o
+[ 98%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/vk_context.cpp.o
+[ 98%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/vk_utils.cpp.o
+[ 98%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/vk_shader.cpp.o
+[ 98%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/vk_texture.cpp.o
+[ 98%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/vk_buffer.cpp.o
+[ 99%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/vk_pipeline.cpp.o
+[ 99%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/camera.cpp.o
+[ 99%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/terrain_renderer.cpp.o
+[ 99%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/m2_renderer.cpp.o
+[ 99%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/m2_renderer_instance.cpp.o
+[ 99%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/m2_renderer_particles.cpp.o
+[ 99%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/m2_renderer_render.cpp.o
+[ 99%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/m2_model_classifier.cpp.o
+[ 99%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/wmo_renderer.cpp.o
+[ 99%] Building CXX object CMakeFiles/wowee_editor.dir/src/rendering/frustum.cpp.o
+[ 99%] Building CXX object CMakeFiles/wowee_editor.dir/src/core/window.cpp.o
+[100%] Building CXX object CMakeFiles/wowee_editor.dir/src/core/logger.cpp.o
+[100%] Building CXX object CMakeFiles/wowee_editor.dir/src/core/memory_monitor.cpp.o
+[100%] Building CXX object CMakeFiles/wowee_editor.dir/tools/editor/stb_image_impl.cpp.o
+Syncing assets to /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/build-p0/bin/assets
+Symlinking Data to /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee-p0-clean-r2/build-p0/bin/Data
+[100%] Built target wowee
+[100%] Linking CXX executable bin/wowee_editor
+[100%] Built target wowee_editor
+== candidate executables ==
+retry_end_utc=2026-07-17T11:58:56Z

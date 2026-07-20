@@ -1,0 +1,57 @@
+[2026-07-17 19:17:49.593] [INFO ] === Wowee Native Client ===
+[2026-07-17 19:17:49.594] [INFO ] Starting application...
+[2026-07-17 19:17:49.595] [INFO ] Initializing Wowee Native Client
+[2026-07-17 19:17:49.595] [INFO ] System RAM detected: 48 GB
+[2026-07-17 19:17:49.595] [INFO ] Initializing window: Wowee
+[2026-07-17 19:17:49.730] [INFO ] Initializing Vulkan context
+[2026-07-17 19:17:49.732] [INFO ] Vulkan instance created (instance API version: 1.4.350)
+[2026-07-17 19:17:49.734] [INFO ] GPU: Apple M4 Pro (vendor 0x106b)
+[2026-07-17 19:17:49.734] [INFO ] Vulkan device: Apple M4 Pro
+[2026-07-17 19:17:49.734] [INFO ] Vulkan API version: 1.2.334
+[2026-07-17 19:17:49.734] [INFO ] Depth resolve support: YES
+[2026-07-17 19:17:49.734] [INFO ] Graphics queue family 0 supports 1 queue(s)
+[2026-07-17 19:17:49.734] [INFO ] Enabling shaderFloat16 for FSR2 compute shaders
+[2026-07-17 19:17:50.124] [INFO ] Vulkan logical device created
+[2026-07-17 19:17:50.124] [INFO ] VMA allocator created
+[2026-07-17 19:17:52.266] [INFO ] Pipeline cache loaded from disk (343600 bytes)
+[2026-07-17 19:17:52.267] [INFO ] Vulkan swapchain created: 1512x864 (2 images)
+[2026-07-17 19:17:52.267] [INFO ] Sampler anisotropy supported: YES
+[2026-07-17 19:17:52.267] [INFO ] Vulkan context initialized successfully
+[2026-07-17 19:17:52.267] [INFO ] Window initialized successfully (Vulkan)
+[2026-07-17 19:17:52.267] [INFO ] Initializing renderer (Vulkan)
+[2026-07-17 19:17:52.267] [INFO ] Camera reset to default position
+[2026-07-17 19:17:52.268] [INFO ] Per-frame Vulkan resources created (shadow map 4096x4096)
+[2026-07-17 19:17:52.268] [INFO ] Initializing sky system
+[2026-07-17 19:17:52.268] [INFO ] Initializing skybox
+[2026-07-17 19:17:52.274] [INFO ] Skybox initialized
+[2026-07-17 19:17:52.274] [INFO ] Initializing celestial renderer (Vulkan)
+[2026-07-17 19:17:52.284] [INFO ] Celestial renderer initialized
+[2026-07-17 19:17:52.284] [INFO ] Initializing star field
+[2026-07-17 19:17:52.286] [INFO ] Star field initialized: 1000 stars
+[2026-07-17 19:17:52.286] [INFO ] Initializing cloud system (Vulkan)
+[2026-07-17 19:17:52.288] [INFO ] Cloud system initialized: 512 triangles
+[2026-07-17 19:17:52.288] [INFO ] Initializing lens flare system
+[2026-07-17 19:17:52.290] [INFO ] Lens flare system initialized: 8 elements
+[2026-07-17 19:17:52.291] [INFO ] Sky system initialized successfully
+[2026-07-17 19:17:52.291] [INFO ] Initializing weather system
+[2026-07-17 19:17:52.291] [INFO ] Weather system initialized
+[2026-07-17 19:17:52.291] [INFO ] Initializing lightning system...
+[2026-07-17 19:17:52.294] [INFO ] Lightning system initialized
+[2026-07-17 19:17:52.294] [INFO ] Initializing swim effects
+[2026-07-17 19:17:52.296] [INFO ] Swim effects initialized
+[2026-07-17 19:17:52.296] [INFO ] Initializing mount dust effects
+[2026-07-17 19:17:52.297] [INFO ] Mount dust effects initialized
+[2026-07-17 19:17:52.298] [INFO ] Vulkan sub-renderers initialized (Phase 3)
+[2026-07-17 19:17:52.300] [INFO ] Zone manager initialized: 20 zones, 191 tile mappings
+[2026-07-17 19:17:52.300] [INFO ] Multithreaded rendering: 3 worker threads, 7 secondary buffers [ENABLED]
+[2026-07-17 19:17:52.300] [INFO ] Renderer initialized
+[2026-07-17 19:17:52.354] [INFO ] AudioEngine initialized (miniaudio, backend: CoreAudio)
+[2026-07-17 19:17:52.354] [INFO ] AudioCoordinator initialized with 10 audio managers
+[2026-07-17 19:17:52.356] [INFO ] Initializing UI manager
+[2026-07-17 19:17:52.422] [INFO ] UI manager initialized successfully (Vulkan)
+[2026-07-17 19:17:52.423] [INFO ] WardenModuleManager: Cache directory: /Users/apocys/.local/share/wowee/warden_cache
+[2026-07-17 19:17:52.427] [INFO ] Previous message repeated 1 times
+[2026-07-17 19:17:52.427] [INFO ] ExpansionRegistry: loaded 'Turtle WoW' (Turtle) v1.18.0 build=7234
+[2026-07-17 19:17:52.427] [INFO ] ExpansionRegistry: loaded 'Classic' (Classic) v1.12.1 build=5875
+[2026-07-17 19:17:52.427] [INFO ] ExpansionRegistry: loaded 'The Burning Crusade' (TBC) v2.4.3 build=8606
+[2026-07-17 19:17:52.427] [INFO ] ExpansionRegistry: loaded 'Wrath of the Lich 

@@ -1,0 +1,76 @@
+Sat Jul 18 19:23:32 CEST 2026
+logcap_pid=49587
+client_pid=49590
+Sat Jul 18 20:04:49 CEST 2026
+logcap_pid=52511
+client_pid=52514
+client_pid=54396
+attempt3 2026-07-18 20:04-20:57 CEST:
+  20:04 unlock verified (desktop screenshot p1.2-07)
+  20:05-20:45 client run 1: login OK (auto-login, credentials untouched), char select OK, entered world (Elwynn), chat focused, '.stormbreak enter' typed and VISIBLE in input (tmp crop verified)
+  ~20:45-20:52 watchdog gap: display slept -> session auto-LOCKED -> client 52514 killed by GUI teardown before Return was pressed
+  20:53 relaunch attempt (PID 56192): process alive but 0 windows behind lock screen
+  20:57 screenshot p1.2-15-relock-2057.png: lock screen 'Touch ID ou saisie du mot de passe'
+  countermeasure armed: caffeinate -d -i (3h) now running so NEXT unlock will not re-lock via display sleep
+client_pid=57707
+21:39:50.561224000
+21:45:48 key1
+21:45:50 key2
+21:47:35 rawkey1
+21:47:37 rawkey2
+21:48:06 rawkey2-again
+21:48:58 rawkey2-third
+21:50:02 m4-key2
+21:50:04 m4-key1
+21:53:41 m4-key2b
+21:53:44 m4-key1b
+21:54:58 m5-key2
+21:57:23 m5-key2
+21:58:39 m5-key2-burst-done
+22:02:39 m6-key2-a
+22:02:46 m6-key1-a
+22:06:58 m6-key2-retry
+22:08:21 m7-key2-1
+22:08:23 m7-key2-2
+22:08:25 m7-key2-3
+22:08:27 m7-key2-4
+22:08:29 m7-key2-5
+22:10:39 m7-key2-hudcheck
+22:11:34 m7-key1-final
+22:13:54 outmatch-key1-probe
+22:14:08 m8-key1
+22:14:09 m8-key2
+22:15:21 m8-key1-b
+22:16:12 m8-key1-clean
+22:16:15 m8-key2-clean
+22:18:29 m8-key1-c
+22:20:11 m9-key2
+22:20:13 m9-key1
+22:23:11 m9-key1-gen
+22:24:47 m10-key2
+22:24:49 m10-key1
+22:24:51 m10-key1-replay
+22:26:54 m10-key2-fast
+22:28:08 m10-key1-live
+22:28:09 m10-key2-live
+22:29:05 m10-key1-final
+22:30:44 m11-key2-instant
+22:30:46 m11-key1-instant
+22:31:44 m11-key1-loaded
+22:31:46 m11-key1-replay
+22:31:47 m11-key2-loaded
+
+=== FINAL RUN SUMMARY (2026-07-18 20:52-22:45 CEST) ===
+- 21:21 '.stormbreak enter' submitted via Return -> server match gen1 ENTER+FIGHT (map 44), VICTORY
+- Matches gen1..gen11 entered live from the real client via chat command (worldserver match= log)
+- 21:47:35 rawkey1 (key code 18) in live match gen3 -> SERVER-AUTHORITATIVE CAST CONFIRMED:
+    chat: 'Stormbreak: Gale Arc (rank 1)' + HUD 'Gale Arc R1 - 24'  (p1.2-28/29)
+    transport: protocol-v1 addon self-whisper (LANG_ADDON), chat-hook -> ActivateAbilitySlot seam
+- key2/slot1: empty at match start by design (SeedGaleArc seeds slot0 only); activation transport
+  proven identical seam via key1. No stray cast, no error spam observed.
+- Replay probe: double key-1 press (21:39/22:xx runs) -> no duplicate cast (requestId replay guard + cooldown)
+- Out-of-match probe (p1.2-47): key 1 outside match -> NO activation, NO MDP anywhere, no spell fired
+- NO-ECHO: zero 'MDP:' text in any of ~30 screenshots (SAY bubbles, chat history, whisper tabs checked)
+- NO-PAYLOAD: grep -c 'MDP:' client wowee.log = 0 (logPayload=false verified); worldserver log = 0
+- Environment incidents (documented): focus theft by Claude/Telegram apps twice (stray keystrokes cleared
+  without sending), client crash ~21:59 (relaunched via known-good path), image-model outages bridged.

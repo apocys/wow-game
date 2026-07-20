@@ -1,0 +1,31 @@
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0x87f1404f
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Morphhero' guid=1 map=0 pos=-8949.95,-132.493,83.5312
+CHARENUM PASS found='Morphhero' guid=1
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+VERIFY_WORLD PASS map=0 pos=-8949.95,-132.493,83.5312 orientation=1.5708
+IN-WORLD, observing update stream for 600000 ms...
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+BONUS entry 900001 guid=0xf1300dbba10a9ffb low=696315 seen in update stream
+BONUS entry 900001 guid=0xf1300dbba1000a9f low=2719 seen in update stream
+BONUS entry 900001 guid=0xf1300dbba10a9efb low=696059 seen in update stream
+BONUS entry 900001 guid=0xf1300dbba1000a9e low=2718 seen in update stream
+BONUS entry 900001 guid=0xf1300dbba10aa0fb low=696571 seen in update stream
+BONUS entry 900001 guid=0xf1300dbba1000aa0 low=2720 seen in update stream
+SEQ[1500ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
+NEW_WORLD PASS map=44 pos=0,0,20 orientation=0; WORLDPORT_ACK sent
+STORMBREAK CHAT: Stormbreak: entering arena.
+TELEPORT observation window reset for 600000 ms
+SEQ[3000ms] CMSG_MESSAGECHAT sent text='.gm on'
+SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTOP received
+SBREC CHAT: SBREC|v=1|phase=SHRINK|radius=20
+packets: update_object=2 compressed_update_object=82 watched_entry_refs=0 unique_guids=0
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=NOT-SEEN

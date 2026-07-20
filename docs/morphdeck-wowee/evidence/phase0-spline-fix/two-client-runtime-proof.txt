@@ -1,0 +1,6 @@
+captured_at=2026-07-18T01:50:29Z
+client_a_pid=95559
+client_b_pid=38051
+client_a_world_socket=1
+client_b_world_socket=1
+client_b_login_verify_world=1

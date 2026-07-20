@@ -1,0 +1,4 @@
+Integrity hash not computed: missing: Data/misc/WoW.exe
+Sent LOGON_PROOF v8 (secFlags=0x0)
+[2026-07-14 19:57:25.869] [ERROR] LOGON_PROOF failed with status: 4
+Proof FAIL status=0x4

@@ -1,6 +1,6 @@
 # WoWee MorphDeck MMORPG — PROGRESS
 
-**Status:** `PHASE_1_IN_PROGRESS — STORMBREAK SHARED ACTION-BAR INTEGRATION (P1.2)`\
+**Status:** `MISSION_ACTIVE — PHASE_1_IN_PROGRESS; P1.2 IMPLEMENTATION PASS / FIXED-BINARY LIVE PROOF OPEN`\
 **Owner:** ApoMac\
 **Product decision:** WoWee is the main game. The Godot MorphDeck project stays independent. Stormbreak is a WoWee battleground, comparable in product role to Warsong Gulch or Arathi Basin—not a separate game.\
 **Implementation:** AzerothCore + custom WoWee client + `mod-morphdeck`\
@@ -433,13 +433,22 @@ The server resolves the combination against a versioned whitelist and grants a p
 - **2026-07-17 — PASS (`sentinel-wowee-mmo-plan-r4`)**: all prior blockers R1–R8 resolved; no regressions found. The review confirmed Stormbreak proof reconciliation, internal-only artifact/licensing boundaries, Phase 2–5 dependency staging, reward isolation, measurable gates, the Human Shape timer, MorphDeck realm identity and the versioned client↔server/action-bar contract.
 - **2026-07-18 — adaptation resolved:** the 55–60 minute Stormbreak discovery/access beat is now pinned to **P6.6** and its Phase 6 acceptance. It unlocks the existing Warden/portal surface without auto-queue, external power, or PvP-gated campaign progression.
 
-## 8. Next executable step
+## 8. Mission execution state — 2026-07-20
 
-**Phase 0 is closed** (all steps P0.1–P0.7 PASS, including the P0.5a two-client mutual-visibility baseline; final Sentinel Phase 0 PASS 2026-07-18 — see §5 status table and `p0-baseline/sentinel-phase0-final-verdict-20260718.md`). **Phase 1 is in progress.** The current executable sequence:
+**This mission is active and is not complete at P1.2.** The canonical dependency-ordered remaining-work plan is `REMAINING_EXECUTION_PLAN.json`. It preserves all accepted Phase 0 and C1–C25 evidence, closes Phases 1–7 before the private release candidate, and keeps unchecked Phase 8 content outside RC completion math.
 
-1. **Close the remaining P1.2 delta** — wire Stormbreak ability casts to the Phase 0 shared action-bar contract (protocol v1) so `.stormbreak ability` is no longer the player route; client binding surface already landed in WoWee `398e1d0c`. This is the active implementation lane.
-2. **Live-run the P1.1 gossip Replay surface when the Mac session is available** — one arena session (enter → Warden → Replay) to convert the unit-covered gossip Replay route into runtime evidence under `p1-stormbreak-two-client/p1.1-warden/`; no lock-screen bypass and no multiplayer claim from a solo run.
-3. **P1.3** — dash/cast/state feedback for Stormbreak abilities on the client (functional only; premium polish stays Phase 7).
-4. **P1.4 design gate** — brainstorm/design doc for the shared match/roster model before any code: server sessions are currently single-player per GUID, which is the architectural blocker for two authenticated human clients in one match (P1.4–P1.6 acceptance).
+### Current verified checkpoint
 
-In parallel, the Slime/Human Shape rules and first-hour quest IDs freeze remains design-only; no campaign implementation begins before the Phase 1 Sentinel gate.
+- Phase 0: **PASS**.
+- P1.2 implementation: **PASS** at server commit `db80090` (two-slot seed including slot 2 **Ember Bloom**).
+- Focused verification: `StormbreakLoadout.*` **11/11 PASS**; `MorphDeckProtocol.*:StormbreakGate.*:StormbreakLoadout.*` **28/28 PASS**.
+- Full suite: **11471 enumerated; 5985 executed; 5486 disabled; 0 failures**. Codestyle: **Everything looks good**.
+- Evidence: `evidence/morphdeck-mmo/p1-stormbreak-two-client/p1.2-actionbar/p1.2-slot2-implementation-verification.txt` SHA-256 `859a3b4c85279e4f91088f95bdb997889490d30e9aa0283ff5fb7fc60eb674c4`.
+- Live fixed-binary proof: **OPEN**. The running image `acore/ac-wotlk-worldserver:master` (`ef20275cfa5c`) predates `db80090`; Docker metadata retrieval for `ubuntu:24.04` failed with `DeadlineExceeded: context deadline exceeded`. Rebuild log: `p1.2-slot2-image-rebuild.log` SHA-256 `ba8e5a99550e6de85c969aa978577105e6eb78b39e038f3ad46a3ac821b87f03`.
+
+### Active lanes
+
+1. Rebuild/recreate the worldserver at `db80090`, then capture physical key `2` → authoritative Ember Bloom plus replay/out-of-match negative proofs.
+2. Produce and Sentinel-review `p1.4-shared-match-design.md` before any two-human shared-match implementation.
+3. After the P1.2 and design gates, execute the remainder of `REMAINING_EXECUTION_PLAN.json` continuously through the private Phase 7 release candidate.
+4. Phase 8 remains a separately gated content-scale roadmap; it is not falsely marked complete and does not block the first release candidate.

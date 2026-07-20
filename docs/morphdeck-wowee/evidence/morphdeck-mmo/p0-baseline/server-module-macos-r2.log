@@ -1,0 +1,182 @@
+== configure command ==
+PATH=/opt/homebrew/opt/mysql-client/bin:$PATH cmake -S . -B build-p0-macos-r2 -DCMAKE_INSTALL_PREFIX=$PWD/install-p0-macos-r2 -DCMAKE_BUILD_TYPE=RelWithDebInfo -DSCRIPTS=static -DMODULES=static -DBUILD_TESTING=ON -DNOPCH=1 -DMYSQL_ROOT_DIR=/opt/homebrew/opt/mysql-client
+-- CMake version: 4.3.2
+-- The CXX compiler identification is AppleClang 17.0.0.17000604
+-- The C compiler identification is AppleClang 17.0.0.17000604
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Running cmake hook: AFTER_LOAD_CONF
+-- No hooks registered for AFTER_LOAD_CONF
+-- Enabled С++20 standard
+-- Detected 64-bit platform
+-- Detected arm64 processor architecture
+-- UNIX: Using default configuration directory
+-- UNIX: Using default library directory
+-- UNIX: Configuring uninstall target
+-- UNIX: Created uninstall target
+-- UNIX: Detected compiler: /usr/bin/cc
+-- Clang: Minimum version required is 10.0.0, found 17.0.0.17000604 - ok!
+-- Performing Test CLANG_HAVE_PROPER_CHARCONV
+-- Performing Test CLANG_HAVE_PROPER_CHARCONV - Success
+-- Running cmake hook: AFTER_LOAD_CMAKE_MODULES
+-- No hooks registered for AFTER_LOAD_CMAKE_MODULES
+-- Using mysql-config: /opt/homebrew/opt/mysql-client/bin/mysql_config
+-- Found MySQL:
+-- Found MySQL version: 9.7.1
+-- Found git binary : /usr/bin/git
+
+* AzerothCore revision            : 62115d0594d4+ 2026-07-17 06:04:10 +0200 (HEAD branch)
+* AzerothCore buildtype           : RelWithDebInfo
+
+* Install core to                 : /Users/apocys/.openclaw/workspace/tmp/wow-game-p0-clean/install-p0-macos-r2
+* Install libraries to            : /Users/apocys/.openclaw/workspace/tmp/wow-game-p0-clean/install-p0-macos-r2/lib
+* Install configs to              : /Users/apocys/.openclaw/workspace/tmp/wow-game-p0-clean/install-p0-macos-r2/etc
+
+* Build applications              : Yes (all)
+* Build tools                     : No
+* Build with scripts              : Yes (static)
+* Build with modules              : Yes (static)
+* Build unit tests                : Yes
+* Build core w/PCH                : No
+* Build scripts w/PCH             : No
+* Show compile-warnings           : No  (default)
+* Use coreside debug              : No  (default)
+* Use unix gperftools             : No  (default)
+* Use GIT revision hash           : Yes (default)
+* Enable vmap DisableMgr checks   : Yes (default)
+* Show source tree                : No (For UNIX default)
+
+-- Performing Test HAVE_NEON
+-- Performing Test HAVE_NEON - Success
+CMake Warning (dev) at deps/boost/CMakeLists.txt:35 (find_package):
+  Policy CMP0167 is not set: The FindBoost module is removed.  Run "cmake
+  --help-policy CMP0167" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found Boost: /opt/homebrew/lib/cmake/Boost-1.90.0/BoostConfig.cmake (found suitable version "1.90.0", minimum required is "1.74") found components: filesystem program_options iostreams regex
+-- Found OpenSSL: /opt/homebrew/Cellar/openssl@3/3.6.2/lib/libcrypto.dylib (found version "3.6.2") found components: Crypto SSL
+-- Looking for C++ include filesystem
+-- Looking for C++ include filesystem - found
+-- Performing Test CXX_FILESYSTEM_NO_LINK_NEEDED
+-- Performing Test CXX_FILESYSTEM_NO_LINK_NEEDED - Success
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found ZLIB: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/libz.tbd (found version "1.2.12")
+-- Found Readline library: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/libreadline.tbd
+-- Include dir is: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include
+-- Running cmake hook: BEFORE_SRC_LOAD
+-- No hooks registered for BEFORE_SRC_LOAD
+
+* Apps build list (all):
+  |
+  +- apps
+  |   +- authserver
+  |   +- worldserver
+  |
+
+-- Running cmake hook: BEFORE_GAME_LIBRARY
+-- No hooks registered for BEFORE_GAME_LIBRARY
+-- Running cmake hook: AFTER_GAME_LIBRARY
+-- No hooks registered for AFTER_GAME_LIBRARY
+-- Running cmake hook: BEFORE_SCRIPTS_LIBRARY
+-- No hooks registered for BEFORE_SCRIPTS_LIBRARY
+* Script configuration (static):
+  |
+  +- worldserver
+  |   +- Commands
+  |   +- Custom
+  |   +- EasternKingdoms
+  |   +- Events
+  |   +- Kalimdor
+  |   +- Northrend
+  |   +- OutdoorPvP
+  |   +- Outland
+  |   +- Pet
+  |   +- Spells
+  |   +- World
+  |
+
+* Modules configuration (static):
+  |
+  +- worldserver
+  |   +- mod-morphdeck
+  |
+
+-- * Modules config list:
+  |
+--   +- mod-morphdeck
+--   |  * morphdeck.conf
+
+-- Running cmake hook: AFTER_SRC_LOAD
+-- No hooks registered for AFTER_SRC_LOAD
+Unit tests code coverage: enabling -fprofile-arcs -ftest-coverage -fno-inline
+CMake Deprecation Warning at CMakeLists.txt:14 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/apocys/.openclaw/workspace/tmp/wow-game-p0-clean/build-p0-macos-r2/googletest
+[ 11%] Creating directories for 'googletest'
+[ 22%] Performing download step (git clone) for 'googletest'
+Cloning into 'googletest-src'...
+HEAD is now at 58d77fa8 Updates the version number in CMakeLists.txt to 1.12.1 (#3919)
+[ 33%] Performing update step for 'googletest'
+-- Already at requested tag: release-1.12.1
+[ 44%] No patch step for 'googletest'
+[ 55%] No configure step for 'googletest'
+[ 66%] No build step for 'googletest'
+[ 77%] No install step for 'googletest'
+[ 88%] No test step for 'googletest'
+[100%] Completed 'googletest'
+[100%] Built target googletest
+CMake Deprecation Warning at build-p0-macos-r2/googletest/googletest-src/CMakeLists.txt:4 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+CMake Deprecation Warning at build-p0-macos-r2/googletest/googletest-src/googlemock/CMakeLists.txt:39 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+CMake Deprecation Warning at build-p0-macos-r2/googletest/googletest-src/googletest/CMakeLists.txt:49 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Found Python: /opt/homebrew/Frameworks/Python.framework/Versions/3.14/bin/python3.14 (found version "3.14.6") found components: Interpreter
+-- Added module tests to unit_tests target
+-- Added module test includes to unit_tests target
+-- Configuring done (9.6s)
+-- Generating done (0.6s)
+-- Build files have been written to: /Users/apocys/.openclaw/workspace/tmp/wow-game-p0-clean/build-p0-macos-r2
+CONFIGURE_EXIT=0

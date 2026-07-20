@@ -1,0 +1,27 @@
+Sat Jul 18 06:10:58 CEST 2026
+cmd=docker compose up -d --force-recreate ac-worldserver
+ Container ac-database Running 
+ Container ac-authserver Running 
+ Container ac-worldserver Recreate 
+ Container ac-worldserver Recreated 
+ Container ac-database Waiting 
+ Container ac-client-data-init Starting 
+ Container ac-client-data-init Started 
+ Container ac-database Healthy 
+ Container ac-db-import Starting 
+ Container ac-db-import Started 
+ Container ac-db-import Waiting 
+ Container ac-client-data-init Waiting 
+ Container ac-database Waiting 
+ Container ac-db-import Exited 
+ Container ac-client-data-init Exited 
+ Container ac-database Healthy 
+ Container ac-worldserver Starting 
+ Container ac-worldserver Started 
+recreate exit=0
+ac-worldserver  | [31;1mScript named 'stormbreak_warden_gate' is not assigned in the database.
+ac-worldserver  | [0m[36mLoading Warden Checks...
+ac-worldserver  | [0m[36m>> Warden disabled, loading checks skipped.
+ac-worldserver  | [0m[36mLoading Warden Action Overrides...
+ac-worldserver  | [0m[36m>> Warden disabled, loading check overrides skipped.
+ac-worldserver  | [0m[36mAzerothCore rev. ea29e444abbb+ 2026-07-18 06:07:26 +0200 (apomac/stormbreak-arena branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon) ready...

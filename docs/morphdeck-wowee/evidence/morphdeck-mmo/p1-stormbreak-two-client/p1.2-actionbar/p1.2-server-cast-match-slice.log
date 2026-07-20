@@ -1,0 +1,9 @@
+match=GUID Full: 0x0000000000000001 Type: Player Low: 1:3 ENTER return_map=0 return_pos=(-9017.5,-92.0,86.8)
+match=GUID Full: 0x0000000000000001 Type: Player Low: 1:3 FIGHT reward_seed=4294967299 participants=[0:player:GUID Full: 0x0000000000000001 Type: Player Low: 1 1:Brin:GUID Full: 0xf1300dbc04000147 Type: Creature Entry: 900100  Low: 327 2:Cinder:GUID Full: 0xf1300dbc0b000148 Type: Creature Entry: 900107  Low: 328 3:Luma:GUID Full: 0xf1300dbc0c000149 Type: Creature Entry: 900108  Low: 329 4:Moss:GUID Full: 0xf1300dbc0d00014a Type: Creature Entry: 900109  Low: 330 5:Vale:GUID Full: 0xf1300dbc0e00014b Type: Creature Entry: 900110  Low: 331]
+match=GUID Full: 0x0000000000000001 Type: Player Low: 1:3 ELIM slot=3 guid=GUID Full: 0xf1300dbc0c000149 Type: Creature Entry: 900108  Low: 329 placement=6 remaining=5 by=none
+match=GUID Full: 0x0000000000000001 Type: Player Low: 1:3 ELIM slot=1 guid=GUID Full: 0xf1300dbc04000147 Type: Creature Entry: 900100  Low: 327 placement=5 remaining=4 by=none
+match=GUID Full: 0x0000000000000001 Type: Player Low: 1:3 ELIM slot=5 guid=GUID Full: 0xf1300dbc0e00014b Type: Creature Entry: 900110  Low: 331 placement=4 remaining=3 by=none
+match=GUID Full: 0x0000000000000001 Type: Player Low: 1:3 ELIM slot=2 guid=GUID Full: 0xf1300dbc0b000148 Type: Creature Entry: 900107  Low: 328 placement=3 remaining=2 by=none
+match=GUID Full: 0x0000000000000001 Type: Player Low: 1:3 ELIM slot=4 guid=GUID Full: 0xf1300dbc0d00014a Type: Creature Entry: 900109  Low: 330 placement=2 remaining=1 by=none
+match=GUID Full: 0x0000000000000001 Type: Player Low: 1:3 RESULT outcome=VICTORY placement=1 elims=0 kills=0 sg=0 time_ms=192261
+match=GUID Full: 0x0000000000000001 Type: Player Low: 1:3 CLEANUP session_erased=1 restore=1 despawned bots=4/5 wisps=3/3 pve=1/1 caches=5/5 motes=0/0 gate=1/1 boundary=24

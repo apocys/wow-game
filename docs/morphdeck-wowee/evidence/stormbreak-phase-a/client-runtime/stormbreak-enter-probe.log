@@ -1,0 +1,19 @@
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0x72c182a4
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Morphhero' guid=1 map=44 pos=0,0,20
+CHARENUM PASS found='Morphhero' guid=1
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+VERIFY_WORLD PASS map=44 pos=0,0,20 orientation=0
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+IN-WORLD, observing update stream for 12000 ms...
+CMSG_MESSAGECHAT sent text='.stormbreak enter'
+BONUS entry 900100 guid=0xf1300dbc0401f902 low=129282 seen in update stream
+BONUS entry 900100 guid=0xf1300dbc04000001 low=1 seen in update stream
+SMSG_ATTACKSTART received
+BONUS entry 900100 guid=0xf1300dbc0401f900 low=129280 seen in update stream
+ATTACKERSTATEUPDATE attacker=0xf1300dbc04000001 target=0x1 dmg=865 overkill=805
+SMSG_ATTACKSTOP received
+packets: update_object=2 compressed_update_object=5 watched_entry_refs=5 unique_guids=3
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=PASS

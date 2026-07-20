@@ -1,0 +1,15 @@
+# P1.1 explicit Warden Leave — resumed action sequence
+date=2026-07-18 CEST
+character=Morphhero
+character_guid=1
+client_pid=69686
+other_westfall_client=excluded (PID 95559)
+
+1. Reconnected the same Morphhero account/client without reading or printing login.cfg or credentials.
+2. Entered world on map 0 at the recorded return coordinates shown client-side as approximately (-132.5,-8951.5), matching server return snapshot (-8951.5,-132.5,83.4) under the server coordinate ordering.
+3. Visually confirmed Stormbreak Warden <Gatekeeper of the Stormbreak> at the map-0 Northshire position.
+4. Investigated the requested in-arena direct-gossip Leave route before claiming any click.
+5. Live DB/source correlation proved that map 44 has no gossip-capable entry 900111; the arena entry 900104 is a non-gossip rival (npcflag=0, stormbreak_rival).
+6. Therefore `Leave the Stormbreak.` cannot be opened or selected in arena in this implementation. No chat command was used; no unsupported PASS was claimed.
+
+No builds, SQL imports/changes, template changes, source changes, or interactions with the Westfall client were performed.

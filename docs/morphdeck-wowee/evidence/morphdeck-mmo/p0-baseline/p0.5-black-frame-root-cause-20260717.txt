@@ -1,0 +1,29 @@
+P0.5 black-frame diagnosis — 2026-07-17 19:18 Europe/Paris
+
+Verdict
+- The prior all-black PNG is not valid evidence that the WoWee renderer produced a black frame.
+- A fresh app-internal Vulkan framebuffer capture contains a rendered scene and full HUD/UI.
+- Root cause of the all-black external PNG is therefore the macOS screen/window capture path (most likely Screen Recording permission/source capture), not cwd normalization or Vulkan rendering.
+- P0.5 remains OPEN: this fresh internal capture proves rendered offline/parity content, not authenticated one-client world entry or two-client mutual visibility.
+
+Fresh evidence
+- Internal framebuffer: p0.5-internal-framebuffer-20260717.png
+- SHA-256: 9b033459c9724893d8823b61ec07e91d80e682276bb31164cfcfd65420103b61
+- Dimensions: 1512x864
+- RGB mean: 113.52, 124.62, 142.54; extrema R 21..237, G 21..237, B 27..245 (not black)
+- Visible content: game scene, Bramble Lv 12 player frame, Grovewatcher Thorn target frame, chat, hotbar and XP bar.
+- Runtime initialization log: p0.5-internal-framebuffer-20260717.log
+- Log proves Apple M4 Pro Vulkan device, swapchain 1512x864, renderer and UI manager all initialized successfully.
+
+Ranked causes
+1. External macOS capture path/privacy issue — high confidence. The previous PNG was black edge-to-edge with no native title bar/chrome; internal Vulkan readback is valid and non-black.
+2. Missing extracted game asset manifest — confirmed separate runtime limitation. Data/ has expansion metadata but no manifest.json; live client warns asset loading unavailable. This blocks authentic world assets but does not cause the UI/framebuffer to be black.
+3. cwd normalization — ruled out. src/main.cpp changes cwd to the executable directory; Data and assets are reachable beside build-p0/bin. The missing manifest is a missing-data condition, not cwd failure.
+
+Additional defect discovered
+- The parity-capture process writes the PNG, then crashes during shutdown with EXC_BAD_ACCESS in EntitySpawner::despawnCreature -> GameHandler::disconnect -> Application::shutdown. This is separate from the black-frame issue and must be fixed before calling the capture path clean.
+
+Smallest safe next tests
+1. Use app-internal --auto-shot for live authenticated evidence instead of macOS desktop capture; do not expose or overwrite saved credentials.
+2. Supply an approved extracted WoW Data directory via WOW_DATA_PATH (or a valid manifest-bearing Data bundle) before authentic world-entry verification.
+3. Fix shutdown destruction ordering/null lifetime around GameHandler disconnect and EntitySpawner before relying on automated capture exits.

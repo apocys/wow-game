@@ -1,0 +1,118 @@
+[2026-07-17 21:38:33.721] [WARN ] Failed to set main thread affinity tag (error 46)
+[2026-07-17 21:46:48.479] [WARN ] Integrity hash not computed (missing: /Users/apocys/.openclaw/workspace/tmp/wowee-second-client-home/twmoa_1180/wow.exe). Server may reject classic clients without it. Set WOWEE_INTEGRITY_DIR to your client folder.
+[2026-07-17 21:46:53.692] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:46:53.693] [WARN ] VERTEX DIAG: model bones=142 verts=3246 outOfRange=0 (nonzeroWeight=0) ge128=116
+[2026-07-17 21:46:54.543] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:46:56.204] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:46:57.524] [WARN ] CharacterPreview: failed to read M2: Character\Draenei\Male\DraeneiMale.m2
+[2026-07-17 21:47:01.909] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:47:02.753] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:47:04.291] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:47:04.292] [WARN ] VERTEX DIAG: model bones=142 verts=3246 outOfRange=0 (nonzeroWeight=0) ge128=116
+[2026-07-17 21:47:07.181] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:47:07.182] [WARN ] VERTEX DIAG: model bones=138 verts=3458 outOfRange=0 (nonzeroWeight=0) ge128=114
+[2026-07-17 21:47:08.894] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:47:08.895] [WARN ] VERTEX DIAG: model bones=142 verts=3246 outOfRange=0 (nonzeroWeight=0) ge128=116
+[2026-07-17 21:47:10.950] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:47:10.951] [WARN ] VERTEX DIAG: model bones=138 verts=3458 outOfRange=0 (nonzeroWeight=0) ge128=114
+[2026-07-17 21:47:15.961] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:47:19.235] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:47:19.849] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:47:20.498] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:47:21.755] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:47:23.222] [WARN ] Model ID 9999 already loaded, replacing
+[2026-07-17 21:47:35.465] [WARN ] DBC not found: CharTitles.dbc
+[2026-07-17 21:47:35.468] [WARN ] AnimationData.dbc validation: 244 animation constants are absent from this client DBC (first=208 EMOTE_STATE_WORK_NO_SHEATHE, last=451 FLY_GUILD_CHAMPION_2); suppressing per-ID warnings
+[2026-07-17 21:47:35.468] [WARN ] SLOW packet handler: 26.0092ms wire=0x236 logical=SMSG_LOGIN_VERIFY_WORLD size=20 state=IN_WORLD
+[2026-07-17 21:47:35.468] [WARN ] SLOW queued packet handling: 26.0817ms
+[2026-07-17 21:47:37.113] [WARN ] Main-loop stall detected (1671ms) — requesting mouse capture release
+[2026-07-17 21:47:45.173] [WARN ] DBC not found: Achievement.dbc
+[2026-07-17 21:47:45.174] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-17 21:47:45.538] [WARN ] No model path for gameobject displayId 7268 (guid 0xf11002d31300192d)
+[2026-07-17 21:47:45.690] [WARN ] No model path for gameobject displayId 7268 (guid 0xf11002d31300192e)
+[2026-07-17 21:47:45.718] [WARN ] No model path for gameobject displayId 7718 (guid 0xf110019ae400023b)
+[2026-07-17 21:47:45.752] [WARN ] No model path for gameobject displayId 7607 (guid 0xf11002dbc10002ee)
+[2026-07-17 21:47:45.752] [WARN ] No model path for gameobject displayId 7607 (guid 0xf11002dbc10002ed)
+[2026-07-17 21:47:45.752] [WARN ] No model path for gameobject displayId 7607 (guid 0xf11002dbc10002ec)
+[2026-07-17 21:47:45.753] [WARN ] No model path for gameobject displayId 7719 (guid 0xf110000861000260)
+[2026-07-17 21:47:45.753] [WARN ] No model path for gameobject displayId 7268 (guid 0xf11002d31300192f)
+[2026-07-17 21:47:45.811] [WARN ] No model path for gameobject displayId 7607 (guid 0xf11002dbc10002eb)
+[2026-07-17 21:47:46.196] [WARN ] No display data for displayId 20705 (displayDataMap_ has 10534 entries)
+[2026-07-17 21:47:46.215] [WARN ] No display data for displayId 20703 (displayDataMap_ has 10534 entries)
+[2026-07-17 21:47:47.317] [WARN ] No display data for displayId 20704 (displayDataMap_ has 10534 entries)
+[2026-07-17 21:47:47.807] [WARN ] Texture not found: interface\gossipframe\incompletequesticon.blp
+[2026-07-17 21:47:47.807] [WARN ] Failed to load quest marker texture: Interface\GossipFrame\IncompleteQuestIcon.blp
+[2026-07-17 21:47:49.194] [WARN ] No display data for displayId 19598 (displayDataMap_ has 10534 entries)
+[2026-07-17 21:47:50.191] [WARN ] Failed to load quest marker texture: Interface\GossipFrame\IncompleteQuestIcon.blp
+[2026-07-17 21:47:50.236] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-17 21:48:33.520] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 21:48:35.686] [WARN ] WotLK spline parse failed splineFlags=0x20000 remaining=2322 header=[0x3f800000 0x0 0x0 0xd 0xc60f8548]
+[2026-07-17 21:48:35.686] [WARN ] WotLK spline parse failed for guid=0xf13000005e000246
+[2026-07-17 21:48:35.686] [ERROR] Failed to parse update block 1 of 9 (0 blocks parsed, 9 blocks LOST, remaining=2322 bytes)
+[2026-07-17 21:48:35.686] [ERROR]   blockStartPos=57 packetSize=2479
+[2026-07-17 21:48:35.686] [ERROR]   failBytes: 2 cb 46 2 5e 30 f1 3
+[2026-07-17 21:49:22.689] [WARN ] SLOW queued packet handling: 3.61442ms
+[2026-07-17 21:49:51.619] [WARN ] GO M2 cache hit but model gone: displayId=334 modelId=20004 path=World\Goober\G_Barrel.m2 — reloading
+[2026-07-17 21:50:02.891] [WARN ] GO M2 cache hit but model gone: displayId=1907 modelId=20003 path=World\Generic\PassiveDoodads\PostBoxes\PostBoxHuman.m2 — reloading
+[2026-07-17 21:50:03.225] [WARN ] GO M2 cache hit but model gone: displayId=26 modelId=20007 path=World\Generic\Human\Passive Doodads\SignPosts\WoodSignPointerNice01.m2 — reloading
+[2026-07-17 21:50:07.503] [WARN ] SLOW queued packet handling: 4.26504ms
+[2026-07-17 21:50:11.183] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-17 21:50:14.115] [WARN ] SLOW update stage 'renderer->update': 52.7805ms
+[2026-07-17 21:50:15.001] [WARN ] SLOW update stage 'renderer->update': 58.1204ms
+[2026-07-17 21:50:15.243] [WARN ] SLOW terrainManager->update: 187.072ms
+[2026-07-17 21:50:15.244] [WARN ] SLOW update stage 'renderer->update': 188.329ms
+[2026-07-17 21:50:15.370] [WARN ] M2 model has no renderable content: id=1502083222 name=<unnamed>
+[2026-07-17 21:50:19.084] [WARN ] SLOW queued packet handling: 4.24521ms
+[2026-07-17 21:51:30.443] [WARN ] GO M2 cache hit but model gone: displayId=310 modelId=20018 path=World\SkillActivated\TradeskillNodes\copper_Miningnode_01.m2 — reloading
+[2026-07-17 21:51:40.352] [WARN ] GO M2 cache hit but model gone: displayId=259 modelId=20021 path=World\SkillActivated\Containers\TreasureChest01.m2 — reloading
+[2026-07-17 21:52:07.487] [WARN ] GO M2 cache hit but model gone: displayId=270 modelId=20019 path=World\SkillActivated\TradeskillNodes\Bush_Silverleaf01.m2 — reloading
+[2026-07-17 21:52:08.073] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 21:52:26.520] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+[2026-07-17 21:52:45.650] [WARN ] GO M2 cache hit but model gone: displayId=334 modelId=20025 path=World\Goober\G_Barrel.m2 — reloading
+[2026-07-17 21:52:53.846] [WARN ] GO M2 cache hit but model gone: displayId=39 modelId=20011 path=World\Generic\Human\Passive Doodads\Chairs\GeneralChairLoEnd01.m2 — reloading
+[2026-07-17 21:52:53.848] [WARN ] GO M2 cache hit but model gone: displayId=26 modelId=20028 path=World\Generic\Human\Passive Doodads\SignPosts\WoodSignPointerNice01.m2 — reloading
+[2026-07-17 21:53:02.005] [WARN ] GO M2 cache hit but model gone: displayId=336 modelId=20010 path=World\Goober\G_Crate02.m2 — reloading
+[2026-07-17 21:54:13.631] [WARN ] SLOW queued packet handling: 3.73362ms
+[2026-07-17 21:54:42.970] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-17 21:55:42.615] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 21:59:15.312] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-17 21:59:17.371] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 21:59:52.024] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+[2026-07-17 22:00:46.783] [WARN ] Music: Could not read: Sound\Music\ZoneMusic\Plains\DayPlains03.mp3
+[2026-07-17 22:02:51.704] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 22:03:46.982] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-17 22:06:27.163] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 22:06:34.341] [WARN ] Music: Could not read: Sound\Music\ZoneMusic\Plains\DayPlains03.mp3
+[2026-07-17 22:07:17.472] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+[2026-07-17 22:08:18.418] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-17 22:09:01.013] [WARN ] Music: Could not read: Sound\Music\ZoneMusic\Plains\DayPlains03.mp3
+[2026-07-17 22:10:00.783] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 22:11:59.952] [WARN ] Music: Could not read: Sound\Music\ZoneMusic\Plains\DayPlains03.mp3
+[2026-07-17 22:12:50.266] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-17 22:13:35.431] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 22:14:13.870] [WARN ] Music: Could not read: Sound\Music\ZoneMusic\Plains\DayPlains03.mp3
+[2026-07-17 22:14:41.679] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+[2026-07-17 22:17:10.338] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 22:17:22.067] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-17 22:20:44.432] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 22:21:53.874] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-17 22:22:07.135] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+[2026-07-17 22:24:19.872] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 22:26:26.711] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-17 22:27:53.576] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 22:29:31.887] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+[2026-07-17 22:30:57.939] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-17 22:31:28.059] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 22:33:11.266] [WARN ] SLOW queued packet handling: 3.62975ms
+[2026-07-17 22:34:59.969] [WARN ] SLOW queued packet handling: 7.82608ms
+[2026-07-17 22:35:03.379] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 22:35:30.184] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-17 22:36:45.421] [WARN ] Music: Could not read: Sound\Music\ZoneMusic\Plains\DayPlains03.mp3
+[2026-07-17 22:36:57.699] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+[2026-07-17 22:38:07.705] [WARN ] Music: Could not read: Sound\Music\ZoneMusic\Plains\DayPlains03.mp3
+[2026-07-17 22:38:37.475] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 22:40:02.128] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-17 22:42:11.702] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-17 22:44:22.036] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+[2026-07-17 22:44:32.994] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-17 22:45:46.240] [WARN ] No model path for gameobject displayId 75

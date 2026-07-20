@@ -1,0 +1,5 @@
+[2026-07-18 06:34:56.357] [WARN ] Map change: cleaning up old map 0 before loading map 0
+[2026-07-18 06:57:40.422] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-18 06:57:40.447] [WARN ] Map change: cleaning up old map 0 before loading map 44
+[2026-07-18 07:00:13.776] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-18 07:00:13.802] [WARN ] Map change: cleaning up old map 44 before loading map 0

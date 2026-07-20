@@ -1,0 +1,6 @@
+artifact=/Users/apocys/Documents/WoWee-private-releases/wowee-macos-arm64-p0-20260717-client-9ffd254-server-62115d0.zip
+bytes=66676835
+/Users/apocys/Documents/WoWee-private-releases/wowee-macos-arm64-p0-20260717-client-9ffd254-server-62115d0/bin/wowee:        Mach-O 64-bit executable arm64
+/Users/apocys/Documents/WoWee-private-releases/wowee-macos-arm64-p0-20260717-client-9ffd254-server-62115d0/bin/wowee_editor: Mach-O 64-bit executable arm64
+file_count=239
+sha256=80ea17eaeb37effcef2e4077d0831b6300bd8e897e88eb6e966ceb6f79a54d58
