@@ -3,8 +3,14 @@
 **Prepared:** 2026-07-20  
 **Repository:** `https://github.com/apocys/wow-game`  
 **Working branch:** `apomac/stormbreak-arena`  
-**Current server HEAD:** `16b4d36716da8891404b2002f32e7dfe16222de9`  
-**Original base:** `4499dee259af866bf5b783d6d2836e9bc7c9e117`  
+**Implementation baseline:** `16b4d36716da8891404b2002f32e7dfe16222de9`
+
+**Handoff-introduction commit:** `89b31b8`
+
+**Original base:** `4499dee259af866bf5b783d6d2836e9bc7c9e117`
+
+**Sentinel handoff review:** `PASS — 0 blockers` (2026-07-20)
+
 **Canonical progress:** `docs/morphdeck-wowee/MORPHDECK_MMO_PROGRESS.md`  
 **Ordered execution plan:** `docs/morphdeck-wowee/REMAINING_EXECUTION_PLAN.json`
 
@@ -212,7 +218,8 @@ git clone https://github.com/apocys/wow-game
 cd wow-game
 git checkout apomac/stormbreak-arena
 git rev-parse HEAD
-# Expected handoff HEAD: 16b4d36716da8891404b2002f32e7dfe16222de9
+# The checked-out branch must contain handoff commit 89b31b8 or a descendant.
+git merge-base --is-ancestor 89b31b8 HEAD
 
 git status --short --branch
 sed -n '1,240p' docs/morphdeck-wowee/CONTINUATION_HANDOFF.md
@@ -265,7 +272,7 @@ Continue the WoWee MorphDeck MMORPG mission from the existing branch. Start by r
 
 Repository: https://github.com/apocys/wow-game
 Branch: apomac/stormbreak-arena
-Expected handoff HEAD: 16b4d36716da8891404b2002f32e7dfe16222de9
+Required handoff ancestor: 89b31b8
 
 Preserve accepted Phase 0 and Stormbreak evidence. Do not restart. First reconcile the explicit P1.4 Sentinel design-verdict artifact, then close the P1.2 fixed-binary physical-key-2 Ember Bloom proof. Continue the dependency-ordered plan through a private Phase 7 release candidate. Do not claim multiplayer until two distinct real clients share one server-owned match. Label source inspection repository-verified, not runtime-passed. Stormbreak state stays match-internal and external rewards stay cosmetic-only. Every lifecycle test needs a GUID before/after persistent-state diff. Use fable5 only for this mission, no model fallback.
 ```
@@ -273,7 +280,7 @@ Preserve accepted Phase 0 and Stormbreak evidence. Do not restart. First reconci
 ## 12. Handoff caveats
 
 - Current server worktree was clean when this handoff was prepared.
-- The local branch had no configured remote tracking branch visible in the checkout. Verify that `apomac/stormbreak-arena` is pushed before telling another machine to clone it.
+- `apomac/stormbreak-arena` is published at `origin` and contains handoff commit `89b31b8`; future continuation commits may advance HEAD.
 - The separate local WoWee checkout was ahead of its upstream and contained unrelated modified/untracked files. Treat client commit IDs as provenance, not proof that a clean remote branch is available.
 - The P1.2 evidence summary named `p1.2-SUMMARY.md` says PASS for the original key-1 route, but the canonical PRD correctly keeps the overall P1.2 criterion open until key 2 is proven on the fixed binary. The canonical PRD wins.
 - A commit message says the P1.4 design received Sentinel PASS, but a dedicated committed verdict artifact was not obvious during handoff inspection. Reconcile this before extending the runtime implementation.
