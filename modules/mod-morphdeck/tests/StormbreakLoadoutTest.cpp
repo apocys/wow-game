@@ -175,12 +175,13 @@ TEST(StormbreakLoadout, AllFourFamiliesAreDistinctAndAssignable)
     ExpectSlot(board.slots[1], Ability::EmberBloom, 1u);
 }
 
-// --- The seed the runtime relies on for Gale Arc ---
+// --- The two-slot seed the runtime relies on from match start ---
 
-TEST(StormbreakLoadout, GaleArcSeedMatchesRuntime)
+TEST(StormbreakLoadout, StartingSeedMatchesRuntime)
 {
     Board board;
     EXPECT_EQ(ApplyShard(board, Ability::GaleArc), ShardResult::Equipped);
+    EXPECT_EQ(ApplyShard(board, Ability::EmberBloom), ShardResult::Equipped);
     ExpectSlot(SlotAt(board, 0), Ability::GaleArc, 1u); // slot 0 castable at rank 1 from t=0
-    ExpectEmpty(SlotAt(board, 1));
+    ExpectSlot(SlotAt(board, 1), Ability::EmberBloom, 1u); // slot 1 castable at rank 1 from t=0
 }

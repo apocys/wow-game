@@ -473,12 +473,13 @@ static void SendLoadoutRecord(Player* player, State const& state)
     SendLoadoutHud(player, state);
 }
 
-// Seed a fresh loadout for the match: Gale Arc takes slot 0 at rank 1, so it is castable
-// from t=0 before any shard is earned — byte-parity with the old galeArcRank=0 start.
+// Seed a fresh loadout for the match: Gale Arc and Ember Bloom take slots 0 and 1 at rank 1,
+// so both action-bar keys are castable from t=0 before any shard is earned.
 static void SeedGaleArc(State& state)
 {
     state.loadout = {};
     Loadout::ApplyShard(state.loadout, Loadout::Ability::GaleArc);
+    Loadout::ApplyShard(state.loadout, Loadout::Ability::EmberBloom);
 }
 
 static void SendLevelUpRecord(Player* player, State const& state)
