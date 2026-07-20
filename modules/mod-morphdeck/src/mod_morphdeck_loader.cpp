@@ -6,6 +6,7 @@
 void AddMorphdeckPlayerScripts();
 void AddMorphdeckCommandScripts();
 void AddMorphdeckMoteScripts();
+void AddMorphdeckNurseryScripts();
 void AddStormbreakPhaseAScripts();
 
 // AzerothCore module loader naming convention: folder dashes become underscores.
@@ -14,5 +15,6 @@ void Addmod_morphdeckScripts()
     AddMorphdeckPlayerScripts();
     AddMorphdeckCommandScripts();
     AddMorphdeckMoteScripts();
+    AddMorphdeckNurseryScripts();
     AddStormbreakPhaseAScripts();
 }
