@@ -128,3 +128,105 @@ TEST(StormbreakGate, ArenaGateReusesTheOneGatekeeperTemplate)
     // for the arena side, the single-surface architecture has been broken.
     EXPECT_EQ(Gate::NpcEntry, 900111u);
 }
+
+// --- P1.4: the challenge queue — how two humans find each other at the gate ---
+
+TEST(StormbreakGate, ChallengeDecisionTable)
+{
+    // Challenge precedence: inside beats everything (invariant 1 makes inside+queued
+    // impossible at runtime, but the pure rule is total), then queued, then a busy
+    // arena, and only a free arena with a waiting peer forms a match.
+    for (bool queued : { false, true })
+        for (bool peer : { false, true })
+            for (bool busy : { false, true })
+                EXPECT_EQ(Gate::DecideChallenge(Gate::Request::Challenge, true, queued, peer, busy),
+                    Gate::ChallengeVerdict::AlreadyInside)
+                    << "queued=" << queued << " peer=" << peer << " busy=" << busy;
+    for (bool peer : { false, true })
+        for (bool busy : { false, true })
+            EXPECT_EQ(Gate::DecideChallenge(Gate::Request::Challenge, false, true, peer, busy),
+                Gate::ChallengeVerdict::AlreadyQueued)
+                << "peer=" << peer << " busy=" << busy;
+    for (bool peer : { false, true })
+        EXPECT_EQ(Gate::DecideChallenge(Gate::Request::Challenge, false, false, peer, true),
+            Gate::ChallengeVerdict::ArenaBusy)
+            << "peer=" << peer;
+    EXPECT_EQ(Gate::DecideChallenge(Gate::Request::Challenge, false, false, true, false),
+        Gate::ChallengeVerdict::Matched);
+    EXPECT_EQ(Gate::DecideChallenge(Gate::Request::Challenge, false, false, false, false),
+        Gate::ChallengeVerdict::Queued);
+
+    // QueueLeave depends on exactly one fact: is the requester queued?
+    for (bool inside : { false, true })
+        for (bool peer : { false, true })
+            for (bool busy : { false, true })
+            {
+                EXPECT_EQ(Gate::DecideChallenge(Gate::Request::QueueLeave, inside, true, peer, busy),
+                    Gate::ChallengeVerdict::QueueLeft)
+                    << "inside=" << inside << " peer=" << peer << " busy=" << busy;
+                EXPECT_EQ(Gate::DecideChallenge(Gate::Request::QueueLeave, inside, false, peer, busy),
+                    Gate::ChallengeVerdict::NotQueued)
+                    << "inside=" << inside << " peer=" << peer << " busy=" << busy;
+            }
+
+    // Non-queue requests never reach this table; feeding them in is a defined no-op.
+    for (Gate::Request request : { Gate::Request::Enter, Gate::Request::Leave, Gate::Request::Replay })
+        EXPECT_EQ(Gate::DecideChallenge(request, false, true, true, false),
+            Gate::ChallengeVerdict::NotQueued);
+}
+
+TEST(StormbreakGate, OnlyQueuedEnqueuesOnlyMatchedFormsOnlyQueueLeftDequeues)
+{
+    // The transition guards are exact: one verdict adds to the queue, one forms the
+    // shared match, one removes from the queue — everything else is feedback-only.
+    for (Gate::ChallengeVerdict verdict : { Gate::ChallengeVerdict::Queued,
+        Gate::ChallengeVerdict::Matched, Gate::ChallengeVerdict::QueueLeft,
+        Gate::ChallengeVerdict::AlreadyQueued, Gate::ChallengeVerdict::AlreadyInside,
+        Gate::ChallengeVerdict::NotQueued, Gate::ChallengeVerdict::ArenaBusy })
+    {
+        EXPECT_EQ(Gate::Enqueues(verdict), verdict == Gate::ChallengeVerdict::Queued);
+        EXPECT_EQ(Gate::Forms(verdict), verdict == Gate::ChallengeVerdict::Matched);
+        EXPECT_EQ(Gate::Dequeues(verdict), verdict == Gate::ChallengeVerdict::QueueLeft);
+    }
+}
+
+TEST(StormbreakGate, ChallengeFeedbackLinesAreFrozen)
+{
+    // One frozen line per challenge verdict, and the AlreadyInside line is the SAME
+    // string the entry gate speaks — one vocabulary across both decision tables.
+    EXPECT_STREQ(Gate::ChallengeFeedback(Gate::ChallengeVerdict::Queued),
+        "Stormbreak: queued — awaiting a rival.");
+    EXPECT_STREQ(Gate::ChallengeFeedback(Gate::ChallengeVerdict::Matched),
+        "Stormbreak: rival found — forming match.");
+    EXPECT_STREQ(Gate::ChallengeFeedback(Gate::ChallengeVerdict::QueueLeft),
+        "Stormbreak: left the queue.");
+    EXPECT_STREQ(Gate::ChallengeFeedback(Gate::ChallengeVerdict::AlreadyQueued),
+        "Stormbreak: already queued.");
+    EXPECT_STREQ(Gate::ChallengeFeedback(Gate::ChallengeVerdict::AlreadyInside),
+        Gate::Feedback(Gate::Verdict::AlreadyInside));
+    EXPECT_STREQ(Gate::ChallengeFeedback(Gate::ChallengeVerdict::NotQueued),
+        "Stormbreak: not queued.");
+    EXPECT_STREQ(Gate::ChallengeFeedback(Gate::ChallengeVerdict::ArenaBusy),
+        "Stormbreak: the arena is busy — try again soon.");
+}
+
+TEST(StormbreakGate, ChallengeGossipContractIsDistinctAndStable)
+{
+    // Two new stable action ids and two new non-empty labels, all distinct from the
+    // existing enter/leave/replay surface — the menu grows, it never collides.
+    for (uint32 existing : { Gate::GossipActionEnter, Gate::GossipActionLeave,
+        Gate::GossipActionReplay })
+    {
+        EXPECT_NE(Gate::GossipActionChallenge, existing);
+        EXPECT_NE(Gate::GossipActionQueueLeave, existing);
+    }
+    EXPECT_NE(Gate::GossipActionChallenge, Gate::GossipActionQueueLeave);
+    EXPECT_FALSE(std::string(Gate::ChallengeLabel).empty());
+    EXPECT_FALSE(std::string(Gate::QueueLeaveLabel).empty());
+    EXPECT_STRNE(Gate::ChallengeLabel, Gate::QueueLeaveLabel);
+    for (char const* existing : { Gate::EnterLabel, Gate::LeaveLabel, Gate::ReplayLabel })
+    {
+        EXPECT_STRNE(Gate::ChallengeLabel, existing);
+        EXPECT_STRNE(Gate::QueueLeaveLabel, existing);
+    }
+}

@@ -1,0 +1,240 @@
+/*
+ * This file is part of the AzerothCore Project. See AUTHORS file for Copyright information
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * You should have received a copy of the GNU General Public License along
+ * with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include "stormbreak_roster.h"
+#include "gtest/gtest.h"
+
+#include <set>
+
+using namespace Stormbreak;
+
+namespace
+{
+// A full six-contestant field on a fresh resolution match — the shape every
+// shared match has after summoning completes, regardless of the human count.
+Resolution::Match FullField()
+{
+    Resolution::Match match;
+    for (uint32 slot = 0; slot < Roster::ContestantCount; ++slot)
+        Resolution::Register(match, slot);
+    return match;
+}
+}
+
+// --- P1.4: the pure roster model — who fills the six slots and who has won ---
+
+TEST(StormbreakRoster, HumanCountsAreOneOrTwoOnly)
+{
+    // The shared match admits exactly one or two humans — never an empty match,
+    // never a third human in v1.
+    EXPECT_FALSE(Roster::ValidHumanCount(0));
+    EXPECT_TRUE(Roster::ValidHumanCount(1));
+    EXPECT_TRUE(Roster::ValidHumanCount(2));
+    for (uint32 humans = 3; humans <= 7; ++humans)
+        EXPECT_FALSE(Roster::ValidHumanCount(humans)) << "humans=" << humans;
+}
+
+TEST(StormbreakRoster, SixContestantsAlways)
+{
+    // Humans + AI always total the fixed six-slot field the ledger owns; an
+    // invalid human count fields no AI at all.
+    EXPECT_EQ(Roster::ContestantCount, Ledger::SlotCount);
+    EXPECT_EQ(Roster::AiCount(1), 5u);
+    EXPECT_EQ(Roster::AiCount(2), 4u);
+    EXPECT_EQ(Roster::AiCount(0), 0u);
+    EXPECT_EQ(Roster::AiCount(3), 0u);
+    EXPECT_EQ(Roster::AiCount(1) + 1, Roster::ContestantCount);
+    EXPECT_EQ(Roster::AiCount(2) + 2, Roster::ContestantCount);
+}
+
+TEST(StormbreakRoster, SlotAssignmentIsDeterministicForOneHuman)
+{
+    // Solo keeps the accepted C1..C25 layout: the human is the ledger's player
+    // slot 0 and the five bots fill 1..5 in bot-index order.
+    EXPECT_EQ(Roster::HumanSlot(1, 0), Ledger::PlayerSlot);
+    for (uint32 bot = 0; bot < 5; ++bot)
+        EXPECT_EQ(Roster::BotSlot(1, bot), 1 + bot) << "bot=" << bot;
+}
+
+TEST(StormbreakRoster, SlotAssignmentIsDeterministicForTwoHumans)
+{
+    // Two humans take slots 0 and 1 in admission order; the four bots fill 2..5.
+    EXPECT_EQ(Roster::HumanSlot(2, 0), 0u);
+    EXPECT_EQ(Roster::HumanSlot(2, 1), 1u);
+    for (uint32 bot = 0; bot < 4; ++bot)
+        EXPECT_EQ(Roster::BotSlot(2, bot), 2 + bot) << "bot=" << bot;
+}
+
+TEST(StormbreakRoster, SlotAssignmentCoversAllSixSlotsExactlyOnce)
+{
+    // For every valid human count the human and bot assignments partition the
+    // six slots: no gap, no overlap.
+    for (uint32 humans = Roster::MinHumans; humans <= Roster::MaxHumans; ++humans)
+    {
+        std::set<uint32> slots;
+        for (uint32 index = 0; index < humans; ++index)
+            slots.insert(Roster::HumanSlot(humans, index));
+        for (uint32 bot = 0; bot < Roster::AiCount(humans); ++bot)
+            slots.insert(Roster::BotSlot(humans, bot));
+        EXPECT_EQ(slots.size(), Roster::ContestantCount) << "humans=" << humans;
+        for (uint32 slot = 0; slot < Roster::ContestantCount; ++slot)
+            EXPECT_EQ(slots.count(slot), 1u) << "humans=" << humans << " slot=" << slot;
+    }
+}
+
+TEST(StormbreakRoster, OutOfRangeAssignmentsAreInvalid)
+{
+    // Any index beyond the roster shape — or any invalid human count — resolves
+    // to the ledger's invalid slot, never to a real contestant.
+    EXPECT_EQ(Roster::HumanSlot(1, 1), Ledger::InvalidSlot);
+    EXPECT_EQ(Roster::HumanSlot(2, 2), Ledger::InvalidSlot);
+    EXPECT_EQ(Roster::HumanSlot(0, 0), Ledger::InvalidSlot);
+    EXPECT_EQ(Roster::HumanSlot(3, 0), Ledger::InvalidSlot);
+    EXPECT_EQ(Roster::BotSlot(1, 5), Ledger::InvalidSlot);
+    EXPECT_EQ(Roster::BotSlot(2, 4), Ledger::InvalidSlot);
+    EXPECT_EQ(Roster::BotSlot(0, 0), Ledger::InvalidSlot);
+    EXPECT_EQ(Roster::BotSlot(3, 0), Ledger::InvalidSlot);
+}
+
+TEST(StormbreakRoster, IsHumanSlotTracksAdmissionOrder)
+{
+    // The first `humans` slots are the humans — exactly the HumanSlot range.
+    EXPECT_TRUE(Roster::IsHumanSlot(1, 0));
+    for (uint32 slot = 1; slot < Roster::ContestantCount; ++slot)
+        EXPECT_FALSE(Roster::IsHumanSlot(1, slot)) << "slot=" << slot;
+    EXPECT_TRUE(Roster::IsHumanSlot(2, 0));
+    EXPECT_TRUE(Roster::IsHumanSlot(2, 1));
+    for (uint32 slot = 2; slot < Roster::ContestantCount; ++slot)
+        EXPECT_FALSE(Roster::IsHumanSlot(2, slot)) << "slot=" << slot;
+    EXPECT_FALSE(Roster::IsHumanSlot(0, 0));
+    EXPECT_FALSE(Roster::IsHumanSlot(3, 0));
+}
+
+TEST(StormbreakRoster, ResolveIsOngoingWhileAHumanFightsAField)
+{
+    // A freshly-summoned field with everyone alive is an ongoing match for both
+    // human counts — no victor, no wipe.
+    for (uint32 humans = Roster::MinHumans; humans <= Roster::MaxHumans; ++humans)
+    {
+        Resolution::Match match = FullField();
+        Roster::Verdict const verdict = Roster::Resolve(match, humans);
+        EXPECT_EQ(verdict.outcome, Roster::Outcome::Ongoing) << "humans=" << humans;
+        EXPECT_EQ(verdict.victorSlot, Ledger::InvalidSlot) << "humans=" << humans;
+    }
+}
+
+TEST(StormbreakRoster, SoleSurvivingHumanIsTheVictor)
+{
+    // Solo: the human outlasts all five bots — the accepted victory condition.
+    Resolution::Match solo = FullField();
+    for (uint32 slot = 1; slot < Roster::ContestantCount; ++slot)
+        Resolution::Eliminate(solo, slot, Resolution::UnattributedSlot);
+    Roster::Verdict const soloVerdict = Roster::Resolve(solo, 1);
+    EXPECT_EQ(soloVerdict.outcome, Roster::Outcome::HumanVictor);
+    EXPECT_EQ(soloVerdict.victorSlot, 0u);
+
+    // Duo: human slot 1 outlasts the other human AND all four bots — victory is
+    // sole survival of the whole field, not merely of the humans.
+    Resolution::Match duo = FullField();
+    Resolution::Eliminate(duo, 0, 1);
+    for (uint32 slot = 2; slot < Roster::ContestantCount; ++slot)
+        Resolution::Eliminate(duo, slot, Resolution::UnattributedSlot);
+    Roster::Verdict const duoVerdict = Roster::Resolve(duo, 2);
+    EXPECT_EQ(duoVerdict.outcome, Roster::Outcome::HumanVictor);
+    EXPECT_EQ(duoVerdict.victorSlot, 1u);
+}
+
+TEST(StormbreakRoster, HumanIsNotVictorWhileTheOtherHumanLives)
+{
+    // All four bots down but both humans alive: nobody is sole survivor of the
+    // field, so the match is still ongoing — the humans must settle it.
+    Resolution::Match match = FullField();
+    for (uint32 slot = 2; slot < Roster::ContestantCount; ++slot)
+        Resolution::Eliminate(match, slot, Resolution::UnattributedSlot);
+    Roster::Verdict const verdict = Roster::Resolve(match, 2);
+    EXPECT_EQ(verdict.outcome, Roster::Outcome::Ongoing);
+    EXPECT_EQ(verdict.victorSlot, Ledger::InvalidSlot);
+}
+
+TEST(StormbreakRoster, AllHumansDownEndsTheMatchWithAiAlive)
+{
+    // Every human eliminated ends the match even while AI still stand — no
+    // human is left to fight or win.
+    Resolution::Match solo = FullField();
+    Resolution::Eliminate(solo, 0, Resolution::UnattributedSlot);
+    Roster::Verdict const soloVerdict = Roster::Resolve(solo, 1);
+    EXPECT_EQ(soloVerdict.outcome, Roster::Outcome::AllHumansDown);
+    EXPECT_EQ(soloVerdict.victorSlot, Ledger::InvalidSlot);
+
+    Resolution::Match duo = FullField();
+    Resolution::Eliminate(duo, 0, Resolution::UnattributedSlot);
+    Resolution::Eliminate(duo, 1, Resolution::UnattributedSlot);
+    Roster::Verdict const duoVerdict = Roster::Resolve(duo, 2);
+    EXPECT_EQ(duoVerdict.outcome, Roster::Outcome::AllHumansDown);
+    EXPECT_EQ(duoVerdict.victorSlot, Ledger::InvalidSlot);
+}
+
+TEST(StormbreakRoster, SimultaneousDeathTickHasNoVictor)
+{
+    // Both humans fall in the same resolution tick (storm damage, no killer):
+    // the settle that follows finds no living human and crowns nobody.
+    Resolution::Match match = FullField();
+    Resolution::Eliminate(match, 0, Resolution::UnattributedSlot);
+    Resolution::Eliminate(match, 1, Resolution::UnattributedSlot);
+    Roster::Verdict const verdict = Roster::Resolve(match, 2);
+    EXPECT_EQ(verdict.outcome, Roster::Outcome::AllHumansDown);
+    EXPECT_EQ(verdict.victorSlot, Ledger::InvalidSlot);
+}
+
+TEST(StormbreakRoster, HumanOnHumanEliminationCreditsTheKillerSlot)
+{
+    // A human killing the other human is a normal contestant elimination: fresh
+    // exactly once, credited to the killer's slot, replay-safe.
+    Resolution::Match match = FullField();
+    Resolution::Elimination const first = Resolution::Eliminate(match, 1, 0);
+    EXPECT_TRUE(first.fresh);
+    EXPECT_EQ(match.eliminations[0], 1u);
+    Resolution::Elimination const replay = Resolution::Eliminate(match, 1, 0);
+    EXPECT_FALSE(replay.fresh);
+    EXPECT_EQ(match.eliminations[0], 1u);
+}
+
+TEST(StormbreakRoster, GuardHoldsOnlyForTheLiveMatchAndGeneration)
+{
+    // A deferred action captured under (matchId, generation) fires only while
+    // that exact match generation is still live — a stale id or generation is
+    // dropped, never applied to the successor match.
+    EXPECT_TRUE(Roster::GuardHolds(7, 3, 7, 3));
+    EXPECT_FALSE(Roster::GuardHolds(7, 3, 7, 2));
+    EXPECT_FALSE(Roster::GuardHolds(7, 3, 6, 3));
+    EXPECT_FALSE(Roster::GuardHolds(8, 3, 7, 3));
+    EXPECT_FALSE(Roster::GuardHolds(7, 4, 7, 3));
+}
+
+TEST(StormbreakRoster, RewardSeedKeepsMatchIdInTheHighWord)
+{
+    // The reward seed packs the match id into the high 32 bits and folds the
+    // generation into the low word — the shift is done in 64-bit space, so the
+    // id is never truncated (design NB#3).
+    EXPECT_EQ(Roster::RewardSeed(1, 0), uint64(1) << 32);
+    EXPECT_EQ(Roster::RewardSeed(0, 5), uint64(5));
+    uint64 const seed = Roster::RewardSeed(0xABCD1234, 0x1111);
+    EXPECT_EQ(seed >> 32, uint64(0xABCD1234));
+    EXPECT_EQ(seed & 0xFFFFFFFF, uint64(0x1111));
+    EXPECT_NE(Roster::RewardSeed(1, 1), Roster::RewardSeed(2, 1));
+    EXPECT_NE(Roster::RewardSeed(1, 1), Roster::RewardSeed(1, 2));
+}
