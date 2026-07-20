@@ -28,7 +28,8 @@ if (BUILD_TESTING)
     "${CMAKE_CURRENT_LIST_DIR}/tests/StormbreakGateTest.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/tests/StormbreakRosterTest.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/tests/MorphdeckFormTest.cpp"
-    "${CMAKE_CURRENT_LIST_DIR}/tests/MorphdeckNurseryTest.cpp")
+    "${CMAKE_CURRENT_LIST_DIR}/tests/MorphdeckNurseryTest.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/tests/MorphdeckCreaturesTest.cpp")
   set_property(GLOBAL APPEND PROPERTY ACORE_MODULE_TEST_INCLUDES
     "${CMAKE_CURRENT_LIST_DIR}/src"
     "${CMAKE_CURRENT_LIST_DIR}/src/stormbreak")

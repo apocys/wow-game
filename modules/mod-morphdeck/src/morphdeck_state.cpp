@@ -59,6 +59,21 @@ namespace MorphDeck
         return true;
     }
 
+    void AddFragment(ObjectGuid::LowType guid, uint32 fragmentId, std::string const& fragmentName)
+    {
+        CharacterDatabase.Execute(
+            "INSERT INTO character_morphdeck_fragments (guid, fragment_id, fragment_name, quantity) VALUES ({}, {}, '{}', 1) "
+            "ON DUPLICATE KEY UPDATE quantity = quantity + 1",
+            guid, fragmentId, fragmentName);
+    }
+
+    uint32 GetFragmentQuantity(ObjectGuid::LowType guid, uint32 fragmentId)
+    {
+        if (QueryResult result = CharacterDatabase.Query("SELECT quantity FROM character_morphdeck_fragments WHERE guid = {} AND fragment_id = {}", guid, fragmentId))
+            return (*result)[0].Get<uint32>();
+        return 0;
+    }
+
     bool GrantPurrliByGuid(ObjectGuid::LowType guid)
     {
         EnsurePlayerStateByGuid(guid);

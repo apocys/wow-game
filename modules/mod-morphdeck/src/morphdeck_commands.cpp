@@ -10,6 +10,7 @@
 #include "Optional.h"
 #include "Player.h"
 #include "RBAC.h"
+#include "morphdeck_creatures.h"
 #include "morphdeck_mote.h"
 #include "morphdeck_state.h"
 
@@ -31,6 +32,8 @@ public:
         {
             { "status", HandleMorphdeckStatusCommand, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::Yes },
             { "form",   HandleMorphdeckFormCommand,   rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
+            { "absorb", HandleMorphdeckAbsorbCommand, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
+            { "deck",   HandleMorphdeckDeckCommand,   rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "grant",  morphdeckGrantCommandTable },
             { "",       HandleMorphdeckStatusCommand, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::Yes }
         };
@@ -71,6 +74,45 @@ public:
             return false;
 
         MorphDeck::ToggleForm(player);
+        return true;
+    }
+
+    // P4.4/P4.5: the explicit Absorb action against the selected creature.
+    static bool HandleMorphdeckAbsorbCommand(ChatHandler* handler)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+
+        MorphDeck::TryAbsorb(player, handler->getSelectedCreature());
+        return true;
+    }
+
+    // P4.6: the collection view — discovered cards show name + lore,
+    // undiscovered slots stay silhouettes.
+    static bool HandleMorphdeckDeckCommand(ChatHandler* handler)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+
+        MorphDeck::EnsurePlayerState(player);
+        ObjectGuid::LowType const guid = player->GetGUID().GetCounter();
+
+        uint32 owned = 0;
+        for (MorphDeck::Creatures::CreatureDef const& def : MorphDeck::Creatures::Roster)
+        {
+            if (MorphDeck::HasCard(guid, def.cardId))
+            {
+                ++owned;
+                handler->PSendSysMessage("|cff66ccff{:2}.|r {} |cff888888({})|r x{} {}",
+                    def.cardId, def.name, def.family,
+                    MorphDeck::GetFragmentQuantity(guid, def.fragmentId), def.fragmentName);
+            }
+            else
+                handler->PSendSysMessage("|cff444444{:2}. ??? — a silhouette waits in the nursery.|r", def.cardId);
+        }
+        handler->PSendSysMessage("MorphDeck: {}/{} preserved.", owned, MorphDeck::Creatures::RosterSize);
         return true;
     }
 

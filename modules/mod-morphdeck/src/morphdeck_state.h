@@ -31,6 +31,11 @@ namespace MorphDeck
     PlayerSummary LoadSummary(ObjectGuid::LowType guid);
     bool HasCard(ObjectGuid::LowType guid, uint32 cardId);
     bool GrantCardAndFragment(ObjectGuid::LowType guid, uint32 cardId, uint32 creatureEntry, std::string const& cardName, uint32 fragmentId, std::string const& fragmentName);
+
+    // Phase 4 — fragment-only grant (species already preserved) and the
+    // saturation read backing the anti-farm cap (morphdeck_absorb.h).
+    void AddFragment(ObjectGuid::LowType guid, uint32 fragmentId, std::string const& fragmentName);
+    uint32 GetFragmentQuantity(ObjectGuid::LowType guid, uint32 fragmentId);
     bool GrantPurrli(Player* player);
     bool GrantPurrliByGuid(ObjectGuid::LowType guid);
 
