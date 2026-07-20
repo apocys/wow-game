@@ -429,6 +429,28 @@ TEST(StormbreakRoster, RosterRecordStatesRealSlotsAcrossSummonGaps)
         "slots=0:player:Apo,1:bot:Brin,3:bot:Luma");
 }
 
+TEST(StormbreakRoster, CountdownWaitsForMaterialArenaArrival)
+{
+    using Action = Roster::ArrivalAction;
+
+    EXPECT_EQ(Roster::DecideArrivalAction(true, true, true, false, false, 1), Action::Wait);
+    EXPECT_EQ(Roster::DecideArrivalAction(true, true, true, true, false, 5), Action::Wait);
+    EXPECT_EQ(Roster::DecideArrivalAction(true, true, true, true, true, 5), Action::Advance);
+}
+
+TEST(StormbreakRoster, CountdownAbortPathsAreBoundedAndSessionAware)
+{
+    using Action = Roster::ArrivalAction;
+
+    EXPECT_EQ(Roster::DecideArrivalAction(false, true, true, true, true, 1), Action::Abort);
+    EXPECT_EQ(Roster::DecideArrivalAction(true, false, true, true, true, 1), Action::Abort);
+    EXPECT_EQ(Roster::DecideArrivalAction(true, true, false, false, false, 1), Action::Abort);
+    EXPECT_EQ(Roster::DecideArrivalAction(true, true, true, false, false,
+        Roster::ArrivalProbeLimit - 1), Action::Wait);
+    EXPECT_EQ(Roster::DecideArrivalAction(true, true, true, false, false,
+        Roster::ArrivalProbeLimit), Action::Abort);
+}
+
 TEST(StormbreakRoster, StaleIndexEntryRecoversByClosingTheStaleMatch)
 {
     // 2B-core review N-5: a human whose GUID is still indexed under a dead

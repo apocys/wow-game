@@ -348,21 +348,55 @@ static bool IsCurrent(ObjectGuid guid, uint32 generation)
     return it != Sessions.end() && it->second.generation == generation;
 }
 
-// P1.4 stage 2B-2: the countdown cues are the first deferred family gated by the
-// DIRECTORY guard instead of the session generation — a stale (matchId, generation)
-// capture (replay, leave, or the N-5 recovery closing the match) drops silently,
-// exactly as the legacy IsCurrent gate did while the two stayed in lockstep.
-static void Countdown(ObjectGuid guid, uint32 matchId, uint32 generation, uint32 number)
+static void Cleanup(Player* player, bool restore);
+static void StartMatch(ObjectGuid guid, uint32 generation);
+
+// P1.4 stage 2B-2: the match-owned countdown is arrival-aware. A far teleport removes
+// the player from the world until WORLDPORT_ACK; advancing against wall time could therefore
+// finish the countdown before the human existed on ArenaMap, leaving StartMatch's former
+// `!player` return to leak the session/directory match. This single repeating task probes once
+// per second, consumes a cue only after arrival, and aborts loudly after a bounded wait.
+static void Countdown(ObjectGuid guid, uint32 matchId, uint32 generation, uint32 number,
+    uint32 probes, TaskContext context)
 {
-    if (!MatchDirectory.GuardHolds(matchId, generation))
-        return;
-    if (Player* player = ObjectAccessor::FindPlayer(guid))
+    Player* connected = ObjectAccessor::FindConnectedPlayer(guid);
+    Roster::ArrivalAction const action = Roster::DecideArrivalAction(
+        MatchDirectory.GuardHolds(matchId, generation), IsCurrent(guid, generation), connected,
+        connected && connected->IsInWorld(), connected && connected->GetMapId() == ArenaMap, probes);
+    if (action == Roster::ArrivalAction::Abort)
     {
-        if (number)
-            player->GetSession()->SendAreaTriggerMessage("Stormbreak — {}", number);
+        LOG_ERROR("morphdeck.stormbreak",
+            "{} COUNTDOWN_ABORT step={} probes={} connected={} in_world={} map={}",
+            MatchLogKey(guid, generation), number, probes, connected ? 1 : 0,
+            connected && connected->IsInWorld() ? 1 : 0, connected ? connected->GetMapId() : 0);
+        if (connected && IsCurrent(guid, generation) && connected->IsInWorld())
+            Cleanup(connected, true);
         else
-            player->GetSession()->SendAreaTriggerMessage("FIGHT!");
+        {
+            // A disconnected or mid-transfer player has no safe world context for summon lookup
+            // or a second TeleportTo. Forget the memory-owned state immediately; logout/map
+            // lifecycle cleanup handles world objects if the player later materialises.
+            Sessions.erase(guid);
+            MatchDirectory.Close(matchId);
+        }
+        return;
     }
+    if (action == Roster::ArrivalAction::Wait)
+    {
+        context.Repeat(1s);
+        return;
+    }
+
+    if (number)
+    {
+        connected->GetSession()->SendAreaTriggerMessage("Stormbreak — {}", number);
+        context.Schedule(1s, [guid, matchId, generation, number, probes](TaskContext next)
+            { Countdown(guid, matchId, generation, number - 1, probes, next); });
+        return;
+    }
+
+    connected->GetSession()->SendAreaTriggerMessage("FIGHT!");
+    StartMatch(guid, generation);
 }
 
 // C19 (AC-11): the server-owned storm damage tick — ONE authority for the player AND the rival
@@ -1189,25 +1223,13 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
         std::chrono::milliseconds(Storm::SuddenBreakStartMs()));
 }
 
-// P1.4 stage 2B-2: the countdown chain is match-owned — scheduled on MatchScheduler
-// (pumped by the MatchPump WorldScript), not on the host player's m_Events, so the
-// match's opening timeline no longer dies with one player object. The cues gate on
-// the directory guard; the final closure deliberately does NOT — StartMatch is the
-// enforcement point that hard-fails and tears down a session whose match is gone
-// (the N-5 unrecoverable path and the renew-on-unknown-match desync both land there).
+// P1.4 stage 2B-2: one match-owned task drives the countdown. Unlike four independent
+// wall-time closures, it cannot overtake a slow far teleport: the first cue waits for the
+// current-session human to be in-world on ArenaMap, then cues progress at one-second steps.
 static void ScheduleCountdown(ObjectGuid guid, uint32 matchId, uint32 generation)
 {
-    MatchScheduler.Schedule(1s, [guid, matchId, generation](TaskContext)
-        { Countdown(guid, matchId, generation, 3); });
-    MatchScheduler.Schedule(2s, [guid, matchId, generation](TaskContext)
-        { Countdown(guid, matchId, generation, 2); });
-    MatchScheduler.Schedule(3s, [guid, matchId, generation](TaskContext)
-        { Countdown(guid, matchId, generation, 1); });
-    MatchScheduler.Schedule(4s, [guid, matchId, generation](TaskContext)
-    {
-        Countdown(guid, matchId, generation, 0);
-        StartMatch(guid, generation);
-    });
+    MatchScheduler.Schedule(1s, [guid, matchId, generation](TaskContext context)
+        { Countdown(guid, matchId, generation, 3, 1, context); });
 }
 
 // Reset the player's run speed to the normal baseline (C13 speed cleanup). A rival-cast Rootsnare drives

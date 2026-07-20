@@ -26,6 +26,29 @@ constexpr uint32 ContestantCount = Ledger::SlotCount;
 constexpr uint32 MinHumans = 1;
 constexpr uint32 MaxHumans = 2;
 
+// Match-owned countdown admission. The scheduler probes once per second and only
+// consumes a countdown step after the human has completed the far teleport and is
+// materially in the arena. A permanently stalled transfer is bounded: after this
+// many probes the runtime tears the session/match down instead of leaking it.
+constexpr uint32 ArrivalProbeLimit = 30;
+
+enum class ArrivalAction : uint8
+{
+    Wait,
+    Advance,
+    Abort
+};
+
+constexpr ArrivalAction DecideArrivalAction(bool guardHolds, bool sessionCurrent,
+    bool connected, bool inWorld, bool onArenaMap, uint32 probes)
+{
+    if (!guardHolds || !sessionCurrent || !connected)
+        return ArrivalAction::Abort;
+    if (inWorld && onArenaMap)
+        return ArrivalAction::Advance;
+    return probes >= ArrivalProbeLimit ? ArrivalAction::Abort : ArrivalAction::Wait;
+}
+
 // The shared match admits exactly one or two humans in v1.
 constexpr bool ValidHumanCount(uint32 humans)
 {
