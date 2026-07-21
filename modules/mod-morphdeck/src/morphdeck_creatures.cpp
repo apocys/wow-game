@@ -28,6 +28,7 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "morphdeck_absorb.h"
+#include "morphdeck_act1.h"
 #include "morphdeck_creatures.h"
 #include "morphdeck_state.h"
 
@@ -211,6 +212,11 @@ namespace MorphDeck
         // Group-wide quest/kill credit through the native party-credit path;
         // the card/fragment stays with the absorbing player alone.
         player->RewardPlayerAndGroupAtEvent(def->entry, target);
+
+        // Act 1 "What You Keep" (900008): a successful absorb ALSO fires the
+        // absorb-only proxy credit (900151, template-only, never spawned) —
+        // kill credit can never satisfy that objective, absorb always does.
+        player->RewardPlayerAndGroupAtEvent(Act1::NpcEssenceProxy, target);
 
         ClearWeakened(target->GetGUID());
         target->DespawnOrUnsummon();
