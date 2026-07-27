@@ -2996,6 +2996,11 @@ public:
     bool OnGossipHello(Player* player, Creature* creature) override
     {
         ClearGossipMenuFor(player);
+        // A scripted OnGossipHello suppresses the core's default questgiver
+        // menu; rebuild it here or the Warden's quest chain (900002+) is
+        // invisible after the first quest.
+        if (creature->IsQuestGiver())
+            player->PrepareQuestMenu(creature->GetGUID());
         if (Sessions.contains(player->GetGUID()))
         {
             // P1.1: inside a session the arena-side Warden is the full command-free

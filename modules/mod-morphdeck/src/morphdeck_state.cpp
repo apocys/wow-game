@@ -93,6 +93,19 @@ namespace MorphDeck
         return granted;
     }
 
+    bool HasSeenIntro(ObjectGuid::LowType guid)
+    {
+        if (QueryResult result = CharacterDatabase.Query("SELECT intro_seen FROM character_morphdeck_state WHERE guid = {}", guid))
+            return (*result)[0].Get<uint8>() != 0;
+        return false;
+    }
+
+    void MarkIntroSeen(ObjectGuid::LowType guid)
+    {
+        EnsurePlayerStateByGuid(guid);
+        CharacterDatabase.Execute("UPDATE character_morphdeck_state SET intro_seen = 1 WHERE guid = {}", guid);
+    }
+
     FormModel::Form LoadActiveForm(ObjectGuid::LowType guid)
     {
         if (QueryResult result = CharacterDatabase.Query("SELECT active_form FROM character_morphdeck_state WHERE guid = {}", guid))
@@ -106,5 +119,20 @@ namespace MorphDeck
         CharacterDatabase.Execute(
             "UPDATE character_morphdeck_state SET active_form = '{}' WHERE guid = {}",
             FormModel::FormToken(form), guid);
+    }
+
+    std::string LoadActiveFormToken(ObjectGuid::LowType guid)
+    {
+        if (QueryResult result = CharacterDatabase.Query("SELECT active_form FROM character_morphdeck_state WHERE guid = {}", guid))
+            return (*result)[0].Get<std::string>();
+        return std::string(FormModel::SlimeFormToken);
+    }
+
+    void SaveActiveFormToken(ObjectGuid::LowType guid, std::string const& token)
+    {
+        EnsurePlayerStateByGuid(guid);
+        CharacterDatabase.Execute(
+            "UPDATE character_morphdeck_state SET active_form = '{}' WHERE guid = {}",
+            token, guid);
     }
 }

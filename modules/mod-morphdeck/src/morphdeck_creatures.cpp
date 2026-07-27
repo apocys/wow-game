@@ -24,12 +24,15 @@
 
 #include "Chat.h"
 #include "Creature.h"
+#include "DatabaseEnv.h"
 #include "GameTime.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "morphdeck_absorb.h"
 #include "morphdeck_act1.h"
 #include "morphdeck_creatures.h"
+#include "morphdeck_events.h"
+#include "morphdeck_milestones.h"
 #include "morphdeck_state.h"
 
 #include <mutex>
@@ -84,6 +87,8 @@ namespace
                 return "you cannot preserve anything while you are unwritten yourself.";
             case Verdict::FragmentsSaturated:
                 return "you carry all of that essence you can hold.";
+            case Verdict::FamilyFaded:
+                return "its family's nest has gone dark. Nothing flows from the faded — restore the nest first.";
             default:
                 return "";
         }
@@ -126,11 +131,19 @@ public:
     }
 
     // Death-before-absorb: the mark dies with the creature — death hooks
-    // grant nothing (P4.5).
+    // grant nothing (P4.5). GM-0: a fresh mark at death means a capturable
+    // creature was erased instead of preserved — ABSORB_FAIL.
     void OnUnitDeath(Unit* unit, Unit* /*killer*/) override
     {
-        if (unit && unit->ToCreature())
-            ClearWeakened(unit->GetGUID());
+        Creature* creature = unit ? unit->ToCreature() : nullptr;
+        if (!creature)
+            return;
+
+        if (MorphDeck::Creatures::IsRosterEntry(creature->GetEntry())
+            && IsWeakenedFresh(creature->GetGUID()))
+            MorphDeck::Events::AbsorbFail(creature, creature->GetEntry());
+
+        ClearWeakened(creature->GetGUID());
     }
 
     void OnUnitEnterEvadeMode(Unit* unit, uint8 /*evadeReason*/) override
@@ -179,6 +192,14 @@ namespace MorphDeck
             request.ownsCard = HasCard(guid, def->cardId);
             request.fragmentsSaturated =
                 GetFragmentQuantity(guid, def->fragmentId) >= Absorb::FragmentCapPerSpecies;
+            // GM-4.3 scarcity: a dead nest stops the family's essence
+            // worldwide. Nest membership is entry-keyed (morphdeck_nests
+            // registry), so relocated spawns still obey their family fate.
+            if (QueryResult nest = CharacterDatabase.Query(
+                    "SELECT state FROM morphdeck_nests WHERE FIND_IN_SET({}, entries)",
+                    def->entry))
+                request.familyFaded =
+                    nest->Fetch()[0].Get<std::string>() == "dead";
         }
 
         Absorb::Verdict const verdict = Absorb::Evaluate(request);
@@ -200,6 +221,10 @@ namespace MorphDeck
                 def->name, def->fragmentName,
                 LoadSummary(guid).cardCount, Creatures::RosterSize);
             handler.PSendSysMessage("|cff888888{}|r", def->lore);
+
+            // P8.7: crossing a collection threshold grants a title and
+            // unlocks milestone quests (exactly-once inside Evaluate).
+            Milestones::Evaluate(player);
         }
         else
         {
@@ -217,6 +242,10 @@ namespace MorphDeck
         // absorb-only proxy credit (900151, template-only, never spawned) —
         // kill credit can never satisfy that objective, absorb always does.
         player->RewardPlayerAndGroupAtEvent(Act1::NpcEssenceProxy, target);
+
+        // GM-0: the firehose sees every preservation (and first-time card).
+        Events::AbsorbSuccess(player, target, def->entry,
+            verdict == Absorb::Verdict::GrantCard, def->cardId);
 
         ClearWeakened(target->GetGUID());
         target->DespawnOrUnsummon();
