@@ -1,0 +1,46 @@
+{
+  "comment": "GM-1.1 — the ONLY write surface the GM agent has. Anything not listed here is rejected before any SOAP call. Forbidden by design: .account*, ban*, item/gold grants, player teleports, raw SQL.",
+  "actions": {
+    "whisper": {
+      "template": "notify {message}",
+      "args": ["message"],
+      "destructive": false,
+      "note": "SMSG_NOTIFICATION — client renders this as a center-screen amber banner (plus chat log entry), not a buried chat line"
+    },
+    "announce": {
+      "template": "announce {message}",
+      "args": ["message"],
+      "destructive": false
+    },
+    "npc_add": {
+      "template": "wp unsupported",
+      "args": ["entry", "map", "x", "y", "z"],
+      "destructive": false,
+      "note": "executed as: npc add temp/perm via oriented SQL insert path in gm_actuate.py; entry must be a roster entry (900001-900999)"
+    },
+    "npc_delete": {
+      "template": "npc delete {guid}",
+      "args": ["guid"],
+      "destructive": true,
+      "note": "guid must belong to a roster-entry spawn; full spawn row stored as inverse before execution"
+    },
+    "grant_fragment": {
+      "template": "morphdeck grant purrli {character}",
+      "args": ["character"],
+      "destructive": false,
+      "note": "v1: only the Purrli grant command exists server-side; rarity cap enforced by rate limits"
+    },
+    "nest_set_state": {
+      "template": "morphdeck nest set-state {nest_id} {state}",
+      "args": ["nest_id", "state"],
+      "destructive": false,
+      "note": "GM-2 surface; validated against morphdeck_nests once present"
+    }
+  },
+  "rate_limits": {
+    "actions_per_day": 10,
+    "spawn_removals_per_day": 2,
+    "rare_fragment_grants_per_week": 1
+  },
+  "roster_entry_range": [900001, 900999]
+}

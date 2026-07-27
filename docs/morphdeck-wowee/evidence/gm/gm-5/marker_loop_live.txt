@@ -1,0 +1,13 @@
+# GM-5.3 wilting-prop marker loop — live proof (2026-07-22)
+
+## 1. fading nest detected -> npc_add proposed (lifecycle dry-run)
+2026-07-22T17:07:47 LIFECYCLE test-marker: MARKER: fam_ape (Ape) fading with no wilt prop at anchor -> npc_add entry 900112.
+2026-07-22T17:07:47 LIFECYCLE test-marker: batch lifecycle-test-marker.json (DRY-RUN) ->
+2026-07-22T17:08:08 LIFECYCLE test-marker2: no transitions due
+
+## 2. live execution (SQL insert path, audited, inverse captured)
+71	npc_add	executed	SQL insert: spawn 9000300 (entry 900112) at (-8718.42, -102.13, 88.36) map 0; restart/grid reload applies
+72	npc_delete	executed	revert of action 71
+
+## 3. idempotency: second lifecycle run proposed nothing (marker present)
+## 4. revert: audit 71 reverted by 72 — spawn 9000300 deleted, guid verified absent

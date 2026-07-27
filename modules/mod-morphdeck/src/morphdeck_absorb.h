@@ -77,6 +77,8 @@ enum class Verdict : uint8
     NotWeakened,        // never weakened, or the mark expired / cleared
     CasterDead,         // the absorber cannot act
     FragmentsSaturated, // anti-farm cap reached for this species
+    FamilyFaded,        // GM-4.3 scarcity: the family's nest is dead —
+                        // essence stops flowing worldwide until restored
 };
 
 constexpr bool Grants(Verdict verdict)
@@ -94,11 +96,12 @@ struct Request
     bool casterAlive = false;
     bool ownsCard = false;
     bool fragmentsSaturated = false;
+    bool familyFaded = false;   // GM-4.3: species' nest state == 'dead'
 };
 
 // The single decision point. Order matters and is part of the contract:
 // target existence/identity first, then death states, then ownership, then
-// the weakened gate, then saturation.
+// the weakened gate, then scarcity (GM-4.3), then saturation.
 constexpr Verdict Evaluate(Request const& request)
 {
     if (!request.hasTarget)
@@ -113,6 +116,8 @@ constexpr Verdict Evaluate(Request const& request)
         return Verdict::TargetNotYours;
     if (!request.weakenedFresh)
         return Verdict::NotWeakened;
+    if (request.familyFaded)
+        return Verdict::FamilyFaded;
     if (request.ownsCard && request.fragmentsSaturated)
         return Verdict::FragmentsSaturated;
     return request.ownsCard ? Verdict::GrantFragmentOnly : Verdict::GrantCard;

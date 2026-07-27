@@ -1,0 +1,7 @@
+22	2026-07-22 12:34:52	882f7899	npc_delete	1	rejected	rate limit: 10 actions/day reached
+6	2026-07-22 12:34:40	f31270f0	npc_delete	1	validated	dry-run ok: `npc delete 9000001`
+5	2026-07-22 12:34:39	f6ba9dcd	announce	1	rejected	batch aborted by earlier rejection
+4	2026-07-22 12:34:39	f6ba9dcd	npc_delete	1	rejected	spawn guid 999999999 not found
+3	2026-07-22 12:34:39	f6ba9dcd	whisper	1	validated	dry-run ok: `nameannounce GM The Nursery remembers you.`
+2	2026-07-22 12:32:38	6377c3f0	account_create	1	rejected	action 'account_create' not in allowlist
+1	2026-07-22 12:32:38	2eaab81d	whisper	1	validated	dry-run ok: `nameannounce GM The Nursery remembers you.`

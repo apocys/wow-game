@@ -26,10 +26,11 @@ using FormModel::ToggleVerdict;
 
 TEST(MorphdeckForm, FrozenSlimeDisplayMapping)
 {
-    // Display 358 = base creature 364 'Slime' (creature_template_model.sql).
-    // A change here invalidates the Phase 3/4 prerequisite "frozen slime
-    // display/scale" and must be a deliberate design change.
-    EXPECT_EQ(FormModel::SlimeDisplayId, 358u);
+    // Display 470 = base display of model 81 (Slime.mdx) with the aqua-blue
+    // skin (SlimeSkinAquaBlue). Deliberate design change 2026-07: the Mote
+    // birth form is BLUE, not green. A change here invalidates the Phase 3/4
+    // prerequisite "frozen slime display/scale" and must be deliberate.
+    EXPECT_EQ(FormModel::SlimeDisplayId, 470u);
     EXPECT_FLOAT_EQ(FormModel::SlimeDisplayScale, 1.0f);
 }
 

@@ -19,3 +19,11 @@
 
 MorphDeck.Enable = 1
 MorphDeck.LoginMessage = 1
+
+#
+# MorphDeck.Events.RetentionDays
+#   Description: GM-0 event firehose retention window in days (pruned at startup).
+#   Default:     30
+#
+
+MorphDeck.Events.RetentionDays = 30

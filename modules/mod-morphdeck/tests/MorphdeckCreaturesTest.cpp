@@ -25,11 +25,11 @@ using namespace MorphDeck;
 
 // --- P4.1/P4.2: the roster is a frozen contract mirrored by world SQL ---
 
-TEST(MorphdeckCreatures, RosterIsExactlyTwelve)
+TEST(MorphdeckCreatures, RosterIsTheFullDeck)
 {
     EXPECT_EQ(Creatures::Roster.size(), Creatures::RosterSize);
-    EXPECT_EQ(Creatures::RosterSize, 12u);
-    EXPECT_EQ(Creatures::RegistryVersion, 1u);
+    EXPECT_EQ(Creatures::RosterSize, 138u);
+    EXPECT_EQ(Creatures::RegistryVersion, 2u);
 }
 
 TEST(MorphdeckCreatures, PurrliKeepsItsFrozenPhase1Identity)
@@ -68,7 +68,10 @@ TEST(MorphdeckCreatures, NewEntriesAvoidPinnedModuleRange)
         if (def.entry == 900001u) // frozen Phase 1 exception (Purrli)
             continue;
         EXPECT_GT(def.entry, 900115u) << def.name;
-        EXPECT_LT(def.entry, 900200u) << def.name;
+        // Cards 2..12 live in 900116..900126; the full-roster expansion
+        // (cards 13..138) occupies 900300..900425 — both clear of the pinned
+        // 900127..900199 range reserved for chain/act NPCs.
+        EXPECT_TRUE(def.entry < 900127u || (def.entry >= 900300u && def.entry <= 900425u)) << def.name;
     }
 }
 
@@ -92,7 +95,7 @@ TEST(MorphdeckCreatures, EveryRowIsRenderableAndNamed)
     {
         EXPECT_GT(def.displayId, 0u) << def.name;
         EXPECT_GT(def.scale, 0.0f) << def.name;
-        EXPECT_LE(def.scale, 1.0f) << def.name;
+        EXPECT_LE(def.scale, 2.0f) << def.name; // Primordia (legendary) renders at 1.6
         EXPECT_STRNE(def.name, "");
         EXPECT_STRNE(def.family, "");
         EXPECT_STRNE(def.fragmentName, "");

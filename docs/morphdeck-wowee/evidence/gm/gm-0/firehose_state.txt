@@ -1,0 +1,152 @@
+Field	Type	Null	Key	Default	Extra
+id	bigint unsigned	NO	PRI	NULL	auto_increment
+ts	timestamp	NO	MUL	CURRENT_TIMESTAMP	DEFAULT_GENERATED
+v	tinyint unsigned	NO		1	
+event_type	varchar(32)	NO	MUL	NULL	
+player_guid	int unsigned	NO	MUL	0	
+creature_entry	int unsigned	NO		0	
+map	smallint unsigned	NO		0	
+zone	int unsigned	NO		0	
+x	float	NO		0	
+y	float	NO		0	
+z	float	NO		0	
+payload	varchar(255)	NO		{}	
+total
+26
+event_type	c
+ABSORB_SUCCESS	11
+NEST_STATE	6
+PRUNE	5
+CREATURE_KILL	2
+ABSORB_FAIL	1
+SMOKE_TEST	1
+*************************** 1. row ***************************
+            id: 26
+            ts: 2026-07-22 13:29:26
+             v: 1
+    event_type: PRUNE
+   player_guid: 0
+creature_entry: 0
+           map: 0
+          zone: 0
+             x: 0
+             y: 0
+             z: 0
+       payload: {"days":30}
+*************************** 2. row ***************************
+            id: 25
+            ts: 2026-07-22 13:28:51
+             v: 1
+    event_type: NEST_STATE
+   player_guid: 0
+creature_entry: 0
+           map: 0
+          zone: 0
+             x: 0
+             y: 0
+             z: 0
+       payload: {"nest":"fam_fox","from":"dead","to":"healthy"}
+*************************** 3. row ***************************
+            id: 24
+            ts: 2026-07-22 13:28:27
+             v: 1
+    event_type: ABSORB_SUCCESS
+   player_guid: 1
+creature_entry: 900320
+           map: 0
+          zone: 0
+             x: 0
+             y: 0
+             z: 0
+       payload: {"seed":"gm4-revive-test"}
+*************************** 4. row ***************************
+            id: 23
+            ts: 2026-07-22 13:28:27
+             v: 1
+    event_type: ABSORB_SUCCESS
+   player_guid: 1
+creature_entry: 900320
+           map: 0
+          zone: 0
+             x: 0
+             y: 0
+             z: 0
+       payload: {"seed":"gm4-revive-test"}
+*************************** 5. row ***************************
+            id: 22
+            ts: 2026-07-22 13:28:27
+             v: 1
+    event_type: ABSORB_SUCCESS
+   player_guid: 1
+creature_entry: 900320
+           map: 0
+          zone: 0
+             x: 0
+             y: 0
+             z: 0
+       payload: {"seed":"gm4-revive-test"}
+*************************** 6. row ***************************
+            id: 21
+            ts: 2026-07-22 13:27:16
+             v: 1
+    event_type: NEST_STATE
+   player_guid: 0
+creature_entry: 0
+           map: 0
+          zone: 0
+             x: 0
+             y: 0
+             z: 0
+       payload: {"nest":"fam_fox","from":"fading","to":"dead"}
+*************************** 7. row ***************************
+            id: 20
+            ts: 2026-07-22 13:26:53
+             v: 1
+    event_type: NEST_STATE
+   player_guid: 0
+creature_entry: 0
+           map: 0
+          zone: 0
+             x: 0
+             y: 0
+             z: 0
+       payload: {"nest":"fam_fox","from":"fading","to":"dead"}
+*************************** 8. row ***************************
+            id: 19
+            ts: 2026-07-22 13:26:53
+             v: 1
+    event_type: NEST_STATE
+   player_guid: 0
+creature_entry: 0
+           map: 0
+          zone: 0
+             x: 0
+             y: 0
+             z: 0
+       payload: {"nest":"fam_drake","from":"fading","to":"healthy"}
+*************************** 9. row ***************************
+            id: 18
+            ts: 2026-07-22 13:26:12
+             v: 1
+    event_type: ABSORB_SUCCESS
+   player_guid: 1
+creature_entry: 900373
+           map: 0
+          zone: 0
+             x: 0
+             y: 0
+             z: 0
+       payload: {"seed":"gm4-restore-test"}
+*************************** 10. row ***************************
+            id: 17
+            ts: 2026-07-22 13:26:12
+             v: 1
+    event_type: ABSORB_SUCCESS
+   player_guid: 1
+creature_entry: 900350
+           map: 0
+          zone: 0
+             x: 0
+             y: 0
+             z: 0
+       payload: {"seed":"gm4-restore-test"}

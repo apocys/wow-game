@@ -10,9 +10,9 @@
  *   * The underlying character stays a supported WoW race (design rule 4: no
  *     new playable race in v1). Slime identity is a server-authoritative
  *     display layer applied over it.
- *   * SlimeDisplayId 358 is the base-data display of creature 364 'Slime'
- *     (data/sql/base/db_world/creature_template_model.sql line 286) — a
- *     base-proven ooze model, reuse-first, no new assets.
+ *   * SlimeDisplayId 470 is a base-data display of creature model 81 (Slime.mdx)
+ *     with the SlimeSkinAquaBlue texture at scale 1.0 — a base-proven blue ooze
+ *     display, reuse-first, no new assets.
  *   * SlimeDisplayScale 1.0 keeps selection ring, nameplate anchor and
  *     movement capsule at the model's native size.
  *
@@ -38,7 +38,7 @@
 namespace MorphDeck::FormModel
 {
 // P2.1 frozen slime display mapping (see header comment for provenance).
-constexpr uint32 SlimeDisplayId = 358;
+constexpr uint32 SlimeDisplayId = 470;
 constexpr float SlimeDisplayScale = 1.0f;
 
 // The two Mote identities. `Slime` is the birth form of every fresh character
@@ -54,6 +54,27 @@ enum class Form : uint8
 // deliberately collapse to Slime — the safe, always-authorized identity.
 constexpr std::string_view SlimeFormToken = "Mote";
 constexpr std::string_view HumanFormToken = "Human";
+
+// Creature forms (the absorbed-shape shift) persist as "Card:<cardId>" in the
+// same column. Only the card id round-trips; display id + scale are derived
+// from the roster at apply time and ownership is re-checked against
+// character_morphdeck_cards on every apply — an unauthorized or stale token
+// collapses to Slime like any other unknown token.
+constexpr std::string_view CreatureFormPrefix = "Card:";
+
+constexpr uint32 ParseCreatureFormToken(std::string_view token)
+{
+    if (token.substr(0, CreatureFormPrefix.size()) != CreatureFormPrefix)
+        return 0;
+    uint32 cardId = 0;
+    for (char c : token.substr(CreatureFormPrefix.size()))
+    {
+        if (c < '0' || c > '9')
+            return 0;
+        cardId = cardId * 10 + static_cast<uint32>(c - '0');
+    }
+    return cardId;
+}
 
 constexpr std::string_view FormToken(Form form)
 {

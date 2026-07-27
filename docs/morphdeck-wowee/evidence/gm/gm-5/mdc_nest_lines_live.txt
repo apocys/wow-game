@@ -1,0 +1,34 @@
+=== .morphdeck census (MDC|v=1|NEST lines) ===
+MDC|v=1|NEST|id=fam_ape|family=Ape|state=healthy|expected=5|live=5
+MDC|v=1|NEST|id=fam_basilisk|family=Basilisk|state=healthy|expected=5|live=5
+MDC|v=1|NEST|id=fam_bat|family=Bat|state=healthy|expected=6|live=6
+MDC|v=1|NEST|id=fam_bear|family=Bear|state=healthy|expected=6|live=6
+MDC|v=1|NEST|id=fam_bird|family=Bird|state=healthy|expected=6|live=6
+MDC|v=1|NEST|id=fam_boar|family=Boar|state=healthy|expected=6|live=6
+MDC|v=1|NEST|id=fam_cat|family=Cat|state=healthy|expected=6|live=6
+MDC|v=1|NEST|id=fam_cow|family=Cow|state=healthy|expected=1|live=1
+MDC|v=1|NEST|id=fam_crab|family=Crab|state=healthy|expected=1|live=1
+MDC|v=1|NEST|id=fam_croc|family=Croc|state=healthy|expected=5|live=5
+MDC|v=1|NEST|id=fam_deer|family=Deer|state=healthy|expected=5|live=5
+MDC|v=1|NEST|id=fam_drake|family=Drake|state=healthy|expected=4|live=4
+MDC|v=1|NEST|id=fam_fox|family=Fox|state=healthy|expected=1|live=1
+MDC|v=1|NEST|id=fam_frog|family=Frog|state=healthy|expected=3|live=3
+MDC|v=1|NEST|id=fam_hyena|family=Hyena|state=healthy|expected=5|live=5
+MDC|v=1|NEST|id=fam_kodo|family=Kodo|state=healthy|expected=5|live=5
+MDC|v=1|NEST|id=fam_moth|family=Moth|state=healthy|expected=5|live=5
+MDC|v=1|NEST|id=fam_penguin|family=Penguin|state=healthy|expected=1|live=1
+MDC|v=1|NEST|id=fam_rabbit|family=Rabbit|state=healthy|expected=1|live=1
+MDC|v=1|NEST|id=fam_ram|family=Ram|state=healthy|expected=5|live=5
+MDC|v=1|NEST|id=fam_raptor|family=Raptor|state=healthy|expected=6|live=6
+MDC|v=1|NEST|id=fam_scorpid|family=Scorpid|state=healthy|expected=5|live=5
+MDC|v=1|NEST|id=fam_serpent|family=Serpent|state=healthy|expected=5|live=5
+MDC|v=1|NEST|id=fam_slime|family=Slime|state=healthy|expected=2|live=2
+MDC|v=1|NEST|id=fam_spider|family=Spider|state=healthy|expected=6|live=6
+MDC|v=1|NEST|id=fam_squirrel|family=Squirrel|state=healthy|expected=1|live=1
+MDC|v=1|NEST|id=fam_strider|family=Strider|state=healthy|expected=6|live=6
+MDC|v=1|NEST|id=fam_turtle|family=Turtle|state=healthy|expected=5|live=5
+MDC|v=1|NEST|id=fam_wasp|family=Wasp|state=healthy|expected=1|live=1
+MDC|v=1|NEST|id=fam_wolf|family=Wolf|state=healthy|expected=6|live=6
+MDC|v=1|NEST|id=nursery_hub|family=Starter|state=healthy|expected=12|live=14
+MDC|v=1|NEST|id=primordia_vault|family=First Slime|state=healthy|expected=1|live=1
+

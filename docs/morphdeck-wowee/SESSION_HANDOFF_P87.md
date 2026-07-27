@@ -1,7 +1,7 @@
 # Session Handoff — P8.7 Collection Milestones (titles + unlock quests)
 
 Written at end of session so a fresh session can resume with zero re-discovery.
-Status: **DEPLOYED & VERIFIED** (worldserver rebuilt, SQL applied, 0 load errors). Not yet git-committed.
+Status: **DEPLOYED & COMMITTED** — commit f9cbe20 on apomac/stormbreak-arena (worldserver rebuilt, SQL applied, 0 load errors). Remaining dirty files in the repo belong to the AI-GM workstream, not P8.7.
 
 ## What P8.7 is
 
@@ -56,8 +56,7 @@ Full deck = 138 (`Creatures::RosterSize`).
 - Titles need no client patch only because we reuse existing DBC entries (81/172/125/141
   verified against live DBC).
 
-## Next steps (not started)
+## Next steps
 
-1. `git add` + commit the P8.7 work (16 modified + new files, see `git status` in module).
+1. ~~Commit P8.7~~ DONE — f9cbe20.
 2. In-game playtest: fresh login → retroactive Evaluate on existing deck; absorb to cross 12 → verify title + Sable "!".
-3. Optional: run `python apps/codestyle/codestyle-cpp.py` before commit (repo CI rule).

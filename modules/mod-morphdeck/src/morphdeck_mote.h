@@ -5,6 +5,8 @@
  * Pure rules live in morphdeck_form.h; these helpers bind them to Player.
  */
 
+#include <string>
+
 class Player;
 
 namespace MorphDeck
@@ -16,6 +18,11 @@ namespace MorphDeck
     // Server-authoritative Slime <-> Human toggle with readable feedback.
     // Returns true when the form changed.
     bool ToggleForm(Player* player);
+
+    // P8 creature-form shift: become any absorbed creature (by card name),
+    // or "slime" / "human" to return. Ownership is re-verified against the
+    // cards table; the same dead/combat/mount gates as ToggleForm apply.
+    bool ShiftForm(Player* player, std::string const& what);
 }
 
 void AddMorphdeckMoteScripts();

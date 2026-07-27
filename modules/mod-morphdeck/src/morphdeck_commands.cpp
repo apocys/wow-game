@@ -5,6 +5,7 @@
 #include "CharacterCache.h"
 #include "Chat.h"
 #include "CommandScript.h"
+#include "DatabaseEnv.h"
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Optional.h"
@@ -13,6 +14,8 @@
 #include "morphdeck_creatures.h"
 #include "morphdeck_mote.h"
 #include "morphdeck_state.h"
+
+#include <algorithm>
 
 using namespace Acore::ChatCommands;
 
@@ -28,12 +31,21 @@ public:
             { "purrli", HandleMorphdeckGrantPurrliCommand, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::Yes }
         };
 
+        static ChatCommandTable morphdeckNestCommandTable =
+        {
+            { "set-state", HandleMorphdeckNestSetStateCommand, rbac::RBAC_PERM_COMMAND_GM, Console::Yes }
+        };
+
         static ChatCommandTable morphdeckCommandTable =
         {
             { "status", HandleMorphdeckStatusCommand, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::Yes },
             { "form",   HandleMorphdeckFormCommand,   rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "absorb", HandleMorphdeckAbsorbCommand, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
             { "deck",   HandleMorphdeckDeckCommand,   rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
+            { "sync",   HandleMorphdeckSyncCommand,   rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::No },
+            { "events", HandleMorphdeckEventsCommand, rbac::RBAC_PERM_COMMAND_GM, Console::Yes },
+            { "census", HandleMorphdeckCensusCommand, rbac::RBAC_PERM_COMMAND_GM, Console::Yes },
+            { "nest",   morphdeckNestCommandTable },
             { "grant",  morphdeckGrantCommandTable },
             { "",       HandleMorphdeckStatusCommand, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::Yes }
         };
@@ -67,13 +79,18 @@ public:
         return true;
     }
 
-    static bool HandleMorphdeckFormCommand(ChatHandler* handler)
+    static bool HandleMorphdeckFormCommand(ChatHandler* handler, Optional<std::string> what)
     {
         Player* player = handler->GetPlayer();
         if (!player)
             return false;
 
-        MorphDeck::ToggleForm(player);
+        // Bare `.morphdeck form` keeps the Phase 2 Slime<->Human toggle;
+        // `.morphdeck form <name>` is the P8 creature-form shift.
+        if (!what || what->empty())
+            MorphDeck::ToggleForm(player);
+        else
+            MorphDeck::ShiftForm(player, *what);
         return true;
     }
 
@@ -88,9 +105,10 @@ public:
         return true;
     }
 
-    // P4.6: the collection view — discovered cards show name + lore,
-    // undiscovered slots stay silhouettes.
-    static bool HandleMorphdeckDeckCommand(ChatHandler* handler)
+    // P4.6/P8: the collection view — discovered cards show name + lore,
+    // undiscovered slots stay silhouettes. Paginated (20 slots per page):
+    // `.morphdeck deck [page]`; owned cards across all pages are summarized.
+    static bool HandleMorphdeckDeckCommand(ChatHandler* handler, Optional<uint32> pageArg)
     {
         Player* player = handler->GetPlayer();
         if (!player)
@@ -99,20 +117,173 @@ public:
         MorphDeck::EnsurePlayerState(player);
         ObjectGuid::LowType const guid = player->GetGUID().GetCounter();
 
+        constexpr uint32 slotsPerPage = 20;
+        uint32 const pageCount = (MorphDeck::Creatures::RosterSize + slotsPerPage - 1) / slotsPerPage;
+        uint32 const page = std::clamp<uint32>(pageArg.value_or(1), 1, pageCount);
+        uint32 const first = (page - 1) * slotsPerPage + 1; // card ids are 1-based
+        uint32 const last = first + slotsPerPage - 1;
+
         uint32 owned = 0;
         for (MorphDeck::Creatures::CreatureDef const& def : MorphDeck::Creatures::Roster)
         {
-            if (MorphDeck::HasCard(guid, def.cardId))
-            {
+            bool const has = MorphDeck::HasCard(guid, def.cardId);
+            if (has)
                 ++owned;
-                handler->PSendSysMessage("|cff66ccff{:2}.|r {} |cff888888({})|r x{} {}",
+            if (def.cardId < first || def.cardId > last)
+                continue;
+            if (has)
+                handler->PSendSysMessage("|cff66ccff{:3}.|r {} |cff888888({})|r x{} {}",
                     def.cardId, def.name, def.family,
                     MorphDeck::GetFragmentQuantity(guid, def.fragmentId), def.fragmentName);
-            }
             else
-                handler->PSendSysMessage("|cff444444{:2}. ??? — a silhouette waits in the nursery.|r", def.cardId);
+                handler->PSendSysMessage("|cff444444{:3}. ??? — a silhouette waits in the wild.|r", def.cardId);
         }
-        handler->PSendSysMessage("MorphDeck: {}/{} preserved.", owned, MorphDeck::Creatures::RosterSize);
+        handler->PSendSysMessage("MorphDeck: {}/{} preserved — page {}/{} (.morphdeck deck <page>).",
+            owned, MorphDeck::Creatures::RosterSize, page, pageCount);
+        return true;
+    }
+
+    // P9: machine-readable deck sync for the WoWee client's Deck Collection
+    // panel. Emits compact `MDC|...` system-message lines the client filters
+    // out of chat and parses (same pattern as the Stormbreak SBREC feed):
+    //   MDC|v=1|BEGIN|total=138
+    //   MDC|v=1|CARD|id=1|frag=3|form=1     (one line per OWNED card)
+    //   MDC|v=1|NEST|family=Fox|state=dead  (GM-5.2: one line per nest whose
+    //                                        state != healthy; tombstones)
+    //   MDC|v=1|END|owned=12
+    // Undiscovered cards are never listed — the client shows silhouettes.
+    static bool HandleMorphdeckSyncCommand(ChatHandler* handler)
+    {
+        Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
+
+        MorphDeck::EnsurePlayerState(player);
+        ObjectGuid::LowType const guid = player->GetGUID().GetCounter();
+
+        std::string const formToken = MorphDeck::LoadActiveFormToken(guid);
+
+        handler->PSendSysMessage("MDC|v=1|BEGIN|total={}", MorphDeck::Creatures::RosterSize);
+        uint32 owned = 0;
+        for (MorphDeck::Creatures::CreatureDef const& def : MorphDeck::Creatures::Roster)
+        {
+            if (!MorphDeck::HasCard(guid, def.cardId))
+                continue;
+            ++owned;
+            bool const isForm = (formToken == "Card:" + std::to_string(def.cardId));
+            handler->PSendSysMessage("MDC|v=1|CARD|id={}|frag={}|form={}",
+                def.cardId, MorphDeck::GetFragmentQuantity(guid, def.fragmentId), isForm ? 1 : 0);
+        }
+
+        // GM-5.2 deck tombstones: non-healthy nests ride the same feed so the
+        // panel can grey out (fading) or tombstone (dead) family cards on the
+        // next sync — no client restart, no chat noise (MDC lines are
+        // filtered client-side like every other MDC record).
+        if (QueryResult nests = CharacterDatabase.Query(
+                "SELECT family, state FROM morphdeck_nests WHERE state != 'healthy' ORDER BY nest_id"))
+        {
+            do
+            {
+                Field* fields = nests->Fetch();
+                handler->PSendSysMessage("MDC|v=1|NEST|family={}|state={}",
+                    fields[0].Get<std::string>(), fields[1].Get<std::string>());
+            } while (nests->NextRow());
+        }
+
+        handler->PSendSysMessage("MDC|v=1|END|owned={}", owned);
+        return true;
+    }
+
+    // GM-0.3 proof/inspection surface: dump the newest firehose rows.
+    // GM/console only — players never see the event stream.
+    static bool HandleMorphdeckEventsCommand(ChatHandler* handler, Optional<uint32> countArg)
+    {
+        uint32 const count = std::min<uint32>(countArg.value_or(10), 50);
+        QueryResult result = CharacterDatabase.Query(
+            "SELECT id, ts, event_type, player_guid, creature_entry, map, zone, payload "
+            "FROM character_morphdeck_events ORDER BY id DESC LIMIT {}", count);
+
+        if (!result)
+        {
+            handler->PSendSysMessage("MorphDeck events: firehose is empty.");
+            return true;
+        }
+
+        handler->PSendSysMessage("MorphDeck events (newest first):");
+        do
+        {
+            Field* fields = result->Fetch();
+            handler->PSendSysMessage("#{} [{}] {} player={} entry={} map={} zone={} {}",
+                fields[0].Get<uint64>(), fields[1].Get<std::string>(),
+                fields[2].Get<std::string>(), fields[3].Get<uint32>(),
+                fields[4].Get<uint32>(), fields[5].Get<uint16>(),
+                fields[6].Get<uint32>(), fields[7].Get<std::string>());
+        } while (result->NextRow());
+        return true;
+    }
+
+    // GM-2.5 census: per-nest expected entries vs. live spawns, emitted as
+    // MDC|v=1|NEST|... lines (QA + future client map layer). GM/console only.
+    static bool HandleMorphdeckCensusCommand(ChatHandler* handler)
+    {
+        QueryResult nests = CharacterDatabase.Query(
+            "SELECT nest_id, family, state, entries FROM morphdeck_nests ORDER BY nest_id");
+        if (!nests)
+        {
+            handler->PSendSysMessage("MorphDeck census: no nests registered.");
+            return true;
+        }
+
+        do
+        {
+            Field* fields = nests->Fetch();
+            std::string const nestId = fields[0].Get<std::string>();
+            std::string const family = fields[1].Get<std::string>();
+            std::string const state = fields[2].Get<std::string>();
+            std::string const entries = fields[3].Get<std::string>();
+
+            uint32 expected = entries.empty() ? 0
+                : 1 + static_cast<uint32>(std::count(entries.begin(), entries.end(), ','));
+            uint32 live = 0;
+            if (!entries.empty())
+                if (QueryResult count = WorldDatabase.Query(
+                        "SELECT COUNT(*) FROM creature WHERE id IN ({})", entries))
+                    live = count->Fetch()[0].Get<uint64>();
+
+            handler->PSendSysMessage("MDC|v=1|NEST|id={}|family={}|state={}|expected={}|live={}",
+                nestId, family, state, expected, live);
+        } while (nests->NextRow());
+        return true;
+    }
+
+    // GM-1/GM-2 actuator surface: flip a nest's lifecycle state. The change
+    // is logged to the event firehose so the GM journal can cite it.
+    static bool HandleMorphdeckNestSetStateCommand(ChatHandler* handler,
+        std::string nestId, std::string state)
+    {
+        if (state != "healthy" && state != "fading" && state != "dead")
+        {
+            handler->PSendSysMessage("MorphDeck nest: state must be healthy|fading|dead.");
+            return false;
+        }
+
+        QueryResult exists = CharacterDatabase.Query(
+            "SELECT state FROM morphdeck_nests WHERE nest_id = '{}'", nestId);
+        if (!exists)
+        {
+            handler->PSendSysMessage("MorphDeck nest: '{}' not found.", nestId);
+            return false;
+        }
+
+        std::string const previous = exists->Fetch()[0].Get<std::string>();
+        CharacterDatabase.Execute(
+            "UPDATE morphdeck_nests SET state = '{}', state_since = NOW() "
+            "WHERE nest_id = '{}'", state, nestId);
+        CharacterDatabase.Execute(
+            "INSERT INTO character_morphdeck_events (event_type, payload) VALUES "
+            "('NEST_STATE', '{{\"nest\":\"{}\",\"from\":\"{}\",\"to\":\"{}\"}}')",
+            nestId, previous, state);
+        handler->PSendSysMessage("MorphDeck nest: {} {} -> {}.", nestId, previous, state);
         return true;
     }
 

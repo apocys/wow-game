@@ -1,0 +1,65 @@
+[2026-07-22 17:28:51.352] [WARN ] Failed to set main thread affinity tag (error 46)
+[2026-07-22 17:28:51.492] [WARN ] Integrity hash not computed (missing: /Users/apocys/twmoa_1180/wow.exe). Server may reject classic clients without it. Set WOWEE_INTEGRITY_DIR to your client folder.
+[2026-07-22 17:28:51.653] [WARN ] Warden: No .cr file found at /Users/apocys/.local/share/wowee/warden_cache/79c0768d657977d697e10bad956cced1.cr
+[2026-07-22 17:28:51.657] [WARN ] SLOW queued packet handling: 4.72775ms
+[2026-07-22 17:28:51.688] [WARN ] WardenModule: RSA signature mismatch — module may be corrupt or from a different build
+[2026-07-22 17:28:51.689] [WARN ] WardenModule: Could not parse copy/skip pairs (all known layouts failed); using raw payload fallback
+[2026-07-22 17:28:51.693] [WARN ] WardenModule: No relocation/import data — skipping API binding
+[2026-07-22 17:28:51.694] [ERROR] WardenEmulator: Invalid memory access: READ_UNMAPPED at 0x14F0000 (size=1)
+[2026-07-22 17:28:51.694] [ERROR] WardenEmulator: Execution failed: Invalid memory read (UC_ERR_READ_UNMAPPED)
+[2026-07-22 17:28:51.694] [ERROR] WardenModule: Module entry returned NULL
+[2026-07-22 17:28:51.694] [ERROR] WardenModule: Module initialization failed; continuing with stub callbacks
+[2026-07-22 17:28:51.694] [WARN ] SLOW queued packet handling: 9.48508ms
+[2026-07-22 17:28:52.393] [WARN ] DBC not found: CharTitles.dbc
+[2026-07-22 17:28:52.394] [WARN ] AnimationData.dbc validation: 244 animation constants are absent from this client DBC (first=208 EMOTE_STATE_WORK_NO_SHEATHE, last=451 FLY_GUILD_CHAMPION_2); suppressing per-ID warnings
+[2026-07-22 17:28:52.394] [WARN ] SLOW packet handler: 70.8575ms wire=0x236 logical=SMSG_LOGIN_VERIFY_WORLD size=20 state=IN_WORLD
+[2026-07-22 17:28:52.394] [WARN ] SLOW queued packet handling: 70.8697ms
+[2026-07-22 17:28:53.841] [WARN ] Main-loop stall detected (1517ms) — requesting mouse capture release
+[2026-07-22 17:28:54.880] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-22 17:29:06.698] [WARN ] SLOW queued packet handling: 4.20392ms
+[2026-07-22 17:29:06.737] [WARN ] SLOW packet handler: 13.8903ms wire=0x12a logical=SMSG_INITIAL_SPELLS size=329 state=IN_WORLD
+[2026-07-22 17:29:06.737] [WARN ] SLOW queued packet handling: 13.9611ms
+[2026-07-22 17:29:06.754] [WARN ] DBC not found: Achievement.dbc
+[2026-07-22 17:29:06.758] [WARN ] SLOW queued packet handling: 4.15633ms
+[2026-07-22 17:29:06.902] [WARN ] SLOW queued packet handling: 9.1265ms
+[2026-07-22 17:29:07.167] [WARN ] No display data for displayId 24933 (displayDataMap_ has 10545 entries)
+[2026-07-22 17:29:07.168] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-22 17:29:10.016] [WARN ] VERTEX DIAG: model bones=0 verts=4820 outOfRange=19280 (nonzeroWeight=4820) ge128=0
+[2026-07-22 17:29:10.471] [WARN ] VERTEX DIAG: model bones=0 verts=2655 outOfRange=10620 (nonzeroWeight=2655) ge128=0
+[2026-07-22 17:29:13.316] [WARN ] Animation 0 not found in model 5013, using default
+[2026-07-22 17:29:13.646] [WARN ] Animation 0 not found in model 5018, using default
+[2026-07-22 17:29:13.902] [WARN ] VERTEX DIAG: model bones=140 verts=982 outOfRange=0 (nonzeroWeight=0) ge128=104
+[2026-07-22 17:29:14.044] [WARN ] Animation 5 not found in model 5013, using default
+[2026-07-22 17:29:14.482] [WARN ] Texture not found: interface\gossipframe\incompletequesticon.blp
+[2026-07-22 17:29:14.482] [WARN ] Failed to load quest marker texture: Interface\GossipFrame\IncompleteQuestIcon.blp
+[2026-07-22 17:29:15.187] [WARN ] VERTEX DIAG: model bones=0 verts=3614 outOfRange=14456 (nonzeroWeight=3614) ge128=0
+[2026-07-22 17:29:15.189] [WARN ] No display data for displayId 23513 (displayDataMap_ has 10545 entries)
+[2026-07-22 17:29:15.367] [WARN ] VERTEX DIAG: model bones=0 verts=3358 outOfRange=13432 (nonzeroWeight=3358) ge128=0
+[2026-07-22 17:29:15.540] [WARN ] VERTEX DIAG: model bones=0 verts=3513 outOfRange=14052 (nonzeroWeight=3513) ge128=0
+[2026-07-22 17:29:15.817] [WARN ] VERTEX DIAG: model bones=0 verts=2956 outOfRange=11824 (nonzeroWeight=2956) ge128=0
+[2026-07-22 17:29:15.955] [WARN ] VERTEX DIAG: model bones=0 verts=4576 outOfRange=18304 (nonzeroWeight=4576) ge128=0
+[2026-07-22 17:29:16.107] [WARN ] VERTEX DIAG: model bones=0 verts=3495 outOfRange=13980 (nonzeroWeight=3495) ge128=0
+[2026-07-22 17:29:17.313] [WARN ] Animation 0 not found in model 5051, using default
+[2026-07-22 17:29:17.313] [WARN ] Animation 0 not found in model 5052, using default
+[2026-07-22 17:29:17.607] [WARN ] VERTEX DIAG: model bones=0 verts=4250 outOfRange=17000 (nonzeroWeight=4250) ge128=0
+[2026-07-22 17:29:17.608] [WARN ] Animation 0 not found in model 5055, using default
+[2026-07-22 17:29:18.033] [WARN ] VERTEX DIAG: model bones=0 verts=2861 outOfRange=11444 (nonzeroWeight=2861) ge128=0
+[2026-07-22 17:29:18.034] [WARN ] Animation 0 not found in model 5058, using default
+[2026-07-22 17:29:18.034] [WARN ] Animation 0 not found in model 5060, using default
+[2026-07-22 17:29:18.174] [WARN ] VERTEX DIAG: model bones=0 verts=4416 outOfRange=17664 (nonzeroWeight=4416) ge128=0
+[2026-07-22 17:29:18.289] [WARN ] Animation 0 not found in model 5062, using default
+[2026-07-22 17:29:18.746] [WARN ] Animation 5 not found in model 5062, using default
+[2026-07-22 17:29:18.984] [WARN ] Animation 5 not found in model 5052, using default
+[2026-07-22 17:29:18.986] [WARN ] Animation 0 not found in model 5068, using default
+[2026-07-22 17:29:19.134] [WARN ] Animation 5 not found in model 5060, using default
+[2026-07-22 17:29:19.134] [WARN ] Animation 5 not found in model 5058, using default
+[2026-07-22 17:29:19.549] [WARN ] Animation 0 not found in model 5072, using default
+[2026-07-22 17:29:19.549] [WARN ] Animation 0 not found in model 5073, using default
+[2026-07-22 17:29:20.453] [WARN ] Failed to load quest marker texture: Interface\GossipFrame\IncompleteQuestIcon.blp
+[2026-07-22 17:29:20.635] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-22 17:29:20.635] [WARN ] Animation 5 not found in model 5018, using default
+[2026-07-22 17:29:20.636] [WARN ] Animation 5 not found in model 5073, using default
+[2026-07-22 17:29:20.636] [WARN ] Animation 5 not found in model 5072, using default
+[2026-07-22 17:29:20.636] [WARN ] Animation 5 not found in model 5068, using default
+[2026-07-22 17:29:20.636] [WARN ] Animation 5 not found in model 5055, using default
+[2026-07-22 17:29:20.636] [WARN ] Animation 5 not found in model 5051, using default

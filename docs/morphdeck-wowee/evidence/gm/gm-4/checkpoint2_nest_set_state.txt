@@ -1,0 +1,10 @@
+LIFECYCLE 2026-07-22: RESTORE: fam_drake (Drake) fading with 3 absorbs since 2026-07-20 13:26:12 (>= 3) -> heal to healthy, restore removed spawns, celebrate.
+LIFECYCLE 2026-07-22: DEATH: fam_fox (Fox) fading 4d (>= 3) with 0 absorbs -> mark dead, remove 1 spawn(s), announce.
+LIFECYCLE 2026-07-22: batch lifecycle-2026-07-22.json (LIVE) ->
+batch 9938be3d: 5 action(s), mode=LIVE
+  [0] nest_set_state: EXECUTED — `morphdeck nest set-state fam_drake healthy`
+  [1] whisper: EXECUTED — `nameannounce GM The drake nest breathes again. The Nursery remembers what you preserved.`
+  [2] nest_set_state: EXECUTED — `morphdeck nest set-state fam_fox dead`
+  [3] npc_delete: DRY-RUN (category not live-enabled) — `npc delete 9000120`
+  [4] announce: EXECUTED — `announce A silence falls: the fox nest has faded from the world. Their essence no longer flows.`
+
