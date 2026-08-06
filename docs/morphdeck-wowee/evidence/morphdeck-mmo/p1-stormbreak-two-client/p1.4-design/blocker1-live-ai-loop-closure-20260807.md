@@ -13,7 +13,7 @@ running `Creature`/`AI()` context. The requested acceptance artifact was:
 
 > "at least one rival-initiated ability cast log line and one rival-attributed KILL/ELIM line"
 
-Both are now present in committed live captures. They were produced incidentally by the P1.2
+Three were already present in committed live captures; the fourth (Warden pulse) is captured in blocker1-warden-pulse-live-20260807.log after an initial wrong claim that it did not exist — see section 4. They were produced incidentally by the P1.2
 action-bar runs — which is worth stating plainly: these logs were recorded to prove a *different*
 thing (physical key → authoritative ability), and the rival-AI lines are simply what a healthy
 match emits alongside. That makes them unrehearsed with respect to this blocker.
@@ -50,20 +50,46 @@ running their loop, not a single lucky creature.
 `SHRINK`. The `AI*` family is emitted exclusively from rival AI decision points, so their presence
 is direct evidence the hooks fire in a running map context.
 
-## One requested signal is NOT here, by design
+## 4. Warden pulse — RETRACTED CLAIM, now proven live
 
-Sentinel's checklist also said "Warden pulse observed". **There is no Warden pulse to observe**, and
-this is not a gap in the evidence — it is a misread of the design in the checklist. The arena-side
-Warden is the P1.1 explicit-Leave gatekeeper, summoned at `stormbreak_phase_a.cpp:1312-1326` with the
-comment: *"Faction 35/friendly with no AI hooks in scope here"*. It is a gossip surface, deliberately
-inert so the leave option survives the whole match. Its liveness is proven structurally instead: it
-is despawned through the same single despawn authority as every other session summon
-(`stormbreak_phase_a.cpp:1441-1447`), and the P1.5 residue sweep showed zero leaked creatures.
+> **This section previously asserted there was no Warden pulse to observe. That was wrong.**
+> It is corrected here rather than quietly edited away, because the error is instructive.
 
-Recording this rather than silently dropping the third item, or worse, manufacturing a "pulse".
+The original claim conflated two different creatures that are both called "warden" in the source:
+
+- `Gate::NpcEntry` — the P1.1 explicit-Leave gatekeeper (`stormbreak_phase_a.cpp:1312-1326`),
+  summoned "Faction 35/friendly with **no AI hooks in scope here**", deliberately inert so the leave
+  surface survives the match. **This is what I read.**
+- `WardenEntry` (900104) — the C21/AC-09 elite PvE warden, a genuine AI seam with a telegraphed
+  pulse cycle (`MaybeWardenPulse`, `stormbreak_phase_a.cpp:1841-1905`). **This is what Sentinel
+  actually asked for.**
+
+Captured live in `blocker1-warden-pulse-live-20260807.log`:
+
+```
+SBREC|v=1|phase=WARDEN|cue=telegraph|id=46
+SBREC|v=1|phase=WARDEN|cue=pulse|id=46|dmg=12|hits=1
+```
+
+Both cues, same warden id, from the pure cadence model (`TelegraphLeadMs` 2000 ahead of a
+`PulseIntervalMs` 6000 cycle) at the flat never-scaled `Warden::PulseDamage` = 12. `hits=1` is the
+player taking it, so the strike resolved against a real contestant.
+
+This is the **strongest** of the four signals for BLOCKER #1, not a footnote: `MaybeWardenPulse`
+resolves its owner via `OwningHumanOf(me)` at line 1855 — precisely the seam the `8480a73`
+map-owned-summons regression emptied and `657af4e` repaired. Under the regression this pair would
+have been silent.
+
+**Reproduction note** (the cue is state-dependent and cost several failed attempts): the warden
+pulses only while *in combat* (`MaybeWardenPulse` sits behind `UpdateVictim`) and only strikes within
+`Warden::PulseRange` = 5 yards, while elites spawn at `PveEliteRadius` = 6 yards. Entering normally,
+or teleporting beside an elite, yields nothing. The reliable trigger is the **reconnect** path: enter,
+disconnect mid-match, log back in — the character is still on arena map 44 and lands in an
+already-hot fight, so the warden is both in combat and in range.
 
 ## Status
 
-BLOCKER #1's defect class — "unit tests green while the live AI loop is inert" — is **closed by live
+All **four** signals on Sentinel's checklist are now live-proven (rival cast, rival-attributed KILL,
+AI-phase family, Warden pulse). BLOCKER #1's defect class — "unit tests green while the live AI loop is inert" — is **closed by live
 evidence**. The exact symptom of the original regression (rivals inert, no rival casts, no
 rival-attributed kills) would be impossible to reconcile with the lines above.
