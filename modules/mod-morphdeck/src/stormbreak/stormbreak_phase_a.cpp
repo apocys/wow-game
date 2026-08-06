@@ -332,31 +332,63 @@ static uint32 OwnerSlotOf(State const& state, ObjectGuid guid)
 // by the human's GUID. For H=1 this returns exactly the summoner the old call returned,
 // keeping the solo runtime byte-identical.
 //
-// Falls back to the legacy session scan so a creature summoned before this change (or one
-// the directory never enrolled) still resolves rather than silently going inert.
+// H>=2 correctness: callers use the returned human to pick BOTH the chat target and the
+// State whose `bots` array they index, so "any human of the match" is NOT good enough once
+// a match holds two of them — the answer must be the human whose session actually tracks
+// this creature. Today only one human is ever enrolled (HumanSlot(1, 0) at entry), so the
+// two rules agree; rather than leave that as a trap that only fires in a live two-client
+// match, a multi-human match disambiguates through the session that owns the creature and
+// only then falls back to the first enrolled human.
+//
+// The session scan is also the fallback for a creature summoned before this change (or one
+// the directory never enrolled), so it still resolves rather than silently going inert.
 static ObjectGuid OwningHumanOf(Creature const* creature)
 {
     if (!creature)
         return ObjectGuid::Empty;
 
     ObjectGuid const guid = creature->GetGUID();
+
+    // Which session tracks this creature: the authority for "whose State do I read".
+    auto trackingSession = [&guid]() -> ObjectGuid
+    {
+        for (auto const& [humanGuid, session] : Sessions)
+        {
+            for (ObjectGuid botGuid : session.bots)
+                if (botGuid == guid)
+                    return humanGuid;
+            for (PveMob const& mob : session.pveMobs)
+                if (mob.guid == guid)
+                    return humanGuid;
+            if (session.gateWarden == guid)
+                return humanGuid;
+        }
+        return ObjectGuid::Empty;
+    };
+
     if (Roster::Match const* match = MatchDirectory.FindByParticipant(guid.GetRawValue()))
+    {
+        ObjectGuid firstHuman = ObjectGuid::Empty;
+        uint32 humans = 0;
         for (Roster::Participant const& participant : match->participants)
             if (participant.human)
-                return ObjectGuid(participant.guid);
+            {
+                ++humans;
+                if (!firstHuman)
+                    firstHuman = ObjectGuid(participant.guid);
+            }
 
-    for (auto const& [humanGuid, session] : Sessions)
-    {
-        for (ObjectGuid botGuid : session.bots)
-            if (botGuid == guid)
-                return humanGuid;
-        for (PveMob const& mob : session.pveMobs)
-            if (mob.guid == guid)
-                return humanGuid;
-        if (session.gateWarden == guid)
-            return humanGuid;
+        // Solo match: the single human is both the tracker and the target. O(1), and
+        // identical to what GetSummonerGUID() answered before the summons went map-owned.
+        if (humans <= 1)
+            return firstHuman;
+
+        if (ObjectGuid const tracked = trackingSession())
+            return tracked;
+        return firstHuman;
     }
-    return ObjectGuid::Empty;
+
+    return trackingSession();
 }
 
 // C24 (AC-14): server-log correlation seam. Every match-lifecycle transition writes one
