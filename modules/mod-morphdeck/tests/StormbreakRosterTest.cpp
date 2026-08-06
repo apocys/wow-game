@@ -18,6 +18,9 @@
 #include "stormbreak_roster.h"
 #include "gtest/gtest.h"
 
+#include <algorithm>
+#include <vector>
+
 #include <array>
 #include <set>
 #include <string_view>
@@ -659,4 +662,74 @@ TEST(StormbreakRoster, ReplayCarriesBothHumansOfASharedMatch)
     EXPECT_EQ(directory.ParticipantOf(100)->slot, 0u);
     EXPECT_EQ(directory.ParticipantOf(101)->slot, 1u);
     EXPECT_EQ(directory.FindByParticipant(101), fresh);
+}
+
+TEST(StormbreakRoster, DirectoryResolvesOwningHumanForMapOwnedSummons)
+{
+    // Regression pin for the stage 2B-2 map-owned-summons defect: making the rivals
+    // map-owned cut the summoner link, so `summon->GetSummonerGUID()` — which every
+    // rival AI path used to find its session — became empty. Left unfixed the rivals
+    // stood inert (no casts, no aggro, no warden pulse, no death attribution).
+    //
+    // The runtime seam (OwningHumanOf) resolves creature -> owning human through the
+    // directory instead. This pins the directory half of that contract: from ANY
+    // match-owned creature, the match's human participant is reachable.
+    Roster::Directory directory;
+    Roster::Match& match = directory.Open(1);
+    uint64 const human = 100;
+    ASSERT_TRUE(directory.Enroll(match.id, human, 0, true));
+    for (uint32 i = 0; i < Roster::AiCount(1); ++i)
+        ASSERT_TRUE(directory.Enroll(match.id, 200 + i, Roster::BotSlot(1, i), false));
+
+    // Every rival resolves back to the one human hosting the session.
+    for (uint32 i = 0; i < Roster::AiCount(1); ++i)
+    {
+        Roster::Match const* owning = directory.FindByParticipant(200 + i);
+        ASSERT_NE(owning, nullptr) << "rival " << i << " has no owning match";
+        uint64 resolved = 0;
+        for (Roster::Participant const& participant : owning->participants)
+            if (participant.human)
+                resolved = participant.guid;
+        EXPECT_EQ(resolved, human) << "rival " << i << " lost its owning human";
+    }
+
+    // A creature the directory never enrolled resolves to nothing rather than being
+    // misattributed to an unrelated match.
+    EXPECT_EQ(directory.FindByParticipant(999), nullptr);
+}
+
+TEST(StormbreakRoster, EitherHumanHostsTheSharedMatchCreatures)
+{
+    // H=2: a rival must resolve to a human of ITS match from either side, and never to
+    // a human enrolled in a different match — that mix-up would cross-wire two matches'
+    // sessions and is only observable in a live two-client run.
+    Roster::Directory directory;
+    Roster::Match& shared = directory.Open(1);
+    ASSERT_TRUE(directory.Enroll(shared.id, 100, Roster::HumanSlot(2, 0), true));
+    ASSERT_TRUE(directory.Enroll(shared.id, 101, Roster::HumanSlot(2, 1), true));
+    ASSERT_TRUE(directory.Enroll(shared.id, 300, Roster::BotSlot(2, 0), false));
+
+    Roster::Match& other = directory.Open(1);
+    ASSERT_TRUE(directory.Enroll(other.id, 500, 0, true));
+    ASSERT_TRUE(directory.Enroll(other.id, 600, Roster::BotSlot(1, 0), false));
+
+    Roster::Match const* owning = directory.FindByParticipant(300);
+    ASSERT_NE(owning, nullptr);
+    EXPECT_EQ(owning->id, shared.id);
+
+    std::vector<uint64> humans;
+    for (Roster::Participant const& participant : owning->participants)
+        if (participant.human)
+            humans.push_back(participant.guid);
+    ASSERT_EQ(humans.size(), 2u);
+    EXPECT_NE(std::find(humans.begin(), humans.end(), uint64{ 100 }), humans.end());
+    EXPECT_NE(std::find(humans.begin(), humans.end(), uint64{ 101 }), humans.end());
+    // The other match's human is NOT a candidate host for this match's rival.
+    EXPECT_EQ(std::find(humans.begin(), humans.end(), uint64{ 500 }), humans.end());
+
+    // And the reverse direction stays separated.
+    Roster::Match const* otherOwning = directory.FindByParticipant(600);
+    ASSERT_NE(otherOwning, nullptr);
+    EXPECT_EQ(otherOwning->id, other.id);
+    EXPECT_NE(otherOwning->id, shared.id);
 }

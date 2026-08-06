@@ -316,6 +316,49 @@ static uint32 OwnerSlotOf(State const& state, ObjectGuid guid)
     return Ledger::InvalidSlot;
 }
 
+// P1.4 stage 2B-2 (map-owned summons): resolve the HUMAN whose session hosts a
+// match-owned creature. This replaces `summon->GetSummonerGUID()` at every AI site.
+//
+// Making the summons map-owned deliberately cut the summoner link, so GetSummonerGUID()
+// is now ObjectGuid::Empty on every rival and PvE mob. Every AI path used it to find its
+// session (`Sessions.find(summon->GetSummonerGUID())`), so left unchanged they would all
+// early-return and the rivals would stand inert: no casts, no aggro records, no warden
+// pulses, no death attribution. Pure unit tests cannot see that — it only appears in a
+// live match — so this seam is the one authority for creature -> owning human.
+//
+// The directory is the correct source: it holds every participant of the match no matter
+// which human enrolled them, so this resolves from either side of a shared match. We take
+// the match the creature belongs to, then its human participant; the session map is keyed
+// by the human's GUID. For H=1 this returns exactly the summoner the old call returned,
+// keeping the solo runtime byte-identical.
+//
+// Falls back to the legacy session scan so a creature summoned before this change (or one
+// the directory never enrolled) still resolves rather than silently going inert.
+static ObjectGuid OwningHumanOf(Creature const* creature)
+{
+    if (!creature)
+        return ObjectGuid::Empty;
+
+    ObjectGuid const guid = creature->GetGUID();
+    if (Roster::Match const* match = MatchDirectory.FindByParticipant(guid.GetRawValue()))
+        for (Roster::Participant const& participant : match->participants)
+            if (participant.human)
+                return ObjectGuid(participant.guid);
+
+    for (auto const& [humanGuid, session] : Sessions)
+    {
+        for (ObjectGuid botGuid : session.bots)
+            if (botGuid == guid)
+                return humanGuid;
+        for (PveMob const& mob : session.pveMobs)
+            if (mob.guid == guid)
+                return humanGuid;
+        if (session.gateWarden == guid)
+            return humanGuid;
+    }
+    return ObjectGuid::Empty;
+}
+
 // C24 (AC-14): server-log correlation seam. Every match-lifecycle transition writes one
 // LOG_INFO line keyed by the match identity, so the worldserver log alone correlates match
 // ID, participant GUIDs, action/result, and cleanup outcome against the client-observed
@@ -1448,18 +1491,19 @@ public:
             // engagement; a non-contestant target (unowned) records nothing.
             if (!who || !IsPveMobEntry(me->GetEntry()))
                 return;
-            TempSummon const* summon = me->ToTempSummon();
-            if (!summon)
+            // Match creatures are summons; a hand-spawned one owns no match.
+            if (!me->IsSummon())
                 return;
-            Player* player = ObjectAccessor::FindPlayer(summon->GetSummonerGUID());
-            auto it = Sessions.find(summon->GetSummonerGUID());
+            ObjectGuid const ownerGuid = OwningHumanOf(me);
+            Player* player = ObjectAccessor::FindPlayer(ownerGuid);
+            auto it = Sessions.find(ownerGuid);
             if (!player || it == Sessions.end() || it->second.ended)
                 return;
             ObjectGuid targetGuid = who->GetGUID();
             if (Player* owner = who->GetCharmerOrOwnerPlayerOrPlayerItself())
                 targetGuid = owner->GetGUID();
             uint32 const slot = Attribution::ResolveOwnerSlot(targetGuid, ObjectGuid::Empty,
-                summon->GetSummonerGUID(), it->second.bots);
+                ownerGuid, it->second.bots);
             if (slot == Attribution::UnownedSlot)
                 return;
             ChatHandler(player->GetSession()).PSendSysMessage(
@@ -1497,29 +1541,28 @@ public:
         {
             if (!attacker || !IsPveMobEntry(me->GetEntry()) || me->GetVictim())
                 return;
-            TempSummon const* summon = me->ToTempSummon();
-            if (!summon)
+            if (!me->IsSummon())
                 return;
-            auto it = Sessions.find(summon->GetSummonerGUID());
+            ObjectGuid const ownerGuid = OwningHumanOf(me);
+            auto it = Sessions.find(ownerGuid);
             if (it == Sessions.end() || it->second.ended)
                 return;
             ObjectGuid attackerGuid = attacker->GetGUID();
             if (Player* owner = attacker->GetCharmerOrOwnerPlayerOrPlayerItself())
                 attackerGuid = owner->GetGUID();
             if (Attribution::ResolveOwnerSlot(attackerGuid, ObjectGuid::Empty,
-                summon->GetSummonerGUID(), it->second.bots) == Attribution::UnownedSlot)
+                ownerGuid, it->second.bots) == Attribution::UnownedSlot)
                 return;
             AttackStart(attacker);
         }
 
-        // Resolve the session that summoned this creature (player = the summoner). Returns a
-        // pointer into the Sessions map, valid only for the current tick — never stored.
+        // Resolve the session hosting this match-owned creature. Returns a pointer into the
+        // Sessions map, valid only for the current tick — never stored. Since stage 2B-2 the
+        // summons are map-owned (no summoner link), so the owning human comes from the
+        // directory via OwningHumanOf rather than from GetSummonerGUID.
         State* OwningState() const
         {
-            TempSummon const* summon = me->ToTempSummon();
-            if (!summon)
-                return nullptr;
-            auto it = Sessions.find(summon->GetSummonerGUID());
+            auto it = Sessions.find(OwningHumanOf(me));
             return it != Sessions.end() ? &it->second : nullptr;
         }
 
@@ -1533,10 +1576,10 @@ public:
             bool const isRival = IsRivalEntry(me->GetEntry());
             if (!isRival && !IsPveMobEntry(me->GetEntry()))
                 return;
-            TempSummon const* summon = me->ToTempSummon();
-            if (!summon)
+            if (!me->IsSummon())
                 return;
-            auto it = Sessions.find(summon->GetSummonerGUID());
+            ObjectGuid const ownerGuid = OwningHumanOf(me);
+            auto it = Sessions.find(ownerGuid);
             if (it == Sessions.end())
                 return;
             State& state = it->second;
@@ -1551,7 +1594,7 @@ public:
                 killerGuid = attributed->GetGUID();
             }
             uint32 const owner = Attribution::ResolveOwnerSlot(killerGuid, ObjectGuid::Empty,
-                summon->GetSummonerGUID(), state.bots);
+                ownerGuid, state.bots);
 
             // C20 (AC-04): a rival bot's death captures its killer for ConsumeEliminatedRivals
             // to attribute — the pveKillers idiom, one map per victim kind. A storm burn is
@@ -1654,11 +1697,9 @@ public:
             }
             recoveryTimer = Protocol::AiRecoveryScanIntervalMs;
 
-            TempSummon const* summon = me->ToTempSummon();
-            if (!summon)
-                return;
-            Player* player = ObjectAccessor::FindPlayer(summon->GetSummonerGUID());
-            auto it = Sessions.find(summon->GetSummonerGUID());
+            ObjectGuid const ownerGuid = OwningHumanOf(me);
+            Player* player = ObjectAccessor::FindPlayer(ownerGuid);
+            auto it = Sessions.find(ownerGuid);
             if (!player || it == Sessions.end() || it->second.ended || it->second.radius <= 0.0f)
                 return;
             State& state = it->second;
@@ -1761,11 +1802,9 @@ public:
             if (cue == Warden::Cue::None)
                 return;
 
-            TempSummon const* summon = me->ToTempSummon();
-            if (!summon)
-                return;
-            Player* player = ObjectAccessor::FindPlayer(summon->GetSummonerGUID());
-            auto it = Sessions.find(summon->GetSummonerGUID());
+            ObjectGuid const ownerGuid = OwningHumanOf(me);
+            Player* player = ObjectAccessor::FindPlayer(ownerGuid);
+            auto it = Sessions.find(ownerGuid);
             if (!player || it == Sessions.end() || it->second.ended)
                 return;
             State& state = it->second;
@@ -1884,18 +1923,18 @@ public:
                     if (!dodgeReported)
                     {
                         dodgeReported = true;
-                        if (TempSummon const* summon = me->ToTempSummon())
-                            if (Player* player = ObjectAccessor::FindPlayer(summon->GetSummonerGUID()))
+                        ObjectGuid const ownerGuid = OwningHumanOf(me);
+                        if (Player* player = ObjectAccessor::FindPlayer(ownerGuid))
+                        {
+                            auto it = Sessions.find(ownerGuid);
+                            if (it != Sessions.end() && !it->second.ended)
                             {
-                                auto it = Sessions.find(summon->GetSummonerGUID());
-                                if (it != Sessions.end() && !it->second.ended)
-                                {
-                                    uint32 const slot = OwnerSlotOf(it->second, me->GetGUID());
-                                    if (slot != Ledger::InvalidSlot)
-                                        ChatHandler(player->GetSession()).PSendSysMessage(
-                                            "SBREC|v={}|phase=AIDODGE|slot={}", Protocol::ProtocolVersion, slot);
-                                }
+                                uint32 const slot = OwnerSlotOf(it->second, me->GetGUID());
+                                if (slot != Ledger::InvalidSlot)
+                                    ChatHandler(player->GetSession()).PSendSysMessage(
+                                        "SBREC|v={}|phase=AIDODGE|slot={}", Protocol::ProtocolVersion, slot);
                             }
+                        }
                     }
                 }
                 dodgeTimer = DodgeIntervalMs;
@@ -2422,13 +2461,11 @@ static bool ActivateAbilitySlot(ChatHandler* handler, Player* player, uint32 slo
 // no-op whenever the match is not in its fight phase, the bot has no seeded state, or nothing is ready.
 static void RivalCastDecision(Creature* bot)
 {
-    TempSummon const* summon = bot->ToTempSummon();
-    if (!summon)
-        return;
-    Player* player = ObjectAccessor::FindPlayer(summon->GetSummonerGUID());
+    ObjectGuid const ownerGuid = OwningHumanOf(bot);
+    Player* player = ObjectAccessor::FindPlayer(ownerGuid);
     if (!player)
         return;
-    auto it = Sessions.find(summon->GetSummonerGUID());
+    auto it = Sessions.find(ownerGuid);
     if (it == Sessions.end())
         return;
     State& state = it->second;
