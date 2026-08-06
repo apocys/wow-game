@@ -1380,6 +1380,23 @@ static void RestorePlayerRunSpeed(Player* player)
     player->SetSpeed(MOVE_RUN, AbilitySpec::NormalRunSpeed, true);
 }
 
+// P1.5 runtime: a match defeat must not follow the player out of the arena. Elimination is
+// match state (Resolution), but the killing blow lands on the real unit, so a defeated player
+// is teleported home still dead — corpse, ghost aura and all — while the analysis is explicit
+// that match-only elimination must not corrupt normal character state (ARENA_ANALYSIS §245).
+// Worse, a dead player can never be teleported again, so the ghost silently blocks every later
+// `.stormbreak enter`: the command still answers "entering arena" and mints a session, but the
+// transfer never dispatches and the countdown ends in COUNTDOWN_ABORT. Revive on the same
+// unconditional teardown seam as the run-speed restore — no teardown (match end, leave, logout,
+// reconnect eject) may strand the player dead.
+static void RestorePlayerLife(Player* player)
+{
+    if (player->IsAlive())
+        return;
+    player->ResurrectPlayer(1.0f);
+    player->SpawnCorpseBones();
+}
+
 static void Cleanup(Player* player, bool restore)
 {
     auto it = Sessions.find(player->GetGUID());
@@ -1459,6 +1476,7 @@ static void Cleanup(Player* player, bool restore)
     // no-ops now the session is gone, so force the baseline unconditionally — no teardown (match end,
     // leave, logout, reconnect eject) may strand the player at RootsnareSlowRate.
     RestorePlayerRunSpeed(player);
+    RestorePlayerLife(player);
 
     if (restore)
         player->TeleportTo(state.map, state.x, state.y, state.z, state.o);
@@ -2639,6 +2657,11 @@ static Gate::Verdict ReplayStormbreak(Player* player)
     // generation bump below, so force the player's run speed back to normal here — the same
     // unconditional teardown restore Cleanup performs (replay does not route through Cleanup).
     RestorePlayerRunSpeed(player);
+    // Same reason the session's hp/level reset below is not enough: defeat is settled from the
+    // REAL unit (`!player->IsAlive()`), so replaying after a loss would re-enter the fresh match
+    // already dead and settle DEFEAT on the first tick — observed live as a match ending at
+    // time_ms=1003. The replayed match starts from a living player, like a fresh Enter.
+    RestorePlayerLife(player);
     it->second.bots.fill(ObjectGuid::Empty);
     it->second.wisps.clear();
     it->second.pveMobs.clear();
