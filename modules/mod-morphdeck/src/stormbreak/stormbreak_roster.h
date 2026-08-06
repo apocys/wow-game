@@ -298,6 +298,39 @@ public:
         match->generation = generation;
     }
 
+    // D-1 (design §6.1/§9): practice Replay mints a fresh generation AND a fresh
+    // MatchId. Renew alone keeps the id, which satisfies the safety contract
+    // (GuardHolds gates on the pair) but breaks the §9 acceptance line and the
+    // `match=M<id>` correlation promise — two successive practice matches would
+    // share one id in the logs and be indistinguishable when grepping evidence.
+    //
+    // The old match is closed and a brand new one opened, carrying the humans
+    // across at their existing slots; non-humans are dropped exactly as Renew
+    // drops them (their summons are despawned by the caller). Returns the fresh
+    // match, or nullptr when `matchId` is not live — the caller must then treat
+    // the session as desynchronized rather than silently proceeding.
+    //
+    // Ordering matters: Close first frees the humans' index entries, so the
+    // re-enroll into the fresh match cannot be refused by the stale index.
+    Match* Replay(uint32 matchId, uint32 generation)
+    {
+        Match* old = Find(matchId);
+        if (!old)
+            return nullptr;
+
+        std::vector<Participant> humans;
+        for (Participant const& participant : old->participants)
+            if (participant.human)
+                humans.push_back(participant);
+
+        Close(matchId);
+
+        Match& fresh = Open(generation);
+        for (Participant const& human : humans)
+            Enroll(fresh.id, human.guid, human.slot, true);
+        return &fresh;
+    }
+
     // Cleanup: forget the match and unindex every participant it still holds.
     void Close(uint32 matchId)
     {

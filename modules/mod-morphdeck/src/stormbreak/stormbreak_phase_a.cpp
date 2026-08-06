@@ -2601,20 +2601,30 @@ static Gate::Verdict ReplayStormbreak(Player* player)
     uint32 const priorGeneration = it->second.generation;
     uint32 generation = NextGeneration++;
     it->second.generation = generation;
-    // Stage 2A bookkeeping: renew the match alongside the session reset — the
-    // finished match's rivals leave the index, the human stays enrolled, and the
-    // directory guard moves to the fresh generation with the session's. A session
-    // with no directory match keeps id 0: no guard ever holds for it, so the
-    // countdown stays silent and StartMatch hard-fails the desync (stage-2A
-    // review NB(4) — Renew on an unknown match is no longer a silent free pass).
+    // D-1: capture the FINISHED match's log key before the directory swap below.
+    // MatchLogKey resolves the id by GUID, so after Replay mints the fresh id it
+    // would pair the NEW id with the prior generation and emit a key belonging to
+    // no real match. Same capture-before-mutate rule the CLEANUP line follows (N-1):
+    // the REPLAY line is the finished match's last line and must carry its key.
+    std::string const priorMatchKey = MatchLogKey(player->GetGUID(), priorGeneration);
+    // D-1 (design §6.1/§9): practice Replay mints a fresh generation AND a fresh
+    // MatchId. The finished match is closed and a successor opened, carrying the
+    // human across at the same slot; the finished match's rivals are gone from the
+    // index (their summons were despawned above). Because the id changes too, the
+    // two matches never share a `match=M<id>:<gen>` key and each practice run greps
+    // as its own match — the correlation promise §9 accepts.
+    //
+    // The guard contract is unchanged: any deferred work captured under the OLD
+    // (id, generation) now mismatches on BOTH components, so stale callbacks still
+    // only drop. A session with no directory match keeps id 0: no guard ever holds
+    // for it, so the countdown stays silent and StartMatch hard-fails the desync
+    // (stage-2A review NB(4) — replay on an unknown match is not a silent free pass).
     uint32 renewedMatchId = 0;
     if (Roster::Match const* match = MatchOf(player->GetGUID()))
-    {
-        MatchDirectory.Renew(match->id, generation);
-        renewedMatchId = match->id;
-    }
-    LogMatch(player->GetGUID(), priorGeneration,
-        Acore::StringFormat("REPLAY next_generation={}", generation));
+        if (Roster::Match const* fresh = MatchDirectory.Replay(match->id, generation))
+            renewedMatchId = fresh->id;
+    LOG_INFO("morphdeck.stormbreak", "{} REPLAY next_generation={} next_match={}",
+        priorMatchKey, generation, renewedMatchId);
 
     player->TeleportTo(ArenaMap, ArenaX, ArenaY, ArenaZ, ArenaO);
     ScheduleCountdown(player->GetGUID(), renewedMatchId, generation);

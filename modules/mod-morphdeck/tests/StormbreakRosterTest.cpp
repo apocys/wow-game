@@ -570,3 +570,93 @@ TEST(StormbreakRoster, RenewedMatchDropsRivalOwnersButKeepsHumans)
     EXPECT_TRUE(directory.GuardHolds(matchId, 2));
     EXPECT_FALSE(directory.GuardHolds(matchId, 1));
 }
+
+TEST(StormbreakRoster, ReplayMintsFreshMatchIdAndGeneration)
+{
+    // D-1 (design §6.1/§9): practice Replay mints a fresh generation AND a fresh
+    // MatchId. Renew alone kept the id, so two successive practice matches shared
+    // one `match=M<id>` key and were indistinguishable in the evidence logs.
+    Roster::Directory directory;
+    Roster::Match& first = directory.Open(1);
+    ASSERT_TRUE(directory.Enroll(first.id, 100, 0, true));
+    ASSERT_TRUE(directory.Enroll(first.id, 201, Roster::BotSlot(1, 0), false));
+    uint32 const firstId = first.id;
+
+    Roster::Match* fresh = directory.Replay(firstId, 2);
+    ASSERT_NE(fresh, nullptr);
+
+    // Fresh id AND fresh generation — the whole point of D-1.
+    EXPECT_NE(fresh->id, firstId);
+    EXPECT_EQ(fresh->generation, 2u);
+    EXPECT_NE(Roster::MatchKey(fresh->id, 2), Roster::MatchKey(firstId, 1));
+
+    // The finished match is gone; the human carried across at the same slot; the
+    // finished match's rival did not.
+    EXPECT_EQ(directory.Find(firstId), nullptr);
+    ASSERT_NE(directory.ParticipantOf(100), nullptr);
+    EXPECT_EQ(directory.ParticipantOf(100)->slot, 0);
+    EXPECT_TRUE(directory.ParticipantOf(100)->human);
+    EXPECT_EQ(directory.FindByParticipant(100), fresh);
+    EXPECT_EQ(directory.ParticipantOf(201), nullptr);
+}
+
+TEST(StormbreakRoster, ReplayLeavesEveryStaleCaptureUnableToHold)
+{
+    // The safety contract must survive the id change: work captured under the old
+    // (id, generation) now mismatches on BOTH components, so it can only drop and
+    // can never close or mutate the successor match.
+    Roster::Directory directory;
+    Roster::Match& first = directory.Open(1);
+    ASSERT_TRUE(directory.Enroll(first.id, 100, 0, true));
+    uint32 const firstId = first.id;
+
+    Roster::Match* fresh = directory.Replay(firstId, 2);
+    ASSERT_NE(fresh, nullptr);
+
+    EXPECT_FALSE(directory.GuardHolds(firstId, 1));
+    EXPECT_FALSE(directory.GuardHolds(firstId, 2));
+    EXPECT_FALSE(directory.GuardHolds(fresh->id, 1));
+    EXPECT_TRUE(directory.GuardHolds(fresh->id, 2));
+
+    EXPECT_EQ(Roster::DecideDeferredAction(directory.GuardHolds(firstId, 1)),
+        Roster::DeferredAction::Drop);
+    EXPECT_EQ(Roster::DecideArrivalAction(directory.GuardHolds(firstId, 1), true,
+        true, true, true, 1), Roster::ArrivalAction::Drop);
+
+    // The successor is untouched by the stale capture.
+    EXPECT_NE(directory.Find(fresh->id), nullptr);
+    EXPECT_EQ(directory.FindByParticipant(100), fresh);
+}
+
+TEST(StormbreakRoster, ReplayOnUnknownMatchIsRefusedNotSilentlyOpened)
+{
+    // A session whose match the directory does not know must NOT get a free fresh
+    // match: the runtime keeps match id 0, no guard holds, and StartMatch hard-fails
+    // the desync instead of proceeding on invented ownership (stage-2A review NB(4)).
+    Roster::Directory directory;
+    EXPECT_EQ(directory.Replay(4242, 2), nullptr);
+    EXPECT_EQ(directory.Find(4242), nullptr);
+    EXPECT_FALSE(directory.GuardHolds(0, 2));
+}
+
+TEST(StormbreakRoster, ReplayCarriesBothHumansOfASharedMatch)
+{
+    // A shared (H=2) match replays as one match: both humans keep their slots in
+    // the successor, so the replayed match still resolves as a two-human roster.
+    Roster::Directory directory;
+    Roster::Match& first = directory.Open(1);
+    ASSERT_TRUE(directory.Enroll(first.id, 100, Roster::HumanSlot(2, 0), true));
+    ASSERT_TRUE(directory.Enroll(first.id, 101, Roster::HumanSlot(2, 1), true));
+    for (uint32 i = 0; i < Roster::AiCount(2); ++i)
+        ASSERT_TRUE(directory.Enroll(first.id, 300 + i, Roster::BotSlot(2, i), false));
+
+    Roster::Match* fresh = directory.Replay(first.id, 2);
+    ASSERT_NE(fresh, nullptr);
+
+    ASSERT_EQ(fresh->participants.size(), 2u);
+    ASSERT_NE(directory.ParticipantOf(100), nullptr);
+    ASSERT_NE(directory.ParticipantOf(101), nullptr);
+    EXPECT_EQ(directory.ParticipantOf(100)->slot, 0u);
+    EXPECT_EQ(directory.ParticipantOf(101)->slot, 1u);
+    EXPECT_EQ(directory.FindByParticipant(101), fresh);
+}
