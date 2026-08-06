@@ -62,7 +62,7 @@
         3
       ],
       "status": "in_progress",
-      "current_slice": "P1.4 Stage 2B-2: arrival/cleanup accepted at afacf15; storm/result/Rootsnare timer chains migrated to guarded MatchScheduler and repository-verified (11,519 enumerated, 6,033 passed, 0 failed). Next: map-owned summons/owner resolution, then replay fresh MatchId. P1.2 physical key-2 remains open."
+      "current_slice": "P1.4 Stage 2B-2 COMPLETE and accepted (PASS-WITH-NOTES, sentinel-acceptance-verdict-2b2-20260806.md); BLOCKER #1 (live rival-AI loop) CLOSED 2026-08-07 by live evidence - see p1.4-design/blocker1-live-ai-loop-closure-20260807.md. P1.5 defeat-recovery/replay runtime gate PASS. P1.2 physical key-2 proof CLOSED 2026-08-07 (7a6d5b2 positive, 4e07e3e negatives; probe --key-seq at WoWee 7e598ae5/64d0383b). NEXT: P1.6/P1.7 two-client work - two SEPARATE accounts sharing ONE match (disconnect/reconnect + explicit abandon, no normal-world leakage). That needs the matchmaking/H>=2 scope decision from Kira before implementation."
     },
     {
       "step_id": 5,
