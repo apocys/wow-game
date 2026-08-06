@@ -294,8 +294,22 @@ static Roster::Match* MatchOf(ObjectGuid guid)
 // Resolve a rival bot's ledger slot (1..RivalCount) from its GUID, or Ledger::InvalidSlot
 // when the GUID is not one of this match's rivals. Shared by the AI cast decision and the
 // C18 AI sub-capability records so slot attribution has one authority.
+//
+// P1.4 stage 2B-2 (owner resolution): the directory answers first. `state.bots` is a
+// SESSION-scoped array, so it can only ever name the rivals of the one human whose State
+// was passed in; in a two-human match the other human's session knows none of them and the
+// legacy scan would attribute every rival action to Ledger::InvalidSlot. The directory is
+// the shared authority — it holds every participant of the match regardless of which human
+// enrolled them — so slot attribution stays correct from either side. Only non-human
+// participants resolve here: OwnerSlotOf's contract is rival-only, and a human GUID must
+// keep falling through to InvalidSlot exactly as before. Rivals enroll at
+// Roster::BotSlot(1, i) == i + 1, so for the H=1 practice runtime the directory returns the
+// identical slot the scan did and the solo SBREC stream stays byte-identical.
 static uint32 OwnerSlotOf(State const& state, ObjectGuid guid)
 {
+    if (Roster::Participant const* participant = MatchDirectory.ParticipantOf(guid.GetRawValue()))
+        if (!participant->human)
+            return participant->slot;
     for (uint32 i = 0; i < RivalCount; ++i)
         if (state.bots[i] == guid)
             return i + 1;
@@ -1111,11 +1125,29 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
         float const azimuth = static_cast<float>(RivalSpawnAzimuthDeg[i] * M_PI / 180.0);
         float const x = ArenaX + RivalSpawnRadius * std::cos(azimuth);
         float const y = ArenaY + RivalSpawnRadius * std::sin(azimuth);
-        if (Creature* bot = player->SummonCreature(Protocol::RivalEntries[i], x, y,
-            ArenaGroundZ(player, x, y),
-            Position::NormalizeOrientation(azimuth + static_cast<float>(M_PI)),
-            TEMPSUMMON_MANUAL_DESPAWN))
+        // P1.4 stage 2B-2 (map-owned summons): the rivals belong to the MATCH, not to the
+        // human who happened to trigger the start. Summoning through the map with a null
+        // summoner cuts the per-player summoner link, so one human leaving a shared match can
+        // no longer drag the shared field down with them; the match's own cleanup path stays
+        // the single despawn authority. Ownership is tracked in the directory by the Enroll
+        // below, not by the summoner pointer. Visibility is unchanged (visibleBySummonerOnly
+        // defaults false), and the player-summon path's own two post-Map steps are replayed
+        // here so behaviour is otherwise byte-identical:
+        //   1. SetTempSummonType — WorldObject::SummonCreature applies this AFTER InitStats,
+        //      which is the ONLY reason TEMPSUMMON_MANUAL_DESPAWN survives; InitStats rewrites
+        //      a duration-0 manual summon to TEMPSUMMON_DEAD_DESPAWN. Without this line the
+        //      rivals would self-despawn the moment they die and the ELIM/reward paths, which
+        //      look their corpses up by GUID, would silently find nothing.
+        //   2. SetPhaseMask — a summonerless Map summon lands in PHASEMASK_NORMAL rather than
+        //      inheriting the summoner's phase; mirroring the player's phase keeps the rivals
+        //      visible to the match exactly as before.
+        Position const spawn(x, y, ArenaGroundZ(player, x, y),
+            Position::NormalizeOrientation(azimuth + static_cast<float>(M_PI)));
+        if (TempSummon* bot = player->GetMap()->SummonCreature(Protocol::RivalEntries[i], spawn,
+            nullptr, 0, nullptr))
         {
+            bot->SetTempSummonType(TEMPSUMMON_MANUAL_DESPAWN);
+            bot->SetPhaseMask(player->GetPhaseMask(), true);
             // C22/C23 (AC-04/AC-10 "five named AI slots"): each slot summons its own template
             // entry (Protocol::RivalEntries), whose SQL name is the slot's canonical name — the
             // client's per-entry query cache resolves the five distinct names live. SetName

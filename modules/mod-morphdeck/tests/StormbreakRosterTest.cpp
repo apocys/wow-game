@@ -516,3 +516,57 @@ TEST(StormbreakRoster, StaleIndexEntryRecoversByClosingTheStaleMatch)
     EXPECT_EQ(directory.Find(staleId), nullptr);
     EXPECT_EQ(directory.FindByParticipant(100), &fresh);
 }
+
+TEST(StormbreakRoster, DirectoryResolvesRivalOwnerSlotAcrossHumanSessions)
+{
+    // P1.4 stage 2B-2 (owner resolution): the runtime's OwnerSlotOf asks the
+    // directory before falling back to the session-scoped bots array. The
+    // directory is the shared authority, so a rival enrolled by ONE human
+    // resolves to its real ledger slot no matter which human's session asks —
+    // the session array can only ever name its own rivals. Humans never resolve
+    // as rival owners, and an unknown GUID stays unowned.
+    Roster::Directory directory;
+    Roster::Match& match = directory.Open(1);
+    ASSERT_TRUE(directory.Enroll(match.id, 100, 0, true));
+
+    for (uint32 i = 0; i < 5; ++i)
+        ASSERT_TRUE(directory.Enroll(match.id, 200 + i, Roster::BotSlot(1, i), false));
+
+    // Every rival resolves to the same slot the legacy bots[i] scan produced (i + 1),
+    // so the solo H=1 stream is unchanged.
+    for (uint32 i = 0; i < 5; ++i)
+    {
+        Roster::Participant const* rival = directory.ParticipantOf(200 + i);
+        ASSERT_NE(rival, nullptr);
+        EXPECT_FALSE(rival->human);
+        EXPECT_EQ(rival->slot, i + 1);
+    }
+
+    // A human participant is not a rival owner: the runtime only accepts a
+    // non-human participant, so slot 0 here must never be attributed as a rival.
+    Roster::Participant const* human = directory.ParticipantOf(100);
+    ASSERT_NE(human, nullptr);
+    EXPECT_TRUE(human->human);
+
+    EXPECT_EQ(directory.ParticipantOf(999), nullptr);
+}
+
+TEST(StormbreakRoster, RenewedMatchDropsRivalOwnersButKeepsHumans)
+{
+    // Replay renews the match: the old rivals must stop resolving as owners
+    // immediately (their summons are despawned), while the humans keep their
+    // slots, so a post-replay reward can never be credited to a dead rival.
+    Roster::Directory directory;
+    Roster::Match& match = directory.Open(1);
+    ASSERT_TRUE(directory.Enroll(match.id, 100, 0, true));
+    ASSERT_TRUE(directory.Enroll(match.id, 201, Roster::BotSlot(1, 0), false));
+    uint32 const matchId = match.id;
+
+    directory.Renew(matchId, 2);
+
+    EXPECT_EQ(directory.ParticipantOf(201), nullptr);
+    ASSERT_NE(directory.ParticipantOf(100), nullptr);
+    EXPECT_EQ(directory.ParticipantOf(100)->slot, 0);
+    EXPECT_TRUE(directory.GuardHolds(matchId, 2));
+    EXPECT_FALSE(directory.GuardHolds(matchId, 1));
+}
