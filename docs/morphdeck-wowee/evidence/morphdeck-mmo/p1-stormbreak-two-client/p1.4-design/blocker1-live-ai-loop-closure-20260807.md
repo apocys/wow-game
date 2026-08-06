@@ -80,6 +80,21 @@ resolves its owner via `OwningHumanOf(me)` at line 1855 — precisely the seam t
 map-owned-summons regression emptied and `657af4e` repaired. Under the regression this pair would
 have been silent.
 
+### The evidence was already in my own committed logs
+
+The wrong claim is worse than a missed detail. At the moment `e82fde2` asserted the pulse did
+not exist, `p1.2-actionbar/p1.2-physical-key2-emberbloom-20260807.log` — committed by me one
+commit earlier at `7a6d5b2` — already contained:
+
+```
+phase=WARDEN|cue=telegraph|id=45
+phase=WARDEN|cue=pulse|id=45|dmg=12|hits=1
+```
+
+I had grepped that file for `phase=EMBER` and `phase=KILL`, found what I was looking for, and
+never looked at what else it held. The refuting evidence was one `grep` away in a file I wrote.
+The failure was not missing data; it was reading only for confirmation of an expected answer.
+
 **Reproduction note** (the cue is state-dependent and cost several failed attempts): the warden
 pulses only while *in combat* (`MaybeWardenPulse` sits behind `UpdateVictim`) and only strikes within
 `Warden::PulseRange` = 5 yards, while elites spawn at `PveEliteRadius` = 6 yards. Entering normally,
