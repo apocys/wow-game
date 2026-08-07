@@ -1,0 +1,2 @@
+[0m[36mmatch=M1:1 owner=GUID Full: 0x0000000000000001 Type: Player Low: 1 CLEANUP session_erased=1 restore=1 despawned bots=5/5 wisps=3/3 pve=12/12 caches=5/5 motes=0/0 gate=1/1 boundary=24
+[0m[36mmatch=M2:2 owner=GUID Full: 0x0000000000000001 Type: Player Low: 1 CLEANUP session_erased=1 restore=1 despawned bots=5/5 wisps=3/3 pve=10/10 caches=5/5 motes=0/0 gate=1/1 boundary=24
