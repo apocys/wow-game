@@ -1,0 +1,27 @@
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0xceb13c8f
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Morphhero' guid=1 map=0 pos=-8945.5,-127,83.53
+CHARENUM PASS found='Morphhero' guid=1
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+VERIFY_WORLD PASS map=0 pos=-8945.5,-127,83.53 orientation=4.35245
+IN-WORLD, observing update stream for 20000 ms...
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+BONUS entry 900001 guid=0xf1300dbba103d5fb low=251387 seen in update stream
+BONUS entry 900001 guid=0xf1300dbba10003d5 low=981 seen in update stream
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc3600140c target=0xf13000066a0002e7 dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf13000066a0002e7 target=0xf1300dbc3600140d dmg=634 overkill=591
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc3600140c target=0xf13000066a0002e7 dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf13000066a0002e7 target=0xf1300dbc3600140c dmg=565 overkill=532
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf13000066a0002e7 target=0xf1300dbc38001360 dmg=510 overkill=381
+SMSG_ATTACKSTOP received
+packets: update_object=13 compressed_update_object=8 watched_entry_refs=2 unique_guids=2
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=PASS
