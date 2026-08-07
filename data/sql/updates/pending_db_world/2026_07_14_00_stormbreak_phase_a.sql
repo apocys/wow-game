@@ -76,6 +76,14 @@ INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`,
 VALUES (@BOUNDARY, 0, 5187, 1.75, 1.0, 12340);
 
 -- Stormbreak Storm Wisp: fragile summon-only elemental consumed to rank up Gale Arc.
+-- The wisp is a PICKUP, not a combatant: the player kills it to bank a Gale Arc rank, and it must
+-- never fight back. The original level 80 + hostile faction 14 + default AI made it exactly the
+-- opposite — observed live one-shotting the level-5 contestants and the player for 364–429 damage
+-- (player max hp is 136), which ended matches at time_ms~1000 with zero player agency. It is now
+-- levelled with the rest of the roster and pinned passive: `NullCreatureAI` keeps it from ever
+-- selecting a victim, and CREATURE_FLAG_EXTRA_CANNOT_ENTER_COMBAT (0x2000) guarantees it even if
+-- something later assigns it an aggressive AI. Both leave it fully attackable and killable, which
+-- is what ConsumeDeadWisps needs.
 SET @WISP := 900102;
 
 DELETE FROM `creature_template` WHERE `entry` = @WISP;
@@ -89,10 +97,10 @@ INSERT INTO `creature_template` (
   `HealthModifier`, `ManaModifier`, `ArmorModifier`, `ExperienceModifier`, `RacialLeader`, `movementId`,
   `RegenHealth`, `CreatureImmunitiesId`, `flags_extra`, `ScriptName`, `VerifiedBuild`
 ) VALUES (
-  @WISP, 0, 0, 0, 0, 0, 'Storm Wisp', 'Stormbreak Wisp', NULL, 0, 80, 80, 2, 14, 0,
+  @WISP, 0, 0, 0, 0, 0, 'Storm Wisp', 'Stormbreak Wisp', NULL, 0, 5, 5, 2, 14, 0,
   1.0, 1.14286, 1.0, 1.0, 30, 0, 0, 0.5, 2000, 2000, 1, 1, 1,
-  0, 2048, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, '', 0, 1,
-  0.5, 1, 1, 1, 0, 0, 1, 0, 0, '', 12340
+  0, 2048, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 'NullCreatureAI', 0, 1,
+  0.5, 1, 1, 1, 0, 0, 1, 0, 8192, '', 12340
 );
 
 DELETE FROM `creature_template_model` WHERE `CreatureID` = @WISP;

@@ -1397,6 +1397,19 @@ static void RestorePlayerLife(Player* player)
     player->SpawnCorpseBones();
 }
 
+// P1.1 replay seam: a replayed match must start from a WHOLE player, not merely a living one.
+// The session model's hp is reset to Progression::BaseMaxHp on replay, but defeat is settled from
+// the REAL unit (`!player->IsAlive()` in the tick), and the storm's tick damage is a fraction of
+// the real max health — so carrying the finished match's damage into the fresh one lets the very
+// first storm tick finish the player off. Observed live through the Warden's command-free Replay
+// option: a match settling DEFEAT at time_ms=1002 with zero player agency. `ResurrectPlayer(1.0f)`
+// already full-heals the dead case; this covers the alive-but-wounded case that path never sees.
+static void RestorePlayerHealth(Player* player)
+{
+    if (player->IsAlive() && player->GetHealth() < player->GetMaxHealth())
+        player->SetFullHealth();
+}
+
 static void Cleanup(Player* player, bool restore)
 {
     auto it = Sessions.find(player->GetGUID());
@@ -2662,6 +2675,10 @@ static Gate::Verdict ReplayStormbreak(Player* player)
     // already dead and settle DEFEAT on the first tick — observed live as a match ending at
     // time_ms=1003. The replayed match starts from a living player, like a fresh Enter.
     RestorePlayerLife(player);
+    // ...and at FULL health, for the same reason one step later: a player who survived the
+    // finished match at low hp would otherwise be killed by the fresh match's first storm tick
+    // (observed live: RESULT placement=6 time_ms=1002 through the Warden's Replay option).
+    RestorePlayerHealth(player);
     it->second.bots.fill(ObjectGuid::Empty);
     it->second.wisps.clear();
     it->second.pveMobs.clear();
