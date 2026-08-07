@@ -19,14 +19,24 @@ RESTART=1
 
 say() { printf '\n== %s\n' "$1"; }
 
+# The worldserver is normally launched from its own directory as `./worldserver -c ...`, so the
+# cmdline does NOT contain "apps/worldserver". Matching on that path made both the kill and the
+# verification silently no-op: the script printed "stopped", then cleaned the DB while the server
+# was still UP (which it re-saves on shutdown), and finally failed to bind port 8085. Match the
+# executable name instead, and confirm against the LISTEN port - that is the fact that matters.
+WORLD_PORT=8085
+
 say "stopping worldserver"
-pkill -9 -f "apps/worldserver" 2>/dev/null || true
+pkill -9 -f "[w]orldserver -c" 2>/dev/null || true
 for _ in $(seq 1 20); do
-  pgrep -f "apps/worldserver" >/dev/null || break
+  lsof -nP -iTCP:"$WORLD_PORT" -sTCP:LISTEN >/dev/null 2>&1 || break
   sleep 1
 done
-pgrep -f "apps/worldserver" >/dev/null && { echo "FATAL: worldserver still running"; exit 1; }
-echo "stopped"
+if lsof -nP -iTCP:"$WORLD_PORT" -sTCP:LISTEN >/dev/null 2>&1; then
+  echo "FATAL: something still listens on $WORLD_PORT"; lsof -nP -iTCP:"$WORLD_PORT" -sTCP:LISTEN; exit 1
+fi
+pgrep -f "[w]orldserver -c" >/dev/null && { echo "FATAL: worldserver process still running"; exit 1; }
+echo "stopped (port $WORLD_PORT released)"
 
 say "resetting DB state"
 # 1. ghost auras: a DEAD player is never teleported. `.stormbreak enter` still answers
