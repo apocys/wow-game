@@ -214,6 +214,64 @@ struct Match
     std::vector<Participant> participants;
 };
 
+// P1.4 stage 2B-2 note N-4 (acceptance verdict, sentinel-acceptance-verdict-2b2-20260806):
+// one summon the runtime still tracks in its session, paired with the ledger slot the
+// session's own indexing implies for it. The game side builds these from `State::bots`,
+// where the array index IS the slot (bots[i] -> BotSlot(1, i)); keeping the pair explicit
+// lets the drift measurement below stay pure.
+struct TrackedSummon
+{
+    uint64 guid = 0;
+    uint32 slot = Ledger::InvalidSlot;
+};
+
+// The result of measuring the session's tracked summons against the directory's
+// participant list for the same match — the two ledgers that MUST agree.
+struct Drift
+{
+    uint32 tracked = 0;     // summons the session still holds
+    uint32 missing = 0;     // tracked, but the directory has no participant record
+    uint32 misslotted = 0;  // enrolled, but at a different slot (or flagged human)
+
+    bool Clean() const { return !missing && !misslotted; }
+};
+
+// N-4: `OwningHumanOf`'s session-scan fallback deliberately keeps a creature resolvable
+// when its directory enrollment was refused, so the AI never goes inert. That resilience
+// is correct, but it also MASKS an enrollment regression: every rival keeps behaving
+// normally while the directory quietly loses them, and the only trace is a LOG_ERROR at
+// enroll time that nothing re-checks. This measures the two ledgers against each other so
+// the drift is observable as a state, not merely as a past log line.
+//
+// Pure and allocation-free: the caller supplies the tracked summons and the match, and
+// gets counts back. A null match means the directory knows nothing at all about them, so
+// every tracked summon counts as missing.
+inline Drift MeasureDrift(Match const* match, std::span<TrackedSummon const> tracked)
+{
+    Drift drift;
+    for (TrackedSummon const& summon : tracked)
+    {
+        if (!summon.guid)
+            continue;
+        ++drift.tracked;
+
+        Participant const* enrolled = nullptr;
+        if (match)
+            for (Participant const& participant : match->participants)
+                if (participant.guid == summon.guid)
+                {
+                    enrolled = &participant;
+                    break;
+                }
+
+        if (!enrolled)
+            ++drift.missing;
+        else if (enrolled->human || enrolled->slot != summon.slot)
+            ++drift.misslotted;
+    }
+    return drift;
+}
+
 // The match registry — the single ownership structure the design's
 // Matches/PlayerMatch/BotMatch/NextMatchId statics collapse into. It owns every
 // live Match, mints ids, and keeps the GUID -> match index consistent with the

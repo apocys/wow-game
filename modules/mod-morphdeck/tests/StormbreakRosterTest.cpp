@@ -733,3 +733,102 @@ TEST(StormbreakRoster, EitherHumanHostsTheSharedMatchCreatures)
     EXPECT_EQ(otherOwning->id, other.id);
     EXPECT_NE(otherOwning->id, shared.id);
 }
+
+TEST(StormbreakRoster, DriftIsCleanWhenBothLedgersAgree)
+{
+    // N-4 (2B-2 acceptance verdict): the session's `bots` array and the directory's
+    // participant list are two ledgers of the same field. A fully formed, correctly
+    // enrolled match must measure as zero drift — that is the baseline the runtime
+    // states once per match start, so a later regression is a change in a stated
+    // number rather than the absence of a log line nobody was watching.
+    Roster::Directory directory;
+    Roster::Match& match = directory.Open(1);
+    ASSERT_TRUE(directory.Enroll(match.id, 100, Roster::HumanSlot(1, 0), true));
+
+    std::vector<Roster::TrackedSummon> tracked;
+    for (uint32 i = 0; i < Roster::AiCount(1); ++i)
+    {
+        ASSERT_TRUE(directory.Enroll(match.id, 200 + i, Roster::BotSlot(1, i), false));
+        tracked.push_back({ 200 + i, Roster::BotSlot(1, i) });
+    }
+
+    Roster::Drift const drift = Roster::MeasureDrift(&match, tracked);
+    EXPECT_EQ(drift.tracked, Roster::AiCount(1));
+    EXPECT_EQ(drift.missing, 0u);
+    EXPECT_EQ(drift.misslotted, 0u);
+    EXPECT_TRUE(drift.Clean());
+}
+
+TEST(StormbreakRoster, DriftExposesTheEnrollmentRegressionTheFallbackMasks)
+{
+    // The exact scenario N-4 warns about: a rival's enrollment is refused, but the
+    // session still tracks its GUID, so OwningHumanOf's session-scan fallback keeps
+    // the AI working and the defect stays invisible. The measurement must SEE it.
+    Roster::Directory directory;
+    Roster::Match& match = directory.Open(1);
+    ASSERT_TRUE(directory.Enroll(match.id, 100, Roster::HumanSlot(1, 0), true));
+
+    std::vector<Roster::TrackedSummon> tracked;
+    for (uint32 i = 0; i < Roster::AiCount(1); ++i)
+        tracked.push_back({ 200 + i, Roster::BotSlot(1, i) });
+    // Slot 0's rival never made it into the directory (refused enroll).
+    for (uint32 i = 1; i < Roster::AiCount(1); ++i)
+        ASSERT_TRUE(directory.Enroll(match.id, 200 + i, Roster::BotSlot(1, i), false));
+
+    Roster::Drift const drift = Roster::MeasureDrift(&match, tracked);
+    EXPECT_EQ(drift.tracked, Roster::AiCount(1));
+    EXPECT_EQ(drift.missing, 1u);
+    EXPECT_EQ(drift.misslotted, 0u);
+    EXPECT_FALSE(drift.Clean());
+}
+
+TEST(StormbreakRoster, DriftSeparatesWrongSlotFromMissingEnrollment)
+{
+    // A rival enrolled at the WRONG slot is a different failure from one not enrolled
+    // at all: OwnerSlotOf would return a real-but-incorrect slot, silently misattributing
+    // eliminations and rewards. The two counts must not be conflated.
+    Roster::Directory directory;
+    Roster::Match& match = directory.Open(1);
+    ASSERT_TRUE(directory.Enroll(match.id, 100, Roster::HumanSlot(1, 0), true));
+    ASSERT_TRUE(directory.Enroll(match.id, 200, Roster::BotSlot(1, 1), false));
+    // Enrolled as a HUMAN — also a misslot: OwnerSlotOf's rival-only contract would
+    // fall through to the legacy scan for it.
+    ASSERT_TRUE(directory.Enroll(match.id, 201, Roster::BotSlot(1, 1), true));
+
+    std::vector<Roster::TrackedSummon> const tracked{
+        { 200, Roster::BotSlot(1, 0) },
+        { 201, Roster::BotSlot(1, 1) },
+    };
+
+    Roster::Drift const drift = Roster::MeasureDrift(&match, tracked);
+    EXPECT_EQ(drift.tracked, 2u);
+    EXPECT_EQ(drift.missing, 0u);
+    EXPECT_EQ(drift.misslotted, 2u);
+    EXPECT_FALSE(drift.Clean());
+}
+
+TEST(StormbreakRoster, DriftIgnoresUnsummonedSlotsAndUnknownMatches)
+{
+    // A rival that failed to summon leaves an empty GUID in `bots` — a real gap, not a
+    // drift (RosterRecord already states real slots across such gaps). And when the
+    // directory knows nothing of the match at all, every tracked summon is missing.
+    Roster::Directory directory;
+    Roster::Match& match = directory.Open(1);
+    ASSERT_TRUE(directory.Enroll(match.id, 100, Roster::HumanSlot(1, 0), true));
+    ASSERT_TRUE(directory.Enroll(match.id, 200, Roster::BotSlot(1, 0), false));
+
+    std::vector<Roster::TrackedSummon> const tracked{
+        { 200, Roster::BotSlot(1, 0) },
+        { 0, Roster::BotSlot(1, 1) },   // never summoned
+        { 0, Roster::BotSlot(1, 2) },
+    };
+
+    Roster::Drift const drift = Roster::MeasureDrift(&match, tracked);
+    EXPECT_EQ(drift.tracked, 1u);
+    EXPECT_TRUE(drift.Clean());
+
+    Roster::Drift const orphaned = Roster::MeasureDrift(nullptr, tracked);
+    EXPECT_EQ(orphaned.tracked, 1u);
+    EXPECT_EQ(orphaned.missing, 1u);
+    EXPECT_FALSE(orphaned.Clean());
+}

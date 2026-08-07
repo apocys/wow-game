@@ -33,6 +33,7 @@
 #include <cmath>
 #include <array>
 #include <limits>
+#include <span>
 #include <string>
 #include <string_view>
 #include <unordered_map>
@@ -417,6 +418,72 @@ static std::string MatchLogKey(ObjectGuid guid, uint32 generation)
 static void LogMatch(ObjectGuid guid, uint32 generation, std::string_view what)
 {
     LOG_INFO("morphdeck.stormbreak", "{} {}", MatchLogKey(guid, generation), what);
+}
+
+// P1.4 stage 2B-2 note N-4 (acceptance verdict): the consistency assertion the verdict asks
+// for, instead of relying on OwningHumanOf's fallback to paper over directory drift.
+//
+// The session's `bots` array and the directory's participant list are two ledgers of the
+// same field, and the array index IS the ledger slot (bots[i] -> BotSlot(1, i)), which is
+// exactly what OwnerSlotOf reads back. Comparing them turns a refused/inconsistent enroll
+// from a one-shot LOG_ERROR at summon time into an observable state at the point the field
+// is complete. Observability only: no gameplay read/write, no wire change, and the clean
+// case is a single DRIFT line under the same match key as every other lifecycle line, so
+// evidence greps see "the ledgers agreed" rather than having to infer it from silence.
+// P1.4 stage 2B-2 note N-3 (acceptance verdict): the enroll-refused recovery, lifted out of
+// the three-deep nesting at the entry site so the two near-duplicate LOG_ERROR + Enroll
+// blocks live in ONE place and a future edit cannot update one branch and miss the other.
+// Behaviour is unchanged from the 2B-core review N-5 response.
+//
+// A refused enroll means a stale index entry is desynchronizing the directory from Sessions
+// (the Gate just admitted this player, so no live session owns the GUID). Recover instead of
+// leaking: close the match the stale entry points at — freeing the GUID — and retry once,
+// loudly logged (design NB-6). If even the retry is refused, close the fresh match too so
+// neither match leaks; StartMatch then hard-fails the uncorrelatable session and tears it
+// down. Returns whether the human ended up enrolled, so a caller can branch without
+// re-deriving it from the directory.
+static bool EnrollHumanOrRecover(uint32 matchId, ObjectGuid guid)
+{
+    auto enroll = [matchId, guid]
+    {
+        return MatchDirectory.Enroll(matchId, guid.GetRawValue(), Roster::HumanSlot(1, 0), true);
+    };
+
+    if (enroll())
+        return true;
+
+    Roster::Match const* stale = MatchOf(guid);
+    LOG_ERROR("morphdeck.stormbreak",
+        "stormbreak: directory enroll refused for player {} in match {} — closing stale match {}",
+        guid.ToString(), matchId, stale ? stale->id : 0);
+    if (stale)
+        MatchDirectory.Close(stale->id);
+
+    if (enroll())
+        return true;
+
+    MatchDirectory.Close(matchId);
+    LOG_ERROR("morphdeck.stormbreak",
+        "stormbreak: directory enroll for player {} refused again — match {} closed, "
+        "session will hard-fail at match start", guid.ToString(), matchId);
+    return false;
+}
+
+static void ReportDirectoryDrift(ObjectGuid guid, uint32 generation, Roster::Match const* match,
+    State const& state)
+{
+    std::array<Roster::TrackedSummon, RivalCount> tracked{};
+    for (uint32 i = 0; i < RivalCount; ++i)
+        tracked[i] = { state.bots[i].GetRawValue(), Roster::BotSlot(1, i) };
+
+    Roster::Drift const drift = Roster::MeasureDrift(match, std::span<Roster::TrackedSummon const>(tracked));
+    LogMatch(guid, generation, Acore::StringFormat("DRIFT tracked={} missing={} misslotted={}",
+        drift.tracked, drift.missing, drift.misslotted));
+    if (!drift.Clean())
+        LOG_ERROR("morphdeck.stormbreak",
+            "stormbreak: directory drift in match {} — {} tracked rival(s), {} not enrolled, "
+            "{} enrolled at the wrong slot; slot attribution is running on the session-scan "
+            "fallback", match ? match->id : 0, drift.tracked, drift.missing, drift.misslotted);
 }
 
 // C24 (AC-14): rival-AI update cost accumulator — the "AI decision cost" half of the
@@ -1256,6 +1323,14 @@ static void StartMatch(ObjectGuid guid, uint32 generation)
         Cleanup(player, true);
         return;
     }
+    // P1.4 stage 2B-2 note N-4 (acceptance verdict): OwningHumanOf's session-scan fallback
+    // keeps a rival resolvable even when its directory enrollment was refused, so the AI
+    // never goes inert — good for resilience, but it also means a directory-enrollment
+    // regression would show only in the enroll-time LOG_ERROR and never in behaviour. The
+    // verdict's own central finding was a defect invisible until a live match, so the two
+    // ledgers are measured against each other here, at the one point where the field is
+    // fully formed, and any drift is stated as a match-keyed line rather than inferred.
+    ReportDirectoryDrift(guid, generation, match, it->second);
     // Register the reward-ledger owners for this match: the player is slot 0, each
     // summoned rival takes slots 1..RivalCount. Only registered slots are valid reward
     // recipients, so an unsummoned rival's slot stays an invalid owner. The resolution
@@ -2600,28 +2675,7 @@ static Gate::Verdict EnterStormbreak(Player* player)
     // Only the minted id is kept: Close (the unrecoverable branch below) erases the
     // Match record, so holding a reference across this block would dangle.
     uint32 const matchId = MatchDirectory.Open(generation).id;
-    // A refused enroll means a stale index entry is desynchronizing the directory from
-    // Sessions (the Gate just admitted this player, so no live session owns the GUID).
-    // Recover instead of leaking (2B-core review N-5): close the match the stale entry
-    // points at — freeing the GUID — and retry once, loudly logged (design NB-6). If even
-    // the retry is refused, close the fresh match too so neither match leaks; StartMatch
-    // then hard-fails the uncorrelatable session and tears it down.
-    if (!MatchDirectory.Enroll(matchId, player->GetGUID().GetRawValue(), Roster::HumanSlot(1, 0), true))
-    {
-        Roster::Match const* stale = MatchOf(player->GetGUID());
-        LOG_ERROR("morphdeck.stormbreak",
-            "stormbreak: directory enroll refused for player {} in match {} — closing stale match {}",
-            player->GetGUID().ToString(), matchId, stale ? stale->id : 0);
-        if (stale)
-            MatchDirectory.Close(stale->id);
-        if (!MatchDirectory.Enroll(matchId, player->GetGUID().GetRawValue(), Roster::HumanSlot(1, 0), true))
-        {
-            MatchDirectory.Close(matchId);
-            LOG_ERROR("morphdeck.stormbreak",
-                "stormbreak: directory enroll for player {} refused again — match {} closed, "
-                "session will hard-fail at match start", player->GetGUID().ToString(), matchId);
-        }
-    }
+    EnrollHumanOrRecover(matchId, player->GetGUID());
     LogMatch(player->GetGUID(), generation, Acore::StringFormat(
         "ENTER return_map={} return_pos=({:.1f},{:.1f},{:.1f})", player->GetMapId(),
         player->GetPositionX(), player->GetPositionY(), player->GetPositionZ()));
