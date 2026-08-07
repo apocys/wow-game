@@ -1490,6 +1490,15 @@ static void Cleanup(Player* player, bool restore)
     // leave, logout, reconnect eject) may strand the player at RootsnareSlowRate.
     RestorePlayerRunSpeed(player);
     RestorePlayerLife(player);
+    // P1.6 abandon path: RestorePlayerLife full-heals only the DEAD player (ResurrectPlayer(1.0f));
+    // a player who walks out alive-but-wounded keeps the arena's damage. That damage is dealt by
+    // arena-only sources (storm ticks, rivals, the Warden pulse), so leaving it on the unit leaks
+    // match state into normal play and — because Cleanup runs before the return teleport — it is
+    // persisted to the character row. Observed live through the Warden's command-free "Leave the
+    // Stormbreak." option: entered at 136 hp, abandoned mid-fight, character saved at hp=126 in
+    // the open world. Victory never showed this because the win path leaves the player full.
+    // Same restore the replay seam already performs; teardown must not be weaker than replay.
+    RestorePlayerHealth(player);
 
     if (restore)
         player->TeleportTo(state.map, state.x, state.y, state.z, state.o);
