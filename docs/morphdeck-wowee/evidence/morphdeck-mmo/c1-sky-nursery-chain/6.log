@@ -1,0 +1,13 @@
+PLAYER HP 72/72
+GOTO -8775,-250: 221.923 yd
+GOTO done
+TARGET SELECTED guid=0xf1300dbc13000201 dist=4.39459 hp=215
+WALK done at -8773.06,-250.797
+KILLING BLOW dealt by player session (overkill=0)
+KILLING BLOW dealt by player session (overkill=0)
+KILLING BLOW dealt by player session (overkill=0)
+KILLING BLOW dealt by player session (overkill=0)
+KILLING BLOW dealt by player session (overkill=0)
+KILLING BLOW dealt by player session (overkill=0)
+KILLING BLOW dealt by player session (overkill=0)
+KILL TIMEOUT

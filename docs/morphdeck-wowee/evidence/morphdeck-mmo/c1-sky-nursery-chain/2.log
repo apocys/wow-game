@@ -1,0 +1,5 @@
+GOTO -8927,-146: 25.9333 yd
+GOTO done
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+GOSSIP SELECT sent npc=0xf1300dbc100001fe menu=0 option=0 text='Inspect the fading nest.'
+MOTE CHAT: Mote|r: the nest is not rotting — it is being unwritten. Where color should be, there is simply less.
