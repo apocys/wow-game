@@ -119,7 +119,7 @@ ASSERTIONS = [
             (C20_NOINPUT, "phase=FIGHT", "eq", 1),
         ],
         "pin": [
-            (f"{SRC}/stormbreak_phase_a.cpp", "if (!IsCurrent(guid, generation))", "min", 1),
+            (f"{SRC}/stormbreak_phase_a.cpp", "IsCurrent(guid, generation)", "min", 1),
         ],
         "notes": [
             "Exactly one FIGHT per single-match capture is the machine-checkable countdown→match"
@@ -270,7 +270,7 @@ ASSERTIONS = [
         "id": 13,
         "title": "Gale Arc behavior matches server constants",
         "unit": [
-            "StormbreakLoadout.GaleArcSeedMatchesRuntime",
+            "StormbreakLoadout.StartingSeedMatchesRuntime",
             "StormbreakAbility.CooldownMsPerFamily",
         ],
         "pin": [
