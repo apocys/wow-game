@@ -274,6 +274,16 @@ public:
     {
         MorphDeck::ApplyPersistedForm(player);
         BeginLoadGrace(player);
+
+        // Client Mote panel learns "Shape unlocked" and the current form from
+        // these lines (it has no other channel); restate them on every login so
+        // a relog never shows "Shape locked" to a player who earned it.
+        if (player->GetQuestRewardStatus(MorphDeck::QUEST_WARDENS_TEST))
+        {
+            bool const human = MorphDeck::LoadActiveForm(player->GetGUID().GetCounter()) == MorphDeck::FormModel::Form::Human;
+            ChatHandler(player->GetSession()).PSendSysMessage(
+                "|cff66ccffMote|r: Human Shape learned. You are {}.", human ? "in Human Shape" : "Mote");
+        }
     }
 
     // P2.5: resurrection restores the intended form (morph state does not
