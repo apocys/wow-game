@@ -79,15 +79,14 @@ public:
 
         switch (quest->GetQuestId())
         {
-            // Temporary server-owned forge objective: the forge "folds" the
-            // absorbed Wind Curl essence into the accepted placeholder spell.
-            // Idempotent — Purrli bonding may already have granted it.
+            // Phase 5 v0: crafting is real now (morphdeck_forge.cpp). The
+            // quest is the meeting; the forge itself is the Warden's gossip.
+            // No spell is granted here — the player crafts Wind Curl by hand.
             case MorphDeck::Nursery::QuestFirstForge:
-                if (!player->HasSpell(MorphDeck::SPELL_WIND_CURL_PLACEHOLDER))
-                    player->learnSpell(MorphDeck::SPELL_WIND_CURL_PLACEHOLDER, false);
                 ChatHandler(player->GetSession()).PSendSysMessage(
-                    "|cff66ccffMote|r: the forge folds your essence — Wind Curl "
-                    "answers you now. What you preserve, you can become.");
+                    "|cff66ccffMote|r: the forge is awake. Speak to the Warden "
+                    "again and choose |cffffd100Forge Wind Curl|r — your Purrli "
+                    "essence is enough. What you preserve, you can become.");
                 break;
 
             // Act 1 payoff + Act 2 hook. The visible island-fall staging is

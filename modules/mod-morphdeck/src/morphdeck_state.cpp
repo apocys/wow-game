@@ -85,12 +85,11 @@ namespace MorphDeck
         if (!player)
             return false;
 
-        bool granted = GrantPurrliByGuid(player->GetGUID().GetCounter());
-
-        if (granted && !player->HasSpell(SPELL_WIND_CURL_PLACEHOLDER))
-            player->learnSpell(SPELL_WIND_CURL_PLACEHOLDER, false);
-
-        return granted;
+        // Phase 5 v0: the first absorb grants the CARD + FRAGMENT only; the
+        // spell is crafted at the forge (morphdeck_forge.cpp). The old Sentry
+        // Totem placeholder was deleted at every login by the core's skill
+        // validator anyway ("has spell (6495) that teach skill (373)...").
+        return GrantPurrliByGuid(player->GetGUID().GetCounter());
     }
 
     bool HasSeenIntro(ObjectGuid::LowType guid)

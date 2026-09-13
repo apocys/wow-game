@@ -27,6 +27,12 @@ Next milestone:
 - replace Wind Curl placeholder with a custom spell/aura/resource gate;
 - add Warden Bramblewick and First Thorn quest loop.
 
+## Realm config requirement
+
+`worldserver.conf`: `ValidateSkillLearnedBySpells = 0`. Motes have no class; the forge
+grants cross-class stock spells and the core validator would delete them at login.
+See `conf/morphdeck.conf.dist` for the rationale.
+
 ## Commands
 
 In-game or worldserver console:
