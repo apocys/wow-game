@@ -17,7 +17,9 @@ Final: `900005 rewarded=1 900006 rewarded=1`.
 - Nest / Sable / Forge Warden stood on one 5-yd spot at spawn → spread 20–33 yd along the abbey approach (`2026_09_13_05`).
 - Sky-Nest Alpha stood at the spawn → guards the cat nest 215 yd away (`2026_09_13_04`).
 - Alpha 215 HP was a wall; then, with no `AIName`, it stutter-stepped 15–20 yd and evade-healed — unkillable by a Mote across 3 runs → ~95 HP / 0.6 dmg, holds position, **SmartAI** (`2026_09_13_06`, `_07`).
-  Note: many roster creatures ship with empty `AIName`; audit before Phase C.2.
+  Note: empty `AIName` is the core default (faction-driven Aggressor/Reactor AI) and is what the
+  126 roster creatures use; the alpha's bug was neutral-faction + 5-yd wander making it leash. Purrli
+  is deliberately `NullCreatureAI` (never fights back — tutorial target).
 
 ## Probe (client repo `tools/world_entry_probe`)
 `--goto X,Y,Z` run-speed hops (server rejects > ~60 yd straight legs), walk-to before melee/gossip,

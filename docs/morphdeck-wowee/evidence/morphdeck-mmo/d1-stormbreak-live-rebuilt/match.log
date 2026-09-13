@@ -1,0 +1,92 @@
+CHAR name='Apo' guid=2 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Apocys' guid=3 map=0 pos=-8946,-129,83.5253
+CHAR name='Test' guid=4 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Miniapo' guid=5 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Final' guid=6 map=0 pos=-8699.78,-39.4506,107.763
+VERIFY_WORLD PASS map=0 pos=-8946,-129,83.5253 orientation=-1.46014
+PLAYER HP 77/77
+GOSSIP SELECT sent npc=0xf1300dbc0f0001fd menu=0 option=0 text='Enter the Stormbreak.'
+NEW_WORLD PASS map=44 pos=-266.667,-266.667,101 orientation=1.5708; WORLDPORT_ACK sent
+TELEPORT observation window reset for 150000 ms
+PLAYER HP 77/77
+SBREC CHAT: SBREC|v=1|phase=ROSTER|match=M1|you=0|humans=1|slots=0:player:Apocys,1:bot:Brin,2:bot:Cinder,3:bot:Luma,4:bot:Moss,5:bot:Vale
+SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30|grace_ms=30000|reward_seed=4294967297
+SBREC CHAT: SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+TARGET SELECTED guid=0xf1300dbc04000019 dist=24.0036 hp=100
+SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=ember:1
+SBREC CHAT: SBREC|v=1|phase=POPULATION|rivals=5|normals=12|elites=2|caches=5|motes=3|wisps=3
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=4
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=2
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=3
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=elite|target=4
+SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=1|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+PLAYER HP 67/77
+SBREC CHAT: SBREC|v=1|phase=WARDEN|cue=telegraph|id=45
+SBREC CHAT: SBREC|v=1|phase=AIDISENGAGE|slot=4|hp=30|maxhp=100
+SBREC CHAT: SBREC|v=1|phase=EMBER|owner=bot|slot=1|rank=1|burst=18|targets=1|radius=30
+PLAYER HP 49/77
+SBREC CHAT: SBREC|v=1|phase=WARDEN|cue=pulse|id=45|dmg=12|hits=1
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=5|kind=normal|level=1|xp=10|sg=5|remaining=13|token=34
+SBREC CHAT: SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=2
+SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=1|restored=1
+SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=2
+PLAYER HP 45/77
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=1|kind=normal|level=1|xp=10|sg=5|remaining=12|token=37
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=3|kind=normal|level=1|xp=10|sg=4|remaining=11|token=41
+SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=1
+PLAYER HP 41/77
+SBREC CHAT: SBREC|v=1|phase=AIDISENGAGE|slot=4|hp=15|maxhp=100
+SBREC CHAT: SBREC|v=1|phase=AIDISENGAGE|slot=2|hp=32|maxhp=100
+SBREC CHAT: SBREC|v=1|phase=AIDISENGAGE|slot=1|hp=27|maxhp=100
+SBREC CHAT: SBREC|v=1|phase=AIDISENGAGE|slot=3|hp=25|maxhp=100
+SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=0
+PLAYER HP 37/77
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=elite|target=3
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=2|kind=normal|level=1|xp=10|sg=6|remaining=10|token=38
+SBREC CHAT: SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=1
+SBREC CHAT: SBREC|v=1|phase=AIDODGE|slot=5
+SBREC CHAT: SBREC|v=1|phase=WARDEN|cue=telegraph|id=45
+SBREC CHAT: SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=0
+SBREC CHAT: SBREC|v=1|phase=ELIM|slot=4|placement=6|remaining=5|by=none
+SBREC CHAT: SBREC|v=1|phase=WARDEN|cue=telegraph|id=46
+SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=5|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+PLAYER HP 27/77
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=1|kind=normal|level=1|xp=20|sg=10|remaining=9|token=36
+SBREC CHAT: SBREC|v=1|phase=ELIM|slot=3|placement=5|remaining=4|by=none
+SBREC CHAT: SBREC|v=1|phase=EMBER|owner=bot|slot=5|rank=1|burst=18|targets=1|radius=30
+PLAYER HP 9/77
+SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=5|restored=1
+SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=5|dmg=4|ticks_left=2
+PLAYER HP 5/77
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=5|kind=normal|level=1|xp=20|sg=10|remaining=8|token=35
+SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=5|dmg=4|ticks_left=1
+PLAYER HP 1/77
+PLAYER HP 40/77
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=2|kind=normal|level=1|xp=20|sg=11|remaining=7|token=39
+SBREC CHAT: SBREC|v=1|phase=BURN|owner=bot|slot=5|dmg=4|ticks_left=0
+PLAYER HP 36/77
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=5
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=5
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=elite|target=5
+SBREC CHAT: SBREC|v=1|phase=ELIM|slot=5|placement=4|remaining=3|by=none
+PLAYER HP 75/77
+SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=1|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+PLAYER HP 65/77
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=2
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=elite|target=2
+PLAYER HP 77/77
+SBREC CHAT: SBREC|v=1|phase=ELIM|slot=2|placement=3|remaining=2|by=none
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=1
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=elite|target=1
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=1
+SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=1|restored=1
+SBREC CHAT: SBREC|v=1|phase=WARDEN|cue=telegraph|id=45
+SBREC CHAT: SBREC|v=1|phase=WARDEN|cue=pulse|id=45|dmg=12|hits=1
+SBREC CHAT: SBREC|v=1|phase=ELIM|slot=1|placement=2|remaining=1|by=none
+SBREC CHAT: SBREC|v=1|phase=VICTORY|radius=30
+SBREC CHAT: SBREC|v=1|phase=RESULT|placement=1|elims=0|kills=0|sg=0|time_ms=28999
+KILL 1/5 complete
+NEW_WORLD PASS map=0 pos=-8946,-129,83.5253 orientation=4.82305; WORLDPORT_ACK sent
+TELEPORT observation window reset for 150000 ms
+PLAYER HP 77/77
+KILL TIMEOUT
