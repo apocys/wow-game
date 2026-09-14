@@ -13,11 +13,19 @@
  *
  * Launch recipes (v1). Spell ids evidenced against BOTH the server Spell.dbc
  * and the client Spell.dbc (they differ: the client ships a trimmed file).
- *   Wind Curl   → 2973 "Raptor Strike"   (a curling wind-strike; melee, instant)
- *   Ember Wisp  → 2136 "Fire Blast"      (a spat ember; ranged, instant)
+ *   Wind Curl   → 5708 "Swoop"           (a curling wind-strike; melee, instant)
+ *   Ember Wisp  → 701  "Firebolt"        (a spat ember; ranged, instant)
  *   Root Tangle → 8921 "Moonfire"        (nature bite over time)
  *   Wind Sigh   → 17   "Power Word: Shield" (a held breath that shields)
  * Names/lore are ours; mechanics are stock.
+ *
+ * Two hard constraints, both learned live (2026-09-14, C.2 gate):
+ *   - EquippedItemClass must be -1/0. Raptor Strike (2973) requires a main-hand
+ *     weapon (EquippedItemClass=2) and a Mote has none -> every cast fails with
+ *     SPELL_FAILED_EQUIPPED_ITEM_CLASS_MAINHAND (30). Swoop/Firebolt are creature
+ *     abilities with no gear requirement.
+ *   - Prefer ids with NO SkillLineAbility row (Swoop, Firebolt) so the spell is
+ *     immune to ValidateSkillLearnedBySpells regardless of realm config.
  *
  * A Mote has no class, so recipes deliberately cross class lines. The core's
  * `ValidateSkillLearnedBySpells` (worldserver.conf, default 1) would delete
@@ -52,8 +60,8 @@ struct Recipe
 
 constexpr std::array<Recipe, 4> Table
 {{
-    { 1, "Wind Curl",   900101, 1, 2973, "the wind you kept from Purrli curls into your hand" },
-    { 2, "Ember Wisp",  900201, 1, 2136, "a fox's ember, folded small enough to throw" },
+    { 1, "Wind Curl",   900101, 1, 5708, "the wind you kept from Purrli curls into your hand" },
+    { 2, "Ember Wisp",  900201, 1,  701, "a fox's ember, folded small enough to throw" },
     { 3, "Root Tangle", 900213, 2, 8921, "bear-root, patient — it bites and keeps biting" },
     { 4, "Wind Sigh",   900212, 2,   17, "a wolf's held breath, worn like a second skin" },
 }};

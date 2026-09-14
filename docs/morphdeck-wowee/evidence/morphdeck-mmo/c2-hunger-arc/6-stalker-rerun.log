@@ -1,0 +1,251 @@
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0x642638f6
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Apo' guid=2 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Apocys' guid=3 map=0 pos=-8946,-129,83.6
+CHAT LANG race=5 lang=33
+CHAR name='Test' guid=4 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Miniapo' guid=5 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Final' guid=6 map=0 pos=-8699.78,-39.4506,107.763
+CHARENUM PASS found='Apocys' guid=3
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=3
+RUNSPEED 10.5 (baseline 7 = 1.0x)
+VERIFY_WORLD PASS map=0 pos=-8946,-129,83.6 orientation=0.0870795
+GOTO -8790,-135: 156.115 yd
+GOTO done
+IN-WORLD, kill mode: hunting entry 900152...
+PLAYER HP 1/102
+SPELL_GO
+RUNSPEED 7 (baseline 7 = 1.0x)
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+PLAYER HP 51/102
+PLAYER HP 88/102
+PLAYER HP 102/102
+PURRLI FOUND guid=0xf1300dbc380002eb pos=-8764.25,-139.864,82.2711 hp=86 idle
+TARGET SELECTED guid=0xf1300dbc380002eb dist=26.2049 hp=86
+CMSG_SET_SELECTION sent target=0xf1300dbc380002eb
+WALK to target: 24.2035 yd in 34 heartbeats
+WALK done at -8766.61,-139.418
+CMSG_ATTACKSWING sent target=0xf1300dbc380002eb
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc360002e8 target=0x3 dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc360002e8 target=0x3 dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc360002e8 target=0x3 dmg=1 overkill=0
+PLAYER HP 101/102
+ATTACKERSTATEUPDATE attacker=0xf1300dbc360002e8 target=0x3 dmg=1 overkill=0
+PLAYER HP 100/102
+ATTACKERSTATEUPDATE attacker=0xf1300dbc360002e8 target=0x3 dmg=1 overkill=0
+PLAYER HP 99/102
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=0 overkill=0
+RE-APPROACH 5.53553 yd
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 98/102
+SMSG_ATTACKSTART received
+SMSG_ATTACKSWING_BADFACING
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=1 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=85
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 97/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=3 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=82
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=4 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=78
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=76
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 96/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=1 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=75
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 95/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=73
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 94/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=71
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 93/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=1 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=70
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 92/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=3 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=67
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 91/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=65
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 90/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=1 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=64
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 89/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=62
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 88/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=60
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 87/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=3 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=57
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 86/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=2 overkill=0
+PLAYER HP 84/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=1 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=56
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 83/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=54
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 82/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=52
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 81/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=6 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=46
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 80/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=44
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 79/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=1 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=43
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 78/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=1 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=42
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 77/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=3 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=39
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 76/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=37
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 75/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=35
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 74/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=33
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 73/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=31
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 72/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=29
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 71/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=27
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 70/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=1 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=26
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=3 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=23
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 69/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=3 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=20
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 68/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=18
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 67/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=3 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=15
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 66/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=13
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 65/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=11
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 64/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=6 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=5
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 63/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=3
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 62/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=1
+ATTACKERSTATEUPDATE attacker=0xf1300dbc380002eb target=0x3 dmg=1 overkill=0
+PLAYER HP 61/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc380002eb dmg=4 overkill=3
+KILLING BLOW dealt by player session (overkill=3)
+PARTYKILLLOG killer=0x3 victim=0xf1300dbc380002eb
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=0
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+KILL 1/1 complete
+PLAYER HP 98/102
+PLAYER HP 102/102
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS purrli-found=PASS kill=PASS kills-done=1/1 kill-log=PASS grant-chat=PASS

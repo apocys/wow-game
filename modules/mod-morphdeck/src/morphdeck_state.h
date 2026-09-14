@@ -12,7 +12,7 @@ namespace MorphDeck
     constexpr uint32 CARD_PURRLI = 1;
     constexpr uint32 CREATURE_PURRLI_ENTRY = 900001;
     constexpr uint32 FRAGMENT_WIND_CURL = 900101;
-    // Wind Curl is crafted at the forge now (morphdeck_forge.h recipe 1 → spell 2978).
+    // Wind Curl is crafted at the forge now (morphdeck_forge.h recipe 1 → spell 5708 Swoop).
 
     // Phase 2 — Mote identity (see morphdeck_form.h for the pure form rules).
     constexpr uint32 QUEST_WARDENS_TEST = 900001;              // module quest range; granted/ended by Warden 900111.

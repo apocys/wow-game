@@ -1,0 +1,61 @@
+start: 900006 rewarded=1 hp=77 lvl=2
+
+== 1. Warden -> accept Hunger Made Flesh (900007: 4 Hungerlings)
+QUEST DETAILS npc=0xf1300dbc0f0002e1 quest=900007 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900007 status=3
+
+== 2. Walk to the Hungerling pack (wolf field, -8815,-128), kill 4 (melee + Wind Curl)
+PLAYER HP 71/77
+PLAYER HP 70/77
+PLAYER HP 69/77
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+KILL 4/4 complete
+PLAYER HP 77/77
+900007 status=1 kills=4 hp=77
+
+== 3. Back to the Warden -> turn in 900007, accept What You Keep (900008: 3 absorbs)
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc0f0002e1 quest=900007 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc0f0002e1 quest=900008 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900007 rewarded=1 900008 status=3
+
+== 4. Absorb Purrli x3 (respawn 60s) — each absorb = one What-You-Keep credit
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET WEAKENED hp=5/33 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+  absorb 1 -> credit=1 status=3
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET WEAKENED hp=5/33 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+  absorb 2 -> credit=2 status=3
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET WEAKENED hp=6/33 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+  absorb 3 -> credit=3 status=1
+
+== 5. Warden -> turn in 900008, accept The Gaunt's Bargain (900009); Sable -> turn in, accept The Hungermaw (900010)
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc0f0002e1 quest=900008 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc0f0002e1 quest=900009 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc110002e3 quest=900009 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc110002e3 quest=900010 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900008 rewarded=1 900009 rewarded=1 900010 status=3
+
+== 6. Kill the Hungermaw Stalker (wolf field, -8800,-128)
+PLAYER HP 4/102
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=58
+PLAYER HP 2/102
+PLAYER HP 0/102
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=101
+TARGET HP UPDATE guid=0xf1300dbc380002eb hp=129
+900010 status=3 hp=1
+
+== 7. Sable -> turn in 900010, accept Stormbreak's Call (900011); Warden -> turn in
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+FINAL: 900010 rewarded=0 900011 rewarded=0
+C2_DONE

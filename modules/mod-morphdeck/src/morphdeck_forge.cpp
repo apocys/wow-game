@@ -161,12 +161,25 @@ public:
 void Forge::ReapplyOnLogin(Player* player)
 {
     QueryResult rows = CharacterDatabase.Query(
-        "SELECT spell_id FROM character_morphdeck_recipes WHERE guid = {}", player->GetGUID().GetCounter());
+        "SELECT recipe_id, spell_id FROM character_morphdeck_recipes WHERE guid = {}", player->GetGUID().GetCounter());
     if (!rows)
         return;
     do
     {
-        uint32 spellId = (*rows)[0].Get<uint32>();
+        uint32 recipeId = (*rows)[0].Get<uint32>();
+        uint32 spellId = (*rows)[1].Get<uint32>();
+        // Recipe table drift: a row crafted under an older spell mapping (e.g. Raptor Strike
+        // 2973, unusable without a weapon) is migrated to the current id so old characters
+        // keep a working spell without re-crafting.
+        if (Recipe const* r = Find(recipeId); r && r->spellId != spellId)
+        {
+            if (player->HasSpell(spellId))
+                player->removeSpell(spellId, SPEC_MASK_ALL, false);
+            CharacterDatabase.Execute(
+                "UPDATE character_morphdeck_recipes SET spell_id = {} WHERE guid = {} AND recipe_id = {}",
+                r->spellId, player->GetGUID().GetCounter(), recipeId);
+            spellId = r->spellId;
+        }
         if (!player->HasSpell(spellId))
             player->learnSpell(spellId, false);
     } while (rows->NextRow());

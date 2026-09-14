@@ -1,0 +1,41 @@
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0x3a3d2f72
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Apo' guid=2 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Apocys' guid=3 map=0 pos=-8946,-129,83.6
+CHAT LANG race=5 lang=33
+CHAR name='Test' guid=4 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Miniapo' guid=5 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Final' guid=6 map=0 pos=-8699.78,-39.4506,107.763
+CHARENUM PASS found='Apocys' guid=3
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=3
+RUNSPEED 10.5 (baseline 7 = 1.0x)
+VERIFY_WORLD PASS map=0 pos=-8946,-129,83.6 orientation=2.98294
+PLAYER HP 1/77
+SPELL_GO
+GOTO -8850,-130: 96.0052 yd
+GOTO done
+IN-WORLD, kill mode: hunting entry 900150...
+RUNSPEED 7 (baseline 7 = 1.0x)
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+PLAYER HP 38/77
+PLAYER HP 77/77
+PURRLI FOUND guid=0xf1300dbc360002e9 pos=-8841.25,-145.829,81.1645 hp=33 idle
+TARGET SELECTED guid=0xf1300dbc360002e9 dist=18.1038 hp=33
+CMSG_SET_SELECTION sent target=0xf1300dbc360002e9
+WALK to target: 16.0845 yd in 22 heartbeats
+WALK done at -8842.55,-143.479
+CMSG_ATTACKSWING sent target=0xf1300dbc360002e9
+PURRLI FOUND guid=0xf1300dbc360002e7 pos=-8836.08,-112.816,81.2422 hp=43 idle
+RE-APPROACH 6.99502 yd
+PURRLI FOUND guid=0xf1300dbc360002e8 pos=-8812.03,-132.738,82.6585 hp=43 idle
+PURRLI FOUND guid=0xf1300dbc360002ea pos=-8790,-107.28,83.209 hp=33 idle
+RE-APPROACH 4.64764 yd
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSWING_BADFACING
+KILL TIMEOUT
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS purrli-found=PASS kill=FAIL kills-done=0/4 kill-log=NOT-SEEN grant-chat=PASS

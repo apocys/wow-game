@@ -1,0 +1,68 @@
+TARGET SELECTED guid=0xf1300dbc360002e9 dist=20.0893 hp=43
+CAST spell=2973 target=0xf1300dbc360002e9
+CAST FAILED spell=2973 reason=12
+CAST spell=2973 target=0xf1300dbc360002e9
+CAST FAILED spell=2973 reason=12
+CAST spell=2973 target=0xf1300dbc360002e9
+CAST FAILED spell=2973 reason=12
+CAST spell=2973 target=0xf1300dbc360002e9
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e9
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e9
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e9
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e9
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e9
+CAST FAILED spell=2973 reason=30
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+KILL 1/4 complete
+TARGET SELECTED guid=0xf1300dbc360002e8 dist=33.665 hp=43
+CAST spell=2973 target=0xf1300dbc360002e8
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e8
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e8
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e8
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e8
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e8
+CAST FAILED spell=2973 reason=30
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+KILL 2/4 complete
+TARGET SELECTED guid=0xf1300dbc360002e7 dist=31.059 hp=43
+CAST spell=2973 target=0xf1300dbc360002e7
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e7
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e7
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e7
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e7
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc360002e7
+CAST FAILED spell=2973 reason=30
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+KILL 3/4 complete
+TARGET SELECTED guid=0xf1300dbc36001e5a dist=35.5402 hp=43
+CAST spell=2973 target=0xf1300dbc36001e5a
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc36001e5a
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc36001e5a
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc36001e5a
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc36001e5a
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc36001e5a
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc36001e5a
+CAST FAILED spell=2973 reason=30
+KILL 4/4 complete
+TARGET DEAD (UNIT_FIELD_HEALTH=0)

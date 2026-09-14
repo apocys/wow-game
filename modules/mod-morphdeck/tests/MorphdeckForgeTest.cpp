@@ -64,7 +64,7 @@ TEST(MorphdeckForge, LookupsRejectUnknownIds)
     EXPECT_EQ(Forge::Find(0), nullptr);
     EXPECT_EQ(Forge::Find(999), nullptr);
     EXPECT_EQ(Forge::FindBySpell(1), nullptr);
-    EXPECT_EQ(Forge::FindBySpell(2973)->recipeId, 1u);
+    EXPECT_EQ(Forge::FindBySpell(5708)->recipeId, 1u);
 }
 
 TEST(MorphdeckForge, CraftVerdictOrder)
