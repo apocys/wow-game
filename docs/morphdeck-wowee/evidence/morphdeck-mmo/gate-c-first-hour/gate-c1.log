@@ -1,0 +1,47 @@
+start: 900001 rewarded=1 pos=-8949,-112
+
+== 1. Warden -> accept The Fading Nest (900002)
+WALK to npc 900111: 11.5473 yd
+QUEST DETAILS npc=0xf1300dbc0f0002e2 quest=900002 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900002 status=3
+
+== 2. Walk to the Fading Nest (-8929,-148), inspect it (gossip)
+GOTO -8927,-146: 29.4347 yd
+GOTO done
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+GOSSIP SELECT sent npc=0xf1300dbc100002e3 menu=0 option=0 text='Inspect the fading nest.'
+900002 status=1
+
+== 3. Back to the Warden -> turn in 900002, accept Herald of Hunger (900003)
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc0f0002e2 quest=900002 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc0f0002e2 quest=900003 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900002 rewarded=1 900003 status=1
+
+== 4. Walk to Sable (-8919,-135) -> turn in 900003, accept The First Forge (900004)
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc110002e4 quest=900003 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc110002e4 quest=900004 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900003 rewarded=1 900004 status=1
+
+== 5. Walk to the Forge Warden (-8950,-109) -> turn in 900004, accept The Sky-Nest Alpha (900005)
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc120002e5 quest=900004 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+MOTE CHAT: Mote|r: the forge is awake. Speak to the Warden again and choose |cffffd100Forge Wind Curl|r — your Purrli essence is enough. What you preserve, you can becom
+QUEST DETAILS npc=0xf1300dbc120002e5 quest=900005 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900004 rewarded=1 900005 status=3
+
+== 6. Journey to the cat nest (-8769,-254), kill the Sky-Nest Alpha
+KILLING BLOW dealt by player session (overkill=0)
+PLAYER HP 2/72
+KILLING BLOW dealt by player session (overkill=0)
+PLAYER HP 0/72
+KILL TIMEOUT
+900005 status=3 player hp=1
+
+== 7. Back to the Forge Warden -> turn in 900005, accept The First Fall (900006); then Warden -> turn in 900006
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+FINAL: 900005 rewarded=0 900006 rewarded=0

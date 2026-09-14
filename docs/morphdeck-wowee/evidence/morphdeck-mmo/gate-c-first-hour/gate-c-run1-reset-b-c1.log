@@ -1,0 +1,96 @@
+
+#################### RESET (GM, out of band) — Apocys back to a level-1 Mote with nothing ####################
+<result>The password was changed&#xD;
+<result>The password was changed&#xD;
+fresh: lvl=1 hp=72 form=Slime cards=0 quests=0
+
+#################### GATE B — Warden's Test, first absorb, Human Shape, forge Wind Curl (Swoop), Shape, relog ####################
+== 1. Talk to the Stormbreak Warden -> accept The Warden's Test
+GOSSIP QUEST id=900001 icon=2 title='The Warden's Test'
+GOSSIP QUEST SELECT sent quest=900001 ('The Warden's Test') -> CMSG_QUESTGIVER_QUERY_QUEST
+QUEST DETAILS npc=0xf1300dbc0f0002e2 quest=900001 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+quest 900001 status: 3
+== 2. Fight Purrli, hold at <=20%, press Absorb (panel wire)
+TARGET SELECTED guid=0xf1300dbba10002e1 dist=9.07492 hp=33
+WALK done at -8951.45,-133.464
+TARGET WEAKENED hp=4/33 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+MOTE CHAT: Mote|r: Purrli is preserved — its shape, its warmth, its Wind Curl. Deck 0/138.
+cards=1 wind-curl-essence=1 quest=1
+== 3. Return to the Warden -> turn in (Human Shape unlock)
+QUEST OFFER_REWARD npc=0xf1300dbc0f0002e2 quest=900001 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+MOTE CHAT: Mote|r: Human Shape learned. Use .morphdeck form to shift.
+rewarded=1
+== 4. Forge Warden -> Forge Wind Curl (craft with the Purrli essence)
+GOSSIP OPTION id=0 icon=3 text='Forge Wind Curl  [1 / 1 essence]'
+GOSSIP SELECT sent npc=0xf1300dbc120002e5 menu=0 option=0 text='Forge Wind Curl  [1 / 1 essence]'
+FORGE CHAT: Forge|r: the wind you kept from Purrli curls into your hand — |cffffd100Wind Curl|r is yours. Find it in your spellbook (P) and drag it to the bar.
+recipe=1	5708 essence-left=0
+== 5. Shape -> Human (panel wire)
+MOTE CHAT: Mote|r: Human Shape learned. You are Mote.
+MOTE CHAT: Mote|r: you gather yourself into Human Shape.
+== 6. Relog: Human form + Wind Curl persist
+form=Human spell5708=1 deck=1
+screenshot bytes: 2427220
+
+#################### C.1 — Sky Nursery chain 900002..900006 (beats 1-5) ####################
+start: 900001 rewarded=1 pos=-8949,-112
+
+== 1. Warden -> accept The Fading Nest (900002)
+WALK to npc 900111: 11.5473 yd
+QUEST DETAILS npc=0xf1300dbc0f0002e2 quest=900002 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900002 status=3
+
+== 2. Walk to the Fading Nest (-8929,-148), inspect it (gossip)
+GOTO -8927,-146: 29.4347 yd
+GOTO done
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+GOSSIP SELECT sent npc=0xf1300dbc100002e3 menu=0 option=0 text='Inspect the fading nest.'
+900002 status=1
+
+== 3. Back to the Warden -> turn in 900002, accept Herald of Hunger (900003)
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc0f0002e2 quest=900002 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc0f0002e2 quest=900003 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900002 rewarded=1 900003 status=1
+
+== 4. Walk to Sable (-8919,-135) -> turn in 900003, accept The First Forge (900004)
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc110002e4 quest=900003 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc110002e4 quest=900004 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900003 rewarded=1 900004 status=1
+
+== 5. Walk to the Forge Warden (-8950,-109) -> turn in 900004, accept The Sky-Nest Alpha (900005)
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc120002e5 quest=900004 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+MOTE CHAT: Mote|r: the forge is awake. Speak to the Warden again and choose |cffffd100Forge Wind Curl|r — your Purrli essence is enough. What you preserve, you can becom
+QUEST DETAILS npc=0xf1300dbc120002e5 quest=900005 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900004 rewarded=1 900005 status=3
+
+== 6. Journey to the cat nest (-8769,-254), kill the Sky-Nest Alpha
+
+#################### C.1b — Sky-Nest Alpha with Wind Curl casts + turn-ins ####################
+start pos=-8946,-129,58.4 900005=3
+GOTO done
+  hop -> -8900,-160,82
+GOTO done
+  hop -> -8840,-205,82
+GOTO done
+  hop -> -8790,-240,81.5
+GOTO done
+  hop -> -8775,-250,81
+== fight the Sky-Nest Alpha
+CAST FAILED spell=5708 reason=23
+CAST spell=5708 target=0xf1300dbc130002e6
+CAST FAILED spell=5708 reason=23
+CAST spell=5708 target=0xf1300dbc130002e6
+CAST FAILED spell=5708 reason=23
+KILL TIMEOUT
+900005=3 hp=1 pos=-8771,-253,81
+== back in hops, turn in at Forge Warden + Warden
+/tmp/gatec-scripts/c1b.sh: line 21: 49252 Terminated: 15          $P $A --goto $leg --observe-ms 3000 > /dev/null 2>&1
+FINAL: 900005 rewarded=0 900006 rewarded=0

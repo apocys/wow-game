@@ -1,0 +1,125 @@
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0x8b61ef1b
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Apo' guid=2 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Apocys' guid=3 map=0 pos=-8775,-250,81
+CHAT LANG race=5 lang=33
+CHAR name='Test' guid=4 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Miniapo' guid=5 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Final' guid=6 map=0 pos=-8699.78,-39.4506,107.763
+CHARENUM PASS found='Apocys' guid=3
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=3
+VERIFY_WORLD PASS map=0 pos=-8775,-250,81 orientation=2.98294
+IN-WORLD, kill mode: hunting entry 900115...
+PLAYER HP 72/72
+SPELL_GO
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+PURRLI FOUND guid=0xf1300dbc13000282 pos=-8769,-254,81 hp=78 idle
+TARGET SELECTED guid=0xf1300dbc13000282 dist=7.2111 hp=78
+CMSG_SET_SELECTION sent target=0xf1300dbc13000282
+WALK to target: 5.2111 yd in 7 heartbeats
+WALK done at -8770.92,-252.718
+CAST spell=5708 target=0xf1300dbc13000282
+CMSG_ATTACKSWING sent target=0xf1300dbc13000282
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+CAST spell=5708 target=0xf1300dbc13000282
+CAST FAILED spell=5708 reason=40
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+CAST spell=5708 target=0xf1300dbc13000282
+CAST FAILED spell=5708 reason=40
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+CAST spell=5708 target=0xf1300dbc13000282
+CAST FAILED spell=5708 reason=40
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+CAST spell=5708 target=0xf1300dbc13000282
+CAST FAILED spell=5708 reason=40
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+CAST spell=5708 target=0xf1300dbc13000282
+CAST FAILED spell=5708 reason=40
+SMSG_ATTACKSTART received
+SPELL_GO
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc13000282 target=0x3 dmg=1 overkill=0
+PLAYER HP 71/72
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc13000282 dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc13000282 hp=76
+ATTACKERSTATEUPDATE attacker=0xf1300dbc13000282 target=0x3 dmg=2 overkill=0
+PLAYER HP 69/72
+ATTACKERSTATEUPDATE attacker=0xf130000006000215 target=0x3 dmg=1 overkill=0
+PLAYER HP 68/72
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc13000282 dmg=1 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc13000282 hp=75
+ATTACKERSTATEUPDATE attacker=0xf1300dbc13000282 target=0x3 dmg=2 overkill=0
+PLAYER HP 66/72
+ATTACKERSTATEUPDATE attacker=0xf130000006000215 target=0x3 dmg=1 overkill=0
+PLAYER HP 65/72
+CAST spell=5708 target=0xf1300dbc13000282
+SPELL_GO
+TARGET HP UPDATE guid=0xf1300dbc13000282 hp=57
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc13000282 dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc13000282 hp=55
+ATTACKERSTATEUPDATE attacker=0xf1300dbc13000282 target=0x3 dmg=2 overkill=0
+PLAYER HP 63/72
+ATTACKERSTATEUPDATE attacker=0xf130000006000215 target=0x3 dmg=1 overkill=0
+PLAYER HP 62/72
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc13000282 dmg=1 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+ATTACKERSTATEUPDATE attacker=0xf1300dbc13000282 target=0x3 dmg=2 overkill=0
+PLAYER HP 60/72
+TARGET HP UPDATE guid=0xf1300dbc13000282 hp=54
+ATTACKERSTATEUPDATE attacker=0xf130000006000215 target=0x3 dmg=1 overkill=0
+PLAYER HP 59/72
+CAST spell=5708 target=0xf1300dbc13000282
+SPELL_GO
+PARTYKILLLOG killer=0x3 victim=0xf130000006000215
+SMSG_ATTACKSTOP received
+TARGET HP UPDATE guid=0xf1300dbc13000282 hp=35
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc13000282 dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+ATTACKERSTATEUPDATE attacker=0xf1300dbc13000282 target=0x3 dmg=1 overkill=0
+PLAYER HP 58/72
+TARGET HP UPDATE guid=0xf1300dbc13000282 hp=33
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc13000282 dmg=1 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc13000282 hp=32
+ATTACKERSTATEUPDATE attacker=0xf1300dbc13000282 target=0x3 dmg=2 overkill=0
+PLAYER HP 56/72
+CAST spell=5708 target=0xf1300dbc13000282
+SPELL_GO
+TARGET HP UPDATE guid=0xf1300dbc13000282 hp=13
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc13000282 dmg=3 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc13000282 hp=10
+ATTACKERSTATEUPDATE attacker=0xf1300dbc13000282 target=0x3 dmg=2 overkill=0
+PLAYER HP 54/72
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc13000282 dmg=1 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc13000282 hp=9
+ATTACKERSTATEUPDATE attacker=0xf1300dbc13000282 target=0x3 dmg=2 overkill=0
+PLAYER HP 52/72
+CAST spell=5708 target=0xf1300dbc13000282
+SPELL_GO
+PARTYKILLLOG killer=0x3 victim=0xf1300dbc13000282
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+TARGET HP UPDATE guid=0xf1300dbc13000282 hp=0
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+KILL 1/1 complete
+PLAYER HP 72/72
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS purrli-found=PASS kill=PASS kills-done=1/1 kill-log=PASS grant-chat=PASS
