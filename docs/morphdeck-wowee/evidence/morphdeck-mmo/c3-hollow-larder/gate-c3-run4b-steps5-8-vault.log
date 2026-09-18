@@ -1,0 +1,64 @@
+resume: 900028 status=1 rooms=3 map 36 -13,-377,60.7
+
+== 5. Keeper (inside) -> turn in 900028, accept The Fading Kits (900029)
+  hops -> map 36 -16,-383,61.8
+GOSSIP NPC RESOLVED entry=900155 guid=0xf1300dbc3b0000dc pos=-13.3,-376.7,60.7
+GOSSIP[3000ms] HELLO sent entry=900155 npc=0xf1300dbc3b0000dc awaiting option 'Portion Control'
+GOSSIP MENU npc=0xf1300dbc3b0000dc menu=0 options=1
+GOSSIP OPTION id=0 icon=2 text='Leave the Larder.'
+900028 rewarded=1 900029 status=3
+
+== 6. Grain vault: preserve 3 Fading Kits (Broodmother immune until then)
+  hops -> map 36 -295,-590,48.8
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET SELECTED guid=0xf1300dbc3d000084 dist=0.492039 hp=51
+TARGET WEAKENED hp=9/51 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+MOTE CHAT: Mote|r: Bunbelle already lives in your deck; you draw another Pollen Puff.
+MOTE CHAT: Mote|r: a kit, kept. She shields the others still.
+  kit 1 -> map 36 -282,-601,50.8
+  kits=1
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET SELECTED guid=0xf1300dbc3d000085 dist=0.40163 hp=51
+TARGET WEAKENED hp=9/51 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+MOTE CHAT: Mote|r: Bunbelle already lives in your deck; you draw another Pollen Puff.
+MOTE CHAT: Mote|r: a kit, kept. She shields the others still.
+  kit 2 -> map 36 -306,-580,48.8
+  kits=2
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET SELECTED guid=0xf1300dbc3d000086 dist=0.399628 hp=51
+TARGET WEAKENED hp=10/51 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+MOTE CHAT: Mote|r: Bunbelle already lives in your deck; you draw another Pollen Puff.
+MOTE CHAT: Mote|r: the last kit is safe. The Broodmother turns from the nest — she will fight you now, and you may keep her.
+  kit 3 -> map 36 -313,-593,48.6
+  kits=3
+900029 status=1
+
+== 7. Keeper -> turn in 900029, accept Broodmother Bunbelle (900030); back to the vault, weaken + preserve her
+  hops -> map 36 -16,-383,61.8
+GOSSIP NPC RESOLVED entry=900155 guid=0xf1300dbc3b0000dc pos=-13.3,-376.7,60.7
+GOSSIP[3000ms] HELLO sent entry=900155 npc=0xf1300dbc3b0000dc awaiting option 'Fading Kits'
+GOSSIP MENU npc=0xf1300dbc3b0000dc menu=0 options=1
+GOSSIP OPTION id=0 icon=2 text='Leave the Larder.'
+900029 rewarded=1 900030 status=3
+  hops -> map 36 -295,-590,48.8
+PLAYER HP 47/102
+TARGET WEAKENED hp=39/245 (<=20%) — holding
+PLAYER HP 45/102
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+MOTE CHAT: Mote|r: Bunbelle already lives in your deck; you draw another Pollen Puff.
+MOTE CHAT: Mote|r: Broodmother Bunbelle is preserved — the vault's murals show it plain: the Hunger was FED, course by course. Appeasement was the first wrong answer.
+PLAYER HP 82/102
+PLAYER HP 102/102
+900030 status=1 hp=102 pollen=16
+
+== 8. Keeper -> turn in 900030, Leave the Larder
+  hops -> map 36 -16,-383,61.8
+GOSSIP NPC RESOLVED entry=900155 guid=0xf1300dbc3b0000dc pos=-13.3,-376.7,60.7
+GOSSIP[3000ms] HELLO sent entry=900155 npc=0xf1300dbc3b0000dc awaiting option 'Broodmother'
+GOSSIP MENU npc=0xf1300dbc3b0000dc menu=0 options=1
+GOSSIP OPTION id=0 icon=2 text='Leave the Larder.'
+FINAL: 900028=1 900029=1 900030=1 map 0 -8944,-140,82.8 deck=9
+C3_DONE

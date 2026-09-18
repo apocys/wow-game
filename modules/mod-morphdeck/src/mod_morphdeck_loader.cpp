@@ -11,6 +11,7 @@ void AddMorphdeckCreatureScripts();
 void AddMorphdeckAct1Scripts();
 void AddStormbreakPhaseAScripts();
 void AddMorphdeckForgeScripts();
+void AddMorphdeckLarderScripts();
 
 // AzerothCore module loader naming convention: folder dashes become underscores.
 void Addmod_morphdeckScripts()
@@ -23,4 +24,5 @@ void Addmod_morphdeckScripts()
     AddMorphdeckAct1Scripts();
     AddStormbreakPhaseAScripts();
     AddMorphdeckForgeScripts();
+    AddMorphdeckLarderScripts();
 }

@@ -1,0 +1,86 @@
+
+== RESET (GM, out of band): clear Larder quests, stand at the Cradle, full HP
+start: 900011 rewarded=1 map 0 -8946,-135,83 lvl=2
+
+== 1. Larder Keeper -> accept Portion Control (900028), Enter the Hollow Larder
+QUEST DETAILS npc=0xf1300dbc3b0003e9 quest=900028 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+GOSSIP SELECT sent npc=0xf1300dbc3b0003e9 menu=0 option=0 text='Enter the Hollow Larder.'
+NEW_WORLD PASS map=36 pos=-16.4,-383.07,61.78 orientation=1.86; WORLDPORT_ACK sent
+900028 status=3 map 36 -16,-383,61.8
+
+== 2. Room 1 in order: Lilypad -> Bunbelle -> Purrli (ward-lock 1 opens)
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET SELECTED guid=0xf1300dbc1c0000dd dist=0.65077 hp=28
+TARGET WEAKENED hp=2/28 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+MOTE CHAT: Mote|r: Lilypad already lives in your deck; you draw another Sky Hop.
+MOTE CHAT: Mote|r: the ward-lock hums — the next portion is larger.
+  Lilypad -> map 36 -52,-368,55.6
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET SELECTED guid=0xf1300dbc150000de dist=0.156857 hp=21
+TARGET WEAKENED hp=4/21 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+MOTE CHAT: Mote|r: Bunbelle already lives in your deck; you draw another Pollen Puff.
+MOTE CHAT: Mote|r: the ward-lock hums — the next portion is larger.
+  Bunbelle -> map 36 -79,-382,55.4
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET SELECTED guid=0xf1300dbba10000df dist=0.313371 hp=33
+TARGET WEAKENED hp=5/33 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+MOTE CHAT: Mote|r: Purrli already lives in your deck; you draw another Wind Curl.
+MOTE CHAT: Mote|r: portion complete. The pantry door unseals.
+  Purrli -> map 36 -128,-384,59.2
+900028 rooms=1
+
+== 3. Room 2: Oteri -> Faylix -> Dewfawn
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET SELECTED guid=0xf1300dbc1b0000e0 dist=0.420105 hp=28
+TARGET WEAKENED hp=4/28 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+MOTE CHAT: Mote|r: Oteri already lives in your deck; you draw another River Curl.
+MOTE CHAT: Mote|r: the ward-lock hums — the next portion is larger.
+  Oteri -> map 36 -183,-441,54.2
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET SELECTED guid=0xf1300dbc140000e1 dist=0.327717 hp=36
+TARGET WEAKENED hp=6/36 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+MOTE CHAT: Mote|r: Faylix already lives in your deck; you draw another Ember Wisp.
+MOTE CHAT: Mote|r: the ward-lock hums — the next portion is larger.
+  Faylix -> map 36 -202,-453,54.3
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET SELECTED guid=0xf1300dbc190000e2 dist=0.312728 hp=36
+TARGET WEAKENED hp=5/36 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+MOTE CHAT: Mote|r: Dewfawn already lives in your deck; you draw another Dew Antler.
+MOTE CHAT: Mote|r: portion complete. The pantry door unseals.
+  Dewfawn -> map 36 -231,-477,49.3
+900028 rooms=2
+
+== 4. Room 3: Terrapin -> Pandyre -> Hootor
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET SELECTED guid=0xf1300dbc17000080 dist=0.230228 hp=44
+TARGET WEAKENED hp=7/44 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+MOTE CHAT: Mote|r: Terrapin already lives in your deck; you draw another Root Shell.
+MOTE CHAT: Mote|r: the ward-lock hums — the next portion is larger.
+  Terrapin -> map 36 -283,-560,49.5
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET SELECTED guid=0xf1300dbc1a000081 dist=0.58881 hp=52
+TARGET WEAKENED hp=10/52 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+MOTE CHAT: Mote|r: Pandyre already lives in your deck; you draw another Ember Tail.
+MOTE CHAT: Mote|r: the ward-lock hums — the next portion is larger.
+  Pandyre -> map 36 -263,-571,51
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET SELECTED guid=0xf1300dbc16000082 dist=0.278197 hp=28
+TARGET WEAKENED hp=5/28 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+MOTE CHAT: Mote|r: Hootor already lives in your deck; you draw another Dusk Feather.
+MOTE CHAT: Mote|r: portion complete. The pantry door unseals.
+  Hootor -> map 36 -298,-567,50.1
+900028 rooms=3 status=1
+
+== 5. Keeper (inside) -> turn in 900028, accept The Fading Kits (900029)
+900028 rewarded=0 900029 status=-
+
+== 6. Grain vault: preserve 3 Fading Kits (Broodmother immune until then)

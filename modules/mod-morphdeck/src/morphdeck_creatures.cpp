@@ -31,6 +31,7 @@
 #include "morphdeck_absorb.h"
 #include "morphdeck_act1.h"
 #include "morphdeck_creatures.h"
+#include "morphdeck_larder.h"
 #include "morphdeck_events.h"
 #include "morphdeck_milestones.h"
 #include "morphdeck_state.h"
@@ -112,7 +113,7 @@ public:
             return;
 
         Creature* creature = victim->ToCreature();
-        if (!creature || !MorphDeck::Creatures::IsRosterEntry(creature->GetEntry()))
+        if (!creature || !MorphDeck::Creatures::IsRosterEntry(MorphDeck::Larder::AbsorbAlias(creature->GetEntry())))
             return;
 
         uint64 const health = creature->GetHealth();
@@ -139,7 +140,7 @@ public:
         if (!creature)
             return;
 
-        if (MorphDeck::Creatures::IsRosterEntry(creature->GetEntry())
+        if (MorphDeck::Creatures::IsRosterEntry(MorphDeck::Larder::AbsorbAlias(creature->GetEntry()))
             && IsWeakenedFresh(creature->GetGUID()))
             MorphDeck::Events::AbsorbFail(creature, creature->GetEntry());
 
@@ -159,6 +160,11 @@ public:
     }
 };
 
+namespace MorphDeck::Larder
+{
+    void OnAbsorb(Player* player, Creature* target);
+}
+
 namespace MorphDeck
 {
     // The explicit Absorb action (P4.4/P4.5). Single decision point:
@@ -170,8 +176,9 @@ namespace MorphDeck
 
         ChatHandler handler(player->GetSession());
 
+        // Larder variants (Broodmother, Fading Kit) preserve as Bunbelle.
         Creatures::CreatureDef const* def = target
-            ? Creatures::FindByEntry(target->GetEntry())
+            ? Creatures::FindByEntry(Larder::AbsorbAlias(target->GetEntry()))
             : nullptr;
 
         ObjectGuid::LowType const guid = player->GetGUID().GetCounter();
@@ -246,6 +253,9 @@ namespace MorphDeck
         // GM-0: the firehose sees every preservation (and first-time card).
         Events::AbsorbSuccess(player, target, def->entry,
             verdict == Absorb::Verdict::GrantCard, def->cardId);
+
+        // C.3 Hollow Larder: room order, kits, Broodmother — no-op outside the Larder.
+        Larder::OnAbsorb(player, target);
 
         ClearWeakened(target->GetGUID());
         target->DespawnOrUnsummon();
