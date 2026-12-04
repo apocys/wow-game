@@ -1,0 +1,2 @@
+import exit=0
+source=git show ea29e44:modules/mod-morphdeck/data/sql/db-world/2026_07_18_00_stormbreak_warden_gate.sql | mysql (container env creds, not printed)

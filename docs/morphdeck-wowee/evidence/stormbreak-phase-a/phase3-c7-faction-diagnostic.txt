@@ -1,0 +1,10 @@
+### Creature factions (acore_world.creature_template)
+900100  Brin  faction=14
+900103  Storm Marauder  faction=7
+900104  Storm Warden  faction=7
+
+### FactionTemplate.dbc rows (copied from ac-worldserver /data/dbc)
+  Template ID=14 Faction=14 ourMask=8 friendMask=0 enemyMask=1 enemies=(0, 0, 0, 0) friends=(0, 0, 0, 0)
+  Template ID=7 Faction=7 ourMask=0 friendMask=0 enemyMask=0 enemies=(0, 0, 0, 0) friends=(0, 0, 0, 0)
+  Hostility: bot(14).enemyMask=1 & mob(7).ourMask=0 => 0  => bot NOT hostile to mob
+            mob(7).enemyMask=0 & bot(14).ourMask=8 => 0  => mob NOT hostile to bot (never retaliates)

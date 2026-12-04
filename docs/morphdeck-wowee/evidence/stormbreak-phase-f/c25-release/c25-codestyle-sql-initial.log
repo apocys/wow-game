@@ -1,0 +1,69 @@
+From /Users/apocys/.openclaw/workspace/tmp/wow-game
+ * branch            master     -> FETCH_HEAD
+Starting AzerothCore SQL Codestyle check...
+ 
+Please read the SQL Standards for AzerothCore:
+https://www.azerothcore.org/wiki/sql-standards
+ 
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_17_00_stormbreak_c23_roster.sql at line 23
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_17_00_stormbreak_c23_roster.sql at line 25
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_17_00_stormbreak_c23_roster.sql at line 60
+If this error is intended, please notify a maintainer
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_00_stormbreak_phase_c_pve.sql at line 49
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_00_stormbreak_phase_c_pve.sql at line 51
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_00_stormbreak_phase_c_pve.sql at line 67
+If this error is intended, please notify a maintainer
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_00_stormbreak_phase_c_pve.sql at line 74
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_00_stormbreak_phase_c_pve.sql at line 76
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_00_stormbreak_phase_c_pve.sql at line 92
+If this error is intended, please notify a maintainer
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_01_stormbreak_phase_c_caches.sql at line 6
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_01_stormbreak_phase_c_caches.sql at line 8
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_01_stormbreak_phase_c_caches.sql at line 24
+If this error is intended, please notify a maintainer
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_14_00_stormbreak_phase_a.sql at line 29
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_14_00_stormbreak_phase_a.sql at line 31
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_14_00_stormbreak_phase_a.sql at line 47
+If this error is intended, please notify a maintainer
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_14_00_stormbreak_phase_a.sql at line 59
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_14_00_stormbreak_phase_a.sql at line 61
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_14_00_stormbreak_phase_a.sql at line 77
+If this error is intended, please notify a maintainer
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_14_00_stormbreak_phase_a.sql at line 84
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_14_00_stormbreak_phase_a.sql at line 86
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_14_00_stormbreak_phase_a.sql at line 102
+If this error is intended, please notify a maintainer
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_02_stormbreak_phase_c_motes.sql at line 7
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_02_stormbreak_phase_c_motes.sql at line 9
+If this error is intended, please notify a maintainer
+❌ No DELETE keyword found before the INSERT in /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_02_stormbreak_phase_c_motes.sql at line 25
+If this error is intended, please notify a maintainer
+
+ 
+Multiple blank lines check : Passed
+Trailing whitespace check : Passed
+SQL codestyle check : Passed
+INSERT & DELETE safety usage check : Failed
+Missing semicolon check : Passed
+Backtick check : Passed
+Directory check : Passed
+Table engine check : Passed
+
+ 
+
+❌ Please fix the codestyle issues above.

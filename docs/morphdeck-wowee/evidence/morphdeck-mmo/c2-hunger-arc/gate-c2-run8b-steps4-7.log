@@ -1,0 +1,49 @@
+resume: 900007 rewarded=1 900008 status=3
+
+== 4. Absorb Purrli x3 (respawn 60s) — each absorb = one What-You-Keep credit
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET WEAKENED hp=3/33 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+  absorb 1 -> credit=1 status=3
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET WEAKENED hp=5/33 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+  absorb 2 -> credit=2 status=3
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET WEAKENED hp=5/33 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+  absorb 3 -> credit=3 status=1
+
+== 5. Warden -> turn in 900008, accept The Gaunt's Bargain (900009); Sable -> turn in, accept The Hungermaw (900010)
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc0f0002e1 quest=900008 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc0f0002e1 quest=900009 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc110002e3 quest=900009 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc110002e3 quest=900010 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900008 rewarded=1 900009 rewarded=1 900010 status=3
+
+== 6. Kill the Hungermaw Stalker (wolf field, -8800,-128)
+PLAYER HP 63/102
+CAST spell=2973 target=0xf1300dbc38000db2
+CAST FAILED spell=2973 reason=30
+PLAYER HP 62/102
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+KILL 1/1 complete
+PLAYER HP 99/102
+PLAYER HP 102/102
+900010 status=1 hp=102
+
+== 7. Sable -> turn in 900010, accept Stormbreak's Call (900011); Warden -> turn in
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc110002e3 quest=900010 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc110002e3 quest=900011 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc0f0002e1 quest=900011 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+MOTE CHAT: Mote|r: the remnant's whisper fades — one will, ten thousand mouths, and an hour named Stormbreak. Act 1 is done; the sky holds its breath.
+FINAL: 900010 rewarded=1 900011 rewarded=1
+C2_DONE

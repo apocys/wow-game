@@ -1,0 +1,4 @@
+commit=02bd19fc
+window_start=2026-07-18 00:37:26 +0200
+checked_at=2026-07-18 01:42 +0200
+result=no WotLK spline parse failures or UPDATE_OBJECT block losses in rebuilt-client log window

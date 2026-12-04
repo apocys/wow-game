@@ -1,0 +1,10 @@
+Sat Jul 18 18:49:22 CEST 2026
+frontmost_process=17:18: syntax error: expression, propriété ou forme de clé, etc. prévu(s) mais jeton inconnu trouvé(s). (-2741)
+screencapture p1.2-02-after-wake.png => macOS lock screen (user Apocys, 'Mot de passe' prompt, 18:48)
+wowee_windows_visible=none (System Events returned empty; GUI session locked)
+policy=synthetic unlock prohibited; credentials/login.cfg untouched
+
+[RESOLVED 2026-07-18 ~20:5x CEST] GUI session was unlocked by the user; the full live run
+proceeded afterwards (matches gen1..gen11, key1 authoritative cast in gen3). This file is
+retained as an audit-trail incident record only — it is NOT the final status. Final status: PASS
+(see README.md).

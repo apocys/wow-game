@@ -1,0 +1,26 @@
+WoWee Phase 0 — fresh one-client world-entry proof
+Captured: 2026-07-17 19:27:35 Europe/Paris
+Method: in-client /screenshot command -> renderer captureScreenshot framebuffer path
+Credential handling: no login.cfg or credential value was read, copied, or recorded.
+
+Artifact:
+/Users/apocys/.openclaw/workspace/tmp/wow-game/docs/morphdeck-wowee/evidence/morphdeck-mmo/p0-baseline/p0.7-one-client-world-entry-internal-20260717-192735.png: PNG image data, 1280 x 720, 8-bit/color RGBA, non-interlaced
+76cdac46e244face47ecbeb6d976f5e82a525327cf9d4270b8c437af6cc6978e  /Users/apocys/.openclaw/workspace/tmp/wow-game/docs/morphdeck-wowee/evidence/morphdeck-mmo/p0-baseline/p0.7-one-client-world-entry-internal-20260717-192735.png
+  pixelWidth: 1280
+  pixelHeight: 720
+mean_rgb: 89.02,69.18,33.29
+near_black_pixel_fraction: 0.006151
+
+Fresh runtime markers (sanitized):
+[2026-07-17 19:05:31.298] [WARN ] SLOW packet handler: 11.5528ms wire=0x236 logical=SMSG_LOGIN_VERIFY_WORLD size=20 state=IN_WORLD
+
+Live transport at verification time:
+COMMAND   PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+wowee   95559 apocys    3u  IPv4 0x8c5510f4afbe0aed      0t0  TCP 127.0.0.1:50898->127.0.0.1:3724 (ESTABLISHED)
+wowee   95559 apocys    8u  IPv4 0x8697de16041001c2      0t0  TCP 127.0.0.1:50899->127.0.0.1:8085 (ESTABLISHED)
+
+Independent image-model assessment:
+- Live 3D outdoor world clearly visible with terrain, vegetation, props, sky and player model.
+- HUD, minimap, quest tracker, chat and action bars render correctly.
+- No black framebuffer, missing-world geometry, major texture corruption or framebuffer collapse.
+- Suitable as fresh one-client world-entry visual evidence; identifiers intentionally omitted.

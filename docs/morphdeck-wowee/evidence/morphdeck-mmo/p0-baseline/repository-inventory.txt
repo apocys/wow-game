@@ -1,0 +1,44 @@
+# Phase 0 repository inventory
+generated_utc=2026-07-17T09:59:35Z
+
+## SERVER
+## apomac/stormbreak-arena
+ M .gitignore
+?? docs/morphdeck-wowee/MORPHDECK_MMO_PROGRESS.md
+?? docs/morphdeck-wowee/evidence/morphdeck-mmo/
+?? docs/morphdeck-wowee/evidence/stormbreak-phase-a/client-runtime/
+?? docs/morphdeck-wowee/evidence/stormbreak-phase-a/phase3-c7-bot-pve-probe-raw-attempt3.log
+?? docs/morphdeck-wowee/evidence/stormbreak-phase-a/phase3-c7-bot-pve-runtime.log
+?? docs/morphdeck-wowee/evidence/stormbreak-phase-a/phase3-c7-ctest.log
+?? docs/morphdeck-wowee/evidence/stormbreak-phase-a/phase3-c7-faction-diagnostic.txt
+?? docs/morphdeck-wowee/evidence/stormbreak-phase-a/phase3-c7-fix-rerun-raw.log
+?? docs/morphdeck-wowee/evidence/stormbreak-phase-a/phase3-c8-ctest.log
+?? docs/morphdeck-wowee/evidence/stormbreak-phase-a/phase3-c8-reconnect-runtime.log
+?? docs/morphdeck-wowee/evidence/stormbreak-phase-a/rebuild-and-recreate.log
+?? docs/morphdeck-wowee/evidence/stormbreak-phase-a/worldserver-build.log
+?? logs/
+?? tools/wowee/bake_all_palettes.py
+?? tools/wowee/glb2wom_palette.py
+head=62115d0594d4224df98f2a1fcde266dad903f1e4
+branch=apomac/stormbreak-arena
+origin	https://github.com/apocys/wow-game (fetch)
+origin	https://github.com/apocys/wow-game (push)
+
+## CLIENT
+## master...origin/master [ahead 31]
+ M .gitignore
+ M src/core/application.cpp
+ M src/game/expansion_profile.cpp
+ M src/ui/action_bar_panel.cpp
+?? parity/
+?? tools/world_entry_probe/main.cpp.c7bak
+client_head=9ffd254d36b69576c6a584ded597ffcb6f313544
+client_branch=master
+origin	https://github.com/Kelsidavis/WoWee (fetch)
+origin	https://github.com/Kelsidavis/WoWee (push)
+
+## RUNTIME
+NAME             IMAGE                               COMMAND                  SERVICE          CREATED       STATUS                PORTS
+ac-authserver    acore/ac-wotlk-authserver:master    "/usr/bin/env bash /…"   ac-authserver    6 days ago    Up 5 days             0.0.0.0:3724->3724/tcp, [::]:3724->3724/tcp
+ac-database      mysql:8.4                           "docker-entrypoint.s…"   ac-database      6 days ago    Up 5 days (healthy)   0.0.0.0:3306->3306/tcp, [::]:3306->3306/tcp
+ac-worldserver   acore/ac-wotlk-worldserver:master   "/usr/bin/env bash /…"   ac-worldserver   8 hours ago   Up 8 hours            0.0.0.0:7878->7878/tcp, [::]:7878->7878/tcp, 0.0.0.0:8085->8085/tcp, [::]:8085->8085/tcp

@@ -1,0 +1,14 @@
+LIFECYCLE 2026-07-22: REVIVE: fam_fox (Fox) dead with 3 absorbs since 2026-07-18 13:27:13 -> restore to healthy + spawns back.
+LIFECYCLE 2026-07-22: batch lifecycle-2026-07-22.json (LIVE) ->
+batch 356f5af5: 2 action(s), mode=LIVE
+  [0] nest_set_state: REJECTED — rate limit: 10 actions/day reached
+  [1] whisper: REJECTED (batch aborted)
+
+LIFECYCLE 2026-07-22: revert 64 (LIVE) -> reverted action 64: spawn 9000120 restored (audit row 67). Worldserver restart/grid reload needed.
+--- rate limit fired mid-restore (guardrail proof); aging audit rows to simulate next-day tick ---
+LIFECYCLE 2026-07-22: REVIVE: fam_fox (Fox) dead with 3 absorbs since 2026-07-18 13:27:13 -> restore to healthy + spawns back.
+LIFECYCLE 2026-07-22: batch lifecycle-2026-07-22.json (LIVE) ->
+batch 12cd197b: 2 action(s), mode=LIVE
+  [0] nest_set_state: EXECUTED — `morphdeck nest set-state fam_fox healthy`
+  [1] whisper: EXECUTED — `nameannounce GM Against all endings, the fox nest returns. The Nursery sings.`
+

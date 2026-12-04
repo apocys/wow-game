@@ -1,0 +1,10 @@
+{
+  "asset": "dewfawn",
+  "tris": 4404,
+  "animations": [
+    "MD_IDLE_LOOP",
+    "MD_WALK_LOOP"
+  ],
+  "preview": "dist/previews/dewfawn.png",
+  "glb": "dist/assets/dewfawn.glb"
+}

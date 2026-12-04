@@ -1,0 +1,123 @@
+== resumed build after explicit Homebrew readline ==
+cmake --build build-p0-macos-r2 --target worldserver authserver unit_tests --parallel 6
+[  0%] Built target sfmt
+[  1%] Built target argon2
+[  1%] Built target Detour
+[  1%] Built target fmt
+[  2%] Built target gsoap
+[  2%] Built target revision.h
+[  6%] Built target g3dlib
+[  6%] Building CXX object src/common/CMakeFiles/common.dir/GitRevision.cpp.o
+[  6%] Linking CXX static library libcommon.a
+[ 11%] Built target common
+[ 13%] Built target database
+[ 14%] Built target shared
+[ 15%] Built target modules
+[ 44%] Built target game
+[ 98%] Built target scripts
+[ 98%] Building CXX object src/server/apps/CMakeFiles/worldserver.dir/worldserver/RemoteAccess/RASession.cpp.o
+[ 98%] Building CXX object src/server/apps/CMakeFiles/worldserver.dir/worldserver/Main.cpp.o
+[ 98%] Building CXX object src/server/apps/CMakeFiles/worldserver.dir/worldserver/ACSoap/ACSoap.cpp.o
+[ 98%] Building CXX object src/server/apps/CMakeFiles/worldserver.dir/worldserver/CommandLine/CliRunnable.cpp.o
+[100%] Linking CXX executable worldserver
+[100%] Built target worldserver
+[  0%] Built target sfmt
+[  7%] Built target argon2
+[  7%] Built target Detour
+[  7%] Built target fmt
+[  7%] Built target revision.h
+[ 38%] Built target g3dlib
+[ 76%] Built target common
+[ 92%] Built target database
+[100%] Built target shared
+[100%] Building CXX object src/server/apps/CMakeFiles/authserver.dir/authserver/Authentication/AuthCodes.cpp.o
+[100%] Building CXX object src/server/apps/CMakeFiles/authserver.dir/authserver/Server/AuthSession.cpp.o
+[100%] Building CXX object src/server/apps/CMakeFiles/authserver.dir/authserver/Main.cpp.o
+[100%] Linking CXX executable authserver
+[100%] Built target authserver
+[  0%] Building CXX object googletest/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
+[  0%] Built target sfmt
+[  2%] Built target argon2
+[  2%] Built target Detour
+[  2%] Built target fmt
+[ 10%] Built target g3dlib
+[ 10%] Built target revision.h
+[ 21%] Built target common
+[ 26%] Built target database
+[ 28%] Built target shared
+[ 30%] Built target modules
+[ 89%] Built target game
+[ 89%] Linking CXX static library ../../../lib/libgtest.a
+[ 89%] Built target gtest
+[ 89%] Building CXX object googletest/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
+[ 89%] Building CXX object googletest/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
+[ 89%] Linking CXX static library ../../../lib/libgtest_main.a
+[ 89%] Built target gtest_main
+[ 89%] Linking CXX static library ../../../lib/libgmock.a
+[ 89%] Built target gmock
+[ 89%] Building CXX object googletest/googletest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o
+[ 89%] Linking CXX static library ../../../lib/libgmock_main.a
+[ 89%] Built target gmock_main
+[ 89%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Battlegrounds/ArenaSeason/ArenaSeasonRewardDistributorTest.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Battlegrounds/ArenaHookDefaultsTest.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/unit_tests.dir/mocks/TestMap.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/unit_tests.dir/mocks/TestCreature.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/unit_tests.dir/common/Configuration/Config.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Accounts/RBACTest.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Battlegrounds/ArenaSeason/ArenaTeamFilterTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Combat/CombatManagerTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Combat/SnakeTrapEvadeTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Combat/ThreatManagerTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Commands/GmVisibleCommandTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Entities/ResetAttackTimerTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Events/HolidayDateCalculatorTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Globals/GameObjectSummonGroupTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Miscellaneous/FormulasTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Modules/OmenOfClarityGlyphLockTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Pools/PoolQuestReloadTest.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/BinarySpellDetectionTest.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/BreakableCCProcTest.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/CascadeProcSuppressionTest.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/ExtraAttackChainProcTest.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/FrostboltPvPTest.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/PeriodicAbsorbStealthProcTest.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellCritDamageBonusOrderTest.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellImmunityTest.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcArcanePotencyTest.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcAttributeTest.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcChainGuardTest.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcChanceTest.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcChargeTest.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcConditionsTest.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcCooldownTest.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcDBCValidationTest.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcDataDrivenTest.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcDisableEffectsTest.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcEquipmentTest.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcFullCoverageTest.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcIntegrationTest.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcPPMModifierTest.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcPPMTest.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcPipelineTest.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcSpellTypeMaskTest.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcTargetResolutionTest.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcTest.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcTriggeredFilterTest.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellProcUnitIntegrationTest.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/SpellScriptMissileBarrageTest.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/VehicleScalingUlduarTest.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Spells/WildGrowthTickScalingTest.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/unit_tests.dir/server/game/Time/GameTime.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakProgressionTest.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakLedgerTest.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakAttributionTest.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakReconnectTest.cpp.o
+[100%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakLoadoutTest.cpp.o
+[100%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakAbilityTest.cpp.o
+[100%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakStormTest.cpp.o
+[100%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakResolutionTest.cpp.o
+[100%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakRewardTest.cpp.o
+[100%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakWardenTest.cpp.o
+[100%] Linking CXX executable unit_tests
+[100%] Built target unit_tests
+BUILD_EXIT=0

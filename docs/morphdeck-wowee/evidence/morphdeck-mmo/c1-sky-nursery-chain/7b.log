@@ -1,0 +1,4 @@
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc0f0001fd quest=900006 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+MOTE CHAT: Mote|r: far above, an island's color goes out — and then the island follows it down. The Hunger finishes what it marks. The Warden speaks of a storm to break.

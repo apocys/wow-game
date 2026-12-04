@@ -1,0 +1,20 @@
+start pos=-8946,-129,58.4 900005=3
+GOTO done
+  hop -> -8900,-160,82
+GOTO done
+  hop -> -8840,-205,82
+GOTO done
+  hop -> -8790,-240,81.5
+GOTO done
+  hop -> -8775,-250,81
+== fight the Sky-Nest Alpha
+CAST FAILED spell=5708 reason=23
+CAST spell=5708 target=0xf1300dbc130002e6
+CAST FAILED spell=5708 reason=23
+CAST spell=5708 target=0xf1300dbc130002e6
+CAST FAILED spell=5708 reason=23
+KILL TIMEOUT
+900005=3 hp=1 pos=-8771,-253,81
+== back in hops, turn in at Forge Warden + Warden
+/tmp/gatec-scripts/c1b.sh: line 21: 49252 Terminated: 15          $P $A --goto $leg --observe-ms 3000 > /dev/null 2>&1
+FINAL: 900005 rewarded=0 900006 rewarded=0

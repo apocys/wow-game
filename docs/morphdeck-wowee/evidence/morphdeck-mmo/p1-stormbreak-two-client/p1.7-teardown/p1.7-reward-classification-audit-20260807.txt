@@ -1,0 +1,9 @@
+# Stormbreak external-reward classification audit — 2026-08-07
+
+## 1. Core progression/inventory write APIs used anywhere in mod-morphdeck
+$ grep -rnE "GiveXP|GiveLevel|ModifyMoney|SetMoney|AddItem|StoreNewItem|LearnSpell|SetSkill|ModifyHonorPoints|SetArenaPoints|SendMail|AddQuest|RewardQuest" src/ include/
+(no matches — zero results)
+
+## 2. Database writes from the Stormbreak subsystem
+$ grep -rn "CharacterDatabase|WorldDatabase" src/stormbreak/
+(no matches — zero results)

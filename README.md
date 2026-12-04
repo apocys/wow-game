@@ -26,6 +26,7 @@ Build a custom AzerothCore module, not a forked core patch, that adds:
 - `design/morphdeck-azerothcore-data-model.md` — proposed server/database data model.
 - `modules/mod-morphdeck/README.md` — first module skeleton/spec.
 - `docs/morphdeck/macos-launch.md` — MacOS Docker/native launch commands for this AzerothCore track.
+- `docs/morphdeck-wowee/STORMBREAK_IMPLEMENTATION_NOTE.md` — Stormbreak Arena vertical slice (original-IP survival arena inside WoWee); progress ledger in `docs/morphdeck-wowee/STORMBREAK_PROGRESS.md`.
 
 ## Recommendation
 

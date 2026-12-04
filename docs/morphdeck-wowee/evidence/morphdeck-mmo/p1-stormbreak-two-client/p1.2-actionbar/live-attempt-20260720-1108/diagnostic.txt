@@ -1,0 +1,5 @@
+2026-07-20 11:08 Europe/Paris
+Secondary fixed WoWee binary process alive, window renders black after Connect click.
+No TCP socket owned by secondary process; authserver/worldserver logs show no connection.
+No credentials were read, changed, or recorded.
+Result: not acceptable as P1.2 key-2 live proof; live_key2 remains OPEN.

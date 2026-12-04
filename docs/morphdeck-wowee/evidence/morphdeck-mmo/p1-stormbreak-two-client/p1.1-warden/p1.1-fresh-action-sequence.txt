@@ -1,0 +1,6 @@
+fresh_action_started=2026-07-18T04:56:22Z
+client_pid=62374
+window_id=11353
+route=gossip (no chat command)
+pre_target=Stormbreak Warden
+pre_option=[Battlemaster] Enter the Stormbreak

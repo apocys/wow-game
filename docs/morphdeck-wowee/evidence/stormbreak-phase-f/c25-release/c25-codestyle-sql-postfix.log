@@ -1,0 +1,37 @@
+From /Users/apocys/.openclaw/workspace/tmp/wow-game
+ * branch            master     -> FETCH_HEAD
+Starting AzerothCore SQL Codestyle check...
+ 
+Please read the SQL Standards for AzerothCore:
+https://www.azerothcore.org/wiki/sql-standards
+ 
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_17_00_stormbreak_c23_roster.sql at line 22
+If this error is intended, please notify a maintainer
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_00_stormbreak_phase_c_pve.sql at line 48
+If this error is intended, please notify a maintainer
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_00_stormbreak_phase_c_pve.sql at line 72
+If this error is intended, please notify a maintainer
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_01_stormbreak_phase_c_caches.sql at line 5
+If this error is intended, please notify a maintainer
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_14_00_stormbreak_phase_a.sql at line 28
+If this error is intended, please notify a maintainer
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_14_00_stormbreak_phase_a.sql at line 57
+If this error is intended, please notify a maintainer
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_14_00_stormbreak_phase_a.sql at line 81
+If this error is intended, please notify a maintainer
+❌ Entries from creature_template should not be deleted! /Users/apocys/.openclaw/workspace/tmp/wow-game/data/sql/updates/pending_db_world/2026_07_15_02_stormbreak_phase_c_motes.sql at line 6
+If this error is intended, please notify a maintainer
+
+ 
+Multiple blank lines check : Passed
+Trailing whitespace check : Passed
+SQL codestyle check : Passed
+INSERT & DELETE safety usage check : Failed
+Missing semicolon check : Passed
+Backtick check : Passed
+Directory check : Passed
+Table engine check : Passed
+
+ 
+
+❌ Please fix the codestyle issues above.

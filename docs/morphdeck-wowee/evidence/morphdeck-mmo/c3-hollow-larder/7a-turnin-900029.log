@@ -1,0 +1,15 @@
+GOSSIP NPC RESOLVED entry=900155 guid=0xf1300dbc3b0000dc pos=-13.3,-376.7,60.7
+GOSSIP[3000ms] HELLO sent entry=900155 npc=0xf1300dbc3b0000dc awaiting option 'Fading Kits'
+GOSSIP MENU npc=0xf1300dbc3b0000dc menu=0 options=1
+GOSSIP OPTION id=0 icon=2 text='Leave the Larder.'
+GOSSIP QUEST id=900029 icon=4 title='The Fading Kits'
+GOSSIP QUEST SELECT sent quest=900029 ('The Fading Kits') -> CMSG_QUESTGIVER_COMPLETE_QUEST
+QUEST OFFER_REWARD npc=0xf1300dbc3b0000dc quest=900029 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+GOSSIP[9000ms] HELLO sent entry=900155 npc=0xf1300dbc3b0000dc awaiting option 'Broodmother'
+GOSSIP MENU npc=0xf1300dbc3b0000dc menu=0 options=1
+GOSSIP OPTION id=0 icon=2 text='Leave the Larder.'
+GOSSIP QUEST id=900030 icon=2 title='Broodmother Bunbelle'
+GOSSIP QUEST SELECT sent quest=900030 ('Broodmother Bunbelle') -> CMSG_QUESTGIVER_QUERY_QUEST
+QUEST DETAILS npc=0xf1300dbc3b0000dc quest=900030 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+GOSSIP COMPLETE (menu closed by server)

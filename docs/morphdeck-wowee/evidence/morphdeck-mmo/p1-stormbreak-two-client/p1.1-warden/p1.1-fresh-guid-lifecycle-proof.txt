@@ -1,0 +1,5 @@
+Player Morphhero (GUID: 1), has spell (6495) that teach skill (373) which is invalid for the race/class combination (Race: 1, Class: 1). Will be deleted.
+match=GUID Full: 0x0000000000000001 Type: Player Low: 1:1 ENTER return_map=0 return_pos=(-8951.5,-132.5,83.4)
+match=GUID Full: 0x0000000000000001 Type: Player Low: 1:1 FIGHT reward_seed=4294967297 participants=[0:player:GUID Full: 0x0000000000000001 Type: Player Low: 1 1:Brin:GUID Full: 0xf1300dbc04000019 Type: Creature Entry: 900100  Low: 25 2:Cinder:GUID Full: 0xf1300dbc0b00001a Type: Creature Entry: 900107  Low: 26 3:Luma:GUID Full: 0xf1300dbc0c00001b Type: Creature Entry: 900108  Low: 27 4:Moss:GUID Full: 0xf1300dbc0d00001c Type: Creature Entry: 900109  Low: 28 5:Vale:GUID Full: 0xf1300dbc0e00001d Type: Creature Entry: 900110  Low: 29]
+match=GUID Full: 0x0000000000000001 Type: Player Low: 1:1 CLEANUP session_erased=1 restore=1 despawned bots=5/5 wisps=3/3 pve=0/0 caches=5/5 motes=1/1 boundary=24
+Player Morphhero (GUID: 1), has spell (6495) that teach skill (373) which is invalid for the race/class combination (Race: 1, Class: 1). Will be deleted.

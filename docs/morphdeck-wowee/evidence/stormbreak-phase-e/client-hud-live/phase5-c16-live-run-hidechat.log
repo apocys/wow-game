@@ -1,0 +1,1496 @@
+[2026-07-16 13:09:04.164] [INFO ] === Wowee Native Client ===
+[2026-07-16 13:09:04.165] [INFO ] Starting application...
+[2026-07-16 13:09:04.165] [INFO ] Initializing Wowee Native Client
+[2026-07-16 13:09:04.165] [INFO ] System RAM detected: 48 GB
+[2026-07-16 13:09:04.165] [INFO ] Initializing window: Wowee
+[2026-07-16 13:09:04.268] [INFO ] Initializing Vulkan context
+[2026-07-16 13:09:04.269] [INFO ] Vulkan instance created (instance API version: 1.4.350)
+[2026-07-16 13:09:04.270] [INFO ] GPU: Apple M4 Pro (vendor 0x106b)
+[2026-07-16 13:09:04.270] [INFO ] Vulkan device: Apple M4 Pro
+[2026-07-16 13:09:04.270] [INFO ] Vulkan API version: 1.2.334
+[2026-07-16 13:09:04.270] [INFO ] Depth resolve support: YES
+[2026-07-16 13:09:04.270] [INFO ] Graphics queue family 0 supports 1 queue(s)
+[2026-07-16 13:09:04.270] [INFO ] Enabling shaderFloat16 for FSR2 compute shaders
+[2026-07-16 13:09:04.272] [INFO ] Vulkan logical device created
+[2026-07-16 13:09:04.272] [INFO ] VMA allocator created
+[2026-07-16 13:09:04.274] [INFO ] Pipeline cache loaded from disk (341852 bytes)
+[2026-07-16 13:09:04.274] [INFO ] Vulkan swapchain created: 1280x720 (2 images)
+[2026-07-16 13:09:04.274] [INFO ] Sampler anisotropy supported: YES
+[2026-07-16 13:09:04.274] [INFO ] Vulkan context initialized successfully
+[2026-07-16 13:09:04.274] [INFO ] Window initialized successfully (Vulkan)
+[2026-07-16 13:09:04.274] [INFO ] Initializing renderer (Vulkan)
+[2026-07-16 13:09:04.274] [INFO ] Camera reset to default position
+[2026-07-16 13:09:04.274] [INFO ] Per-frame Vulkan resources created (shadow map 4096x4096)
+[2026-07-16 13:09:04.274] [INFO ] Initializing sky system
+[2026-07-16 13:09:04.274] [INFO ] Initializing skybox
+[2026-07-16 13:09:04.276] [INFO ] Skybox initialized
+[2026-07-16 13:09:04.276] [INFO ] Initializing celestial renderer (Vulkan)
+[2026-07-16 13:09:04.284] [INFO ] Celestial renderer initialized
+[2026-07-16 13:09:04.284] [INFO ] Initializing star field
+[2026-07-16 13:09:04.285] [INFO ] Star field initialized: 1000 stars
+[2026-07-16 13:09:04.285] [INFO ] Initializing cloud system (Vulkan)
+[2026-07-16 13:09:04.285] [INFO ] Cloud system initialized: 512 triangles
+[2026-07-16 13:09:04.285] [INFO ] Initializing lens flare system
+[2026-07-16 13:09:04.286] [INFO ] Lens flare system initialized: 8 elements
+[2026-07-16 13:09:04.286] [INFO ] Sky system initialized successfully
+[2026-07-16 13:09:04.286] [INFO ] Initializing weather system
+[2026-07-16 13:09:04.287] [INFO ] Weather system initialized
+[2026-07-16 13:09:04.287] [INFO ] Initializing lightning system...
+[2026-07-16 13:09:04.288] [INFO ] Lightning system initialized
+[2026-07-16 13:09:04.288] [INFO ] Initializing swim effects
+[2026-07-16 13:09:04.289] [INFO ] Swim effects initialized
+[2026-07-16 13:09:04.289] [INFO ] Initializing mount dust effects
+[2026-07-16 13:09:04.289] [INFO ] Mount dust effects initialized
+[2026-07-16 13:09:04.290] [INFO ] Vulkan sub-renderers initialized (Phase 3)
+[2026-07-16 13:09:04.290] [INFO ] Zone manager initialized: 20 zones, 191 tile mappings
+[2026-07-16 13:09:04.290] [INFO ] Multithreaded rendering: 3 worker threads, 7 secondary buffers [ENABLED]
+[2026-07-16 13:09:04.290] [INFO ] Renderer initialized
+[2026-07-16 13:09:04.328] [INFO ] AudioEngine initialized (miniaudio, backend: CoreAudio)
+[2026-07-16 13:09:04.328] [INFO ] AudioCoordinator initialized with 10 audio managers
+[2026-07-16 13:09:04.328] [INFO ] Initializing UI manager
+[2026-07-16 13:09:04.337] [INFO ] UI manager initialized successfully (Vulkan)
+[2026-07-16 13:09:04.337] [INFO ] WardenModuleManager: Cache directory: /Users/apocys/.local/share/wowee/warden_cache
+[2026-07-16 13:09:04.337] [INFO ] External chat logging enabled: /Users/apocys/.openclaw/workspace/tmp/wow-game/docs/morphdeck-wowee/evidence/stormbreak-phase-e/client-hud-live/phase5-c16-live-chat-received-hidechat.log
+[2026-07-16 13:09:04.337] [INFO ] WardenModuleManager: Cache directory: /Users/apocys/.local/share/wowee/warden_cache
+[2026-07-16 13:09:04.337] [INFO ] ExpansionRegistry: loaded 'Turtle WoW' (Turtle) v1.18.0 build=7234
+[2026-07-16 13:09:04.338] [INFO ] ExpansionRegistry: loaded 'Classic' (Classic) v1.12.1 build=5875
+[2026-07-16 13:09:04.338] [INFO ] ExpansionRegistry: loaded 'The Burning Crusade' (TBC) v2.4.3 build=8606
+[2026-07-16 13:09:04.338] [INFO ] ExpansionRegistry: loaded 'Wrath of the Lich King' (WotLK) v3.3.5a build=12340
+[2026-07-16 13:09:04.338] [INFO ] ExpansionRegistry: discovered 4 expansion(s), active=wotlk
+[2026-07-16 13:09:04.340] [INFO ] OpcodeTable: loaded 1306 opcodes from ./Data/expansions/wotlk/opcodes.json
+[2026-07-16 13:09:04.340] [INFO ] UpdateFieldTable: loaded 62 fields from ./Data/expansions/wotlk/update_fields.json
+[2026-07-16 13:09:04.340] [INFO ] DBCLayout: loaded 39 layouts from ./Data/expansions/wotlk/dbc_layouts.json
+[2026-07-16 13:09:04.340] [INFO ] Expansion data path for CSV DBCs: ./Data/expansions/wotlk
+[2026-07-16 13:09:04.340] [INFO ] Attempting to load WoW assets from: ./Data
+[2026-07-16 13:09:04.340] [INFO ] Initializing asset manager with data path: ./Data
+[2026-07-16 13:09:04.408] [INFO ] Loaded asset manifest: 79887 entries in 68ms (base: ./Data/.)
+[2026-07-16 13:09:04.422] [INFO ] Asset manager initialized: 79887 files indexed (file cache: 6047 MB)
+[2026-07-16 13:09:04.422] [INFO ] Asset manager initialized successfully
+[2026-07-16 13:09:04.423] [INFO ] Loaded DBC: CharSections.dbc (3671 records)
+[2026-07-16 13:09:04.423] [INFO ] CharSections.dbc: detected Classic-style layout (variation-first at field 4)
+[2026-07-16 13:09:04.423] [INFO ] CharSections cache built: 6241 entries
+[2026-07-16 13:09:04.423] [INFO ] Building creature display lookups from DBC files
+[2026-07-16 13:09:04.423] [INFO ] Loaded DBC: CreatureDisplayInfo.dbc (10534 records)
+[2026-07-16 13:09:04.424] [INFO ] Loaded 10534 display→model mappings
+[2026-07-16 13:09:04.424] [INFO ] Loaded DBC: CreatureDisplayInfoExtra.dbc (6939 records)
+[2026-07-16 13:09:04.425] [INFO ] Loaded DBC: CreatureModelData.dbc (430 records)
+[2026-07-16 13:09:04.425] [INFO ] Loaded 430 model→path mappings
+[2026-07-16 13:09:04.426] [INFO ] Taxi mount displayIds: gryphon=7270 wyvern=11012
+[2026-07-16 13:09:04.426] [INFO ] Loaded DBC: CharHairGeosets.dbc (148 records)
+[2026-07-16 13:09:04.426] [INFO ] Loaded 145 hair geoset mappings from CharHairGeosets.dbc
+[2026-07-16 13:09:04.426] [INFO ] Loaded DBC: CharacterFacialHairStyles.dbc (136 records)
+[2026-07-16 13:09:04.426] [INFO ] Loaded 136 facial hair geoset mappings from CharacterFacialHairStyles.dbc
+[2026-07-16 13:09:04.426] [INFO ] Building gameobject display lookups from DBC files
+[2026-07-16 13:09:04.426] [INFO ] Loaded DBC: GameObjectDisplayInfo.dbc (1638 records)
+[2026-07-16 13:09:04.426] [INFO ] Loaded 1622 gameobject display mappings
+[2026-07-16 13:09:04.426] [INFO ] Loading TransportAnimation.dbc...
+[2026-07-16 13:09:04.426] [INFO ] TransportAnimation.dbc: 630 records, 7 fields per record
+[2026-07-16 13:09:04.426] [INFO ]   DEBUG Record 0:  [0]=86 [1]=2074 [2]=0 [3]=0 [4]=0 [5]=0 [6]=0
+[2026-07-16 13:09:04.426] [INFO ]   DEBUG Record 1:  [0]=87 [1]=2074 [2]=1033 [3]=0 [4]=10.087 [5]=-1.1e-05 [6]=0
+[2026-07-16 13:09:04.426] [INFO ]   DEBUG Record 2:  [0]=88 [1]=2074 [2]=1767 [3]=0 [4]=16.749 [5]=0.528741 [6]=0
+[2026-07-16 13:09:04.426] [INFO ] TA raw rec 0 entry=2074 t=0 raw=(0,0,0) u32=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [0] entry=2074 t=0 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] TA raw rec 1 entry=2074 t=1033 raw=(0,10.087,-1.1e-05) u32=(0,1092707458,3073936548)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [1] entry=2074 t=1033 raw=(0,10.087,-1.1e-05)
+[2026-07-16 13:09:04.426] [INFO ] TA raw rec 2 entry=2074 t=1767 raw=(0,16.749,0.528741) u32=(0,1099300352,1057446802)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [2] entry=2074 t=1767 raw=(0,16.749,0.528741)
+[2026-07-16 13:09:04.426] [INFO ] TA raw rec 3 entry=2074 t=2500 raw=(0,24.7452,1.56538) u32=(0,1103492663,1070095967)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [3] entry=2074 t=2500 raw=(0,24.7452,1.56538)
+[2026-07-16 13:09:04.426] [INFO ] TA raw rec 4 entry=2074 t=3333 raw=(0,0,0) u32=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [4] entry=2074 t=3333 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] TA raw rec 5 entry=2093 t=0 raw=(0,0,0) u32=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] TA raw rec 6 entry=2093 t=4400 raw=(0,0,66.735) u32=(0,0,1116043341)
+[2026-07-16 13:09:04.426] [INFO ] TA raw rec 7 entry=2093 t=6167 raw=(0,0,66.735) u32=(0,0,1116043341)
+[2026-07-16 13:09:04.426] [INFO ] TA raw rec 8 entry=2093 t=9967 raw=(0,0,0) u32=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] TA raw rec 9 entry=2093 t=11933 raw=(0,0,0) u32=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [133] entry=20655 t=0 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [134] entry=20655 t=167 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [135] entry=20655 t=3500 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [136] entry=20655 t=7000 raw=(0,0,96.5014)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [137] entry=20655 t=11833 raw=(0,0,96.5014)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [138] entry=20655 t=15167 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [139] entry=20655 t=16667 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [146] entry=20657 t=0 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [147] entry=20657 t=3333 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [148] entry=20657 t=3500 raw=(0,0,-8.13034)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [149] entry=20657 t=14833 raw=(0,0,-8.13034)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [150] entry=20657 t=15000 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [151] entry=20657 t=16667 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [270] entry=149046 t=0 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [271] entry=149046 t=4667 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [272] entry=149046 t=4867 raw=(0,0,-0.465549)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [273] entry=149046 t=5733 raw=(0,0,-0.744283)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [274] entry=149046 t=5933 raw=(0,0,-0.744283)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [275] entry=149046 t=11700 raw=(0,0,-27.207)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [276] entry=149046 t=12067 raw=(0,0,-27.0185)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [277] entry=149046 t=12433 raw=(0,0,-27.207)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [278] entry=149046 t=17433 raw=(0,0,-27.2156)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [279] entry=149046 t=17667 raw=(0,0,-27.5995)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [280] entry=149046 t=24367 raw=(0,0,-0.005079)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [281] entry=149046 t=24533 raw=(0,0,-0.059845)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [282] entry=149046 t=24767 raw=(0,0,-0.005079)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [283] entry=149046 t=24967 raw=(0,0,-0.059845)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [284] entry=149046 t=25233 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [285] entry=149046 t=29500 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [286] entry=149046 t=29667 raw=(0,0,-0.465549)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [287] entry=149046 t=29900 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [288] entry=149046 t=30500 raw=(0,0,-0.744283)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [289] entry=149046 t=36533 raw=(0,0,-27.207)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [290] entry=149046 t=36900 raw=(0,0,-27.0185)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [291] entry=149046 t=37267 raw=(0,0,-27.207)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [292] entry=149046 t=42133 raw=(0,0,-27.2156)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [293] entry=149046 t=42367 raw=(0,0,-27.5995)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [294] entry=149046 t=49067 raw=(0,0,-0.005079)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [295] entry=149046 t=49233 raw=(0,0,-0.059845)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [296] entry=149046 t=49467 raw=(0,0,-0.005079)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [297] entry=149046 t=49667 raw=(0,0,-0.059845)
+[2026-07-16 13:09:04.426] [INFO ] RAW DBC [298] entry=149046 t=49933 raw=(0,0,0)
+[2026-07-16 13:09:04.426] [INFO ] COORD CONVERT: entry=2074 t=0 serverPos=(0, 0, 0) → canonical=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ] COORD CONVERT: entry=2074 t=1033 serverPos=(0, 10.087, -1.1e-05) → canonical=(-10.087, -0, -1.1e-05)
+[2026-07-16 13:09:04.426] [INFO ] COORD CONVERT: entry=2074 t=1767 serverPos=(0, 16.749, 0.528741) → canonical=(-16.749, -0, 0.528741)
+[2026-07-16 13:09:04.426] [INFO ] COORD CONVERT: entry=2074 t=2500 serverPos=(0, 24.7452, 1.56538) → canonical=(-24.7452, -0, 1.56538)
+[2026-07-16 13:09:04.426] [INFO ] COORD CONVERT: entry=2074 t=3333 serverPos=(0, 0, 0) → canonical=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 2074: 5 waypoints + wrap, 4166ms duration (wrap=833ms, t0_normalized=0ms) rangeXY=(24.7452,0) rangeZ=1.56539 [XY-PATH] firstOffset=(-0, -0, 0) midOffset=(-24.7452, -0, 1.56538) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 2093: 5 waypoints + wrap, 14916ms duration (wrap=2983ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=66.735 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 0) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 2565: 5 waypoints + wrap, 8291ms duration (wrap=1658ms, t0_normalized=0ms) rangeXY=(0,24.7452) rangeZ=1.56539 [XY-PATH] firstOffset=(-0, -0, 0) midOffset=(-0, 24.7452, 1.56538) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 4170: 13 waypoints + wrap, 32535ms duration (wrap=2502ms, t0_normalized=0ms) rangeXY=(5e-06,5e-06) rangeZ=61.2443 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(2e-06, -2e-06, -61.2443) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 4171: 15 waypoints + wrap, 32142ms duration (wrap=2142ms, t0_normalized=0ms) rangeXY=(3e-06,0) rangeZ=61.4981 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-3e-06, -0, 61.4981) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 4172: 13 waypoints + wrap, 32535ms duration (wrap=2502ms, t0_normalized=0ms) rangeXY=(5e-06,5e-06) rangeZ=61.2443 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(2e-06, -2e-06, -61.2443) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 4173: 15 waypoints + wrap, 32142ms duration (wrap=2142ms, t0_normalized=0ms) rangeXY=(2e-06,3e-06) rangeZ=61.4981 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-2e-06, 3e-06, 61.4981) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 11898: 14 waypoints + wrap, 32307ms duration (wrap=2307ms, t0_normalized=0ms) rangeXY=(2e-06,7e-06) rangeZ=129.3 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(1e-06, -7e-06, -129.3) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 11899: 13 waypoints + wrap, 32500ms duration (wrap=2500ms, t0_normalized=0ms) rangeXY=(1e-06,5e-06) rangeZ=129.554 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(1e-06, 5e-06, 129.554) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 20649: 6 waypoints + wrap, 20000ms duration (wrap=3333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=96.5014 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 41.0356) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 20650: 6 waypoints + wrap, 20000ms duration (wrap=3333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=4.65003 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 4.65002) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 20651: 6 waypoints + wrap, 20000ms duration (wrap=3333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=8.13034 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 8.13034) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 20652: 6 waypoints + wrap, 20000ms duration (wrap=3333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=96.5014 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 96.5014) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 20653: 6 waypoints + wrap, 20000ms duration (wrap=3333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=4.65003 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 4.65002) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 20654: 5 waypoints + wrap, 20833ms duration (wrap=4166ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=8.13034 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 8.13034) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 20655 t=0 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 20655 t=167 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 20655 t=3500 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 20655 t=7000 server=(0,0,96.5014) → canon=(-0,-0,96.5014)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 20655 t=11833 server=(0,0,96.5014) → canon=(-0,-0,96.5014)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 20655 t=15167 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 20655 t=16667 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 20655: 7 waypoints + wrap, 19444ms duration (wrap=2777ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=96.5014 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 96.5014) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 20656: 6 waypoints + wrap, 20000ms duration (wrap=3333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=4.65003 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 4.65002) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 20657 t=0 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 20657 t=3333 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 20657 t=3500 server=(0,0,-8.13034) → canon=(-0,-0,-8.13034)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 20657 t=14833 server=(0,0,-8.13034) → canon=(-0,-0,-8.13034)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 20657 t=15000 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 20657 t=16667 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 20657: 6 waypoints + wrap, 20000ms duration (wrap=3333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=8.13034 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, -8.13034) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 47296: 15 waypoints + wrap, 32142ms duration (wrap=2142ms, t0_normalized=0ms) rangeXY=(5e-06,5e-06) rangeZ=71.4762 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-5e-06, -5e-06, 71.4762) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 47297: 13 waypoints + wrap, 32535ms duration (wrap=2502ms, t0_normalized=0ms) rangeXY=(8e-06,1.2e-05) rangeZ=71.2224 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(2e-06, 6e-06, -71.2224) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 80022: 15 waypoints + wrap, 28571ms duration (wrap=1904ms, t0_normalized=0ms) rangeXY=(0.003554,0.004069) rangeZ=12.0797 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, -12.0797) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 80023: 15 waypoints + wrap, 28571ms duration (wrap=1904ms, t0_normalized=0ms) rangeXY=(3e-06,0.006513) rangeZ=100.09 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, 3e-06, -100.082) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 85556: 11 waypoints + wrap, 14666ms duration (wrap=1333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=44.5466 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, -43.8892) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 128970: 5 waypoints + wrap, 8333ms duration (wrap=1666ms, t0_normalized=0ms) rangeXY=(0.536559,0.443128) rangeZ=11.7492 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0.536559, -0.443128, -11.7492) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 149045: 44 waypoints + wrap, 51094ms duration (wrap=1161ms, t0_normalized=0ms) rangeXY=(0.019674,0.005122) rangeZ=61.4829 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 59.8386) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=0 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=4667 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=4867 server=(0,0,-0.465549) → canon=(-0,-0,-0.465549)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=5733 server=(0,0,-0.744283) → canon=(-0,-0,-0.744283)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=5933 server=(0,0,-0.744283) → canon=(-0,-0,-0.744283)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=11700 server=(0,0,-27.207) → canon=(-0,-0,-27.207)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=12067 server=(0,0,-27.0185) → canon=(-0,-0,-27.0185)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=12433 server=(0,0,-27.207) → canon=(-0,-0,-27.207)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=17433 server=(0,0,-27.2156) → canon=(-0,-0,-27.2156)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=17667 server=(0,0,-27.5995) → canon=(-0,-0,-27.5995)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=24367 server=(0,0,-0.005079) → canon=(-0,-0,-0.005079)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=24533 server=(0,0,-0.059845) → canon=(-0,-0,-0.059845)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=24767 server=(0,0,-0.005079) → canon=(-0,-0,-0.005079)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=24967 server=(0,0,-0.059845) → canon=(-0,-0,-0.059845)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=25233 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=29500 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=29667 server=(0,0,-0.465549) → canon=(-0,-0,-0.465549)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=29900 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=30500 server=(0,0,-0.744283) → canon=(-0,-0,-0.744283)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=36533 server=(0,0,-27.207) → canon=(-0,-0,-27.207)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=36900 server=(0,0,-27.0185) → canon=(-0,-0,-27.0185)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=37267 server=(0,0,-27.207) → canon=(-0,-0,-27.207)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=42133 server=(0,0,-27.2156) → canon=(-0,-0,-27.2156)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=42367 server=(0,0,-27.5995) → canon=(-0,-0,-27.5995)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=49067 server=(0,0,-0.005079) → canon=(-0,-0,-0.005079)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=49233 server=(0,0,-0.059845) → canon=(-0,-0,-0.059845)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=49467 server=(0,0,-0.005079) → canon=(-0,-0,-0.005079)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=49667 server=(0,0,-0.059845) → canon=(-0,-0,-0.059845)
+[2026-07-16 13:09:04.426] [INFO ] CONVERT 149046 t=49933 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 149046: 29 waypoints + wrap, 51716ms duration (wrap=1783ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=27.5995 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 0) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 152614: 5 waypoints + wrap, 8333ms duration (wrap=1666ms, t0_normalized=0ms) rangeXY=(0.536558,0.443128) rangeZ=12.8273 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0.536558, -0.443128, -12.8273) lastOffset=(-0, -0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 176080: 53 waypoints + wrap, 146089ms duration (wrap=2756ms, t0_normalized=0ms) rangeXY=(2482.28,6e-06) rangeZ=122.151 [XY-PATH] firstOffset=(0, 0, 0) midOffset=(2273.85, 0, -0.115364) lastOffset=(0, 0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 176081: 55 waypoints + wrap, 145987ms duration (wrap=2654ms, t0_normalized=0ms) rangeXY=(2482.3,6e-06) rangeZ=122.151 [XY-PATH] firstOffset=(0, 0, 0) midOffset=(2293.63, 0, -0.115364) lastOffset=(0, 0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 176082: 55 waypoints + wrap, 145987ms duration (wrap=2654ms, t0_normalized=0ms) rangeXY=(2483,0.000217) rangeZ=122.151 [XY-PATH] firstOffset=(0, 0, 0) midOffset=(-2293.26, -0.0002, -0.115364) lastOffset=(0, 0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 176083: 55 waypoints + wrap, 145987ms duration (wrap=2654ms, t0_normalized=0ms) rangeXY=(2481.77,0.000217) rangeZ=121.964 [XY-PATH] firstOffset=(0, 0, 0) midOffset=(-2313.03, -0.000203, -0.115364) lastOffset=(0, 0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 176084: 53 waypoints + wrap, 146089ms duration (wrap=2756ms, t0_normalized=0ms) rangeXY=(2483.32,0.000217) rangeZ=122.151 [XY-PATH] firstOffset=(0, 0, 0) midOffset=(-2273.85, -0.0002, -0.115364) lastOffset=(0, 0, 0)
+[2026-07-16 13:09:04.426] [INFO ]   Transport 176085: 55 waypoints + wrap, 145987ms duration (wrap=2654ms, t0_normalized=0ms) rangeXY=(2481.65,6e-06) rangeZ=121.964 [XY-PATH] firstOffset=(0, 0, 0) midOffset=(-2313.41, 0, -0.115364) lastOffset=(0, 0, 0)
+[2026-07-16 13:09:04.426] [INFO ] Loaded 33 transport paths from TransportAnimation.dbc
+[2026-07-16 13:09:04.426] [INFO ] Loading TaxiPathNode.dbc...
+[2026-07-16 13:09:04.427] [INFO ] TaxiPathNode.dbc: 9582 records, 9 fields per record
+[2026-07-16 13:09:04.427] [INFO ] Loaded 281 TaxiPathNode transport paths (288 total taxi paths)
+[2026-07-16 13:09:04.427] [INFO ] LuaEngine: initialized (Lua 5.1)
+[2026-07-16 13:09:04.428] [INFO ] AddonManager: scanned 0 addons
+[2026-07-16 13:09:04.428] [INFO ] Addon system initialized, found 0 addon(s)
+[2026-07-16 13:09:04.429] [INFO ] World preload: starting for map 'Monastery' tile [32,32]
+[2026-07-16 13:09:04.429] [INFO ] Application initialized successfully
+[2026-07-16 13:09:04.429] [INFO ] Starting main loop
+[2026-07-16 13:09:04.429] [WARN ] Failed to set main thread affinity tag (error 46)
+[2026-07-16 13:09:04.446] [INFO ] Reloading expansion data for: Wrath of the Lich King
+[2026-07-16 13:09:04.448] [INFO ] OpcodeTable: loaded 1306 opcodes from ./Data/expansions/wotlk/opcodes.json
+[2026-07-16 13:09:04.448] [INFO ] UpdateFieldTable: loaded 62 fields from ./Data/expansions/wotlk/update_fields.json
+[2026-07-16 13:09:04.448] [INFO ] DBCLayout: loaded 39 layouts from ./Data/expansions/wotlk/dbc_layouts.json
+[2026-07-16 13:09:04.448] [INFO ] Expansion data path for CSV DBCs: ./Data/expansions/wotlk
+[2026-07-16 13:09:04.448] [INFO ] Cleared DBC cache
+[2026-07-16 13:09:04.448] [INFO ] Previous message repeated 1 times
+[2026-07-16 13:09:04.448] [INFO ] GameHandler: DBC caches cleared for expansion switch
+[2026-07-16 13:09:04.449] [INFO ] Building creature display lookups from DBC files
+[2026-07-16 13:09:04.449] [INFO ] Loaded DBC: CreatureDisplayInfo.dbc (10534 records)
+[2026-07-16 13:09:04.449] [INFO ] Loaded 10534 display→model mappings
+[2026-07-16 13:09:04.449] [INFO ] Loaded DBC: CreatureDisplayInfoExtra.dbc (6939 records)
+[2026-07-16 13:09:04.450] [INFO ] Loaded DBC: CreatureModelData.dbc (430 records)
+[2026-07-16 13:09:04.450] [INFO ] Loaded 430 model→path mappings
+[2026-07-16 13:09:04.450] [INFO ] Taxi mount displayIds: gryphon=7270 wyvern=11012
+[2026-07-16 13:09:04.450] [INFO ] Loaded DBC: CharHairGeosets.dbc (148 records)
+[2026-07-16 13:09:04.450] [INFO ] Loaded 145 hair geoset mappings from CharHairGeosets.dbc
+[2026-07-16 13:09:04.450] [INFO ] Loaded DBC: CharacterFacialHairStyles.dbc (136 records)
+[2026-07-16 13:09:04.450] [INFO ] Loaded 136 facial hair geoset mappings from CharacterFacialHairStyles.dbc
+[2026-07-16 13:09:04.450] [INFO ] Login info loaded from /Users/apocys/.wowee/login.cfg
+[2026-07-16 13:09:04.471] [INFO ] Auth screen background loaded: 1408x768
+[2026-07-16 13:09:04.471] [INFO ] Music manager initialized
+[2026-07-16 13:09:04.475] [INFO ] AudioEngine::playMusic - data size: 4412370 bytes, volume: 0
+[2026-07-16 13:09:04.476] [INFO ] Decoder created - format: 5, channels: 2, sampleRate: 48000
+[2026-07-16 13:09:04.476] [INFO ] Music playback started successfully - volume: 0, loop: 1, is_playing: 1
+[2026-07-16 13:09:04.476] [INFO ] Music: Playing file assets/Original Music/The Barrens Has No End.mp3
+[2026-07-16 13:09:04.476] [INFO ] AuthScreen: Playing login intro track: assets/Original Music/The Barrens Has No End.mp3
+[2026-07-16 13:09:04.478] [INFO ] Auto-capture: authenticating WOWEEPROBE at 127.0.0.1:3724
+[2026-07-16 13:09:04.478] [INFO ] Connecting to auth server: 127.0.0.1:3724
+[2026-07-16 13:09:04.478] [INFO ] Connecting to 127.0.0.1:3724
+[2026-07-16 13:09:04.479] [INFO ] Connected to 127.0.0.1:3724
+[2026-07-16 13:09:04.479] [INFO ] Connected to auth server
+[2026-07-16 13:09:04.479] [INFO ] Starting authentication for user: WOWEEPROBE
+[2026-07-16 13:09:04.484] [INFO ] Auth pkt 0x0 (119B): 00000050fb7aea4fe7c98a2935b8133c1277b9d2a3c558d8eb45d127212acd85137209010720b79b...
+[2026-07-16 13:09:04.484] [INFO ] LOGON_CHALLENGE response: Success
+[2026-07-16 13:09:04.484] [INFO ] Challenge: N=32B g=1B salt=32B secFlags=0x0
+[2026-07-16 13:09:04.485] [INFO ] SRP ready: A=8e5c54957dabf1f5... M1=9176ca59e03374a9... s_nat=32 A_nat=32 B_nat=32
+[2026-07-16 13:09:04.485] [WARN ] Integrity hash not computed (missing: /Users/apocys/twmoa_1180/wow.exe). Server may reject classic clients without it. Set WOWEE_INTEGRITY_DIR to your client folder.
+[2026-07-16 13:09:04.494] [INFO ] Auth pkt 0x1 (32B): 0100325550ba90740e6d230980b73544fb3208e1320b01000000000000000000
+[2026-07-16 13:09:04.494] [INFO ] LOGON_PROOF response status: 0
+[2026-07-16 13:09:04.494] [INFO ] Server proof verified successfully!
+[2026-07-16 13:09:04.494] [INFO ] ========================================
+[2026-07-16 13:09:04.494] [INFO ]    AUTHENTICATION SUCCESSFUL!
+[2026-07-16 13:09:04.494] [INFO ] ========================================
+[2026-07-16 13:09:04.494] [INFO ] User: WOWEEPROBE
+[2026-07-16 13:09:04.494] [INFO ] Session key size: 40 bytes
+[2026-07-16 13:09:04.494] [INFO ] Cached auth session key for world handoff (40 bytes)
+[2026-07-16 13:09:04.494] [INFO ] Auto-capture: authenticated, selecting realm
+[2026-07-16 13:09:04.494] [INFO ] State transition: 0 -> 1
+[2026-07-16 13:09:04.494] [INFO ] Requesting realm list
+[2026-07-16 13:09:04.500] [INFO ] Auth pkt 0x10 (48B): 102d00000000000100000000417a65726f7468436f7265003132372e302e302e313a383038350000...
+[2026-07-16 13:09:04.500] [INFO ] REALM_LIST response: 1 realms
+[2026-07-16 13:09:04.500] [INFO ] Parsed 1 realms successfully
+[2026-07-16 13:09:04.500] [INFO ] ========================================
+[2026-07-16 13:09:04.500] [INFO ]    REALM LIST RECEIVED!
+[2026-07-16 13:09:04.500] [INFO ] ========================================
+[2026-07-16 13:09:04.500] [INFO ] Total realms: 1
+[2026-07-16 13:09:04.500] [INFO ] Realm 1: AzerothCore
+[2026-07-16 13:09:04.500] [INFO ]   Address: 127.0.0.1:8085
+[2026-07-16 13:09:04.500] [INFO ]   ID: 1
+[2026-07-16 13:09:04.500] [INFO ]   Population: 0
+[2026-07-16 13:09:04.500] [INFO ]   Characters: 0
+[2026-07-16 13:09:04.500] [INFO ] Realm selected: AzerothCore (127.0.0.1:8085)
+[2026-07-16 13:09:04.500] [INFO ] Selected realmId=1 realmBuild=0
+[2026-07-16 13:09:04.500] [INFO ] ========================================
+[2026-07-16 13:09:04.500] [INFO ]    CONNECTING TO WORLD SERVER
+[2026-07-16 13:09:04.500] [INFO ] ========================================
+[2026-07-16 13:09:04.500] [INFO ] Host: 127.0.0.1
+[2026-07-16 13:09:04.500] [INFO ] Port: 8085
+[2026-07-16 13:09:04.500] [INFO ] Account: WOWEEPROBE
+[2026-07-16 13:09:04.500] [INFO ] Build: 12340
+[2026-07-16 13:09:04.500] [INFO ] GameHandler session key (40): 368815d100893d3f51bd0b993b5b1a497794cfd4802eb476544c356ce88321538d7e87b51ef0f5f7
+[2026-07-16 13:09:04.500] [INFO ] WorldSocket net opts: fast_recv_append=on async_pump=on parse_scratch=off max_parsed_packets=64 max_packet_callbacks=48
+[2026-07-16 13:09:04.500] [INFO ] Connecting to world server: 127.0.0.1:8085
+[2026-07-16 13:09:04.500] [INFO ] Connected to world server: 127.0.0.1:8085
+[2026-07-16 13:09:04.500] [INFO ] Connected to world server, waiting for SMSG_AUTH_CHALLENGE...
+[2026-07-16 13:09:04.500] [INFO ] Connected to world server, transitioning to character selection
+[2026-07-16 13:09:04.500] [INFO ] State transition: 1 -> 3
+[2026-07-16 13:09:04.510] [INFO ] WS RX LOGIN opcode=0x1ec size=42 payload=40 buffered=44 enc=no
+[2026-07-16 13:09:04.511] [INFO ] Handling SMSG_AUTH_CHALLENGE
+[2026-07-16 13:09:04.511] [INFO ] SMSG_AUTH_CHALLENGE: WotLK format (40 bytes)
+[2026-07-16 13:09:04.511] [INFO ] Sending CMSG_AUTH_SESSION
+[2026-07-16 13:09:04.511] [INFO ] Building CMSG_AUTH_SESSION for account: WOWEEPROBE
+[2026-07-16 13:09:04.511] [INFO ] CMSG_AUTH_SESSION packet built: 82 bytes
+[2026-07-16 13:09:04.511] [INFO ] WS TX LOGIN opcode=0x1ed payload=82 enc=no
+[2026-07-16 13:09:04.511] [INFO ] Enabling encryption immediately after AUTH_SESSION
+[2026-07-16 13:09:04.511] [INFO ] >>> ENABLING ENCRYPTION (WotLK RC4) build=12340 <<<
+[2026-07-16 13:09:04.511] [INFO ] World server encryption initialized successfully
+[2026-07-16 13:09:04.511] [INFO ] CMSG_AUTH_SESSION sent, encryption enabled, waiting for AUTH_RESPONSE...
+[2026-07-16 13:09:04.523] [INFO ] WS HDR TRACE raw=e1 4e ff a dec=0 d ee 1 size=13 payload=11 opcode=0x1ee buffered=67
+[2026-07-16 13:09:04.523] [INFO ] WS RX LOGIN opcode=0x1ee size=13 payload=11 buffered=67 enc=yes
+[2026-07-16 13:09:04.523] [INFO ] WS HDR TRACE raw=e3 a1 a8 e dec=0 6 ef 2 size=6 payload=4 opcode=0x2ef buffered=52
+[2026-07-16 13:09:04.523] [INFO ] WS HDR TRACE raw=d4 d1 f9 fd dec=0 6 ab 4 size=6 payload=4 opcode=0x4ab buffered=44
+[2026-07-16 13:09:04.523] [INFO ] WS RX LOGIN opcode=0x4ab size=6 payload=4 buffered=44 enc=yes
+[2026-07-16 13:09:04.523] [INFO ] WS HDR TRACE raw=87 49 f4 81 dec=0 22 fd 0 size=34 payload=32 opcode=0xfd buffered=36
+[2026-07-16 13:09:04.523] [INFO ] WS RX LOGIN opcode=0xfd size=34 payload=32 buffered=36 enc=yes
+[2026-07-16 13:09:04.525] [INFO ] Parsed SMSG_AUTH_RESPONSE: OK - Authentication successful
+[2026-07-16 13:09:04.525] [INFO ] AUTH_RESPONSE OK - world authentication successful
+[2026-07-16 13:09:04.525] [INFO ] ========================================
+[2026-07-16 13:09:04.525] [INFO ]    WORLD AUTHENTICATION SUCCESSFUL!
+[2026-07-16 13:09:04.525] [INFO ] ========================================
+[2026-07-16 13:09:04.525] [INFO ] Connected to world server
+[2026-07-16 13:09:04.525] [INFO ] Ready for character operations
+[2026-07-16 13:09:04.525] [INFO ] Requesting character list from server...
+[2026-07-16 13:09:04.525] [INFO ] WS TX LOGIN opcode=0x37 payload=0 enc=yes
+[2026-07-16 13:09:04.525] [INFO ] CMSG_CHAR_ENUM sent, waiting for character list...
+[2026-07-16 13:09:04.525] [INFO ] SMSG_CLIENTCACHE_VERSION: 17
+[2026-07-16 13:09:04.525] [INFO ] SMSG_TUTORIAL_FLAGS: [0, 0, 0, 0, 0, 0, 0, 0]
+[2026-07-16 13:09:04.532] [INFO ] WS HDR TRACE raw=a4 aa 8 57 dec=1 1a 3b 0 size=282 payload=280 opcode=0x3b buffered=284
+[2026-07-16 13:09:04.532] [INFO ] WS RX LOGIN opcode=0x3b size=282 payload=280 buffered=284 enc=yes
+[2026-07-16 13:09:04.556] [INFO ] Handling SMSG_CHAR_ENUM
+[2026-07-16 13:09:04.556] [INFO ] Parsing SMSG_CHAR_ENUM: 1 characters
+[2026-07-16 13:09:04.556] [INFO ] Successfully parsed 1 characters
+[2026-07-16 13:09:04.556] [INFO ] ========================================
+[2026-07-16 13:09:04.556] [INFO ]    CHARACTER LIST RECEIVED
+[2026-07-16 13:09:04.556] [INFO ] ========================================
+[2026-07-16 13:09:04.556] [INFO ] Found 1 character(s)
+[2026-07-16 13:09:04.556] [INFO ] Characters:
+[2026-07-16 13:09:04.556] [INFO ]   [1] Morphhero
+[2026-07-16 13:09:04.556] [INFO ]       GUID: 0x1
+[2026-07-16 13:09:04.556] [INFO ]       Human Warrior
+[2026-07-16 13:09:04.556] [INFO ]       Level 1
+[2026-07-16 13:09:04.556] [INFO ] Ready to select character
+[2026-07-16 13:09:04.556] [INFO ] Loaded DBC: AreaTable.dbc (1081 records)
+[2026-07-16 13:09:04.556] [INFO ] Loaded DBC: WorldMapArea.dbc (51 records)
+[2026-07-16 13:09:04.556] [INFO ] Area name cache: loaded 1081 entries
+[2026-07-16 13:09:04.556] [INFO ] VkRenderTarget created (400x500, depth, MSAAx4)
+[2026-07-16 13:09:04.557] [INFO ] CharacterPreview: off-screen FBO created (400x500)
+[2026-07-16 13:09:04.557] [INFO ] Initializing character renderer (Vulkan)...
+[2026-07-16 13:09:04.557] [INFO ] Character anim threads: 3
+[2026-07-16 13:09:04.560] [INFO ] Character texture cache budget: 4096 MB
+[2026-07-16 13:09:04.560] [INFO ] Character renderer initialized (Vulkan)
+[2026-07-16 13:09:04.560] [INFO ] CharacterPreview initialized (400x500)
+[2026-07-16 13:09:04.562] [INFO ] Loaded DBC: CharSections.dbc (3671 records)
+[2026-07-16 13:09:04.562] [INFO ] CharSections.dbc: detected Classic-style layout (variation-first at field 4)
+[2026-07-16 13:09:04.562] [INFO ] CharSections lookup: skin=Character\Human\Male\HumanMaleSkin00_00.blp face=Character\Human\Male\HumanMaleFaceLower00_00.blp hair=(not found) underwear=1 (1 textures)
+[2026-07-16 13:09:04.562] [INFO ]   Model texture[0]: type=1 filename=''
+[2026-07-16 13:09:04.562] [INFO ]   Model texture[1]: type=6 filename=''
+[2026-07-16 13:09:04.562] [INFO ]   Model texture[2]: type=2 filename=''
+[2026-07-16 13:09:04.564] [INFO ] Composite: base layer 256x256 from Character\Human\Male\HumanMaleSkin00_00.blp
+[2026-07-16 13:09:04.564] [INFO ] Composite: overlay Character\Human\Male\HumanMaleFaceLower00_00.blp (128x64)
+[2026-07-16 13:09:04.564] [INFO ] Composite: placing 'Character\Human\Male\HumanMaleFaceLower00_00.blp' (128x64) at (0,192) on 256x256 expected=128x64
+[2026-07-16 13:09:04.564] [INFO ] Composite: overlay Character\Human\Male\HumanMaleFaceUpper00_00.blp (128x32)
+[2026-07-16 13:09:04.564] [INFO ] Composite: placing 'Character\Human\Male\HumanMaleFaceUpper00_00.blp' (128x32) at (0,160) on 256x256 expected=128x32
+[2026-07-16 13:09:04.564] [INFO ] Composite: overlay Character\Human\Male\HumanMaleNakedPelvisSkin00_00.blp (128x64)
+[2026-07-16 13:09:04.564] [INFO ] Composite: placing 'Character\Human\Male\HumanMaleNakedPelvisSkin00_00.blp' (128x64) at (128,96) on 256x256 expected=128x64
+[2026-07-16 13:09:04.565] [INFO ] Composite texture created: 256x256 from 4 layers
+[2026-07-16 13:09:04.565] [INFO ] CharacterPreview: loaded 145 hair geoset mappings
+[2026-07-16 13:09:04.566] [INFO ] CharacterPreview: loaded 136 facial hair geoset mappings
+[2026-07-16 13:09:04.566] [INFO ] CharacterPreview: loaded Character\Human\Male\HumanMale.m2 skin=0 face=0 hair=0 hairColor=0 facial=0
+[2026-07-16 13:09:04.567] [INFO ] Loaded DBC: ItemDisplayInfo.dbc (29604 records)
+[2026-07-16 13:09:04.568] [INFO ] Auto-capture: entering world as Morphhero
+[2026-07-16 13:09:04.568] [INFO ] ========================================
+[2026-07-16 13:09:04.568] [INFO ]    ENTERING WORLD
+[2026-07-16 13:09:04.568] [INFO ] ========================================
+[2026-07-16 13:09:04.568] [INFO ] Character GUID: 0x1
+[2026-07-16 13:09:04.568] [INFO ] Character: Morphhero
+[2026-07-16 13:09:04.568] [INFO ] Level 1 Human Warrior
+[2026-07-16 13:09:04.568] [INFO ] Built CMSG_PLAYER_LOGIN packet
+[2026-07-16 13:09:04.568] [INFO ]   Character GUID: 0x1
+[2026-07-16 13:09:04.568] [INFO ] WS TX LOGIN opcode=0x3d payload=8 enc=yes
+[2026-07-16 13:09:04.568] [INFO ] CMSG_PLAYER_LOGIN sent, entering world...
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=2f 45 57 ce dec=0 9 80 4 size=9 payload=7 opcode=0x480 buffered=4838
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=4a 5e 99 63 dec=0 7 27 1 size=7 payload=5 opcode=0x127 buffered=4827
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=74 cc f5 62 dec=0 7 27 1 size=7 payload=5 opcode=0x127 buffered=4818
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=87 d7 29 ea dec=0 7 27 1 size=7 payload=5 opcode=0x127 buffered=4809
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=59 99 a fc dec=0 7 27 1 size=7 payload=5 opcode=0x127 buffered=4800
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=3a 3f 86 36 dec=0 7 27 1 size=7 payload=5 opcode=0x127 buffered=4791
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=34 5f 58 6a dec=0 7 27 1 size=7 payload=5 opcode=0x127 buffered=4782
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=8d 40 98 5f dec=0 7 27 1 size=7 payload=5 opcode=0x127 buffered=4773
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=36 0 87 87 dec=0 7 27 1 size=7 payload=5 opcode=0x127 buffered=4764
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=c1 f3 81 4d dec=0 7 27 1 size=7 payload=5 opcode=0x127 buffered=4755
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=ac 86 37 e3 dec=0 7 27 1 size=7 payload=5 opcode=0x127 buffered=4746
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=c6 9b d4 c2 dec=0 7 27 1 size=7 payload=5 opcode=0x127 buffered=4737
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=dd f4 b7 19 dec=0 7 27 1 size=7 payload=5 opcode=0x127 buffered=4728
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=49 5e c0 47 dec=0 7 27 1 size=7 payload=5 opcode=0x127 buffered=4719
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=b9 e4 55 a5 dec=0 7 27 1 size=7 payload=5 opcode=0x127 buffered=4710
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=68 7d 83 ca dec=0 2 4e 1 size=2 payload=0 opcode=0x14e buffered=4701
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=11 ab 1c a9 dec=0 e 29 3 size=14 payload=12 opcode=0x329 buffered=4697
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=54 80 61 1c dec=0 16 36 2 size=22 payload=20 opcode=0x236 buffered=4681
+[2026-07-16 13:09:04.582] [INFO ] WS HDR TRACE raw=6c 6d 41 1e dec=0 1f 9 2 size=31 payload=29 opcode=0x209 buffered=4657
+[2026-07-16 13:09:04.585] [INFO ] Vendor txn result (0x480): opType=1 result=1 slot/count=3 itemId=100 pendingBuybackSlot=-1 pendingBuyItemId=0 pendingBuyItemSlot=0
+[2026-07-16 13:09:04.585] [INFO ] Handling SMSG_LOGIN_VERIFY_WORLD
+[2026-07-16 13:09:04.585] [INFO ] Parsed SMSG_LOGIN_VERIFY_WORLD:
+[2026-07-16 13:09:04.585] [INFO ]   Map ID: 0
+[2026-07-16 13:09:04.585] [INFO ]   Position: (-8949.95, -132.493, 83.5295)
+[2026-07-16 13:09:04.585] [INFO ]   Orientation: 0 radians
+[2026-07-16 13:09:04.585] [INFO ] ========================================
+[2026-07-16 13:09:04.585] [INFO ]    SUCCESSFULLY ENTERED WORLD!
+[2026-07-16 13:09:04.585] [INFO ] ========================================
+[2026-07-16 13:09:04.585] [INFO ] Map ID: 0
+[2026-07-16 13:09:04.585] [INFO ] Position: (-8949.95, -132.493, 83.5295)
+[2026-07-16 13:09:04.585] [INFO ] Orientation: 0 radians
+[2026-07-16 13:09:04.585] [INFO ] Player is now in the game world
+[2026-07-16 13:09:04.585] [INFO ] Dismounted
+[2026-07-16 13:09:04.585] [INFO ] Online world entry: mapId=0 pos=(-8949.95, -132.493, 83.5295) initial=1
+[2026-07-16 13:09:04.585] [INFO ] Sent CMSG_SET_ACTIVE_MOVER for player 0x1
+[2026-07-16 13:09:04.585] [INFO ] autoJoinDefaultChannels: general=1 trade=1 localDefense=1 lfg=1 local=1
+[2026-07-16 13:09:04.585] [INFO ] Requesting to join channel: General
+[2026-07-16 13:09:04.585] [INFO ] Requesting to join channel: Trade
+[2026-07-16 13:09:04.585] [INFO ] Requesting to join channel: LocalDefense
+[2026-07-16 13:09:04.585] [INFO ] Requesting to join channel: LookingForGroup
+[2026-07-16 13:09:04.585] [INFO ] Requesting to join channel: Local
+[2026-07-16 13:09:04.585] [INFO ] Queued quest log resync for login (from server quest slots)
+[2026-07-16 13:09:04.585] [INFO ] Sent CMSG_QUERY_QUESTS_COMPLETED
+[2026-07-16 13:09:04.585] [INFO ] Auto-requested played time on login
+[2026-07-16 13:09:04.585] [INFO ] Pre-loading DBC caches during world entry...
+[2026-07-16 13:09:04.592] [INFO ] Loaded DBC: Spell.dbc (22357 records)
+[2026-07-16 13:09:04.592] [INFO ] Loaded DBC: SpellDuration.dbc (82 records)
+[2026-07-16 13:09:04.592] [INFO ] Trainer: Loaded 0 spell names from Spell.dbc
+[2026-07-16 13:09:04.593] [WARN ] DBC not found: CharTitles.dbc
+[2026-07-16 13:09:04.593] [INFO ] Loaded DBC: Faction.dbc (190 records)
+[2026-07-16 13:09:04.593] [INFO ] Faction.dbc: loaded 0 faction names, 54 with reputation tracking
+[2026-07-16 13:09:04.593] [INFO ] Loaded DBC: Map.dbc (44 records)
+[2026-07-16 13:09:04.593] [INFO ] Map.dbc: loaded 44 map names
+[2026-07-16 13:09:04.593] [INFO ] Loaded DBC: LFGDungeons.dbc (67 records)
+[2026-07-16 13:09:04.593] [INFO ] LFGDungeons.dbc: loaded 67 dungeon names
+[2026-07-16 13:09:04.593] [INFO ] Loaded DBC: AnimationData.dbc (208 records)
+[2026-07-16 13:09:04.593] [WARN ] AnimationData.dbc validation: 244 animation constants are absent from this client DBC (first=208 EMOTE_STATE_WORK_NO_SHEATHE, last=451 FLY_GUILD_CHAMPION_2); suppressing per-ID warnings
+[2026-07-16 13:09:04.593] [INFO ] AnimationData.dbc validation: 208 DBC records, 452 constants, 244 missing from DBC, 0 DBC-only IDs beyond constant range
+[2026-07-16 13:09:04.593] [INFO ] DBC cache pre-load complete in 7 ms
+[2026-07-16 13:09:04.593] [WARN ] SLOW queued packet handling: 8.12871ms
+[2026-07-16 13:09:04.593] [INFO ] Initializing loading screen (Vulkan/ImGui)
+[2026-07-16 13:09:04.593] [INFO ] Selected loading screen: assets/krayonload.png
+[2026-07-16 13:09:04.608] [INFO ] Loaded loading screen image: 1280x698
+[2026-07-16 13:09:04.609] [INFO ] Loading screen initialized
+[2026-07-16 13:09:04.610] [INFO ] Loaded Map.dbc map-name cache: 44 entries
+[2026-07-16 13:09:04.610] [INFO ] Loading online world terrain for map 'Azeroth' (ID 0)
+[2026-07-16 13:09:04.610] [INFO ] World preload: map mismatch (preloaded Monastery, entering Azeroth)
+[2026-07-16 13:09:04.610] [INFO ] World preload: cancelled (map=Monastery tile=[32,32])
+[2026-07-16 13:09:04.610] [INFO ] Camera reset to server position (online mode)
+[2026-07-16 13:09:04.610] [INFO ] Loaded DBC: FactionTemplate.dbc (314 records)
+[2026-07-16 13:09:04.610] [INFO ] Faction.dbc: 14 factions hostile to race 1
+[2026-07-16 13:09:04.610] [INFO ] Faction hostility for race 1 (FT 1): 185/314 hostile (friendGroup=0x3, enemyGroup=0xc)
+[2026-07-16 13:09:04.610] [INFO ] Respawning player model for new/changed character: guid=0x1
+[2026-07-16 13:09:04.610] [INFO ] Online player at render pos (-8949.95, -132.493, 83.5295)
+[2026-07-16 13:09:04.611] [INFO ] Loading ADT tile [32,48] from canonical (-132.493, -8949.95, 83.5295)
+[2026-07-16 13:09:04.611] [INFO ] Loading test terrain: World\Maps\Azeroth\Azeroth_32_48.adt
+[2026-07-16 13:09:04.611] [INFO ] Initializing renderers for map: Azeroth
+[2026-07-16 13:09:04.611] [INFO ] Discovered custom zone: demozone in custom_zones/demozone
+[2026-07-16 13:09:04.611] [INFO ] === Custom Zones Available ===
+[2026-07-16 13:09:04.611] [INFO ]   demozone (custom_zones/demozone) [NPCs] [Quests]
+[2026-07-16 13:09:04.611] [INFO ] ==============================
+[2026-07-16 13:09:04.611] [INFO ] Initializing terrain renderer (Vulkan)
+[2026-07-16 13:09:04.613] [INFO ] Terrain texture cache budget: 4096 MB
+[2026-07-16 13:09:04.619] [INFO ] Terrain mega buffers: VB=66MB IB=24MB indirect=160KB
+[2026-07-16 13:09:04.619] [INFO ] Terrain renderer initialized (Vulkan)
+[2026-07-16 13:09:04.620] [INFO ] TerrainRenderer shadow pipeline initialized
+[2026-07-16 13:09:04.620] [INFO ] Initializing water renderer (Vulkan)
+[2026-07-16 13:09:04.620] [INFO ] Water reflection resources created (512x512)
+[2026-07-16 13:09:04.622] [INFO ] Water renderer initialized (Vulkan)
+[2026-07-16 13:09:04.622] [INFO ] VkRenderTarget created (768x768)
+[2026-07-16 13:09:04.624] [INFO ] Minimap initialized (200x200 screen, 768x768 composite)
+[2026-07-16 13:09:04.624] [INFO ] VkRenderTarget created (1024x768)
+[2026-07-16 13:09:04.625] [INFO ] CompositeRenderer initialized (1024x768 composite)
+[2026-07-16 13:09:04.625] [INFO ] Initializing M2 renderer (Vulkan, 6 anim threads)...
+[2026-07-16 13:09:04.627] [INFO ] M2Renderer: HiZ occlusion cull pipeline created
+[2026-07-16 13:09:04.630] [INFO ] M2 texture cache budget: 4096 MB
+[2026-07-16 13:09:04.630] [INFO ] M2 model cache limit: 6000
+[2026-07-16 13:09:04.630] [INFO ] M2 renderer initialized (Vulkan)
+[2026-07-16 13:09:04.630] [INFO ] Initializing WMO renderer (Vulkan)...
+[2026-07-16 13:09:04.630] [INFO ] WMO cull threads: 3
+[2026-07-16 13:09:04.632] [INFO ] WMO texture cache budget: 8192 MB
+[2026-07-16 13:09:04.632] [INFO ] WMO model cache limit: 4000
+[2026-07-16 13:09:04.632] [INFO ] WMO renderer initialized (Vulkan)
+[2026-07-16 13:09:04.632] [INFO ] WMORenderer shadow pipeline initialized
+[2026-07-16 13:09:04.632] [INFO ] M2Renderer shadow pipeline initialized
+[2026-07-16 13:09:04.632] [INFO ] Initializing character renderer (Vulkan)...
+[2026-07-16 13:09:04.632] [INFO ] Character anim threads: 3
+[2026-07-16 13:09:04.633] [INFO ] Character texture cache budget: 4096 MB
+[2026-07-16 13:09:04.633] [INFO ] Character renderer initialized (Vulkan)
+[2026-07-16 13:09:04.634] [INFO ] CharacterRenderer shadow pipeline initialized
+[2026-07-16 13:09:04.634] [INFO ] Terrain tile cache budget: 1946 MB (dynamic)
+[2026-07-16 13:09:04.634] [INFO ] Terrain worker thread started
+[2026-07-16 13:09:04.634] [INFO ] Previous message repeated 6 times
+[2026-07-16 13:09:04.634] [INFO ] Terrain manager initialized (async loading enabled)
+[2026-07-16 13:09:04.634] [INFO ]   Map: Azeroth
+[2026-07-16 13:09:04.634] [INFO ]   Load radius: 6 tiles
+[2026-07-16 13:09:04.634] [INFO ]   Unload radius: 9 tiles
+[2026-07-16 13:09:04.634] [INFO ]   Workers: 8
+[2026-07-16 13:09:04.634] [INFO ] Music manager initialized
+[2026-07-16 13:09:04.634] [INFO ] Terrain worker thread started
+[2026-07-16 13:09:04.636] [INFO ] Footsteps stone: loaded 10 clips
+[2026-07-16 13:09:04.638] [INFO ] Footsteps dirt: loaded 9 clips
+[2026-07-16 13:09:04.640] [INFO ] Footsteps grass: loaded 5 clips
+[2026-07-16 13:09:04.641] [INFO ] Footsteps wood: loaded 8 clips
+[2026-07-16 13:09:04.643] [INFO ] Footsteps snow: loaded 5 clips
+[2026-07-16 13:09:04.643] [INFO ] Footstep manager initialized (37 clips)
+[2026-07-16 13:09:04.648] [INFO ] Activity SFX loaded: jump=0 splash=8 swimLoop=0
+[2026-07-16 13:09:04.682] [INFO ] Mount family 10: 1 move, 3 jump, 3 land, 0 idle
+[2026-07-16 13:09:04.682] [INFO ] Mount family 9: 0 move, 3 jump, 3 land, 0 idle
+[2026-07-16 13:09:04.682] [INFO ] Mount family 8: 2 move, 3 jump, 1 land, 1 idle
+[2026-07-16 13:09:04.682] [INFO ] Mount family 7: 1 move, 3 jump, 3 land, 1 idle
+[2026-07-16 13:09:04.682] [INFO ] Mount family 5: 1 move, 3 jump, 3 land, 1 idle
+[2026-07-16 13:09:04.682] [INFO ] Mount family 4: 1 move, 4 jump, 3 land, 1 idle
+[2026-07-16 13:09:04.682] [INFO ] Mount family 2: 2 move, 3 jump, 3 land, 1 idle
+[2026-07-16 13:09:04.682] [INFO ] Mount family 3: 0 move, 0 jump, 0 land, 3 idle
+[2026-07-16 13:09:04.682] [INFO ] Mount family 1: 1 move, 3 jump, 2 land, 2 idle
+[2026-07-16 13:09:04.682] [INFO ] Mount sound manager initialized (71 clips, 9 mount families)
+[2026-07-16 13:09:04.682] [INFO ] === Probing for NPC voice files (.wav format) ===
+[2026-07-16 13:09:04.682] [INFO ]   Sound\Creature\HumanMaleStandardNPC\HumanMaleStandardNPCGreetings01.wav: EXISTS
+[2026-07-16 13:09:04.682] [INFO ]   Sound\Creature\HumanFemaleStandardNPC\HumanFemaleStandardNPCGreeting01.wav: EXISTS
+[2026-07-16 13:09:04.682] [INFO ]   Sound\Creature\DwarfMaleStandardNPC\DwarfMaleStandardNPCGreeting01.wav: EXISTS
+[2026-07-16 13:09:04.682] [INFO ]   Sound\Creature\OrcMaleStandardNPC\OrcMaleStandardNPCGreeting01.wav: EXISTS
+[2026-07-16 13:09:04.682] [INFO ] ===================================
+[2026-07-16 13:09:04.829] [INFO ] NPC voice manager initialized (294 voice clips)
+[2026-07-16 13:09:04.829] [INFO ] Loaded DBC: ZoneMusic.dbc (99 records)
+[2026-07-16 13:09:04.829] [INFO ] Loaded DBC: SoundEntries.dbc (4623 records)
+[2026-07-16 13:09:04.830] [INFO ] Zone music enriched from DBC: 447 zones, 1901 paths added
+[2026-07-16 13:09:04.830] [INFO ] Camera reset to server position (online mode)
+[2026-07-16 13:09:04.830] [INFO ] Enqueuing initial tile [32,48] via terrain manager
+[2026-07-16 13:09:04.830] [INFO ] Test terrain loaded successfully!
+[2026-07-16 13:09:04.830] [INFO ]   Chunks: 0
+[2026-07-16 13:09:04.830] [INFO ]   Triangles: 0
+[2026-07-16 13:09:04.830] [INFO ] Online world terrain loading initiated
+[2026-07-16 13:09:04.831] [INFO ] MCVT height range: [-87.5868, 0] (heights[0]=0 heights[8]=-34.2939 heights[136]=-68.5482 heights[144]=-87.5868)
+[2026-07-16 13:09:04.831] [INFO ] MCLQ[13]: type=0 height=[143.989,143.989]
+[2026-07-16 13:09:04.831] [INFO ] MCLQ[14]: type=0 height=[143.989,143.989]
+[2026-07-16 13:09:04.831] [INFO ] MCLQ[15]: type=0 height=[143.989,143.989]
+[2026-07-16 13:09:04.831] [INFO ] MCLQ[30]: type=0 height=[143.989,143.989]
+[2026-07-16 13:09:04.831] [INFO ] MCLQ[31]: type=0 height=[143.989,143.989]
+[2026-07-16 13:09:04.831] [INFO ] Terrain chunk: tile(32,48) ix=0 iy=0 worldXY=(-8533.33,0,236.704) mcnk=(-8533.33,0,236.704)
+[2026-07-16 13:09:04.831] [INFO ] Terrain mesh debug: 145 vertices, 768 indices (256 triangles)
+[2026-07-16 13:09:04.831] [INFO ] Index range: [0, 144] (expected [0, 144])
+[2026-07-16 13:09:04.831] [INFO ] Terrain chunk: tile(32,48) ix=1 iy=0 worldXY=(-8533.33,-33.3333,202.411) mcnk=(-8533.33,-33.334,202.411)
+[2026-07-16 13:09:04.831] [INFO ] Terrain chunk: tile(32,48) ix=2 iy=0 worldXY=(-8533.33,-66.6667,246.93) mcnk=(-8533.33,-66.666,246.93)
+[2026-07-16 13:09:04.831] [INFO ] Terrain chunk: tile(32,48) ix=3 iy=0 worldXY=(-8533.33,-100,242.455) mcnk=(-8533.33,-100,242.455)
+[2026-07-16 13:09:04.831] [INFO ] Terrain chunk: tile(32,48) ix=4 iy=0 worldXY=(-8533.33,-133.333,178.916) mcnk=(-8533.33,-133.334,178.916)
+[2026-07-16 13:09:04.831] [INFO ] Terrain holes: skipped 8 quads due to hole mask (holes=0xc000)
+[2026-07-16 13:09:04.832] [INFO ]   Texture 0: type=1 name=''
+[2026-07-16 13:09:04.832] [INFO ]   Texture 1: type=6 name=''
+[2026-07-16 13:09:04.832] [INFO ]   Texture 2: type=2 name=''
+[2026-07-16 13:09:04.832] [INFO ] Appearance: skin=0 face=0 hairStyle=0 hairColor=0
+[2026-07-16 13:09:04.832] [INFO ] CharSections.dbc loaded: 3671 records
+[2026-07-16 13:09:04.832] [INFO ]   DBC body skin: Character\Human\Male\HumanMaleSkin00_00.blp (skin=0)
+[2026-07-16 13:09:04.832] [INFO ]   DBC face lower: Character\Human\Male\HumanMaleFaceLower00_00.blp
+[2026-07-16 13:09:04.832] [INFO ]   DBC face upper: Character\Human\Male\HumanMaleFaceUpper00_00.blp
+[2026-07-16 13:09:04.832] [INFO ]   DBC underwear texture: Character\Human\Male\HumanMaleNakedPelvisSkin00_00.blp
+[2026-07-16 13:09:04.832] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-16 13:09:04.833] [INFO ] Composite: base layer 256x256 from Character\Human\Male\HumanMaleSkin00_00.blp
+[2026-07-16 13:09:04.833] [INFO ] Composite: overlay Character\Human\Male\HumanMaleFaceLower00_00.blp (128x64)
+[2026-07-16 13:09:04.833] [INFO ] Composite: placing 'Character\Human\Male\HumanMaleFaceLower00_00.blp' (128x64) at (0,192) on 256x256 expected=128x64
+[2026-07-16 13:09:04.833] [INFO ] Composite: overlay Character\Human\Male\HumanMaleFaceUpper00_00.blp (128x32)
+[2026-07-16 13:09:04.833] [INFO ] Composite: placing 'Character\Human\Male\HumanMaleFaceUpper00_00.blp' (128x32) at (0,160) on 256x256 expected=128x32
+[2026-07-16 13:09:04.833] [INFO ] Composite: overlay Character\Human\Male\HumanMaleNakedPelvisSkin00_00.blp (128x64)
+[2026-07-16 13:09:04.833] [INFO ] Composite: placing 'Character\Human\Male\HumanMaleNakedPelvisSkin00_00.blp' (128x64) at (128,96) on 256x256 expected=128x64
+[2026-07-16 13:09:04.834] [INFO ] Composite texture created: 256x256 from 4 layers
+[2026-07-16 13:09:04.834] [INFO ] Replaced type-1 texture slot 0 with composited body+face+underwear
+[2026-07-16 13:09:04.834] [INFO ] Cloak texture slot: 2
+[2026-07-16 13:09:04.834] [INFO ] Loaded character model: Character\Human\Male\HumanMale.m2 (3159 verts, 119 bones, 143 anims, 11319 indices, 56 batches
+[2026-07-16 13:09:04.835] [INFO ] Third-person camera enabled
+[2026-07-16 13:09:04.835] [INFO ] Spawned player character at (-8949, -132, 83)
+[2026-07-16 13:09:04.835] [INFO ] Loaded 1 jump clips for HumanMale
+[2026-07-16 13:09:04.840] [INFO ] Combat vocals for HumanMale: attack=3 wound=3 woundCrit=2 death=1
+[2026-07-16 13:09:04.840] [INFO ]   First attack: Sound\Character\PlayerExertions\HumanMaleFinal\HumanMaleMainAttackA.wav
+[2026-07-16 13:09:04.840] [INFO ]   First wound: Sound\Character\PlayerExertions\HumanMaleFinal\HumanMaleMainWoundA.wav
+[2026-07-16 13:09:04.840] [INFO ] Activity SFX voice profile (explicit): Human|Human|M jump clips=1 swim clips=10 hardLand clips=0 attackGrunt clips=3 wound clips=3 death clips=1
+[2026-07-16 13:09:04.844] [INFO ] Loaded DBC: GroundEffectTexture.dbc (12742 records)
+[2026-07-16 13:09:04.844] [INFO ] Loaded DBC: GroundEffectDoodad.dbc (443 records)
+[2026-07-16 13:09:04.845] [INFO ] Ground clutter tables loaded: 12742 effects, 408 doodad models
+[2026-07-16 13:09:04.845] [INFO ] Ground clutter: forcing proxy model World\NoDXT\Detail\ElwGra01.m2
+[2026-07-16 13:09:04.845] [INFO ] Ground clutter tile [31,47] added=40 attempts=0 fallbackAdded=40 baselineAdded=0 roadRejected=0
+[2026-07-16 13:09:04.849] [INFO ] Ground clutter tile [31,48] added=40 attempts=0 fallbackAdded=40 baselineAdded=0 roadRejected=0
+[2026-07-16 13:09:04.851] [INFO ] Ground clutter tile [33,47] added=40 attempts=0 fallbackAdded=40 baselineAdded=0 roadRejected=3
+[2026-07-16 13:09:04.852] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynndirtbase.png (256x256)
+[2026-07-16 13:09:04.852] [INFO ] Ground clutter tile [32,47] added=40 attempts=0 fallbackAdded=40 baselineAdded=0 roadRejected=0
+[2026-07-16 13:09:04.855] [INFO ] Ground clutter tile [33,48] added=40 attempts=0 fallbackAdded=40 baselineAdded=0 roadRejected=0
+[2026-07-16 13:09:04.856] [INFO ] Ground clutter tile [32,48] added=40 attempts=0 fallbackAdded=40 baselineAdded=0 roadRejected=0
+[2026-07-16 13:09:04.858] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynndirtbase.png (256x256)
+[2026-07-16 13:09:04.863] [INFO ] Ground clutter tile [32,49] added=40 attempts=0 fallbackAdded=40 baselineAdded=0 roadRejected=3
+[2026-07-16 13:09:04.869] [INFO ] Ground clutter tile [31,49] added=40 attempts=0 fallbackAdded=40 baselineAdded=0 roadRejected=3
+[2026-07-16 13:09:04.871] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:04.881] [INFO ] Water: Loaded 1 surfaces from tile [33,48] (1 groups), total surfaces: 1
+[2026-07-16 13:09:04.881] [INFO ] Water: tile [33,48] added 1 surfaces (total: 1)
+[2026-07-16 13:09:04.884] [INFO ] Ground clutter tile [33,49] added=40 attempts=0 fallbackAdded=40 baselineAdded=0 roadRejected=0
+[2026-07-16 13:09:04.915] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:04.916] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynncobblestonebase.png (256x256)
+[2026-07-16 13:09:04.930] [INFO ] Backfilled 30 normal/height maps (135 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:04.931] [INFO ] Ground clutter tile [32,50] added=40 attempts=0 fallbackAdded=40 baselineAdded=0 roadRejected=8
+[2026-07-16 13:09:04.950] [INFO ] Water: Loaded 7 surfaces from tile [33,49] (4 groups), total surfaces: 8
+[2026-07-16 13:09:04.950] [INFO ] Water: tile [33,49] added 7 surfaces (total: 8)
+[2026-07-16 13:09:04.950] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:04.952] [INFO ] Ground clutter tile [32,46] added=40 attempts=0 fallbackAdded=40 baselineAdded=0 roadRejected=0
+[2026-07-16 13:09:04.957] [INFO ] Ground clutter tile [34,48] added=40 attempts=0 fallbackAdded=40 baselineAdded=0 roadRejected=0
+[2026-07-16 13:09:04.958] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:04.960] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynncobblestonebase.png (256x256)
+[2026-07-16 13:09:04.969] [INFO ] Backfilled 20 normal/height maps (35 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:04.969] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:04.979] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynndirtbase.png (256x256)
+[2026-07-16 13:09:04.997] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:04.998] [INFO ] Previous message repeated 1 times
+[2026-07-16 13:09:04.998] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynncobblestonebase.png (256x256)
+[2026-07-16 13:09:05.000] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.001] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynncobblestonebase.png (256x256)
+[2026-07-16 13:09:05.011] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.012] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynncobblestonebase.png (256x256)
+[2026-07-16 13:09:05.018] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.020] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynncobblestonebase.png (256x256)
+[2026-07-16 13:09:05.021] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.022] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynncobblestonebase.png (256x256)
+[2026-07-16 13:09:05.040] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.064] [INFO ] Previous message repeated 1 times
+[2026-07-16 13:09:05.064] [INFO ] Backfilled 46 normal/height maps (376 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:05.070] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.091] [INFO ] Previous message repeated 1 times
+[2026-07-16 13:09:05.091] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynncobblestonebase.png (256x256)
+[2026-07-16 13:09:05.126] [INFO ] Water: Loaded 1 surfaces from tile [32,50] (1 groups), total surfaces: 10
+[2026-07-16 13:09:05.126] [INFO ] Water: tile [32,50] added 1 surfaces (total: 10)
+[2026-07-16 13:09:05.158] [INFO ] Backfilled 34 normal/height maps (42 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:05.174] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.175] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynncobblestonebase.png (256x256)
+[2026-07-16 13:09:05.177] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.195] [INFO ] Water: Loaded 1 surfaces from tile [34,48] (1 groups), total surfaces: 11
+[2026-07-16 13:09:05.195] [INFO ] Water: tile [34,48] added 1 surfaces (total: 11)
+[2026-07-16 13:09:05.197] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.206] [INFO ] Backfilled 12 normal/height maps (20 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:05.211] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.213] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynncobblestonebase.png (256x256)
+[2026-07-16 13:09:05.221] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.237] [INFO ] Water: Loaded 6 surfaces from tile [32,47] (3 groups), total surfaces: 17
+[2026-07-16 13:09:05.237] [INFO ] Water: tile [32,47] added 6 surfaces (total: 17)
+[2026-07-16 13:09:05.384] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.415] [INFO ] Previous message repeated 1 times
+[2026-07-16 13:09:05.415] [INFO ] Backfilled 131 normal/height maps (1423 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:05.429] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.457] [INFO ] Water: Loaded 1 surfaces from tile [31,48] (1 groups), total surfaces: 22
+[2026-07-16 13:09:05.457] [INFO ] Water: tile [31,48] added 1 surfaces (total: 22)
+[2026-07-16 13:09:05.462] [INFO ] Backfilled 10 normal/height maps (12 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:05.522] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.523] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynncobblestonebase.png (256x256)
+[2026-07-16 13:09:05.539] [INFO ] PNG override loaded: custom_zones/textures/tileset/elwynn/elwynngrassbase.png (256x256)
+[2026-07-16 13:09:05.547] [INFO ] Water: Loaded 12 surfaces from tile [31,49] (8 groups), total surfaces: 35
+[2026-07-16 13:09:05.547] [INFO ] Water: tile [31,49] added 12 surfaces (total: 35)
+[2026-07-16 13:09:05.573] [INFO ] Backfilled 3 normal/height maps (4 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:05.623] [INFO ] Water: Loaded 12 surfaces from tile [32,49] (8 groups), total surfaces: 47
+[2026-07-16 13:09:05.623] [INFO ] Water: tile [32,49] added 12 surfaces (total: 47)
+[2026-07-16 13:09:05.762] [INFO ] Water: Loaded 7 surfaces from tile [33,50] (5 groups), total surfaces: 54
+[2026-07-16 13:09:05.762] [INFO ] Water: tile [33,50] added 7 surfaces (total: 54)
+[2026-07-16 13:09:05.781] [INFO ] Backfilled 2 normal/height maps (2 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:05.841] [INFO ] Water: Loaded 4 surfaces from tile [32,48] (4 groups), total surfaces: 58
+[2026-07-16 13:09:05.841] [INFO ] Water: tile [32,48] added 4 surfaces (total: 58)
+[2026-07-16 13:09:05.871] [INFO ] Backfilled 27 normal/height maps (115 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:05.929] [INFO ] Water: Loaded 19 surfaces from tile [34,49] (14 groups), total surfaces: 77
+[2026-07-16 13:09:05.929] [INFO ] Water: tile [34,49] added 19 surfaces (total: 77)
+[2026-07-16 13:09:05.950] [INFO ] Backfilled 2 normal/height maps (2 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:05.985] [INFO ] Water: Loaded 1 surfaces from tile [30,48] (1 groups), total surfaces: 78
+[2026-07-16 13:09:05.985] [INFO ] Water: tile [30,48] added 1 surfaces (total: 78)
+[2026-07-16 13:09:06.117] [INFO ] Water: Loaded 13 surfaces from tile [31,50] (9 groups), total surfaces: 91
+[2026-07-16 13:09:06.117] [INFO ] Water: tile [31,50] added 13 surfaces (total: 91)
+[2026-07-16 13:09:06.146] [INFO ] Backfilled 19 normal/height maps (37 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:06.154] [WARN ] Main-loop stall detected (1570ms) — requesting mouse capture release
+[2026-07-16 13:09:06.284] [INFO ] Water: Loaded 12 surfaces from tile [33,46] (7 groups), total surfaces: 103
+[2026-07-16 13:09:06.285] [INFO ] Water: tile [33,46] added 12 surfaces (total: 103)
+[2026-07-16 13:09:06.302] [INFO ] Backfilled 9 normal/height maps (10 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:06.389] [INFO ] Water: Loaded 14 surfaces from tile [34,50] (10 groups), total surfaces: 117
+[2026-07-16 13:09:06.389] [INFO ] Water: tile [34,50] added 14 surfaces (total: 117)
+[2026-07-16 13:09:06.393] [INFO ] Backfilled 3 normal/height maps (3 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:06.478] [INFO ] Backfilled 14 normal/height maps (24 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:06.647] [INFO ] Water: Loaded 21 surfaces from tile [30,49] (14 groups), total surfaces: 138
+[2026-07-16 13:09:06.647] [INFO ] Water: tile [30,49] added 21 surfaces (total: 138)
+[2026-07-16 13:09:06.656] [INFO ] Backfilled 1 normal/height maps (1 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:06.866] [INFO ] Water: Loaded 9 surfaces from tile [30,50] (6 groups), total surfaces: 147
+[2026-07-16 13:09:06.866] [INFO ] Water: tile [30,50] added 9 surfaces (total: 147)
+[2026-07-16 13:09:06.882] [INFO ] Backfilled 10 normal/height maps (39 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:06.990] [INFO ] Water: Loaded 1 surfaces from tile [32,51] (1 groups), total surfaces: 148
+[2026-07-16 13:09:06.990] [INFO ] Water: tile [32,51] added 1 surfaces (total: 148)
+[2026-07-16 13:09:06.999] [INFO ] Backfilled 7 normal/height maps (7 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:07.193] [INFO ] Backfilled 5 normal/height maps (19 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:07.386] [INFO ] Backfilled 3 normal/height maps (3 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:07.443] [INFO ] Water: Loaded 1 surfaces from tile [29,48] (1 groups), total surfaces: 153
+[2026-07-16 13:09:07.443] [INFO ] Water: tile [29,48] added 1 surfaces (total: 153)
+[2026-07-16 13:09:07.563] [INFO ] Water: Loaded 6 surfaces from tile [34,46] (3 groups), total surfaces: 159
+[2026-07-16 13:09:07.563] [INFO ] Water: tile [34,46] added 6 surfaces (total: 159)
+[2026-07-16 13:09:07.595] [INFO ] Backfilled 24 normal/height maps (58 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:07.779] [INFO ] Water: Loaded 1 surfaces from tile [35,47] (1 groups), total surfaces: 160
+[2026-07-16 13:09:07.779] [INFO ] Water: tile [35,47] added 1 surfaces (total: 160)
+[2026-07-16 13:09:07.786] [INFO ] Backfilled 5 normal/height maps (6 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:07.953] [INFO ] Water: Loaded 1 surfaces from tile [29,49] (1 groups), total surfaces: 161
+[2026-07-16 13:09:07.953] [INFO ] Water: tile [29,49] added 1 surfaces (total: 161)
+[2026-07-16 13:09:07.956] [INFO ] Backfilled 8 normal/height maps (8 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:08.318] [INFO ] Water: Loaded 1 surfaces from tile [29,46] (1 groups), total surfaces: 162
+[2026-07-16 13:09:08.318] [INFO ] Water: tile [29,46] added 1 surfaces (total: 162)
+[2026-07-16 13:09:08.488] [INFO ] Water: Loaded 1 surfaces from tile [35,49] (1 groups), total surfaces: 163
+[2026-07-16 13:09:08.488] [INFO ] Water: tile [35,49] added 1 surfaces (total: 163)
+[2026-07-16 13:09:08.497] [INFO ] Backfilled 3 normal/height maps (14 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:08.755] [INFO ] Water: Loaded 1 surfaces from tile [29,47] (1 groups), total surfaces: 164
+[2026-07-16 13:09:08.755] [INFO ] Water: tile [29,47] added 1 surfaces (total: 164)
+[2026-07-16 13:09:08.827] [INFO ] Water: Loaded 1 surfaces from tile [31,51] (1 groups), total surfaces: 165
+[2026-07-16 13:09:08.827] [INFO ] Water: tile [31,51] added 1 surfaces (total: 165)
+[2026-07-16 13:09:08.843] [INFO ] Backfilled 13 normal/height maps (34 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:08.967] [INFO ] Water: Loaded 3 surfaces from tile [34,51] (2 groups), total surfaces: 168
+[2026-07-16 13:09:08.967] [INFO ] Water: tile [34,51] added 3 surfaces (total: 168)
+[2026-07-16 13:09:08.992] [INFO ] Backfilled 25 normal/height maps (29 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:09.457] [INFO ] Water: Loaded 7 surfaces from tile [35,50] (4 groups), total surfaces: 175
+[2026-07-16 13:09:09.457] [INFO ] Water: tile [35,50] added 7 surfaces (total: 175)
+[2026-07-16 13:09:09.631] [INFO ] Water: Loaded 1 surfaces from tile [29,50] (1 groups), total surfaces: 176
+[2026-07-16 13:09:09.631] [INFO ] Water: tile [29,50] added 1 surfaces (total: 176)
+[2026-07-16 13:09:09.636] [INFO ] Backfilled 2 normal/height maps (4 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:10.056] [INFO ] Previous message repeated 1 times
+[2026-07-16 13:09:10.056] [INFO ] Backfilled 4 normal/height maps (6 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:10.254] [INFO ] Water: Loaded 1 surfaces from tile [30,51] (1 groups), total surfaces: 177
+[2026-07-16 13:09:10.254] [INFO ] Water: tile [30,51] added 1 surfaces (total: 177)
+[2026-07-16 13:09:10.453] [INFO ] Backfilled 14 normal/height maps (103 descriptor sets rebound) for deferred WMO textures
+[2026-07-16 13:09:10.502] [INFO ] Online terrain streaming complete: 49 tiles loaded
+[2026-07-16 13:09:10.503] [INFO ] No existing floor cache for map: Azeroth
+[2026-07-16 13:09:10.503] [INFO ] Pre-computing floor cache for 111 WMO instances...
+[2026-07-16 13:09:10.567] [INFO ] Floor cache precompute complete: 893109 samples checked, 1132 new entries, total 1132
+[2026-07-16 13:09:10.567] [INFO ] Camera reset to server position (online mode)
+[2026-07-16 13:09:10.567] [INFO ] Spawned Deeprun portal visual map=0 canonical=(-1330.46, -4840.26, 503.85)
+[2026-07-16 13:09:10.567] [INFO ] Spawned Deeprun portal visual map=0 canonical=(514.03, -8346.46, 97.6)
+[2026-07-16 13:09:10.568] [INFO ] Handling SMSG_MOTD
+[2026-07-16 13:09:10.568] [INFO ] Parsed SMSG_MOTD: 2 line(s)
+[2026-07-16 13:09:10.568] [INFO ] ========================================
+[2026-07-16 13:09:10.568] [INFO ]    MESSAGE OF THE DAY
+[2026-07-16 13:09:10.568] [INFO ] ========================================
+[2026-07-16 13:09:10.568] [INFO ] Welcome to an AzerothCore server.
+[2026-07-16 13:09:10.569] [INFO ] |cffFF4A2DThis server runs on AzerothCore|r |cff3CE7FFwww.azerothcore.org|r
+[2026-07-16 13:09:10.569] [INFO ] ========================================
+[2026-07-16 13:09:10.569] [INFO ] Bindpoint set: mapId=0 pos=(-132.493, -8949.95, 83.5312)
+[2026-07-16 13:09:10.570] [INFO ] Loaded DBC: Talent.dbc (432 records)
+[2026-07-16 13:09:10.570] [INFO ] Loaded 432 talents from Talent.dbc
+[2026-07-16 13:09:10.570] [INFO ] Loaded DBC: TalentTab.dbc (27 records)
+[2026-07-16 13:09:10.570] [INFO ]   Tab 261: Elemental (classMask=0x0)
+[2026-07-16 13:09:10.570] [INFO ]   Tab 283: Balance (classMask=0x0)
+[2026-07-16 13:09:10.570] [INFO ]   Tab 382: Holy (classMask=0x0)
+[2026-07-16 13:09:10.570] [INFO ]   Tab 81: Arcane (classMask=0x0)
+[2026-07-16 13:09:10.570] [INFO ]   Tab 182: Assassination (classMask=0x0)
+[2026-07-16 13:09:10.570] [INFO ]   Tab 41: Fire (classMask=0x0)
+[2026-07-16 13:09:10.570] [INFO ]   Tab 201: Discipline (classMask=0x0)
+[2026-07-16 13:09:10.570] [INFO ]   Tab 161: Arms (classMask=0x0)
+[2026-07-16 13:09:10.570] [INFO ]   Tab 302: Affliction (classMask=0x0)
+[2026-07-16 13:09:10.570] [INFO ]   Tab 361: Beast Mastery (classMask=0x0)
+[2026-07-16 13:09:10.570] [INFO ] Loaded 27 talent tabs from TalentTab.dbc
+[2026-07-16 13:09:10.570] [INFO ] handleTalentsInfo: unspent=0 groups=1 active=0 learned=0
+[2026-07-16 13:09:10.570] [INFO ] Initial spells parsed: 54 spells, 0 cooldowns
+[2026-07-16 13:09:10.570] [INFO ] Loaded DBC: SkillLine.dbc (123 records)
+[2026-07-16 13:09:10.570] [INFO ] GameHandler: Loaded 123 skill line names
+[2026-07-16 13:09:10.571] [INFO ] Loaded DBC: SkillLineAbility.dbc (5072 records)
+[2026-07-16 13:09:10.571] [INFO ] Trainer: Loaded 4753 skill line abilities
+[2026-07-16 13:09:10.571] [INFO ] Learned 55 spells
+[2026-07-16 13:09:10.572] [INFO ] Entered zone: Elwynn Forest
+[2026-07-16 13:09:10.572] [INFO ] AmbientSoundManager: Zone changed from 0 to 1
+[2026-07-16 13:09:10.575] [INFO ] SpellEffect: first particle for 'FountainParticles' pos=(-9035.34,-46.9437,88.397) rate=100 life=1 bone=3 boneCount=6 globalSeqs=4
+[2026-07-16 13:09:10.680] [INFO ] Unlearning 0 spells
+[2026-07-16 13:09:10.680] [INFO ] SMSG_ACTION_BUTTONS: populated action bar from server
+[2026-07-16 13:09:10.680] [WARN ] DBC not found: Achievement.dbc
+[2026-07-16 13:09:10.680] [INFO ] SMSG_ALL_ACHIEVEMENT_DATA: loaded 0 achievements, 17 criteria
+[2026-07-16 13:09:10.680] [INFO ] SMSG_EQUIPMENT_SET_LIST: 0 equipment sets received
+[2026-07-16 13:09:10.680] [INFO ] Server time: gameTime=4.42754e+08s, timeSpeed=0.0166667
+[2026-07-16 13:09:10.680] [INFO ]   (1 game day = 1 real minutes)
+[2026-07-16 13:09:10.680] [INFO ] SMSG_SET_FORCED_REACTIONS: 0 faction overrides
+[2026-07-16 13:09:10.680] [INFO ]   Transport flags detected: 0x252 (TRANSPORT=1, POSITION=0, ROTATION=1, STATIONARY=1)
+[2026-07-16 13:09:10.681] [INFO ] Previous message repeated 10 times
+[2026-07-16 13:09:10.681] [INFO ] Detected transport GameObject: 0x1fc0000000000011 entry=190536 displayId=7446 pos=(1424.7, -8288.82, 0)
+[2026-07-16 13:09:10.681] [INFO ] Detected transport GameObject: 0x1fc0000000000001 entry=176495 displayId=3031 pos=(211.838, -12406.9, 49.6984)
+[2026-07-16 13:09:10.681] [INFO ] Detected transport GameObject: 0xf120000000000001 entry=20656 displayId=462 pos=(240.656, 1553.3, 55.3952)
+[2026-07-16 13:09:10.681] [INFO ] Detected transport GameObject: 0xf120000000000005 entry=20655 displayId=455 pos=(240.773, 1544.24, -40.7835)
+[2026-07-16 13:09:10.681] [INFO ] Detected transport GameObject: 0xf120000000000008 entry=20652 displayId=455 pos=(188.644, 1595.26, -40.7835)
+[2026-07-16 13:09:10.681] [INFO ] Detected transport GameObject: 0xf120000000000002 entry=20653 displayId=462 pos=(197.706, 1595.38, 55.3952)
+[2026-07-16 13:09:10.681] [INFO ] Detected transport GameObject: 0xf120000000000006 entry=20657 displayId=462 pos=(240.826, 1533.88, -32.3473)
+[2026-07-16 13:09:10.681] [INFO ] Detected transport GameObject: 0xf120000000000007 entry=20654 displayId=462 pos=(178.693, 1595.21, -40.5223)
+[2026-07-16 13:09:10.681] [INFO ] Detected transport GameObject: 0xf120000000000003 entry=20649 displayId=455 pos=(291.8, 1596.15, 14.6822)
+[2026-07-16 13:09:10.681] [INFO ] Detected transport GameObject: 0xf120000000000004 entry=20651 displayId=462 pos=(302.401, 1596.21, -40.6645)
+[2026-07-16 13:09:10.681] [INFO ] Detected transport GameObject: 0xf120000000000009 entry=20650 displayId=462 pos=(282.738, 1596.04, 55.3952)
+[2026-07-16 13:09:10.681] [INFO ] queryPlayerName: sending CMSG_NAME_QUERY for guid=0x1
+[2026-07-16 13:09:10.681] [INFO ] Detected inventory field base: equip=324 pack=370
+[2026-07-16 13:09:10.681] [INFO ] Quest log resync from server slots: server=1 localBefore=0 removed=0 added=1 markedComplete=1
+[2026-07-16 13:09:10.681] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-16 13:09:10.683] [INFO ] TransportManager: Enabled client animation for transport 0xf120000000000001 path=20656 durationMs=20000 seedMs=10683 [z-only]
+[2026-07-16 13:09:10.683] [INFO ] TransportManager: Registered transport 0xf120000000000001 at path 20656 with 7 waypoints wmoInstanceId=36986 entry=20656 displayId=462 isM2=1 spawnPos=(240.656, 1553.3, 55.3952) basePos=(240.656, 1553.3, 55.3952) initialRenderPos=(1553.3, 240.656, 55.3952)
+[2026-07-16 13:09:10.683] [INFO ] Transport 0xf120000000000001 DBC bootstrap velocity disabled for this transport
+[2026-07-16 13:09:10.683] [INFO ] TransportManager: Enabled client animation for transport 0xf120000000000005 path=20655 durationMs=19444 seedMs=5555 [z-only]
+[2026-07-16 13:09:10.683] [INFO ] TransportManager: Registered transport 0xf120000000000005 at path 20655 with 8 waypoints wmoInstanceId=36987 entry=20655 displayId=455 isM2=1 spawnPos=(240.773, 1544.24, -40.7835) basePos=(240.773, 1544.24, -40.7835) initialRenderPos=(1544.24, 240.773, -40.7835)
+[2026-07-16 13:09:10.683] [INFO ] Transport 0xf120000000000005 DBC bootstrap velocity disabled for this transport
+[2026-07-16 13:09:10.722] [INFO ] Weather changed: type=0 (Clear), intensity=0
+[2026-07-16 13:09:10.722] [INFO ] Server notification: GM mode is ON
+[2026-07-16 13:09:10.723] [INFO ] Joined channel: General
+[2026-07-16 13:09:10.723] [INFO ] Joined channel: Trade
+[2026-07-16 13:09:10.723] [INFO ] Joined channel: LocalDefense
+[2026-07-16 13:09:10.723] [INFO ] Joined channel: LookingForGroup
+[2026-07-16 13:09:10.723] [INFO ] Joined channel: Local
+[2026-07-16 13:09:10.733] [INFO ] TransportManager: Enabled client animation for transport 0xf120000000000008 path=20652 durationMs=20000 seedMs=10733 [z-only]
+[2026-07-16 13:09:10.733] [INFO ] TransportManager: Registered transport 0xf120000000000008 at path 20652 with 7 waypoints wmoInstanceId=36988 entry=20652 displayId=455 isM2=1 spawnPos=(188.644, 1595.26, -40.7835) basePos=(188.644, 1595.26, -40.7835) initialRenderPos=(1595.26, 188.644, -40.7835)
+[2026-07-16 13:09:10.733] [INFO ] Transport 0xf120000000000008 DBC bootstrap velocity disabled for this transport
+[2026-07-16 13:09:10.733] [INFO ] TransportManager: Enabled client animation for transport 0xf120000000000002 path=20653 durationMs=20000 seedMs=10733 [z-only]
+[2026-07-16 13:09:10.733] [INFO ] TransportManager: Registered transport 0xf120000000000002 at path 20653 with 7 waypoints wmoInstanceId=36989 entry=20653 displayId=462 isM2=1 spawnPos=(197.706, 1595.38, 55.3952) basePos=(197.706, 1595.38, 55.3952) initialRenderPos=(1595.38, 197.706, 55.3952)
+[2026-07-16 13:09:10.733] [INFO ] Transport 0xf120000000000002 DBC bootstrap velocity disabled for this transport
+[2026-07-16 13:09:10.761] [INFO ] TransportManager: Enabled client animation for transport 0xf120000000000006 path=20657 durationMs=20000 seedMs=10761 [z-only]
+[2026-07-16 13:09:10.761] [INFO ] TransportManager: Registered transport 0xf120000000000006 at path 20657 with 7 waypoints wmoInstanceId=36990 entry=20657 displayId=462 isM2=1 spawnPos=(240.826, 1533.88, -32.3473) basePos=(240.826, 1533.88, -32.3473) initialRenderPos=(1533.88, 240.826, -32.3473)
+[2026-07-16 13:09:10.761] [INFO ] Transport 0xf120000000000006 DBC bootstrap velocity disabled for this transport
+[2026-07-16 13:09:10.761] [INFO ] TransportManager: Enabled client animation for transport 0xf120000000000007 path=20654 durationMs=20833 seedMs=10920 [z-only]
+[2026-07-16 13:09:10.761] [INFO ] TransportManager: Registered transport 0xf120000000000007 at path 20654 with 6 waypoints wmoInstanceId=36991 entry=20654 displayId=462 isM2=1 spawnPos=(178.693, 1595.21, -40.5223) basePos=(178.693, 1595.21, -40.5223) initialRenderPos=(1595.21, 178.693, -40.5223)
+[2026-07-16 13:09:10.761] [INFO ] Transport 0xf120000000000007 DBC bootstrap velocity disabled for this transport
+[2026-07-16 13:09:10.870] [INFO ] TransportManager: Enabled client animation for transport 0xf120000000000003 path=20649 durationMs=20000 seedMs=10870 [z-only]
+[2026-07-16 13:09:10.870] [INFO ] TransportManager: Registered transport 0xf120000000000003 at path 20649 with 7 waypoints wmoInstanceId=36992 entry=20649 displayId=455 isM2=1 spawnPos=(291.8, 1596.15, 14.6822) basePos=(291.8, 1596.15, 14.6822) initialRenderPos=(1596.15, 291.8, 14.6822)
+[2026-07-16 13:09:10.870] [INFO ] Transport 0xf120000000000003 DBC bootstrap velocity disabled for this transport
+[2026-07-16 13:09:10.870] [INFO ] TransportManager: Enabled client animation for transport 0xf120000000000004 path=20651 durationMs=20000 seedMs=10870 [z-only]
+[2026-07-16 13:09:10.870] [INFO ] TransportManager: Registered transport 0xf120000000000004 at path 20651 with 7 waypoints wmoInstanceId=36993 entry=20651 displayId=462 isM2=1 spawnPos=(302.401, 1596.21, -40.6645) basePos=(302.401, 1596.21, -40.6645) initialRenderPos=(1596.21, 302.401, -40.6645)
+[2026-07-16 13:09:10.870] [INFO ] Transport 0xf120000000000004 DBC bootstrap velocity disabled for this transport
+[2026-07-16 13:09:10.891] [INFO ]   Transport flags detected: 0x252 (TRANSPORT=1, POSITION=0, ROTATION=1, STATIONARY=1)
+[2026-07-16 13:09:10.891] [INFO ] Detected transport GameObject: 0x1fc0000000000002 entry=176310 displayId=3015 pos=(1430.22, -9020.9, 0)
+[2026-07-16 13:09:10.891] [INFO ] CharacterRenderer::removeInstance id=3 pos=(-8882.06,-60.7263,85.5141) remaining=4 override=0x0
+[2026-07-16 13:09:10.891] [INFO ] Destroyed entity: 0xf13000012b000992 (despawn)
+[2026-07-16 13:09:10.891] [INFO ] CharacterRenderer::removeInstance id=2 pos=(-8863.12,-82.7148,83.1043) remaining=3 override=0x0
+[2026-07-16 13:09:10.891] [INFO ] Destroyed entity: 0xf13000012b0009a3 (despawn)
+[2026-07-16 13:09:10.891] [INFO ] Destroyed entity: 0xf130000045000a43 (despawn)
+[2026-07-16 13:09:10.891] [INFO ] TransportManager: Enabled client animation for transport 0xf120000000000009 path=20650 durationMs=20000 seedMs=10891 [z-only]
+[2026-07-16 13:09:10.891] [INFO ] TransportManager: Registered transport 0xf120000000000009 at path 20650 with 7 waypoints wmoInstanceId=36994 entry=20650 displayId=462 isM2=1 spawnPos=(282.738, 1596.04, 55.3952) basePos=(282.738, 1596.04, 55.3952) initialRenderPos=(1596.04, 282.738, 55.3952)
+[2026-07-16 13:09:10.891] [INFO ] Transport 0xf120000000000009 DBC bootstrap velocity disabled for this transport
+[2026-07-16 13:09:10.892] [INFO ] SpellEffect: first particle for 'LightShaftB' pos=(-9056.55,-553.049,60.2379) rate=10 life=5 bone=1 boneCount=2 globalSeqs=0
+[2026-07-16 13:09:10.892] [INFO ] SpellEffect: first particle for 'LightShaftC' pos=(-9050.92,-549.908,66.9228) rate=10 life=5 bone=1 boneCount=2 globalSeqs=0
+[2026-07-16 13:09:10.892] [INFO ] SpellEffect: first particle for 'LightShaftA' pos=(-9049.56,-553.833,65.4132) rate=10 life=5 bone=1 boneCount=2 globalSeqs=0
+[2026-07-16 13:09:10.892] [INFO ] SpellEffect: first particle for 'LightShaftB' pos=(-8546.61,-169.259,88.9586) rate=10 life=5 bone=1 boneCount=2 globalSeqs=0
+[2026-07-16 13:09:10.892] [INFO ] SpellEffect: first particle for 'LightShaftC' pos=(-8540.36,-170.86,95.6434) rate=10 life=5 bone=1 boneCount=2 globalSeqs=0
+[2026-07-16 13:09:10.892] [INFO ] SpellEffect: first particle for 'LightShaftA' pos=(-8542.08,-174.64,94.1339) rate=10 life=5 bone=1 boneCount=2 globalSeqs=0
+[2026-07-16 13:09:10.969] [INFO ] CharacterRenderer::removeInstance id=6 pos=(-8863.07,-78.0665,83.9176) remaining=5 override=0x0
+[2026-07-16 13:09:10.969] [INFO ] Destroyed entity: 0xf13000012b00098e (despawn)
+[2026-07-16 13:09:11.055] [INFO ] Name query response: guid=0x1 found=0 name='Morphhero' race=1 class=1
+[2026-07-16 13:09:11.196] [INFO ] SMSG_QUESTGIVER_STATUS: npcGuid=0xf130002ea4000989 status=0
+[2026-07-16 13:09:11.196] [INFO ] SMSG_QUESTGIVER_STATUS: npcGuid=0xf1300000c400099f status=0
+[2026-07-16 13:09:11.196] [INFO ] SMSG_QUESTGIVER_STATUS: npcGuid=0xf1300000c500099e status=0
+[2026-07-16 13:09:11.196] [INFO ] SMSG_QUESTGIVER_STATUS: npcGuid=0xf1300003b700099d status=0
+[2026-07-16 13:09:11.196] [INFO ] SMSG_QUESTGIVER_STATUS: npcGuid=0xf1300003b800099c status=0
+[2026-07-16 13:09:11.196] [INFO ] SMSG_QUESTGIVER_STATUS: npcGuid=0xf1300001cb00099a status=0
+[2026-07-16 13:09:11.196] [INFO ] SMSG_QUESTGIVER_STATUS: npcGuid=0xf13000039d00099b status=0
+[2026-07-16 13:09:11.246] [INFO ] SMSG_QUESTGIVER_STATUS: npcGuid=0xf13000038f000998 status=0
+[2026-07-16 13:09:11.246] [INFO ] SMSG_QUESTGIVER_STATUS: npcGuid=0xf130000337000982 status=8
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9459.85,10.8437,59.4084) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9463.38,10.7271,59.4215) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9473.52,34.0857,58.6914) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9473.14,36.9258,58.6914) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9462.85,22.7471,58.0729) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9462.5,25.5904,58.0729) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9472.98,21.1012,58.5214) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9457.66,14.8832,58.6806) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9465.25,8.27474,65.9006) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9461.2,16.7606,65.9278) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9463.53,-7.42349,65.7295) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9467.24,29.2456,65.7295) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9456.28,25.7351,65.9006) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9474.55,39.8355,65.705) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-9373.19,-58.243,71.0968) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8635.81,410.08,106.403) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8628.96,415.525,106.403) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8352.35,390.066,128.304) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8366.57,400.931,124.719) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8549.37,372.252,110.677) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8520.28,327.749,123.323) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8516.06,352.142,123.323) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8491.56,349.351,123.323) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8495.77,324.957,123.323) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8381.17,276.147,123.323) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8401.4,261.88,123.323) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8416.75,281.18,123.323) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8396.52,295.447,123.323) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8446.42,385.676,123.323) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8442.2,410.07,123.323) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8417.7,407.278,123.323) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8421.91,382.885,123.323) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8845.01,568.128,96.9988) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8482.86,518.24,103.257) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8794.6,327.69,111.844) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8694.89,309.673,103.355) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8704.21,324.626,113.559) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8607.55,374.142,112.57) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8595.53,384.729,112.575) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8601.17,379.226,112.582) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8613.78,370.193,112.567) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8602.69,393.751,105.329) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8604.43,386.973,105.401) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8626.38,405.152,106.018) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8615.52,391.698,105.254) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8454.6,482.301,109.424) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8442.58,492.889,109.429) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8448.23,487.385,109.436) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8460.84,478.352,109.421) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8451.48,495.133,102.254) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8473.43,513.312,102.872) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8463.85,502.111,102.108) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8459.79,495.706,102.108) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.252] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8543.95,544.823,105.165) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:11.788] [INFO ] AmbientSoundManager: Initializing...
+[2026-07-16 13:09:11.914] [INFO ] AmbientSoundManager: Wind loaded: YES, Tavern loaded: YES, Blacksmith loaded: YES
+[2026-07-16 13:09:11.914] [INFO ] AmbientSoundManager: Weather sounds - Rain: NO, Snow: YES
+[2026-07-16 13:09:11.914] [INFO ] AmbientSoundManager: Water sounds - Ocean: NO, Underwater: NO
+[2026-07-16 13:09:11.914] [INFO ] AmbientSoundManager: Zone sounds - Forest: YES, Beach: YES, Desert: YES
+[2026-07-16 13:09:11.914] [INFO ] AmbientSoundManager: City sounds - Stormwind: YES, Ironforge: YES, Orgrimmar: YES
+[2026-07-16 13:09:11.914] [INFO ] AmbientSoundManager: Bell tolls - Alliance: YES, Horde: YES, NightElf: YES, Tribal: YES
+[2026-07-16 13:09:11.914] [INFO ] AmbientSoundManager: Initialization complete
+[2026-07-16 13:09:12.903] [INFO ] UISoundManager: Initializing...
+[2026-07-16 13:09:12.918] [INFO ] UISoundManager: Window sounds - Bag: NO, QuestLog: YES, CharSheet: YES
+[2026-07-16 13:09:12.918] [INFO ] UISoundManager: Button sounds - Click: YES, Menu: YES
+[2026-07-16 13:09:12.918] [INFO ] UISoundManager: Quest sounds - Activate: YES, Complete: YES, Failed: YES
+[2026-07-16 13:09:12.918] [INFO ] UISoundManager: Loot sounds - Coins: YES, Items: YES
+[2026-07-16 13:09:12.918] [INFO ] UISoundManager: Item sounds - Pickup: YES, Drop: YES
+[2026-07-16 13:09:12.918] [INFO ] UISoundManager: Misc sounds - Eating: YES, Drinking: YES, LevelUp: YES
+[2026-07-16 13:09:12.918] [INFO ] UISoundManager: Initialization complete
+[2026-07-16 13:09:13.419] [INFO ] CharacterRenderer::removeInstance id=30 pos=(-9038.34,-180.799,76.0688) remaining=43 override=0x0
+[2026-07-16 13:09:13.419] [INFO ] Destroyed entity: 0xf130000045000a54 (despawn)
+[2026-07-16 13:09:13.541] [INFO ] CombatSoundManager: Initializing...
+[2026-07-16 13:09:13.578] [INFO ] CombatSoundManager: Weapon swings - Small: YES, Medium: YES, Large: YES
+[2026-07-16 13:09:13.578] [INFO ] CombatSoundManager: Impact sounds - Flesh: YES, Chain: YES, Plate: YES
+[2026-07-16 13:09:13.578] [INFO ] CombatSoundManager: Player vocals - BE Male: NO, BE Female: NO, Draenei Male: NO, Draenei Female: NO
+[2026-07-16 13:09:13.578] [INFO ] CombatSoundManager: Emote sounds - Clap: YES
+[2026-07-16 13:09:13.578] [INFO ] CombatSoundManager: Initialization complete
+[2026-07-16 13:09:14.578] [INFO ] SpellSoundManager: Initializing...
+[2026-07-16 13:09:14.601] [INFO ] SpellSoundManager: Precast sounds - Fire: YES, Frost: YES, Holy: YES
+[2026-07-16 13:09:14.601] [INFO ] SpellSoundManager: Cast sounds - Fire: YES, Frost: YES, Shadow: YES
+[2026-07-16 13:09:14.601] [INFO ] SpellSoundManager: Impact sounds - Fireball: YES, Blizzard: YES, Holy: YES
+[2026-07-16 13:09:14.601] [INFO ] SpellSoundManager: Initialization complete
+[2026-07-16 13:09:14.840] [INFO ] Loaded DBC: EmotesText.dbc (169 records)
+[2026-07-16 13:09:14.840] [INFO ] Loaded DBC: EmotesTextData.dbc (879 records)
+[2026-07-16 13:09:14.841] [INFO ] Loaded DBC: Emotes.dbc (78 records)
+[2026-07-16 13:09:15.343] [INFO ] MovementSoundManager: Initializing...
+[2026-07-16 13:09:15.343] [INFO ] MovementSoundManager: Water sounds - Enter small: NO, Enter medium: NO, Enter giant: NO
+[2026-07-16 13:09:15.343] [INFO ] MovementSoundManager: Jump/Land - Human: NO, Orc: NO, Tauren: NO
+[2026-07-16 13:09:15.343] [INFO ] MovementSoundManager: Initialization complete
+[2026-07-16 13:09:15.592] [INFO ] State transition: 3 -> 4
+[2026-07-16 13:09:15.592] [INFO ] QuestMarkerRenderer: Initializing...
+[2026-07-16 13:09:15.595] [INFO ] Loaded quest marker texture: Interface\GossipFrame\AvailableQuestIcon.blp
+[2026-07-16 13:09:15.595] [INFO ] Loaded quest marker texture: Interface\GossipFrame\ActiveQuestIcon.blp
+[2026-07-16 13:09:15.595] [WARN ] Texture not found: interface\gossipframe\incompletequesticon.blp
+[2026-07-16 13:09:15.595] [WARN ] Failed to load quest marker texture: Interface\GossipFrame\IncompleteQuestIcon.blp
+[2026-07-16 13:09:15.595] [INFO ] QuestMarkerRenderer: Initialization complete
+[2026-07-16 13:09:15.596] [INFO ] AddonManager: loaded 0 addons
+[2026-07-16 13:09:15.603] [INFO ] Parsed md5translate.trs: 8401 entries
+[2026-07-16 13:09:15.614] [INFO ] M2 render: 37066 instances, 1150 models
+[2026-07-16 13:09:15.614] [INFO ] Terrain diag: chunks=12539 cam=(-8949.9,-122.834,87.8525) nearest_center=(-8950,-116.667,83.8263) dist2d=6.16827 dist3d=7.36599 radius=23.6407 matSet=ok
+[2026-07-16 13:09:15.615] [INFO ] SpellEffect: rendering 938 spell particles (4242 total)
+[2026-07-16 13:09:15.619] [INFO ] Loaded DBC: SpellCastTimes.dbc (52 records)
+[2026-07-16 13:09:15.619] [INFO ] Loaded DBC: SpellRange.dbc (28 records)
+[2026-07-16 13:09:15.622] [INFO ] Spellbook: Loaded 0 spells from Spell.dbc (expansion layout)
+[2026-07-16 13:09:15.622] [INFO ] Loaded DBC: SpellIcon.dbc (1033 records)
+[2026-07-16 13:09:15.628] [INFO ] Auto-capture: in world, starting scripted sequence
+[2026-07-16 13:09:15.628] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-16 13:09:15.628] [INFO ] QuestMarkerRenderer: Initializing...
+[2026-07-16 13:09:15.651] [INFO ] Loaded quest marker texture: Interface\GossipFrame\AvailableQuestIcon.blp
+[2026-07-16 13:09:15.652] [INFO ] Loaded quest marker texture: Interface\GossipFrame\ActiveQuestIcon.blp
+[2026-07-16 13:09:15.652] [WARN ] Failed to load quest marker texture: Interface\GossipFrame\IncompleteQuestIcon.blp
+[2026-07-16 13:09:15.652] [INFO ] QuestMarkerRenderer: Initialization complete
+[2026-07-16 13:09:15.658] [INFO ] CharacterRenderer::removeInstance id=38 pos=(-8967.71,-229.099,75.8886) remaining=51 override=0x0
+[2026-07-16 13:09:15.658] [INFO ] Destroyed entity: 0xf130000045000a43 (despawn)
+[2026-07-16 13:09:15.669] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8915.16,-180.07,85.9483) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.669] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8904.24,-168.743,85.5273) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.669] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8913.54,-166.123,85.9483) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.669] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8892.06,-156.602,85.9247) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.669] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8880.16,-164.985,86.1649) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.669] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8897.4,-163.184,85.9247) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.669] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8888.45,-160.498,101.649) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8911.33,-180.437,101.676) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8905.16,-167.341,101.672) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8907.81,-157.156,85.9578) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8855.91,-179.459,85.2105) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8850.29,-193.247,85.2105) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8871.58,-172.617,92.5589) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8863.88,-178.091,85.2105) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8874.14,-191.902,92.5589) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8878.13,-189.905,85.2105) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8865.5,-181.261,92.5589) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8876.59,-171.68,85.2105) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8908.94,-172.845,117.163) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8897.56,-164.238,117.149) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8891.3,-177.47,117.149) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8917.35,-217.802,93.1775) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8913.35,-219.042,85.9132) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8905.12,-213.733,85.9132) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8920.69,-207.392,85.9531) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8921.14,-207.214,93.1749) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8904.75,-213.877,93.1461) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8898.81,-197.815,85.9531) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8898.49,-197.982,93.1453) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8914.5,-191.8,93.1749) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8914.5,-191.8,85.9483) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8862.93,-183.312,92.5589) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8863.19,-196.179,92.5589) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8848.13,-188.718,92.5589) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8345.41,382.748,125.285) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8364.93,407.283,125.285) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8358.26,384.263,125.285) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8365.91,393.871,125.285) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8534.83,363.923,111.396) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8544.44,356.281,111.396) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8563.96,380.816,111.396) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8554.35,388.458,111.396) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8557.3,357.795,111.396) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8564.94,367.403,111.396) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8540.41,386.919,111.396) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8532.76,377.311,111.396) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8489.15,341.89,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8490.54,329.692,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8521.69,333.241,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8520.3,345.439,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8500.7,321.674,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8512.9,323.063,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8509.35,354.212,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8497.15,352.822,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8407.15,264.849,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8414.8,274.457,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8390.26,293.973,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8382.62,284.365,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8413.28,287.311,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8403.67,294.954,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8384.16,270.419,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8393.77,262.776,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8415.75,400.277,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8417.14,388.079,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8448.29,391.628,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8446.9,403.826,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8427.3,380.06,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8439.5,381.45,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8435.95,412.599,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.670] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8423.75,411.209,123.896) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:15.701] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8449.74,501.91,102.183) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:16.068] [INFO ] AudioEngine::playMusic - data size: 1452489 bytes, volume: 0.3
+[2026-07-16 13:09:16.068] [INFO ] Decoder created - format: 5, channels: 2, sampleRate: 44100
+[2026-07-16 13:09:16.068] [INFO ] Music playback started successfully - volume: 0.3, loop: 0, is_playing: 1
+[2026-07-16 13:09:16.068] [INFO ] Music: Playing Sound\Music\ZoneMusic\Forest\DayForest02.mp3
+[2026-07-16 13:09:16.270] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(-8476.01,523.684,103.257) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:16.432] [INFO ] OUTGOING CHAT: type=1 (SAY) target='' msg='.revive'
+[2026-07-16 13:09:16.432] [INFO ] Auto-capture: [804ms] sent '.revive'
+[2026-07-16 13:09:16.444] [INFO ] SMSG_DEATH_RELEASE_LOC (graveyard spawn): map=4294967295 x=0 y=0 z=0
+[2026-07-16 13:09:16.444] [INFO ] SMSG_FORCE_MOVE_UNROOT: guid=0x1 counter=0
+[2026-07-16 13:09:16.444] [INFO ] SMSG_FORCE_LAND_WALK: guid=0x1 counter=1
+[2026-07-16 13:09:16.444] [INFO ] Weather changed: type=0 (Clear), intensity=0
+[2026-07-16 13:09:16.444] [INFO ] Joined channel: General - Elwynn Forest
+[2026-07-16 13:09:16.445] [INFO ] Joined channel: LocalDefense - Elwynn Forest
+[2026-07-16 13:09:16.445] [INFO ] Joined channel: WorldDefense
+[2026-07-16 13:09:16.805] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(-8335.8,390.391,125.285) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:17.128] [INFO ] OUTGOING CHAT: type=1 (SAY) target='' msg='.cheat god on'
+[2026-07-16 13:09:17.129] [INFO ] Auto-capture: [1500ms] sent '.cheat god on'
+[2026-07-16 13:09:17.406] [INFO ] CharacterRenderer::removeInstance id=58 pos=(-8887.1,-54.9174,86.6396) remaining=52 override=0x0
+[2026-07-16 13:09:17.406] [INFO ] Destroyed entity: 0xf13000012b00098f (despawn)
+[2026-07-16 13:09:17.503] [INFO ] SpellEffect: rendering 1887 spell particles (8058 total)
+[2026-07-16 13:09:17.829] [INFO ] OUTGOING CHAT: type=1 (SAY) target='' msg='.gm fly on'
+[2026-07-16 13:09:17.830] [INFO ] Auto-capture: [2201ms] sent '.gm fly on'
+[2026-07-16 13:09:17.847] [INFO ] SMSG_FORCE_SET_CAN_FLY: guid=0x1 counter=2
+[2026-07-16 13:09:17.995] [INFO ] CharacterRenderer::removeInstance id=53 pos=(-8889.86,-206.053,80.4164) remaining=52 override=0x0
+[2026-07-16 13:09:17.995] [INFO ] Destroyed entity: 0xf1300002d10009a0 (despawn)
+[2026-07-16 13:09:18.630] [INFO ] OUTGOING CHAT: type=1 (SAY) target='' msg='.stormbreak enter'
+[2026-07-16 13:09:18.630] [INFO ] Auto-capture: [3002ms] sent '.stormbreak enter'
+[2026-07-16 13:09:18.648] [INFO ] Preserving transport on out-of-range: 0x1fc0000000000002 now=0 sticky=0 movement=0
+[2026-07-16 13:09:18.648] [INFO ] Preserving transport on out-of-range: 0x1fc0000000000011 now=0 sticky=0 movement=0
+[2026-07-16 13:09:18.648] [INFO ] Preserving transport on out-of-range: 0x1fc0000000000001 now=0 sticky=0 movement=0
+[2026-07-16 13:09:18.648] [INFO ] Preserving transport on out-of-range: 0xf120000000000001 now=0 sticky=0 movement=0
+[2026-07-16 13:09:18.648] [INFO ] Preserving transport on out-of-range: 0xf120000000000005 now=0 sticky=0 movement=0
+[2026-07-16 13:09:18.648] [INFO ] Preserving transport on out-of-range: 0xf120000000000008 now=0 sticky=0 movement=0
+[2026-07-16 13:09:18.648] [INFO ] Preserving transport on out-of-range: 0xf120000000000002 now=0 sticky=0 movement=0
+[2026-07-16 13:09:18.648] [INFO ] Preserving transport on out-of-range: 0xf120000000000006 now=0 sticky=0 movement=0
+[2026-07-16 13:09:18.648] [INFO ] Preserving transport on out-of-range: 0xf120000000000007 now=0 sticky=0 movement=0
+[2026-07-16 13:09:18.648] [INFO ] Preserving transport on out-of-range: 0xf120000000000003 now=0 sticky=0 movement=0
+[2026-07-16 13:09:18.648] [INFO ] Preserving transport on out-of-range: 0xf120000000000004 now=0 sticky=0 movement=0
+[2026-07-16 13:09:18.648] [INFO ] Preserving transport on out-of-range: 0xf120000000000009 now=0 sticky=0 movement=0
+[2026-07-16 13:09:18.648] [INFO ] SMSG_NEW_WORLD: mapId=44 pos=(0, 0, 20) orient=0
+[2026-07-16 13:09:18.648] [INFO ] Dismounted
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=59 pos=(-8962.49,-229.662,76.7863) remaining=51 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=29 pos=(-8852.37,-110.754,80.5595) remaining=50 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=28 pos=(-8971.88,-223.758,75.0723) remaining=49 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=26 pos=(-9016.21,-137.41,84.339) remaining=48 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=25 pos=(-9024.78,-165.395,79.1285) remaining=47 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=21 pos=(-8996.46,-148.726,82.0313) remaining=46 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=46 pos=(-9035.89,-102.083,87.7504) remaining=45 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=17 pos=(-8957.39,-166.239,81.2132) remaining=44 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=35 pos=(-8991.78,-174.018,77.966) remaining=43 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=34 pos=(-8960.98,-162.603,81.3531) remaining=42 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=56 pos=(-8926.47,-231.093,80.4334) remaining=41 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=33 pos=(-8937.28,-133.838,83.5686) remaining=40 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=15 pos=(-8963.15,-83.5736,87.912) remaining=39 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=32 pos=(-8950.24,-133.982,83.5144) remaining=38 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=13 pos=(-8979.29,-72.8018,88.6707) remaining=37 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=10 pos=(-8941.79,-43.234,91.6656) remaining=36 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=31 pos=(-8927.62,-201.787,80.6824) remaining=35 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=55 pos=(-8914.57,-215.016,82.2996) remaining=34 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=51 pos=(-8902.13,-181.646,113.24) remaining=33 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=54 pos=(-8874.87,-186.332,82.1206) remaining=32 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=49 pos=(-8869.22,-163.237,80.9719) remaining=31 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=22 pos=(-9015.73,-192.683,75.9619) remaining=30 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=24 pos=(-8914.66,-136.21,80.4279) remaining=29 override=0x0
+[2026-07-16 13:09:18.648] [INFO ] CharacterRenderer::removeInstance id=37 pos=(-8979.83,-213.14,73.952) remaining=28 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=47 pos=(-8908.31,-108.521,81.9314) remaining=27 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=50 pos=(-8947.64,-132.319,83.7199) remaining=26 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=52 pos=(-8926.74,-195.589,80.7714) remaining=25 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=41 pos=(-8901.59,-112.716,82.0314) remaining=24 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=40 pos=(-8914.44,-134.267,80.5153) remaining=23 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=43 pos=(-8897.71,-115.328,81.9982) remaining=22 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=27 pos=(-8898.23,-119.838,82.016) remaining=21 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=8 pos=(-8881.09,-88.8523,84.3299) remaining=20 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=7 pos=(-8872.44,-121.229,81.1253) remaining=19 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=5 pos=(-8918.91,-42.3658,89.9686) remaining=18 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=23 pos=(-8860.07,-137.819,81.1014) remaining=17 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=14 pos=(-8949.33,-88.6771,87.0468) remaining=16 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=36 pos=(-8933.85,-166.93,81.0317) remaining=15 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=39 pos=(-8909.46,-104.163,82.0314) remaining=14 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=57 pos=(-8880.66,-59.3494,85.6958) remaining=13 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=18 pos=(-8995.41,-125.76,84.964) remaining=12 override=0x0
+[2026-07-16 13:09:18.649] [INFO ] CharacterRenderer::removeInstance id=16 pos=(-8987.8,-184.675,76.071) remaining=11 override=0x0
+[2026-07-16 13:09:18.650] [INFO ] CharacterRenderer::removeInstance id=48 pos=(-8902.59,-162.606,82.0223) remaining=10 override=0x0
+[2026-07-16 13:09:18.650] [INFO ] CharacterRenderer::removeInstance id=9 pos=(-8920.13,-69.3783,88.6391) remaining=9 override=0x0
+[2026-07-16 13:09:18.650] [INFO ] CharacterRenderer::removeInstance id=11 pos=(-8964.34,-49.161,91.6438) remaining=8 override=0x0
+[2026-07-16 13:09:18.650] [INFO ] CharacterRenderer::removeInstance id=45 pos=(-8918.36,-208.411,82.3088) remaining=7 override=0x0
+[2026-07-16 13:09:18.651] [INFO ] CharacterRenderer::removeInstance id=4 pos=(-8916.2,-46.1028,88.506) remaining=6 override=0x0
+[2026-07-16 13:09:18.651] [INFO ] CharacterRenderer::removeInstance id=12 pos=(-8960.81,-44.4467,91.3132) remaining=5 override=0x0
+[2026-07-16 13:09:18.651] [INFO ] CharacterRenderer::removeInstance id=42 pos=(-8924,-189,80.6554) remaining=4 override=0x0
+[2026-07-16 13:09:18.651] [INFO ] CharacterRenderer::removeInstance id=19 pos=(-9020.56,-86.8241,86.8223) remaining=3 override=0x0
+[2026-07-16 13:09:18.651] [INFO ] CharacterRenderer::removeInstance id=44 pos=(-9007.62,-70.4436,86.6626) remaining=2 override=0x0
+[2026-07-16 13:09:18.651] [INFO ] CharacterRenderer::removeInstance id=20 pos=(-9031.85,-117.859,87.7327) remaining=1 override=0x0
+[2026-07-16 13:09:18.651] [INFO ] Sent MSG_MOVE_WORLDPORT_ACK
+[2026-07-16 13:09:18.651] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-16 13:09:18.651] [INFO ] Online world entry: mapId=44 pos=(0, 0, 20) initial=0
+[2026-07-16 13:09:18.651] [WARN ] SLOW queued packet handling: 3.50571ms
+[2026-07-16 13:09:18.651] [INFO ] Initializing loading screen (Vulkan/ImGui)
+[2026-07-16 13:09:18.651] [INFO ] Selected loading screen: assets/krayonload.png
+[2026-07-16 13:09:18.665] [INFO ] Loaded loading screen image: 1280x698
+[2026-07-16 13:09:18.666] [INFO ] Loading screen initialized
+[2026-07-16 13:09:18.666] [WARN ] Map change: cleaning up old map 0 before loading map 44
+[2026-07-16 13:09:18.667] [INFO ] Cleared all WMO instances
+[2026-07-16 13:09:18.911] [INFO ] Cleared all WMO models, instances, and texture cache
+[2026-07-16 13:09:19.001] [INFO ] CharacterRenderer::clear instances=1 models=26
+[2026-07-16 13:09:19.010] [INFO ] Soft-resetting terrain (clearing tiles + water + cache, workers stay alive)
+[2026-07-16 13:09:19.044] [INFO ] Loading online world terrain for map 'Monastery' (ID 44)
+[2026-07-16 13:09:19.044] [INFO ] Camera reset to server position (online mode)
+[2026-07-16 13:09:19.044] [INFO ] WMORenderer connected to M2Renderer for hierarchical doodad transforms
+[2026-07-16 13:09:19.046] [INFO ] Faction.dbc: 14 factions hostile to race 1
+[2026-07-16 13:09:19.046] [INFO ] Faction hostility for race 1 (FT 1): 185/314 hostile (friendGroup=0x3, enemyGroup=0xc)
+[2026-07-16 13:09:19.048] [INFO ]   Texture 0: type=1 name=''
+[2026-07-16 13:09:19.048] [INFO ]   Texture 1: type=6 name=''
+[2026-07-16 13:09:19.048] [INFO ]   Texture 2: type=2 name=''
+[2026-07-16 13:09:19.048] [INFO ] Appearance: skin=0 face=0 hairStyle=0 hairColor=0
+[2026-07-16 13:09:19.048] [INFO ] CharSections.dbc loaded: 3671 records
+[2026-07-16 13:09:19.048] [INFO ]   DBC body skin: Character\Human\Male\HumanMaleSkin00_00.blp (skin=0)
+[2026-07-16 13:09:19.048] [INFO ]   DBC face lower: Character\Human\Male\HumanMaleFaceLower00_00.blp
+[2026-07-16 13:09:19.048] [INFO ]   DBC face upper: Character\Human\Male\HumanMaleFaceUpper00_00.blp
+[2026-07-16 13:09:19.048] [INFO ]   DBC underwear texture: Character\Human\Male\HumanMaleNakedPelvisSkin00_00.blp
+[2026-07-16 13:09:19.048] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-16 13:09:19.049] [INFO ] Composite: base layer 256x256 from Character\Human\Male\HumanMaleSkin00_00.blp
+[2026-07-16 13:09:19.049] [INFO ] Composite: overlay Character\Human\Male\HumanMaleFaceLower00_00.blp (128x64)
+[2026-07-16 13:09:19.049] [INFO ] Composite: placing 'Character\Human\Male\HumanMaleFaceLower00_00.blp' (128x64) at (0,192) on 256x256 expected=128x64
+[2026-07-16 13:09:19.049] [INFO ] Composite: overlay Character\Human\Male\HumanMaleFaceUpper00_00.blp (128x32)
+[2026-07-16 13:09:19.049] [INFO ] Composite: placing 'Character\Human\Male\HumanMaleFaceUpper00_00.blp' (128x32) at (0,160) on 256x256 expected=128x32
+[2026-07-16 13:09:19.049] [INFO ] Composite: overlay Character\Human\Male\HumanMaleNakedPelvisSkin00_00.blp (128x64)
+[2026-07-16 13:09:19.049] [INFO ] Composite: placing 'Character\Human\Male\HumanMaleNakedPelvisSkin00_00.blp' (128x64) at (128,96) on 256x256 expected=128x64
+[2026-07-16 13:09:19.050] [INFO ] Composite texture created: 256x256 from 4 layers
+[2026-07-16 13:09:19.050] [INFO ] Replaced type-1 texture slot 0 with composited body+face+underwear
+[2026-07-16 13:09:19.050] [INFO ] Cloak texture slot: 2
+[2026-07-16 13:09:19.050] [INFO ] Loaded character model: Character\Human\Male\HumanMale.m2 (3159 verts, 119 bones, 143 anims, 11319 indices, 56 batches
+[2026-07-16 13:09:19.050] [INFO ] Third-person camera enabled
+[2026-07-16 13:09:19.050] [INFO ] Spawned player character at (0, 0, 20)
+[2026-07-16 13:09:19.050] [INFO ] Online player at render pos (0, 0, 20)
+[2026-07-16 13:09:19.585] [INFO ] Loaded 46 / 46 WMO groups for instance
+[2026-07-16 13:09:19.687] [INFO ] Loaded 667 instance WMO doodads
+[2026-07-16 13:09:19.690] [INFO ] No existing floor cache for map: Monastery
+[2026-07-16 13:09:19.690] [INFO ] Pre-computing floor cache for 1 WMO instances...
+[2026-07-16 13:09:19.692] [INFO ] Floor cache precompute complete: 25086 samples checked, 0 new entries, total 0
+[2026-07-16 13:09:19.692] [INFO ] Camera reset to server position (online mode)
+[2026-07-16 13:09:19.692] [INFO ] Bindpoint set: mapId=0 pos=(-132.493, -8949.95, 83.5312)
+[2026-07-16 13:09:19.692] [INFO ] handleTalentsInfo: unspent=0 groups=1 active=0 learned=0
+[2026-07-16 13:09:19.692] [INFO ] Initial spells parsed: 54 spells, 0 cooldowns
+[2026-07-16 13:09:19.693] [INFO ] Learned 55 spells
+[2026-07-16 13:09:19.693] [INFO ] Unlearning 0 spells
+[2026-07-16 13:09:19.693] [INFO ] SMSG_ACTION_BUTTONS: populated action bar from server
+[2026-07-16 13:09:19.693] [INFO ] SMSG_ALL_ACHIEVEMENT_DATA: loaded 0 achievements, 17 criteria
+[2026-07-16 13:09:19.693] [INFO ] SMSG_EQUIPMENT_SET_LIST: 0 equipment sets received
+[2026-07-16 13:09:19.693] [INFO ] Server time: gameTime=4.42754e+08s, timeSpeed=0.0166667
+[2026-07-16 13:09:19.693] [INFO ]   (1 game day = 1 real minutes)
+[2026-07-16 13:09:19.693] [INFO ] SMSG_SET_FORCED_REACTIONS: 0 faction overrides
+[2026-07-16 13:09:20.348] [WARN ] Main-loop stall detected (1701ms) — requesting mouse capture release
+[2026-07-16 13:09:20.872] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(299.835,-14.873,35.0441) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:20.872] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(299.965,-4.28408,35.0441) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:20.872] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(301.304,-36.1519,35.0441) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:20.872] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(327.174,-31.0972,33.4617) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:20.872] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(319.012,-7.88138,33.4797) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:20.872] [INFO ] SpellEffect: first particle for 'GeneralCandelabra01' pos=(328.138,-53.6169,33.4753) rate=6 life=0.75 bone=4 boneCount=7 globalSeqs=2
+[2026-07-16 13:09:22.844] [INFO ] Voice detection: displayId 1141 -> GENERIC (no display data)
+[2026-07-16 13:09:22.844] [INFO ] Voice detection: displayId 4449 -> GENERIC (no display data)
+[2026-07-16 13:09:22.844] [INFO ] Voice detection: displayId 1141 -> GENERIC (no display data)
+[2026-07-16 13:09:22.987] [INFO ] Voice detection: displayId 4449 -> GENERIC (no display data)
+[2026-07-16 13:09:22.988] [INFO ] Voice detection: displayId 1141 -> GENERIC (no display data)
+[2026-07-16 13:09:23.108] [INFO ] Previous message repeated 5 times
+[2026-07-16 13:09:23.108] [INFO ] Voice detection: displayId 4449 -> GENERIC (no display data)
+[2026-07-16 13:09:23.108] [INFO ] Voice detection: displayId 1141 -> GENERIC (no display data)
+[2026-07-16 13:09:23.925] [INFO ] Previous message repeated 9 times
+[2026-07-16 13:09:23.925] [INFO ] CharSections cache built: 6241 entries
+[2026-07-16 13:09:24.773] [INFO ] Voice detection: displayId 1141 -> GENERIC (no display data)
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(259.999,-114.279,21.6622) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(253.87,-115.198,21.9679) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(254.383,-84.6071,21.9937) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(261.206,-86.0705,21.6622) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(269.834,-96.0344,21.6622) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(269.959,-103.359,21.6622) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(246.261,-104.296,21.6622) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(246.589,-95.0305,21.6622) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(214.812,-74.9138,21.6622) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(192.033,-105.699,21.6622) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(192.856,-53.2632,21.6622) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(162.136,-75.2307,21.6622) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(196.469,3.55401,34.4764) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(196.469,48.2369,34.4764) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(174.557,26.2441,34.4764) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(13.5387,-4.65687,2.66059) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(20.2012,2.84548,6.01272) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(26.8333,-4.6569,9.33272) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(33.6632,2.84545,12.6721) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(46.9744,2.84542,19.3471) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:27.749] [INFO ] SpellEffect: first particle for 'CandelabraTallWall01' pos=(40.2812,-4.65694,15.995) rate=1 life=6 bone=6 boneCount=11 globalSeqs=3
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=82 pos=(-3,-5.19615,20) remaining=30 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=81 pos=(-3,5.19615,20) remaining=29 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=80 pos=(6,0,20) remaining=28 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=79 pos=(2.47214,-7.60845,20) remaining=27 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=78 pos=(-6.47214,-4.70228,20) remaining=26 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=77 pos=(-6.47214,4.70228,20) remaining=25 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=76 pos=(2.47214,7.60845,20) remaining=24 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=75 pos=(8,0,20) remaining=23 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=74 pos=(5.48359,0.00189061,-2.32404) remaining=22 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=73 pos=(11.5123,0.00243687,-1.52903) remaining=21 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=72 pos=(15.5885,-9,20) remaining=20 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=71 pos=(9,-15.5885,20) remaining=19 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=70 pos=(2.14648e-07,-18,20) remaining=18 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=69 pos=(-9,-15.5885,20) remaining=17 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=68 pos=(-15.5885,-9,20) remaining=16 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=67 pos=(-18,-1.57361e-06,20) remaining=15 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=66 pos=(-15.5885,9,20) remaining=14 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=65 pos=(-9,15.5885,20) remaining=13 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=64 pos=(-7.86805e-07,18,20) remaining=12 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=63 pos=(9,15.5885,20) remaining=11 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=62 pos=(15.5885,9,20) remaining=10 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=61 pos=(4.05181,3.96373,-2.3245) remaining=9 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=89 pos=(-5,-8.66025,20) remaining=8 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=90 pos=(17.2817,0.10716,1.35522) remaining=7 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=88 pos=(17.337,0.0989558,1.38361) remaining=6 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=86 pos=(17.3205,0.101335,1.37536) remaining=5 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=85 pos=(-5.37824,0.0147125,-2.32491) remaining=4 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=84 pos=(0,5,20) remaining=3 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=83 pos=(6.6186,0.000163371,-2.32362) remaining=2 override=0x0
+[2026-07-16 13:09:28.071] [INFO ] CharacterRenderer::removeInstance id=87 pos=(17.328,0.100301,1.37908) remaining=1 override=0x0
+[2026-07-16 13:09:44.757] [WARN ] Warmup hit hard cap (25s), ground NOT ready — may fall through world
+[2026-07-16 13:09:44.770] [WARN ] TerrainRenderer::render: chunks=0 pipeline=1
+[2026-07-16 13:09:44.771] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-16 13:09:44.773] [WARN ] TerrainRenderer::render: chunks=0 pipeline=1
+[2026-07-16 13:09:44.990] [WARN ] Previous message repeated 1 times
+[2026-07-16 13:09:44.990] [WARN ] WotLK spline parse failed splineFlags=0x10000 remaining=9144 header=[0x3f800000 0x0 0x0 0x6 0x41c2837c]
+[2026-07-16 13:09:44.990] [WARN ] WotLK spline parse failed for guid=0xf1300dbc070004b8
+[2026-07-16 13:09:44.990] [ERROR] Failed to parse update block 12 of 54 (11 blocks parsed, 43 blocks LOST, remaining=9144 bytes)
+[2026-07-16 13:09:44.990] [ERROR]   blockStartPos=2225 packetSize=11475
+[2026-07-16 13:09:44.990] [ERROR]   prevBlock: type=2 objType=3 updateFlags=0x64 moveFlags=0x0 guid=0xf1300dbc070004b9 startPos=2014 consumed=211 bytes
+[2026-07-16 13:09:44.990] [ERROR]   failBytes: 2 fb b8 4 7 bc d 30
+[2026-07-16 13:09:45.226] [INFO ] SMSG_FORCE_RUN_SPEED_CHANGE: guid=0x1 counter=3 speed=3.85
+[2026-07-16 13:09:45.280] [INFO ] Ambient: ENTERED BUILDING
+[2026-07-16 13:09:45.280] [INFO ] Inside WMO model ID: 900044
+[2026-07-16 13:09:45.364] [INFO ] M2 diag: total=658 valid=658 animated=262 bonesReady=262 megaBoneOk=262 visible=3 draws=4
+[2026-07-16 13:09:45.366] [INFO ] SpellEffect: rendering 504 spell particles (3596 total)
+[2026-07-16 13:09:46.079] [INFO ] Loaded DBC: AreaTrigger.dbc (432 records)
+[2026-07-16 13:09:47.234] [INFO ] SpellEffect: rendering 702 spell particles (5320 total)
+[2026-07-16 13:09:47.734] [INFO ] SMSG_FORCE_RUN_SPEED_CHANGE: guid=0x1 counter=4 speed=7
+[2026-07-16 13:09:49.050] [INFO ] M2 diag: total=658 valid=658 animated=262 bonesReady=262 megaBoneOk=262 visible=3 draws=4
+[2026-07-16 13:09:49.066] [INFO ] SpellEffect: rendering 702 spell particles (5312 total)
+[2026-07-16 13:09:50.272] [INFO ] Playing tavern ambience (glasses clinking)
+[2026-07-16 13:09:50.754] [WARN ] Animation 10 not found in model 5036, using default
+[2026-07-16 13:09:50.898] [INFO ] SpellEffect: rendering 714 spell particles (5332 total)
+[2026-07-16 13:09:52.725] [INFO ] M2 diag: total=658 valid=658 animated=262 bonesReady=262 megaBoneOk=262 visible=3 draws=4
+[2026-07-16 13:09:52.729] [INFO ] SpellEffect: rendering 714 spell particles (5332 total)
+[2026-07-16 13:09:54.266] [INFO ] SMSG_FORCE_RUN_SPEED_CHANGE: guid=0x1 counter=5 speed=3.85
+[2026-07-16 13:09:54.533] [INFO ] SpellEffect: rendering 714 spell particles (5332 total)
+[2026-07-16 13:09:54.545] [WARN ] Animation 24 not found in model 5036, using default
+[2026-07-16 13:09:56.446] [INFO ] M2 diag: total=658 valid=658 animated=262 bonesReady=262 megaBoneOk=262 visible=3 draws=4
+[2026-07-16 13:09:56.447] [INFO ] SpellEffect: rendering 696 spell particles (5314 total)
+[2026-07-16 13:09:56.783] [INFO ] SMSG_FORCE_RUN_SPEED_CHANGE: guid=0x1 counter=6 speed=7
+[2026-07-16 13:09:58.509] [INFO ] SpellEffect: rendering 714 spell particles (5332 total)
+[2026-07-16 13:10:00.385] [INFO ] M2 diag: total=658 valid=658 animated=262 bonesReady=262 megaBoneOk=262 visible=3 draws=4
+[2026-07-16 13:10:00.387] [INFO ] SpellEffect: rendering 714 spell particles (5332 total)
+[2026-07-16 13:10:00.636] [INFO ] OUTGOING CHAT: type=1 (SAY) target='' msg='.stormbreak replay'
+[2026-07-16 13:10:00.636] [INFO ] Auto-capture: [45007ms] sent '.stormbreak replay'
+[2026-07-16 13:10:00.642] [INFO ] CharacterRenderer::removeInstance id=93 pos=(13.023,-0.156881,-0.774191) remaining=6 override=0x0
+[2026-07-16 13:10:00.642] [INFO ] Destroyed entity: 0xf1300dbc040004af (despawn)
+[2026-07-16 13:10:00.643] [INFO ] CharacterRenderer::removeInstance id=91 pos=(12.0077,1.55793,-1.28042) remaining=5 override=0x0
+[2026-07-16 13:10:00.643] [INFO ] Destroyed entity: 0xf1300dbc060004b5 (despawn)
+[2026-07-16 13:10:00.643] [INFO ] CharacterRenderer::removeInstance id=92 pos=(12.7817,0.829766,-0.89497) remaining=4 override=0x0
+[2026-07-16 13:10:00.643] [INFO ] Destroyed entity: 0xf1300dbc070004b7 (despawn)
+[2026-07-16 13:10:00.643] [INFO ] CharacterRenderer::removeInstance id=96 pos=(23.6522,14.6016,20) remaining=3 override=0x0
+[2026-07-16 13:10:00.643] [INFO ] Destroyed entity: 0xf1300dbc070004b9 (despawn)
+[2026-07-16 13:10:00.661] [INFO ] CharacterRenderer::removeInstance id=94 pos=(13.6084,23.8234,20) remaining=2 override=0x0
+[2026-07-16 13:10:00.661] [INFO ] Destroyed entity: 0xf1300dbc070004ba (despawn)
+[2026-07-16 13:10:00.661] [INFO ] CharacterRenderer::removeInstance id=95 pos=(2.47214,7.60845,20) remaining=1 override=0x0
+[2026-07-16 13:10:00.661] [INFO ] Destroyed entity: 0xf1300dbc090004c6 (despawn)
+[2026-07-16 13:10:01.644] [INFO ] Destroyed entity: 0xf1300dbc050004ce (despawn)
+[2026-07-16 13:10:01.644] [INFO ] Destroyed entity: 0xf1300dbc050004cf (despawn)
+[2026-07-16 13:10:01.644] [INFO ] Destroyed entity: 0xf1300dbc050004d0 (despawn)
+[2026-07-16 13:10:01.644] [INFO ] Destroyed entity: 0xf1300dbc050004d1 (despawn)
+[2026-07-16 13:10:01.644] [INFO ] Destroyed entity: 0xf1300dbc050004d2 (despawn)
+[2026-07-16 13:10:01.654] [WARN ] MSG_MOVE_TELEPORT_ACK: guid=0x1 counter=7 pos=(0, 0, 20) currentPos=(0, 0, -2.32516)
+[2026-07-16 13:10:01.654] [INFO ] Sent MSG_MOVE_TELEPORT_ACK response
+[2026-07-16 13:10:01.654] [INFO ] Online world entry: mapId=44 pos=(0, 0, 20) initial=0
+[2026-07-16 13:10:01.654] [INFO ] Same-map teleport (map 44), skipping full world reload
+[2026-07-16 13:10:02.105] [INFO ] SpellEffect: rendering 696 spell particles (5314 total)
+[2026-07-16 13:10:03.635] [INFO ] M2 diag: total=658 valid=658 animated=262 bonesReady=262 megaBoneOk=262 visible=3 draws=4
+[2026-07-16 13:10:03.641] [INFO ] SpellEffect: rendering 696 spell particles (5314 total)
+[2026-07-16 13:10:04.654] [INFO ] Voice detection: displayId 1141 -> GENERIC (no display data)
+[2026-07-16 13:10:04.654] [INFO ] Voice detection: displayId 4449 -> GENERIC (no display data)
+[2026-07-16 13:10:04.654] [INFO ] Voice detection: displayId 1141 -> GENERIC (no display data)
+[2026-07-16 13:10:04.659] [INFO ] Previous message repeated 4 times
+[2026-07-16 13:10:04.659] [INFO ] Voice detection: displayId 4449 -> GENERIC (no display data)
+[2026-07-16 13:10:04.659] [INFO ] Voice detection: displayId 1141 -> GENERIC (no display data)
+[2026-07-16 13:10:04.665] [INFO ] Previous message repeated 6 times
+[2026-07-16 13:10:04.665] [INFO ] Voice detection: displayId 4449 -> GENERIC (no display data)
+[2026-07-16 13:10:05.168] [INFO ] SpellEffect: rendering 714 spell particles (5332 total)
+[2026-07-16 13:10:05.276] [INFO ] Playing tavern ambience (glasses clinking)
+[2026-07-16 13:10:06.652] [INFO ] Voice detection: displayId 1141 -> GENERIC (no display data)
+[2026-07-16 13:10:06.776] [INFO ] Previous message repeated 1 times
+[2026-07-16 13:10:06.776] [INFO ] M2 diag: total=658 valid=658 animated=262 bonesReady=262 megaBoneOk=262 visible=3 draws=4
+[2026-07-16 13:10:06.780] [INFO ] SpellEffect: rendering 696 spell particles (5314 total)
+[2026-07-16 13:10:07.064] [INFO ] Voice detection: displayId 1141 -> GENERIC (no display data)
+[2026-07-16 13:10:08.161] [INFO ] Previous message repeated 2 times
+[2026-07-16 13:10:08.162] [INFO ] SMSG_FORCE_RUN_SPEED_CHANGE: guid=0x1 counter=8 speed=3.85
+[2026-07-16 13:10:08.352] [INFO ] SpellEffect: rendering 714 spell particles (5332 total)
+[2026-07-16 13:10:08.675] [INFO ] Voice detection: displayId 1141 -> GENERIC (no display data)
+[2026-07-16 13:10:09.682] [INFO ] Voice detection: displayId 1141 -> GENERIC (no display data)
+[2026-07-16 13:10:09.898] [INFO ] M2 diag: total=658 valid=658 animated=262 bonesReady=262 megaBoneOk=262 visible=3 draws=4
+[2026-07-16 13:10:09.901] [INFO ] SpellEffect: rendering 702 spell particles (5320 total)
+[2026-07-16 13:10:10.666] [INFO ] SMSG_FORCE_RUN_SPEED_CHANGE: guid=0x1 counter=9 speed=7
+[2026-07-16 13:10:11.481] [INFO ] SpellEffect: rendering 696 spell particles (5314 total)
+[2026-07-16 13:10:12.674] [INFO ] Screenshot saved: /Users/apocys/.openclaw/workspace/tmp/wow-game/docs/morphdeck-wowee/evidence/stormbreak-phase-e/client-hud-live/phase5-c16-live-hidechat-holding.png
+[2026-07-16 13:10:12.674] [INFO ] Auto-capture: [57001ms] screenshot written: /Users/apocys/.openclaw/workspace/tmp/wow-game/docs/morphdeck-wowee/evidence/stormbreak-phase-e/client-hud-live/phase5-c16-live-hidechat-holding.png
+[2026-07-16 13:10:13.358] [INFO ] M2 diag: total=658 valid=658 animated=262 bonesReady=262 megaBoneOk=262 visible=3 draws=4
+[2026-07-16 13:10:13.362] [INFO ] SpellEffect: rendering 714 spell particles (5332 total)
+[2026-07-16 13:10:14.794] [INFO ] Voice detection: displayId 1141 -> GENERIC (no display data)
+[2026-07-16 13:10:14.961] [INFO ] Previous message repeated 1 times
+[2026-07-16 13:10:14.961] [INFO ] Voice detection: displayId 4449 -> GENERIC (no display data)
+[2026-07-16 13:10:15.229] [INFO ] SpellEffect: rendering 714 spell particles (5332 total)
+[2026-07-16 13:10:17.165] [INFO ] M2 diag: total=658 valid=658 animated=262 bonesReady=262 megaBoneOk=262 visible=3 draws=4
+[2026-07-16 13:10:17.178] [INFO ] SpellEffect: rendering 714 spell particles (5332 total)
+[2026-07-16 13:10:17.198] [INFO ] SMSG_FORCE_RUN_SPEED_CHANGE: guid=0x1 counter=10 speed=3.85
+[2026-07-16 13:10:18.912] [INFO ] SpellEffect: rendering 702 spell particles (5320 total)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004e5 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004e6 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004e7 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004e8 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004e9 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004ea (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004eb (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004ec (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004ed (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004ee (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004ef (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004f0 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004f1 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004f2 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004f3 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004f4 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004f5 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004f6 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004f7 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004f8 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004f9 (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004fa (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004fb (despawn)
+[2026-07-16 13:10:19.642] [INFO ] Destroyed entity: 0xf1300dbc050004fc (despawn)
+[2026-07-16 13:10:19.695] [INFO ] SMSG_FORCE_RUN_SPEED_CHANGE: guid=0x1 counter=11 speed=7
+[2026-07-16 13:10:20.289] [INFO ] Playing tavern ambience (glasses clinking)
+[2026-07-16 13:10:20.767] [INFO ] M2 diag: total=658 valid=658 animated=262 bonesReady=262 megaBoneOk=262 visible=3 draws=4
+[2026-07-16 13:10:20.782] [INFO ] SpellEffect: rendering 696 spell particles (5314 total)
+[2026-07-16 13:10:22.612] [INFO ] SpellEffect: rendering 696 spell particles (5314 total)
+[2026-07-16 13:10:22.674] [INFO ] Screenshot saved: /Users/apocys/.openclaw/workspace/tmp/wow-game/docs/morphdeck-wowee/evidence/stormbreak-phase-e/client-hud-live/phase5-c16-live-hidechat-closing.png
+[2026-07-16 13:10:22.674] [INFO ] Auto-capture: [67000ms] screenshot written: /Users/apocys/.openclaw/workspace/tmp/wow-game/docs/morphdeck-wowee/evidence/stormbreak-phase-e/client-hud-live/phase5-c16-live-hidechat-closing.png
+[2026-07-16 13:10:23.636] [INFO ] OUTGOING CHAT: type=1 (SAY) target='' msg='.stormbreak leave'
+[2026-07-16 13:10:23.636] [INFO ] Auto-capture: [68007ms] sent '.stormbreak leave'
+[2026-07-16 13:10:23.652] [INFO ] CharacterRenderer::removeInstance id=97 pos=(12.2305,2.35286,-1.16972) remaining=30 override=0x0
+[2026-07-16 13:10:23.652] [INFO ] Destroyed entity: 0xf1300dbc040004fd (despawn)
+[2026-07-16 13:10:23.652] [INFO ] CharacterRenderer::removeInstance id=98 pos=(14.6022,-1.22217,-2.165) remaining=29 override=0x0
+[2026-07-16 13:10:23.652] [INFO ] Destroyed entity: 0xf1300dbc040004fe (despawn)
+[2026-07-16 13:10:23.652] [INFO ] CharacterRenderer::removeInstance id=99 pos=(12.8633,2.92697,-0.849281) remaining=28 override=0x0
+[2026-07-16 13:10:23.652] [INFO ] Destroyed entity: 0xf1300dbc040004ff (despawn)
+[2026-07-16 13:10:23.652] [INFO ] CharacterRenderer::removeInstance id=100 pos=(13.7768,-0.505944,-0.397088) remaining=27 override=0x0
+[2026-07-16 13:10:23.652] [INFO ] Destroyed entity: 0xf1300dbc04000500 (despawn)
+[2026-07-16 13:10:23.652] [INFO ] CharacterRenderer::removeInstance id=101 pos=(12.2261,2.92085,-1.23321) remaining=26 override=0x0
+[2026-07-16 13:10:23.652] [INFO ] Destroyed entity: 0xf1300dbc04000501 (despawn)
+[2026-07-16 13:10:23.652] [INFO ] CharacterRenderer::removeInstance id=102 pos=(12.4142,1.41113,-1.07862) remaining=25 override=0x0
+[2026-07-16 13:10:23.652] [INFO ] Destroyed entity: 0xf1300dbc06000502 (despawn)
+[2026-07-16 13:10:23.653] [INFO ] CharacterRenderer::removeInstance id=103 pos=(13.6891,-1.5584,-0.441085) remaining=24 override=0x0
+[2026-07-16 13:10:23.653] [INFO ] Destroyed entity: 0xf1300dbc06000503 (despawn)
+[2026-07-16 13:10:23.653] [INFO ] CharacterRenderer::removeInstance id=104 pos=(-5,-8.66025,20) remaining=23 override=0x0
+[2026-07-16 13:10:23.653] [INFO ] Destroyed entity: 0xf1300dbc06000504 (despawn)
+[2026-07-16 13:10:23.653] [INFO ] CharacterRenderer::removeInstance id=105 pos=(14.6498,-1.20726,0.0391172) remaining=22 override=0x0
+[2026-07-16 13:10:23.653] [INFO ] Destroyed entity: 0xf1300dbc07000505 (despawn)
+[2026-07-16 13:10:23.653] [INFO ] CharacterRenderer::removeInstance id=106 pos=(19.793,6.35587,20) remaining=21 override=0x0
+[2026-07-16 13:10:23.653] [INFO ] Destroyed entity: 0xf1300dbc07000506 (despawn)
+[2026-07-16 13:10:23.653] [INFO ] CharacterRenderer::removeInstance id=107 pos=(13.958,15.8847,20) remaining=20 override=0x0
+[2026-07-16 13:10:23.653] [INFO ] Destroyed entity: 0xf1300dbc07000507 (despawn)
+[2026-07-16 13:10:23.653] [INFO ] CharacterRenderer::removeInstance id=108 pos=(4.34861,20.3998,20) remaining=19 override=0x0
+[2026-07-16 13:10:23.653] [INFO ] Destroyed entity: 0xf1300dbc07000508 (despawn)
+[2026-07-16 13:10:23.653] [INFO ] CharacterRenderer::removeInstance id=109 pos=(-5.84328,19.4231,20) remaining=18 override=0x0
+[2026-07-16 13:10:23.653] [INFO ] Destroyed entity: 0xf1300dbc07000509 (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=110 pos=(-14.0148,13.711,20) remaining=17 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc0700050a (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=111 pos=(-18.2011,4.96278,20) remaining=16 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc0700050b (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=112 pos=(-17.5246,-4.42605,20) remaining=15 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc0700050c (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=113 pos=(-9,-15.5885,20) remaining=14 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc0700050d (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=114 pos=(-4.34908,-15.601,20) remaining=13 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc0700050e (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=115 pos=(4.04198,-15.2923,20) remaining=12 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc0700050f (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=116 pos=(11.3828,-11.6424,20) remaining=11 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc07000510 (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=117 pos=(13.325,2.17594,-0.625525) remaining=10 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc08000511 (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=118 pos=(-6,-5.24537e-07,20) remaining=9 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc08000512 (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=119 pos=(8,0,20) remaining=8 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc09000513 (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=120 pos=(2.47214,7.60845,20) remaining=7 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc09000514 (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=121 pos=(-6.47214,4.70228,20) remaining=6 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc09000515 (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=122 pos=(-6.47214,-4.70228,20) remaining=5 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc09000516 (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=123 pos=(2.47214,-7.60845,20) remaining=4 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc09000517 (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=124 pos=(6,0,20) remaining=3 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc0a000518 (despawn)
+[2026-07-16 13:10:23.657] [INFO ] CharacterRenderer::removeInstance id=125 pos=(-3,5.19615,20) remaining=2 override=0x0
+[2026-07-16 13:10:23.657] [INFO ] Destroyed entity: 0xf1300dbc0a000519 (despawn)
+[2026-07-16 13:10:24.512] [INFO ] M2 diag: total=658 valid=658 animated=262 bonesReady=262 megaBoneOk=262 visible=3 draws=4
+[2026-07-16 13:10:24.514] [INFO ] SpellEffect: rendering 714 spell particles (5332 total)
+[2026-07-16 13:10:26.405] [INFO ] SpellEffect: rendering 702 spell particles (5320 total)
+[2026-07-16 13:10:28.159] [INFO ] M2 diag: total=658 valid=658 animated=262 bonesReady=262 megaBoneOk=262 visible=3 draws=4
+[2026-07-16 13:10:28.160] [INFO ] SpellEffect: rendering 714 spell particles (5332 total)
+[2026-07-16 13:10:28.602] [INFO ] AudioEngine::playMusic - data size: 2724110 bytes, volume: 0.3
+[2026-07-16 13:10:28.603] [INFO ] Decoder created - format: 5, channels: 2, sampleRate: 48000
+[2026-07-16 13:10:28.603] [INFO ] Music playback started successfully - volume: 0.3, loop: 0, is_playing: 1
+[2026-07-16 13:10:28.603] [INFO ] Music: Playing file /Users/apocys/.openclaw/workspace/tmp/wowee-mac/WoWee/build/bin/assets/Original Music/You No Take Candle!.mp3
+[2026-07-16 13:10:30.066] [INFO ] SpellEffect: rendering 702 spell particles (5312 total)
+[2026-07-16 13:10:31.630] [INFO ] Auto-capture: sequence complete at 76000ms
+[2026-07-16 13:10:31.673] [INFO ] Main loop ended
+[2026-07-16 13:10:31.675] [INFO ] Terrain worker thread stopped
+[2026-07-16 13:10:31.676] [INFO ] Previous message repeated 7 times
+[2026-07-16 13:10:31.676] [INFO ] Shutting down terrain renderer
+[2026-07-16 13:10:31.834] [INFO ] Previous message repeated 1 times
+[2026-07-16 13:10:31.834] [INFO ] Shutting down sky system
+[2026-07-16 13:10:31.834] [INFO ] CharacterRenderer::shutdown instances=2 models=3 override=0x0
+[2026-07-16 13:10:31.834] [INFO ] Shutting down WMO renderer...
+[2026-07-16 13:10:31.836] [INFO ] Previous message repeated 1 times
+[2026-07-16 13:10:31.836] [INFO ] Shutting down M2 renderer...
+[2026-07-16 13:10:31.837] [INFO ] Previous message repeated 1 times
+[2026-07-16 13:10:31.837] [INFO ] Renderer shutdown
+[2026-07-16 13:10:31.850] [INFO ] AudioEngine shutdown
+[2026-07-16 13:10:31.850] [INFO ] AudioCoordinator shutdown complete
+[2026-07-16 13:10:31.857] [INFO ] Previous message repeated 1 times
+[2026-07-16 13:10:31.857] [INFO ] Disconnected from world server
+[2026-07-16 13:10:31.857] [INFO ] Previous message repeated 2 times
+[2026-07-16 13:10:31.857] [INFO ] Disconnected from auth server
+[2026-07-16 13:10:31.857] [INFO ] Shutting down asset manager
+[2026-07-16 13:10:31.857] [INFO ] File cache stats: 11614 hits, 0 misses (100% hit rate), 536 MB cached
+[2026-07-16 13:10:31.863] [INFO ] Cleared asset cache (DBC + file cache)
+[2026-07-16 13:10:31.868] [INFO ] CharacterRenderer::shutdown instances=1 models=1 override=0xbfcd1a780
+[2026-07-16 13:10:31.871] [INFO ] Pipeline cache saved to disk (341852 bytes)
+[2026-07-16 13:10:31.871] [INFO ] Sampler cache cleared
+[2026-07-16 13:10:31.876] [INFO ] Application exited successfully
+[2026-07-16 13:10:31.877] [INFO ] LuaEngine: shut down

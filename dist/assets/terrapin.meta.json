@@ -1,0 +1,10 @@
+{
+  "asset": "terrapin",
+  "tris": 3424,
+  "animations": [
+    "MD_IDLE_LOOP",
+    "MD_WALK_LOOP"
+  ],
+  "preview": "dist/previews/terrapin.png",
+  "glb": "dist/assets/terrapin.glb"
+}

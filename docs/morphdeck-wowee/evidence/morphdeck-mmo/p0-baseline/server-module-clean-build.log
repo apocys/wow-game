@@ -1,0 +1,309 @@
+verified_start_utc=2026-07-17T11:34:00Z
+head=62115d0594d4224df98f2a1fcde266dad903f1e4
+arch=arm64
+-- CMake version: 4.3.2
+-- The CXX compiler identification is AppleClang 17.0.0.17000604
+-- The C compiler identification is AppleClang 17.0.0.17000604
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Running cmake hook: AFTER_LOAD_CONF
+-- No hooks registered for AFTER_LOAD_CONF
+-- Enabled С++20 standard
+-- Detected 64-bit platform
+-- Detected arm64 processor architecture
+-- UNIX: Using default configuration directory
+-- UNIX: Using default library directory
+-- UNIX: Configuring uninstall target
+-- UNIX: Created uninstall target
+-- UNIX: Detected compiler: /usr/bin/cc
+-- Clang: Minimum version required is 10.0.0, found 17.0.0.17000604 - ok!
+-- Performing Test CLANG_HAVE_PROPER_CHARCONV
+-- Performing Test CLANG_HAVE_PROPER_CHARCONV - Success
+-- Running cmake hook: AFTER_LOAD_CMAKE_MODULES
+-- No hooks registered for AFTER_LOAD_CMAKE_MODULES
+-- Found MySQL:
+-- Found git binary : /usr/bin/git
+
+* AzerothCore revision            : 62115d0594d4 2026-07-17 06:04:10 +0200 (HEAD branch)
+* AzerothCore buildtype           : RelWithDebInfo
+
+* Install core to                 : /usr/local
+* Install libraries to            : /usr/local/lib
+* Install configs to              : /usr/local/etc
+
+* Build applications              : Yes (all)
+* Build tools                     : No
+* Build with scripts              : Yes (static)
+* Build with modules              : Yes (static)
+* Build unit tests                : No  (default)
+* Build core w/PCH                : Yes (default)
+* Build scripts w/PCH             : Yes (default)
+* Show compile-warnings           : No  (default)
+* Use coreside debug              : No  (default)
+* Use unix gperftools             : No  (default)
+* Use GIT revision hash           : Yes (default)
+* Enable vmap DisableMgr checks   : Yes (default)
+* Show source tree                : No (For UNIX default)
+
+-- Performing Test HAVE_NEON
+-- Performing Test HAVE_NEON - Success
+CMake Warning (dev) at deps/boost/CMakeLists.txt:35 (find_package):
+  Policy CMP0167 is not set: The FindBoost module is removed.  Run "cmake
+  --help-policy CMP0167" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found Boost: /opt/homebrew/lib/cmake/Boost-1.90.0/BoostConfig.cmake (found suitable version "1.90.0", minimum required is "1.74") found components: filesystem program_options iostreams regex
+-- Found OpenSSL: /opt/homebrew/Cellar/openssl@3/3.6.2/lib/libcrypto.dylib (found version "3.6.2") found components: Crypto SSL
+-- Looking for C++ include filesystem
+-- Looking for C++ include filesystem - found
+-- Performing Test CXX_FILESYSTEM_NO_LINK_NEEDED
+-- Performing Test CXX_FILESYSTEM_NO_LINK_NEEDED - Success
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found ZLIB: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/libz.tbd (found version "1.2.12")
+-- Found Readline library: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/libreadline.tbd
+-- Include dir is: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include
+-- Running cmake hook: BEFORE_SRC_LOAD
+-- No hooks registered for BEFORE_SRC_LOAD
+
+* Apps build list (all):
+  |
+  +- apps
+  |   +- authserver
+  |   +- worldserver
+  |
+
+-- Running cmake hook: BEFORE_GAME_LIBRARY
+-- No hooks registered for BEFORE_GAME_LIBRARY
+-- Running cmake hook: AFTER_GAME_LIBRARY
+-- No hooks registered for AFTER_GAME_LIBRARY
+-- Running cmake hook: BEFORE_SCRIPTS_LIBRARY
+-- No hooks registered for BEFORE_SCRIPTS_LIBRARY
+* Script configuration (static):
+  |
+  +- worldserver
+  |   +- Commands
+  |   +- Custom
+  |   +- EasternKingdoms
+  |   +- Events
+  |   +- Kalimdor
+  |   +- Northrend
+  |   +- OutdoorPvP
+  |   +- Outland
+  |   +- Pet
+  |   +- Spells
+  |   +- World
+  |
+
+* Modules configuration (static):
+  |
+  +- worldserver
+  |   +- mod-morphdeck
+  |
+
+-- * Modules config list:
+  |
+--   +- mod-morphdeck
+--   |  * morphdeck.conf
+
+-- Running cmake hook: AFTER_SRC_LOAD
+-- No hooks registered for AFTER_SRC_LOAD
+-- Configuring done (4.9s)
+CMake Error in src/server/database/CMakeLists.txt:
+  Imported target "mysql" includes non-existent path
+
+    "MYSQL_INCLUDE_DIR-NOTFOUND"
+
+  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
+
+  * The path was deleted, renamed, or moved to another location.
+
+  * An install or uninstall procedure did not complete successfully.
+
+  * The installation package was faulty and references files it does not
+  provide.
+
+
+
+CMake Error in src/server/database/CMakeLists.txt:
+  Imported target "mysql" includes non-existent path
+
+    "MYSQL_INCLUDE_DIR-NOTFOUND"
+
+  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
+
+  * The path was deleted, renamed, or moved to another location.
+
+  * An install or uninstall procedure did not complete successfully.
+
+  * The installation package was faulty and references files it does not
+  provide.
+
+
+
+-- Generating done (0.4s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    TOOLS
+
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+[  0%] Building CXX object deps/gsoap/CMakeFiles/gsoap.dir/soapC.cpp.o
+[  0%] Building CXX object deps/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourNavMeshQuery.cpp.o
+[  1%] Building CXX object deps/fmt/CMakeFiles/fmt.dir/src/os.cc.o
+[  1%] Building CXX object deps/gsoap/CMakeFiles/gsoap.dir/soapServer.cpp.o
+[  1%] Building CXX object deps/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourNavMeshBuilder.cpp.o
+[  1%] Building CXX object deps/fmt/CMakeFiles/fmt.dir/src/format.cc.o
+[  1%] Building CXX object deps/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourAssert.cpp.o
+[  1%] Building CXX object deps/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourCommon.cpp.o
+[  1%] Building CXX object deps/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourNavMesh.cpp.o
+[  1%] Building CXX object deps/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourAlloc.cpp.o
+[  1%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/AABox.cpp.o
+[  1%] Building C object deps/SFMT/CMakeFiles/sfmt.dir/SFMT.c.o
+[  1%] Building C object deps/argon2/CMakeFiles/argon2.dir/argon2/argon2.c.o
+[  1%] Building CXX object deps/recastnavigation/Detour/CMakeFiles/Detour.dir/Source/DetourNode.cpp.o
+[  1%] Built target revision.h
+[  1%] Building CXX object deps/gsoap/CMakeFiles/gsoap.dir/stdsoap2.cpp.o
+[  1%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Any.cpp.o
+[  1%] Building C object deps/argon2/CMakeFiles/argon2.dir/argon2/blake2/blake2b.c.o
+[  1%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/AnyTableReader.cpp.o
+[  2%] Building C object deps/argon2/CMakeFiles/argon2.dir/argon2/core.c.o
+[  2%] Linking CXX static library libsfmt.a
+[  2%] Building C object deps/argon2/CMakeFiles/argon2.dir/argon2/encoding.c.o
+[  2%] Built target sfmt
+[  2%] Building C object deps/argon2/CMakeFiles/argon2.dir/argon2/ref.c.o
+[  2%] Building C object deps/argon2/CMakeFiles/argon2.dir/argon2/thread.c.o
+[  2%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/BinaryFormat.cpp.o
+[  2%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/BinaryInput.cpp.o
+[  2%] Linking CXX static library libargon2.a
+[  2%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/BinaryOutput.cpp.o
+[  2%] Built target argon2
+[  2%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Box.cpp.o
+[  2%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Capsule.cpp.o
+[  2%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/CollisionDetection.cpp.o
+[  3%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/CoordinateFrame.cpp.o
+[  3%] Linking CXX static library libDetour.a
+[  3%] Built target Detour
+[  3%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Crypto.cpp.o
+[  3%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Cylinder.cpp.o
+[  3%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/debugAssert.cpp.o
+[  3%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/FileSystem.cpp.o
+[  3%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/fileutils.cpp.o
+[  3%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/format.cpp.o
+[  3%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/g3dfnmatch.cpp.o
+[  3%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/g3dmath.cpp.o
+[  3%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/GThread.cpp.o
+[  3%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Line.cpp.o
+[  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/LineSegment.cpp.o
+[  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Log.cpp.o
+[  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Matrix3.cpp.o
+[  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Matrix4.cpp.o
+[  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/MemoryManager.cpp.o
+[  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/PhysicsFrame.cpp.o
+[  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Plane.cpp.o
+[  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/prompt.cpp.o
+[  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Quat.cpp.o
+[  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Random.cpp.o
+[  4%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Ray.cpp.o
+[  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/RegistryUtil.cpp.o
+[  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Sphere.cpp.o
+[  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/stringutils.cpp.o
+[  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/System.cpp.o
+[  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/TextInput.cpp.o
+[  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/TextOutput.cpp.o
+[  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Triangle.cpp.o
+[  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/uint128.cpp.o
+[  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/UprightFrame.cpp.o
+[  5%] Linking CXX static library libfmt.a
+[  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Vector2.cpp.o
+[  5%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Vector3.cpp.o
+[  5%] Built target fmt
+[  6%] Building CXX object deps/g3dlite/CMakeFiles/g3dlib.dir/source/Vector4.cpp.o
+[  6%] Linking CXX static library libgsoap.a
+[  6%] Built target gsoap
+[  6%] Linking CXX static library libg3dlib.a
+[  6%] Built target g3dlib
+[  6%] Building CXX object src/common/CMakeFiles/common.dir/cmake_pch.hxx.pch
+[  6%] Building CXX object src/common/CMakeFiles/common.dir/GitRevision.cpp.o
+[  6%] Building CXX object src/common/CMakeFiles/common.dir/Collision/BoundingIntervalHierarchy.cpp.o
+[  7%] Building CXX object src/common/CMakeFiles/common.dir/Banner.cpp.o
+[  7%] Building CXX object src/common/CMakeFiles/common.dir/Collision/DynamicTree.cpp.o
+[  7%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Management/VMapFactory.cpp.o
+[  7%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Management/WorldModelStore.cpp.o
+[  7%] Building CXX object src/common/CMakeFiles/common.dir/Common.cpp.o
+[  7%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Models/WorldModel.cpp.o
+[  7%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Management/VMapMgr2.cpp.o
+[  7%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Maps/TileAssembler.cpp.o
+[  7%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Models/ModelInstance.cpp.o
+[  8%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Management/MMapMgr.cpp.o
+[  8%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Models/GameObjectModel.cpp.o
+[  8%] Building CXX object src/common/CMakeFiles/common.dir/Collision/Maps/MapTree.cpp.o
+[  8%] Building CXX object src/common/CMakeFiles/common.dir/Configuration/BuiltInConfig.cpp.o
+[  8%] Building CXX object src/common/CMakeFiles/common.dir/Configuration/Config.cpp.o
+[  8%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/AES.cpp.o
+[  8%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/ARC4.cpp.o
+[  8%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/Argon2.cpp.o
+[  8%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/BigNumber.cpp.o
+[  8%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/CryptoRandom.cpp.o
+[  8%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/OpenSSLCrypto.cpp.o
+[  9%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/TOTP.cpp.o
+[  9%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/Authentication/AuthCrypt.cpp.o
+[  9%] Building CXX object src/common/CMakeFiles/common.dir/Cryptography/Authentication/SRP6.cpp.o
+[  9%] Building CXX object src/common/CMakeFiles/common.dir/DataStores/DBCFileLoader.cpp.o
+[  9%] Building CXX object src/common/CMakeFiles/common.dir/Encoding/Base32.cpp.o
+[  9%] Building CXX object src/common/CMakeFiles/common.dir/Encoding/Base64.cpp.o
+[  9%] Building CXX object src/common/CMakeFiles/common.dir/IPLocation/IPLocation.cpp.o
+[  9%] Building CXX object src/common/CMakeFiles/common.dir/Logging/Appender.cpp.o
+[  9%] Building CXX object src/common/CMakeFiles/common.dir/Logging/AppenderConsole.cpp.o
+[  9%] Building CXX object src/common/CMakeFiles/common.dir/Logging/AppenderFile.cpp.o
+[  9%] Building CXX object src/common/CMakeFiles/common.dir/Logging/Log.cpp.o
+[ 10%] Building CXX object src/common/CMakeFiles/common.dir/Logging/LogMessage.cpp.o
+[ 10%] Building CXX object src/common/CMakeFiles/common.dir/Logging/LogOperation.cpp.o
+[ 10%] Building CXX object src/common/CMakeFiles/common.dir/Logging/Logger.cpp.o
+[ 10%] Building CXX object src/common/CMakeFiles/common.dir/Logging/enuminfo_LogCommon.cpp.o
+[ 10%] Building CXX object src/common/CMakeFiles/common.dir/Logging/enuminfo_AppenderConsole.cpp.o
+[ 10%] Building CXX object src/common/CMakeFiles/common.dir/Metric/Metric.cpp.o
+[ 10%] Building CXX object src/common/CMakeFiles/common.dir/Navigation/DetourExtended.cpp.o
+[ 10%] Building CXX object src/common/CMakeFiles/common.dir/Threading/ProcessPriority.cpp.o
+[ 10%] Building CXX object src/common/CMakeFiles/common.dir/Threading/Threading.cpp.o
+[ 10%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/EventMap.cpp.o
+[ 10%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/EventProcessor.cpp.o
+[ 11%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/Random.cpp.o
+[ 11%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/SFMTRand.cpp.o
+[ 11%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/StartProcess.cpp.o
+[ 11%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/StringFormat.cpp.o
+[ 11%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/Systemd.cpp.o
+[ 11%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/TaskScheduler.cpp.o
+[ 11%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/Timer.cpp.o
+[ 11%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/Tokenize.cpp.o
+[ 11%] Building CXX object src/common/CMakeFiles/common.dir/Utilities/Util.cpp.o
+[ 11%] Building CXX object src/common/CMakeFiles/common.dir/Debugging/Errors.cpp.o
+[ 11%] Linking CXX static library libcommon.a
+[ 11%] Built target common
+[ 12%] Building CXX object src/server/database/CMakeFiles/database.dir/cmake_pch.hxx.pch
+In file included from <built-in>:1:
+In file included from /Users/apocys/.openclaw/workspace/tmp/wow-game-p0-clean/build-p0/src/server/database/CMakeFiles/database.dir/cmake_pch.hxx:5:
+/Users/apocys/.openclaw/workspace/tmp/wow-game-p0-clean/src/server/database/PrecompiledHeaders/databasePCH.h:19:10: fatal error: 'Define.h' file not found
+   19 | #include "Define.h"
+      |          ^~~~~~~~~~
+1 error generated.
+make[3]: *** [src/server/database/CMakeFiles/database.dir/cmake_pch.hxx.pch] Error 1
+make[2]: *** [src/server/database/CMakeFiles/database.dir/all] Error 2
+make[1]: *** [src/server/apps/CMakeFiles/worldserver.dir/rule] Error 2
+make: *** [worldserver] Error 2
+build-p0/src/server/apps/worldserver/worldserver: cannot open `build-p0/src/server/apps/worldserver/worldserver' (No such file or directory)
+build-p0/src/server/apps/authserver/authserver:   cannot open `build-p0/src/server/apps/authserver/authserver' (No such file or directory)
+build-p0/src/test/unit_tests:                     cannot open `build-p0/src/test/unit_tests' (No such file or directory)
+verified_end_utc=2026-07-17T11:34:31Z

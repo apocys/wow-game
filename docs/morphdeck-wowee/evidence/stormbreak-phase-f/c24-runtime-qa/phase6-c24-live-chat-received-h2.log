@@ -1,0 +1,12 @@
+# WoWee chat log started 2026-07-17 04:19:09.228
+# timestamp	source	type	sender	sender_guid	receiver	receiver_guid	channel	message
+2026-07-17 04:19:09.537	local	SYSTEM	System					MOTD: Welcome to an AzerothCore server.
+2026-07-17 04:19:09.537	local	SYSTEM	System					MOTD: |cffFF4A2DThis server runs on AzerothCore|r |cff3CE7FFwww.azerothcore.org|r
+2026-07-17 04:19:09.538	server	SYSTEM	System					|cff66ccffMorphDeck|r: module loaded. Use .morphdeck status
+2026-07-17 04:19:09.538	server	SYSTEM	System					SBREC|v=1|phase=FORFEIT|reason=reconnect
+2026-07-17 04:19:09.538	local	SYSTEM	System					Stormbreak — match forfeit (reconnect).
+2026-07-17 04:19:15.256	local	SYSTEM	System					Joined channel: General - Elwynn Forest
+2026-07-17 04:19:15.256	local	SYSTEM	System					Joined channel: LocalDefense - Elwynn Forest
+2026-07-17 04:19:15.256	local	SYSTEM	System					Joined channel: WorldDefense
+2026-07-17 04:19:26.289	local	SAY	Morphhero	0x0000000000000001				.stormbreak status
+2026-07-17 04:19:26.308	server	SYSTEM	System					Stormbreak: outside.

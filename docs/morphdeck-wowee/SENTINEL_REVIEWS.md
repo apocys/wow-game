@@ -247,3 +247,80 @@ Verdict: **P7 APPROVED WITH EXPLICIT RUNTIME BLOCKERS**.
 Evidence: `scripts/morphdeck-wowee/e2e_local.sh`, `dist/reports/e2e_local_report.md`, `docs/morphdeck-wowee/evidence/P7/e2e-local.log`, `docs/morphdeck-wowee/evidence/P7/sentinel-review.md`.
 
 The one-command artifact factory builds and verifies clean assets, catalog candidate, and SQL. Docker/Compose checks ran, but no AzerothCore DB/worldserver stack is active, so DB import/start and worldserver readiness are blocked. WoWee prep is verified as catalog output only; runtime/playability remains blocked by absence of trusted local WoWee runtime and P1 claim boundaries.
+
+## SR-2026-07-20-012 — P1.4 shared-match design gate review
+
+- **Date:** 2026-07-20
+- **Reviewer:** adversarial Sentinel-style subagent (non-human), independent read-only review
+- **Scope:** `p1.4-shared-match-design.md` against MORPHDECK_MMO_PROGRESS.md Phase 1 acceptance lines and committed foundations `ceda897`/`0794650` at HEAD `be94fb3`.
+- **Verdict:** **PASS — implementation-ready design gate holds; 0 blockers.**
+
+Evidence: `docs/morphdeck-wowee/evidence/morphdeck-mmo/p1-stormbreak-two-client/p1.4-design/sentinel-design-verdict-20260720.md` (verbatim verdict; session-record reconstruction, repository-verified).
+
+One design-vs-implementation divergence (D-1: Replay retains MatchId while design §6.1/§9 require a fresh one) must be reconciled at the stage-2B replay-site migration. Non-blocking notes NB-1/NB-4 (doc-only), NB-5 (restored-participant invariant), NB-6 (Enroll return ignored), NB-7 (§9 reward-classification checklist gap); NB-2/NB-3 confirmed addressed in committed code. This entry closes CONTINUATION_HANDOFF.md Step 3.
+
+## SR-2026-07-21-012 — P1.4 shared-match design gate review (parallel independent verdict)
+
+- **Date:** self-dated 2026-07-21 (committed 2026-07-20, `c5a5ccf`)
+- **Reviewer:** independent Sentinel adversarial review (parallel continuation session)
+- **Scope:** `p1.4-shared-match-design.md` claim-level audit against the design's stated `db80090` anchor; acceptance-coverage mapping D1–D9/§9 against Phase 1 P1.4–P1.7.
+- **Verdict:** **PASS with conditions** — no blockers; implementation (§8 stage 1) may begin.
+
+Evidence: `docs/morphdeck-wowee/evidence/morphdeck-mmo/p1-stormbreak-two-client/p1.4-design/sentinel-design-verdict.md`.
+
+Binding conditions: **F1** queue-fitness guard + gate-table tests before stage 3 goes live; **F2** friendly-faction human→human damage proof before the §9 live matrix; **F3** P1.5 evidence notes must document the restored-participant fan-out cutoff. Reconciliation: this review and SR-2026-07-20-012 were produced independently in parallel sessions and agree the design gate holds with zero blockers; both artifacts stand, and D-1 (fresh MatchId on replay) plus F1–F3 all bind before their respective later stages. The stage 2B-core slice does not reach any conditioned surface.
+
+## SR-2026-07-20-013 — P1.4 stage 2B-core acceptance review (c67df0e..5398a95 + fix 0c35fd1)
+
+- **Date:** 2026-07-20
+- **Reviewer:** adversarial Sentinel-style subagent (non-human); session-record reconstruction, repository-verified
+- **Scope:** stage 2B-core commit range `c67df0e..5398a95` (core slice `f72a4e3`) against design §5/§8 stage 2 and MORPHDECK_MMO_PROGRESS.md.
+- **Verdict:** initial **FAIL** on blocker B-1, then **PASS — stage 2B-core ACCEPTED** after fix `0c35fd1`.
+
+**B-1 (blocker, resolved):** `f72a4e3` deleted the `- [ ] **P1.5** …` acceptance line from
+MORPHDECK_MMO_PROGRESS.md (the P1.4 status bullet replaced it). Fix `0c35fd1` restored the line
+byte-identically in the correct position; net doc diff `c67df0e..0c35fd1` is exactly the one
+intended P1.4 status line.
+
+**Non-blocking notes (bind before P1.5 / at 2B-2):**
+
+- **N-1:** `Cleanup` called `MatchDirectory.Close` before its `LogMatch`, so the CLEANUP line
+  always fell back to the legacy guid:generation key — a `match=M<id>` grep missed the cleanup
+  outcome (design §5 "every LogMatch line"; AC-14).
+- **N-2:** the ROSTER wire record compacted slots consecutively; on a partial rival-summon
+  failure the wire slots diverged from the ledger slots that ELIM/KILL and the server-log
+  participants line use. `RosterRecord`'s API could not express gaps.
+- **N-3:** ROSTER was emitted AFTER FIGHT; design §5 states it is emitted before FIGHT —
+  an undocumented divergence (reorder or record as D-2).
+- **N-4 (citation hygiene):** `f72a4e3`'s commit message cites "design NB-2" for the StartMatch
+  hard-fail, but the committed design verdict's NB-2 (bots[5] bounding) is unrelated and already
+  addressed. The real referent is the **stage-2A code review's** note (2), which had not been
+  recorded in this file. For the record, that review (of `0794650`, 2026-07-20, session-record
+  reconstruction) returned stage-1-spec PASS / stage-2-quality PASS, 0 blockers, with notes:
+  (1) `Enroll` return ignored at both call sites — assert/log once the directory becomes
+  authoritative; (2) StartMatch's `MatchOf(guid)` guard silently skipped rival enrolls when the
+  human was absent — hard-fail in 2B; (3) `Directory::GuardHolds` id compare tautological
+  (deliberate reuse, accepted); (4) `Renew` on an unknown match is a silent no-op — revisit when
+  reads begin. This entry makes the citation resolvable from the repository.
+- **N-5:** a refused human `Enroll` at `EnterStormbreak` leaked the freshly opened match (never
+  closed — `Cleanup` closes the `MatchOf` match, i.e. the stale one) and `StartMatch` proceeded
+  under the stale id instead of hard-failing. Desync-only path.
+
+Verified at review time: focused `StormbreakRoster.*:StormbreakAbility.*` 46/46, full suite
+11,500 enumerated / 6,014 passed / 0 failed, codestyle clean. No live/two-client claims made.
+
+**Resolution:** N-4 is resolved by this entry itself. N-1, N-2, N-3 and N-5 are resolved by the
+stage 2B-2 first slice commit (see the P1.4 status line of 2026-07-20 in
+MORPHDECK_MMO_PROGRESS.md); stage-2A note (4) is enforced by the same slice (a renew that finds
+no match now hard-fails at match start instead of silently proceeding).
+
+## SR-2026-07-20-014 — P1.4 stage 2B-2 arrival/cleanup acceptance review (`afacf15`)
+
+- **Date:** 2026-07-20
+- **Reviewer:** independent native Sentinel adversarial review (read-only)
+- **Scope:** arrival-aware match-owned countdown and teardown fixes `0c5c814..afacf15`.
+- **Verdict:** initial **FAIL** on two lifecycle blockers, then **PASS — 0 blockers** after `afacf15`.
+
+Resolved blockers: (1) countdown probes now derive from `TaskContext::GetRepeatCounter()`, giving an exact bounded sequence of probes 1–30 and aborting at 30; (2) stale generation callbacks return `ArrivalAction::Drop` and exit before `Sessions.erase` or `MatchDirectory.Close`, so they cannot destroy a replay-renewed successor match. `COUNTDOWN_DROP` and `COUNTDOWN_ABORT` provide distinct diagnostic records.
+
+Verification: fresh `unit_tests` build PASS; focused countdown/stale tests 4/4; `StormbreakRoster.*` 31/31; full unit binary 11,517 enumerated / 6,031 passed / 0 failed; `worldserver` build PASS; `git diff --check` clean. Non-blocking: the scheduler counter contract is proven by source inspection plus pure boundary tests rather than a clock-driven scheduler integration test.

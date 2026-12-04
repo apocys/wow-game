@@ -1,0 +1,12 @@
+verified_utc=2026-07-17T11:59:54Z
+head=9ffd254d36b69576c6a584ded597ffcb6f313544
+-rwx------@ 1 apocys  staff  12211176 Jul 17 13:58 build-p0/bin/wowee
+build-p0/bin/wowee: Mach-O 64-bit executable arm64
+arm64
+b105579945aba6310d0353dd65eba903b24e9421a729232d94b7cbe85f58a8cc  build-p0/bin/wowee
+-rwx------@ 1 apocys  staff  16057024 Jul 17 13:58 build-p0/bin/wowee_editor
+build-p0/bin/wowee_editor: Mach-O 64-bit executable arm64
+arm64
+88750f8952217b719cdf12b48d094349dad0ae3b08ff975e861066fdbea1d98b  build-p0/bin/wowee_editor
+git_status:
+?? build-p0/

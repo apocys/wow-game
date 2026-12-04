@@ -1,0 +1,10 @@
+{
+  "asset": "hootor",
+  "tris": 4108,
+  "animations": [
+    "MD_IDLE_LOOP",
+    "MD_WALK_LOOP"
+  ],
+  "preview": "dist/previews/hootor.png",
+  "glb": "dist/assets/hootor.glb"
+}

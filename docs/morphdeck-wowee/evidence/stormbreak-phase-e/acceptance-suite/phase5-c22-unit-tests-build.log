@@ -1,0 +1,22 @@
+[  0%] Built target sfmt
+[  2%] Built target argon2
+[  2%] Built target Detour
+[  2%] Built target fmt
+[  2%] Built target gtest
+[  2%] Built target gtest_main
+[  2%] Built target gmock
+[  2%] Built target revision.h
+[  2%] Built target gmock_main
+[ 11%] Built target g3dlib
+[ 11%] Building CXX object src/common/CMakeFiles/common.dir/GitRevision.cpp.o
+[ 11%] Linking CXX static library libcommon.a
+[ 22%] Built target common
+[ 26%] Built target database
+[ 28%] Built target shared
+[ 31%] Building CXX object modules/CMakeFiles/modules.dir/mod-morphdeck/src/stormbreak/stormbreak_phase_a.cpp.o
+[ 88%] Built target game
+[ 88%] Linking CXX static library libmodules.a
+[ 88%] Built target modules
+[ 88%] Building CXX object src/test/CMakeFiles/unit_tests.dir/__/__/modules/mod-morphdeck/tests/StormbreakAbilityTest.cpp.o
+[ 88%] Linking CXX executable unit_tests
+[100%] Built target unit_tests

@@ -1,0 +1,96 @@
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE reason='peer_closed' buffered=0 recentPackets=92
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -14972ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=57
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -14945ms opcode=0xdd log[2026-07-16 18:17:56.046] [WARN ] DBC not found: CharTitles.dbc
+[2026-07-16 18:17:56.047] [WARN ] AnimationData.dbc validation: 244 animation constants are absent from this client DBC (first=208 EMOTE_STATE_WORK_NO_SHEATHE, last=451 FLY_GUILD_CHAMPION_2); suppressing per-ID warnings
+[2026-07-16 18:17:56.047] [WARN ] SLOW packet handler: 10.8723ms wire=0x236 logical=SMSG_LOGIN_VERIFY_WORLD size=20 state=IN_WORLD
+[2026-07-16 18:17:56.047] [WARN ] SLOW queued packet handling: 10.8822ms
+[2026-07-16 18:17:56.332] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-16 18:17:57.829] [WARN ] Main-loop stall detected (1792ms) — requesting mouse capture release
+[2026-07-16 18:18:02.309] [WARN ] SLOW queued packet handling: 3.41983ms
+[2026-07-16 18:18:02.430] [WARN ] DBC not found: Achievement.dbc
+[2026-07-16 18:18:02.431] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+[2026-07-16 18:18:02.431] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+[2026-07-16 18:18:02.431] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+[2026-07-16 18:18:08.922] [WARN ] Texture not found: interface\gossipframe\incompletequesticon.blp
+[2026-07-16 18:18:08.922] [WARN ] Failed to load quest marker texture: Interface\GossipFrame\IncompleteQuestIcon.blp
+[2026-07-16 18:18:09.703] [WARN ] Failed to load quest marker texture: Interface\GossipFrame\IncompleteQuestIcon.blp
+[2026-07-16 18:18:09.741] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-16 18:18:13.753] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-16 18:18:13.754] [WARN ] SLOW queued packet handling: 3.71471ms
+[2026-07-16 18:18:13.767] [WARN ] Map change: cleaning up old map 0 before loading map 44
+[2026-07-16 18:18:14.070] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-16 18:18:15.432] [WARN ] Main-loop stall detected (1682ms) — requesting mouse capture release
+[2026-07-16 18:18:16.731] [WARN ] Watchdog: force-released mouse capture on main thread
+[2026-07-16 18:18:54.764] [WARN ] MSG_MOVE_TELEPORT_ACK: guid=0x1 counter=8 pos=(-266.667, -266.667, 101) currentPos=(-266.667, -266.667, 99.6641)
+[2026-07-16 18:19:54.774] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+[2026-07-16 18:19:54.787] [WARN ] Map change: cleaning up old map 44 before loading map 0
+[2026-07-16 18:19:54.792] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+[2026-07-16 18:19:56.347] [WARN ] Main-loop stall detected (1573ms) — requesting mouse capture release
+[2026-07-16 18:20:05.134] [WARN ] sendMovement: BLOCKED near-origin heartbeat canonical=(-266.667, -266.667, 99.6641) onTransport=0 transportGuid=0x0 flags=0x0
+yload=57
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -10332ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=65
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -10332ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -10209ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -10138ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -10072ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=57
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -10072ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -9739ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=60
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -9626ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=54
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -9504ms opcode=0x1f6 logical=SMSG_COMPRESSED_UPDATE_OBJECT payload=256
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -9504ms opcode=0x495 logical=SMSG_AURA_UPDATE_ALL payload=15
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -9452ms opcode=0xa9 logical=SMSG_UPDATE_OBJECT payload=13
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -9232ms opcode=0xa9 logical=SMSG_UPDATE_OBJECT payload=93
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -9214ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -9044ms opcode=0xa9 logical=SMSG_UPDATE_OBJECT payload=13
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -8977ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=58
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -8957ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -8945ms opcode=0xa9 logical=SMSG_UPDATE_OBJECT payload=53
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -8678ms opcode=0xaa logical=SMSG_DESTROY_OBJECT payload=9
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -8466ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=61
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -8460ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -8337ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -8077ms opcode=0x1f6 logical=SMSG_COMPRESSED_UPDATE_OBJECT payload=244
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -8077ms opcode=0x495 logical=SMSG_AURA_UPDATE_ALL payload=14
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -8024ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -7845ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=48
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -7755ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -7491ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=54
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -7000ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -6916ms opcode=0x1f6 logical=SMSG_COMPRESSED_UPDATE_OBJECT payload=268
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -6916ms opcode=0x495 logical=SMSG_AURA_UPDATE_ALL payload=15
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -6545ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=61
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -6454ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -5961ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=57
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -5948ms opcode=0x1f6 logical=SMSG_COMPRESSED_UPDATE_OBJECT payload=282
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -5948ms opcode=0x495 logical=SMSG_AURA_UPDATE_ALL payload=15
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -5813ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=57
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -5329ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=54
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -5310ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=58
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -5042ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=57
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -4761ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -4728ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=61
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -4565ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=64
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -4049ms opcode=0x1f6 logical=SMSG_COMPRESSED_UPDATE_OBJECT payload=255
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -4049ms opcode=0x495 logical=SMSG_AURA_UPDATE_ALL payload=14
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -3844ms opcode=0xaa logical=SMSG_DESTROY_OBJECT payload=9
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -3524ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -3386ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=61
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -3102ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=61
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -2396ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=54
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -2390ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -1895ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -1713ms opcode=0x390 logical=SMSG_TIME_SYNC_REQ payload=4
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE TX -1702ms opcode=0x391 logical=CMSG_TIME_SYNC_RESP payload=8
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -1602ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -1562ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=57
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -1553ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=57
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -1480ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -1278ms opcode=0xa9 logical=SMSG_UPDATE_OBJECT payload=45
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -1129ms opcode=0xaa logical=SMSG_DESTROY_OBJECT payload=9
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -777ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -770ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=48
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -667ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=53
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -429ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -17ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] WS CLOSE TRACE RX -0ms opcode=0xdd logical=SMSG_MONSTER_MOVE payload=52
+[2026-07-16 18:17:55.990] [WARN ] World server connection closed by peer (receivedAny=0 buffered=0)

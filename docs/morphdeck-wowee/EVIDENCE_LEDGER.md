@@ -76,3 +76,19 @@ Every criterion must be recorded as Pass / Fail / Blocked with inspectable evide
 | P7 | P7-E3 | Blocked | 2026-07-11 20:15 | Worldserver readiness discrimination | 0 | `dist/reports/e2e_local_report.md` | pending-after-commit | Docker host | No running `ac-worldserver` or `:8085` listener; readiness cannot be claimed | approved with blocker |
 | P7 | P7-E4 | Blocked | 2026-07-11 20:15 | WoWee launch/prep discrimination | 0 | `dist/reports/e2e_local_report.md` | pending-after-commit | repo artifacts | Catalog prep exists; no trusted/vendored runtime binary; no playability claim | approved with blocker |
 | P7 | P7-E5 | Pass | 2026-07-11 20:15 | Final Sentinel-style P7 review | 0 | `docs/morphdeck-wowee/evidence/P7/sentinel-review.md` | pending-after-commit | repo docs | P7 approved with explicit runtime blockers | approved |
+| GM-0 | GM0-E1 | Pass | 2026-07-22 | Firehose schema + live capture (`character_morphdeck_events`, 26 events, 6 event types) | 0 | `docs/morphdeck-wowee/evidence/gm/gm-0/firehose_state.txt` | see file | ac-database MySQL | ABSORB_SUCCESS/FAIL, CREATURE_KILL, NEST_STATE, PRUNE all captured with v=1 | approved |
+| GM-1 | GM1-E1 | Pass | 2026-07-22 | Actuator dry-run audit + allowlist enforcement (54 audit rows in `morphdeck_gm_actions`) | 0 | `docs/morphdeck-wowee/evidence/gm/gm-1/audit_dryrun_proof.txt` | see file | gm_actuate.py + SOAP | Forbidden commands rejected pre-SOAP; audit rows dry_run flagged | approved |
+| GM-2 | GM2-E1 | Pass | 2026-07-22 | Nest registry census (32 nests, all healthy, expected==live, state_since populated) | 0 | `docs/morphdeck-wowee/evidence/gm/gm-2/nest_registry_census.txt` | see file | ac-database MySQL | Every roster entry belongs to exactly one nest | approved |
+| GM-3 | GM3-E1 | Pass | 2026-08-05 | Agent loop: 10 journal ticks + seeded scenarios + poisoned batch + kill switch | 0 | `docs/morphdeck-wowee/evidence/gm/gm-3/acceptance_run.txt`, `evidence/gm/gm-3/journal/` | see files | gm_tick.py via LaunchAgent | Digest bounded <4KB; kill switch halted tick | approved |
+| GM-4 | GM4-E1 | Pass | 2026-07-22 | Graduated go-live checkpoints 1-3 + full fading/restoration lifecycle | 0 | `docs/morphdeck-wowee/evidence/gm/gm-4/checkpoint1_whisper_announce_only.txt`, `checkpoint2_nest_set_state.txt`, `checkpoint3_npc_delete.txt`, `restoration_path.txt`, `WEEKLY_REVIEW_CHECKLIST.md` | see files | gm_actuate.py --live + live_categories.json | Fox nest dead->spawns removed; restoration->spawns restored; rate limit fired | approved |
+| GM-5 | GM5-E1 | Pass | 2026-07-22 | Live worldserver census emits MDC\|v=1\|NEST feed lines (33 nests incl. Primordia) | 0 | `docs/morphdeck-wowee/evidence/gm/gm-5/mdc_nest_lines_live.txt` | see file | SOAP .morphdeck census | Server-side feed verified; client parsing pending per GM5_CLIENT_CONTRACT.md | approved (server-side) |
+
+### 2026-07-22 — GM-5 client + marker completion (roadmap close-out)
+
+| Item | Result | Evidence |
+|---|---|---|
+| GM-5.2 client NEST parsing + tombstone/fading rendering (deck_collection_panel) | Pass — build green, committed on WoWee master | `evidence/gm/gm-5/client_panel_nest_impl.txt` |
+| GM-5.3 wilting-prop marker loop (propose → live npc_add SQL path → idempotent → revert) | Pass — audit rows 71/72, spawn 9000300 verified in+out | `evidence/gm/gm-5/marker_loop_live.txt` |
+| GM-5.4 tombstone lift via clear-on-absence | Pass by construction — nestStates_ replaced wholesale at END commit | `evidence/gm/gm-5/client_panel_nest_impl.txt` |
+
+GM-5 status: `IMPLEMENTED`. Remaining before `ACCEPTED`: in-client WOWEEPROBE run + screenshots (AC1–AC4) and 7-day whisper count (AC5) — runtime acceptance, no code pending.

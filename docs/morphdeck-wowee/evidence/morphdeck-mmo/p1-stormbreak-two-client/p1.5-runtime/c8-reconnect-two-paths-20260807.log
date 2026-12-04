@@ -1,0 +1,84 @@
+# C8 reconnect: two distinct paths, measured - WOWEEPROBE / Morphhero
+# worldserver rev fcc05bf (apomac/stormbreak-arena), native build. Captured 2026-08-06T23:36:11Z
+#
+# CORRECTION of the trailing note in commit fcc05bf, which said: 'the C8 reconnect eject is
+# confirmed working but is NOT instant - a reconnecting player can be observed on the arena map
+# taking damage before the eject resolves.' BOTH HALVES OF THAT WERE WRONG:
+#   1. The player was NOT taking damage. Every ATTACKERSTATEUPDATE in that run had attacker AND
+#      target with the 0xf13 creature-GUID prefix (bots/PvE fighting each other). Zero lines
+#      targeted the player GUID. I read 'damage on screen' as 'damage to me'.
+#   2. It is not a latency/'not instant' effect at all. There are TWO DIFFERENT PATHS, selected
+#      by how long the client stays away. Measured below.
+#
+# PATH A - reconnect ~3s after the drop: materialises on ARENA MAP 44, no eject, no FORFEIT,
+#   and the match is STILL LIVE - 35 SBREC records streamed in 25s, including player-directed
+#   ones (phase=MOTE|target=player|real_hp=136). The session survived, so this is a RESUME.
+#   Cause: within AzerothCore's linkless-logout window the Player object is still in world, so
+#   OnPlayerLogout -> Cleanup has not run and the in-memory session was never torn down.
+# PATH B - reconnect ~75s after the drop (past that window): materialises on MAP 0 (homebind),
+#   clean, zero SBREC records. The logout path already ran and cleaned up.
+#
+# In BOTH cases the character-enum row reads map=0 while only the in-world position differs -
+# which is exactly why a naive read of the enum line alone would have missed this.
+#
+# NOT FILED AS A DEFECT, and deliberately so: C8's comment says 'a player who materialises on
+# the arena map has no live match to resume - sessions are memory-only and were torn down on
+# logout'. In PATH A the session was NOT torn down, so the premise does not hold and the eject
+# correctly does not fire. Whether an in-window resume SHOULD be allowed (resume the match) or
+# forced to forfeit is a P1.7 DESIGN decision, not a bug I should silently 'fix'. Flagging it
+# for the P1.7 disconnect/reconnect slice rather than guessing intent.
+
+########## PATH A: enter, drop, reconnect after 3s ##########
+--- run A1 (enter + drop) ---
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0xc126310f
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Morphhero' guid=1 map=0 pos=-8699.78,-39.4506,107.763
+CHARENUM PASS found='Morphhero' guid=1
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+VERIFY_WORLD PASS map=0 pos=-8699.78,-39.4506,107.763 orientation=4.35245
+IN-WORLD, observing update stream for 7000 ms...
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+SEQ[3000ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
+NEW_WORLD PASS map=44 pos=-266.667,-266.667,101 orientation=1.5708; WORLDPORT_ACK sent
+STORMBREAK CHAT: Stormbreak: entering arena.
+TELEPORT observation window reset for 7000 ms
+--- run A2 (reconnect at +3s) ---
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0x7eb80e89
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Morphhero' guid=1 map=0 pos=-8699.78,-39.4506,107.763
+CHARENUM PASS found='Morphhero' guid=1
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+VERIFY_WORLD PASS map=44 pos=-266.667,-266.667,101 orientation=1.5708
+IN-WORLD, observing update stream for 25000 ms...
+SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=1|kind=normal|level=1|xp=10|sg=5|remaining=9|token=37
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=2|kind=normal|level=1|xp=10|sg=5|remaining=8|token=39
+SBREC CHAT: SBREC|v=1|phase=MOTE|target=player|heal=40|real_hp=136|real_maxhp=136|remaining=2
+SBREC CHAT: SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=1
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=elite|target=3
+SBREC CHAT: SBREC|v=1|phase=AIDISENGAGE|slot=2|hp=24|maxhp=100
+SBREC CHAT: SBREC|v=1|phase=AIDISENGAGE|slot=3|hp=25|maxhp=100
+SBREC CHAT: SBREC|v=1|phase=EMBER|owner=bot|slot=3|rank=1|burst=18|targets=1|radius=30
+SBREC CHAT: SBREC|v=1|phase=AIDODGE|slot=1
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=3|kind=normal|level=1|xp=10|sg=5|remaining=5|token=43
+SBREC CHAT: SBREC|v=1|phase=MOTE|target=player|heal=40|real_hp=136|real_maxhp=136|remaining=0
+SBREC CHAT: SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+
+########## PATH B: enter, drop, reconnect after 75s ##########
+--- run B2 (reconnect at +75s) ---
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0xe6af58ed
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Morphhero' guid=1 map=0 pos=-8699.78,-39.4506,107.763
+CHARENUM PASS found='Morphhero' guid=1
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+VERIFY_WORLD PASS map=0 pos=-8699.78,-39.4506,107.763 orientation=4.35245
+IN-WORLD, observing update stream for 20000 ms...
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+packets: update_object=2 compressed_update_object=8 watched_entry_refs=0 unique_guids=0
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=NOT-SEEN

@@ -1,0 +1,32 @@
+{
+  "error" : {
+    "message" : "Element detection timed out after 20s. Try narrowing the capture, targeting a specific window, or increasing the timeout (e.g. `peekaboo see --timeout-seconds 30 ...`).",
+    "code" : "TIMEOUT"
+  },
+  "success" : false,
+  "debug_logs" : [
+    "[2026-07-18T01:24:23.131Z] DEBUG: Runtime host: local (in-process)",
+    "[2026-07-18T01:24:23.131Z] VERBOSE [Operation]: Starting operation {mode=auto, hasAnalyzePrompt=false, app=PID:38051, annotate=false, menubar=false, operation=see_command}",
+    "[2026-07-18T01:24:23.131Z] VERBOSE [Performance]: Starting timer 'see_command'",
+    "[2026-07-18T01:24:23.131Z] VERBOSE [Permissions]: Checking screen recording permissions",
+    "[2026-07-18T01:24:23.133Z] VERBOSE [Permissions]: Screen recording permission granted",
+    "[2026-07-18T01:24:23.133Z] VERBOSE [Capture]: Starting capture and detection phase",
+    "[2026-07-18T01:24:23.133Z] VERBOSE [Capture]: Determined capture mode {mode=window}",
+    "[2026-07-18T01:24:23.133Z] VERBOSE [Operation]: Starting operation {operation=capture_phase, mode=window}",
+    "[2026-07-18T01:24:23.133Z] VERBOSE [Performance]: Starting timer 'capture_phase'",
+    "[2026-07-18T01:24:23.133Z] VERBOSE [Capture]: Initiating window capture (by id) {windowId=11266}",
+    "[2026-07-18T01:24:23.133Z] VERBOSE [Performance]: Starting timer 'window_capture'",
+    "[2026-07-18T01:24:23.274Z] VERBOSE [Performance]: Timer 'window_capture' completed {duration_ms=141}",
+    "[2026-07-18T01:24:23.274Z] VERBOSE [Operation]: Operation completed {mode=window, success=true, operation=capture_phase}",
+    "[2026-07-18T01:24:23.274Z] VERBOSE [Performance]: Timer 'capture_phase' completed {duration_ms=141}",
+    "[2026-07-18T01:24:23.274Z] VERBOSE [Performance]: Starting timer 'file_write'",
+    "[2026-07-18T01:24:23.275Z] VERBOSE: Saved screenshot to: \/Users\/apocys\/Desktop\/peekaboo_see_1784337863.png",
+    "[2026-07-18T01:24:23.275Z] VERBOSE [Performance]: Timer 'file_write' completed {duration_ms=0}",
+    "[2026-07-18T01:24:23.275Z] VERBOSE [Operation]: Starting operation {operation=element_detection}",
+    "[2026-07-18T01:24:23.275Z] VERBOSE [Performance]: Starting timer 'element_detection'",
+    "[2026-07-18T01:24:44.852Z] VERBOSE [Operation]: Operation completed {operation=element_detection, success=true}",
+    "[2026-07-18T01:24:44.852Z] VERBOSE [Performance]: Timer 'element_detection' completed {duration_ms=21577}",
+    "[2026-07-18T01:24:44.853Z] VERBOSE [Operation]: Operation completed {error=Element detection timed out after 20s. Try narrowing the capture, targeting a specific window, or increasing the timeout (e.g. `peekaboo see --timeout-seconds 30 ...`)., operation=see_command, success=false}",
+    "[2026-07-18T01:24:44.853Z] VERBOSE [Performance]: Timer 'see_command' completed {duration_ms=21721}"
+  ]
+}

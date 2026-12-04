@@ -1,0 +1,446 @@
+# P1.5 defeat-recovery regression — account WOWEEPROBE / character Morphhero
+# worldserver rev 428d2b4 (apomac/stormbreak-arena) @127.0.0.1:8085, native build with mod-morphdeck
+# real auth+realm+world path, scripted chat: .stormbreak enter, LOSE the match, then .stormbreak enter again
+# BEFORE the RestorePlayerLife fix the second entry was impossible: the player was teleported home DEAD
+# (ghost aura 8326), and a dead player is never teleported, so entry 2 silently died in COUNTDOWN_ABORT.
+# PASS = two NEW_WORLD map=44 transfers and two distinct match ids in ONE uninterrupted session.
+# captured 2026-08-06T21:21:08Z
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0xf20711a6
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Morphhero' guid=1 map=0 pos=-8699.78,-39.4506,107.763
+CHARENUM PASS found='Morphhero' guid=1
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+VERIFY_WORLD PASS map=0 pos=-8699.78,-39.4506,107.763 orientation=4.35245
+IN-WORLD, observing update stream for 170000 ms...
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+SEQ[3000ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
+NEW_WORLD PASS map=44 pos=-266.667,-266.667,101 orientation=1.5708; WORLDPORT_ACK sent
+STORMBREAK CHAT: Stormbreak: entering arena.
+TELEPORT observation window reset for 170000 ms
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=ROSTER|match=M1|you=0|humans=1|slots=0:player:Morphhero,1:bot:Brin,2:bot:Cinder,3:bot:Luma,4:bot:Moss,5:bot:Vale
+SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30|grace_ms=30000|reward_seed=4294967297
+SBREC CHAT: SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=ember:1
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=POPULATION|rivals=5|normals=12|elites=2|caches=5|motes=3|wisps=3
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0800002d target=0xf1300dbc0600001e dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700002c target=0xf1300dbc0d00001c dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000027 target=0xf1300dbc0b00001a dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000022 target=0xf1300dbc0e00001d dmg=0 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0e00001d target=0xf1300dbc07000022 dmg=10 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000025 target=0xf1300dbc04000019 dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700002a target=0xf1300dbc0c00001b dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000024 target=0xf1300dbc04000019 dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000029 target=0xf1300dbc0c00001b dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000023 target=0xf1300dbc0e00001d dmg=7 overkill=0
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=4
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=2
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000021 target=0xf1300dbc0d00001c dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000026 target=0xf1300dbc0b00001a dmg=8 overkill=0
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=3
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0d00001c target=0xf1300dbc0700002c dmg=11 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0b00001a target=0xf1300dbc07000026 dmg=12 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0c00001b target=0xf1300dbc07000029 dmg=10 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc04000019 target=0xf1300dbc07000024 dmg=20 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600001e target=0xf1300dbc07000022 dmg=343 overkill=315
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700002b target=0xf1300dbc0c00001b dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0800002d target=0xf1300dbc0600001e dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700002c target=0xf1300dbc0d00001c dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000027 target=0xf1300dbc0b00001a dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0e00001d target=0xf1300dbc07000023 dmg=11 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000025 target=0xf1300dbc04000019 dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700002a target=0xf1300dbc0c00001b dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000024 target=0xf1300dbc04000019 dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000029 target=0xf1300dbc0c00001b dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000023 target=0xf1300dbc0e00001d dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000021 target=0xf1300dbc0d00001c dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000026 target=0xf1300dbc0b00001a dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0d00001c target=0xf1300dbc0700002c dmg=18 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0b00001a target=0xf1300dbc07000026 dmg=10 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0c00001b target=0xf1300dbc07000029 dmg=9 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc04000019 target=0xf1300dbc07000024 dmg=22 overkill=4
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600001e target=0xf1300dbc0800002d dmg=348 overkill=238
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700002b target=0xf1300dbc0c00001b dmg=8 overkill=0
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=1|kind=normal|level=1|xp=10|sg=5|remaining=12|token=36
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700002c target=0xf1300dbc0d00001c dmg=14 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000027 target=0xf1300dbc0b00001a dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0e00001d target=0xf1300dbc07000023 dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000025 target=0xf1300dbc04000019 dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700002a target=0xf1300dbc0c00001b dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000029 target=0xf1300dbc0c00001b dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000023 target=0xf1300dbc0e00001d dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000021 target=0xf1300dbc0d00001c dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000026 target=0xf1300dbc0b00001a dmg=7 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0d00001c target=0xf1300dbc0700002c dmg=11 overkill=2
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0b00001a target=0xf1300dbc07000026 dmg=9 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0c00001b target=0xf1300dbc07000029 dmg=11 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc04000019 target=0xf1300dbc07000025 dmg=10 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700002b target=0xf1300dbc0c00001b dmg=14 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600001f target=0xf1300dbc07000023 dmg=376 overkill=356
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=4|kind=normal|level=1|xp=10|sg=4|remaining=9|token=44
+SBREC CHAT: SBREC|v=1|phase=AIDISENGAGE|slot=3|hp=25|maxhp=100
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000027 target=0xf1300dbc0b00001a dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000025 target=0xf1300dbc04000019 dmg=7 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700002a target=0xf1300dbc0c00001b dmg=7 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000029 target=0xf1300dbc0c00001b dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000021 target=0xf1300dbc0d00001c dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000026 target=0xf1300dbc0b00001a dmg=14 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600001e target=0xf1300dbc07000021 dmg=426 overkill=388
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0b00001a target=0xf1300dbc07000026 dmg=10 overkill=3
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0c00001b target=0xf1300dbc0700002b dmg=11 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc04000019 target=0xf1300dbc07000025 dmg=10 overkill=0
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700002b target=0xf1300dbc0c00001b dmg=5 overkill=0
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=2|kind=normal|level=1|xp=10|sg=6|remaining=7|token=38
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000027 target=0xf1300dbc0b00001a dmg=6 overkill=0
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000025 target=0xf1300dbc04000019 dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0800002e target=0xf1300dbc0600001f dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700002a target=0xf1300dbc0c00001b dmg=8 overkill=2
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc06000020 target=0xf1300dbc07000029 dmg=319 overkill=311
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600001f target=0xf1300dbc0800002e dmg=433 overkill=323
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SBREC CHAT: SBREC|v=1|phase=ELIM|slot=3|placement=6|remaining=5|by=none
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0b00001a target=0xf1300dbc07000027 dmg=10 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc04000019 target=0xf1300dbc07000025 dmg=9 overkill=0
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=AIDODGE|slot=2
+SBREC CHAT: SBREC|v=1|phase=AIDODGE|slot=1
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000027 target=0xf1300dbc0b00001a dmg=16 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0e00001d target=0xf1300dbc07000025 dmg=12 overkill=3
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=5|kind=normal|level=1|xp=10|sg=5|remaining=4|token=37
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0b00001a target=0xf1300dbc07000027 dmg=12 overkill=0
+SBREC CHAT: SBREC|v=1|phase=AIDISENGAGE|slot=2|hp=19|maxhp=100
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000027 target=0xf1300dbc0b00001a dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600001f target=0xf1300dbc07000027 dmg=328 overkill=312
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SBREC CHAT: SBREC|v=1|phase=SHRINK|radius=24|phase_n=1|dmg_pct=2
+SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=1|dmg=2|hp=98
+SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=4|dmg=2|hp=98
+SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=5|dmg=2|hp=98
+SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=4|radius=24
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=4
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=5|radius=24
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700002b target=0xf1300dbc0d00001c dmg=7 overkill=0
+SBREC CHAT: SBREC|v=1|phase=AIESCAPE|slot=1|radius=24
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600001e target=0xf1300dbc0700002b dmg=399 overkill=361
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0d00001c target=0x1 dmg=11 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc06000020 target=0x1 dmg=315 overkill=190
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SBREC CHAT: SBREC|v=1|phase=ELIM|slot=0|placement=5|remaining=4|by=none
+SBREC CHAT: SBREC|v=1|phase=DEFEAT|radius=24
+SBREC CHAT: SBREC|v=1|phase=RESULT|placement=5|elims=0|kills=0|sg=0|time_ms=33007
+NEW_WORLD PASS map=0 pos=-8699.78,-39.4506,107.763 orientation=4.35245; WORLDPORT_ACK sent
+TELEPORT observation window reset for 170000 ms
+SEQ[75000ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
+NEW_WORLD PASS map=44 pos=-266.667,-266.667,101 orientation=1.5708; WORLDPORT_ACK sent
+STORMBREAK CHAT: Stormbreak: entering arena.
+TELEPORT observation window reset for 170000 ms
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=ROSTER|match=M2|you=0|humans=1|slots=0:player:Morphhero,1:bot:Brin,2:bot:Cinder,3:bot:Luma,4:bot:Moss,5:bot:Vale
+SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30|grace_ms=30000|reward_seed=8589934594
+SBREC CHAT: SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+SBREC CHAT: SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=ember:1
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=POPULATION|rivals=5|normals=12|elites=2|caches=5|motes=3|wisps=3
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0800007c target=0xf1300dbc0600006d dmg=4 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700007b target=0xf1300dbc0d00006b dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000076 target=0xf1300dbc0b000069 dmg=14 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000071 target=0xf1300dbc0e00006c dmg=7 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0e00006c target=0xf1300dbc07000071 dmg=9 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000074 target=0xf1300dbc04000068 dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000079 target=0xf1300dbc0c00006a dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000073 target=0xf1300dbc04000068 dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000078 target=0xf1300dbc0c00006a dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000072 target=0xf1300dbc0e00006c dmg=8 overkill=0
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=2
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=4
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000070 target=0xf1300dbc0d00006b dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000075 target=0xf1300dbc0b000069 dmg=7 overkill=0
+SBREC CHAT: SBREC|v=1|phase=AGGRO|kind=normal|target=3
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600006d target=0xf1300dbc0800007c dmg=426 overkill=316
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0c00006a target=0xf1300dbc07000079 dmg=12 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0b000069 target=0xf1300dbc07000076 dmg=10 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc04000068 target=0xf1300dbc07000073 dmg=10 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0d00006b target=0xf1300dbc0700007b dmg=11 overkill=0
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700007a target=0xf1300dbc0c00006a dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600006e target=0xf1300dbc07000071 dmg=328 overkill=299
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700007b target=0xf1300dbc0d00006b dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000076 target=0xf1300dbc0b000069 dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0e00006c target=0xf1300dbc07000072 dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000074 target=0xf1300dbc04000068 dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000079 target=0xf1300dbc0c00006a dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000073 target=0xf1300dbc04000068 dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000078 target=0xf1300dbc0c00006a dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000072 target=0xf1300dbc0e00006c dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000070 target=0xf1300dbc0d00006b dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000075 target=0xf1300dbc0b000069 dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0c00006a target=0xf1300dbc07000079 dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0b000069 target=0xf1300dbc07000076 dmg=10 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc04000068 target=0xf1300dbc07000073 dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0d00006b target=0xf1300dbc0700007b dmg=11 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700007a target=0xf1300dbc0c00006a dmg=8 overkill=0
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700007b target=0xf1300dbc0d00006b dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000076 target=0xf1300dbc0b000069 dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0e00006c target=0xf1300dbc07000072 dmg=11 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000074 target=0xf1300dbc04000068 dmg=5 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000079 target=0xf1300dbc0c00006a dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000073 target=0xf1300dbc04000068 dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000072 target=0xf1300dbc0e00006c dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000078 target=0xf1300dbc0c00006a dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000070 target=0xf1300dbc0d00006b dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000075 target=0xf1300dbc0b000069 dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0c00006a target=0xf1300dbc07000079 dmg=9 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0b000069 target=0xf1300dbc07000076 dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc04000068 target=0xf1300dbc07000073 dmg=11 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0d00006b target=0xf1300dbc0700007b dmg=24 overkill=8
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600006d target=0xf1300dbc07000072 dmg=360 overkill=333
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700007a target=0xf1300dbc0c00006a dmg=0 overkill=0
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=4|kind=normal|level=1|xp=10|sg=5|remaining=10|token=123
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000076 target=0xf1300dbc0b000069 dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000074 target=0xf1300dbc04000068 dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000079 target=0xf1300dbc0c00006a dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000073 target=0xf1300dbc04000068 dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000078 target=0xf1300dbc0c00006a dmg=7 overkill=0
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000070 target=0xf1300dbc0d00006b dmg=8 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000075 target=0xf1300dbc0b000069 dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0c00006a target=0xf1300dbc07000079 dmg=12 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0b000069 target=0xf1300dbc07000076 dmg=12 overkill=2
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc04000068 target=0xf1300dbc07000073 dmg=12 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0d00006b target=0xf1300dbc07000070 dmg=12 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600006d target=0xf1300dbc07000070 dmg=397 overkill=371
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700007a target=0xf1300dbc0c00006a dmg=0 overkill=0
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=2|kind=normal|level=1|xp=10|sg=5|remaining=8|token=118
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000074 target=0xf1300dbc04000068 dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000079 target=0xf1300dbc0c00006a dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000073 target=0xf1300dbc04000068 dmg=7 overkill=0
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000078 target=0xf1300dbc0c00006a dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000075 target=0xf1300dbc0b000069 dmg=8 overkill=0
+SBREC CHAT: SBREC|v=1|phase=AIDISENGAGE|slot=3|hp=11|maxhp=100
+SBREC CHAT: SBREC|v=1|phase=AIDISENGAGE|slot=2|hp=33|maxhp=100
+SBREC CHAT: SBREC|v=1|phase=AIDISENGAGE|slot=1|hp=26|maxhp=100
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0c00006a target=0xf1300dbc07000079 dmg=0 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0b000069 target=0xf1300dbc07000075 dmg=22 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc04000068 target=0xf1300dbc07000073 dmg=18 overkill=13
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0800007d target=0xf1300dbc0600006e dmg=0 overkill=0
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600006f target=0xf1300dbc07000078 dmg=406 overkill=368
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600006e target=0xf1300dbc0800007d dmg=433 overkill=323
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0700007a target=0xf1300dbc0c00006a dmg=7 overkill=0
+SBREC CHAT: SBREC|v=1|phase=KILL|owner=bot|slot=1|kind=normal|level=1|xp=10|sg=6|remaining=7|token=115
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000074 target=0xf1300dbc04000068 dmg=8 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000079 target=0xf1300dbc0c00006a dmg=14 overkill=10
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SMSG_ATTACKSTART received
+SBREC CHAT: SBREC|v=1|phase=MOTE|target=player|heal=40|real_hp=136|real_maxhp=136|remaining=2
+SBREC CHAT: SBREC|v=1|phase=MOTE|target=bot|heal=40|remaining=1
+SBREC CHAT: SBREC|v=1|phase=ELIM|slot=3|placement=6|remaining=5|by=none
+ATTACKERSTATEUPDATE attacker=0xf1300dbc04000068 target=0xf1300dbc07000074 dmg=12 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0b000069 target=0xf1300dbc07000075 dmg=11 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc07000075 target=0xf1300dbc0b000069 dmg=7 overkill=0
+ATTACKERSTATEUPDATE attacker=0xf1300dbc0600006e target=0xf1300dbc07000074 dmg=424 overkill=398
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP

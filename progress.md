@@ -1,0 +1,431 @@
+# WoWee MorphDeck MMORPG — PROGRESS
+
+**Status:** `PHASE_0_IN_PROGRESS — BUILD/CONTRACT/PRIVATE RELEASE PASS; RUNTIME + TWO-CLIENT TRANSPORT OPEN`
+**Owner:** ApoMac
+**Product decision:** WoWee is the main game. The Godot MorphDeck project stays independent. Stormbreak is a WoWee battleground, comparable in product role to Warsong Gulch or Arathi Basin—not a separate game.
+**Implementation:** AzerothCore + custom WoWee client + `mod-morphdeck`
+**Narrative canon:** MorphDeck Gluttony / The Hunger storyline, adapted into a WoW-readable MMORPG world.
+
+---
+
+## 1. Product contract
+
+The player begins as **Mote**, a slime-like organism carrying a fragment of the Hunger. Within the first ten minutes, the player earns **Human Shape**, a reversible transformation that lets Mote move through the MMORPG world as a human while retaining slime identity and MorphDeck powers.
+
+The game keeps WoW's visual language and combat grammar:
+
+- third-person MMORPG movement, targeting, aggro, parties and dungeons;
+- native casts, global cooldown, range, line of sight, auras, interrupts and action bars;
+- quests, NPC gossip, loot, inventory, maps and world travel;
+- MorphDeck creatures represented first with curated WoW-native models, animations and spell VFX;
+- original MorphDeck names, story, collection, absorption and spell-crafting progression.
+
+### Non-negotiable boundaries
+
+1. **WoWee is canonical.** Gameplay state is authoritative on AzerothCore.
+2. **Godot is separate.** No runtime link, shared save, required export or code dependency.
+3. **Stormbreak is isolated.** Match HP, levels, abilities, cooldowns, position and power progression are match-internal. External rewards may be cosmetic-only; character power, campaign progression and mandatory PvE advantages are forbidden. Every Stormbreak lifecycle test includes a before/after state diff by GUID.
+4. **No new playable race in v1.** The underlying character remains a supported WoW race. A server-authoritative display/aura layer provides Slime and Human Shape. This avoids destabilizing character creation, equipment, animation and protocol code.
+5. **MorphDeck realm rule for v1.** Every fresh character on the dedicated MorphDeck realm is Mote; no character-creation UI choice is added. A first-login server hook applies Slime Form and the MorphDeck starter spawn.
+6. **No arbitrary runtime spell compiler.** Spell crafting combines approved fragments into versioned, server-validated recipes backed by native WoW spell mechanics.
+7. **Absorption means preservation.** A MorphDeck creature enters a weakened/capturable state; the player absorbs it through an explicit spell or interaction. It is not presented as ordinary corpse looting.
+8. **No chat-command dependency in player flows.** Commands remain QA-only.
+9. **Internal release until licensing is cleared.** WoWee artifacts remain local/private, versioned and checksummed. Nothing derived from the third-party client repository or game assets is distributed externally without an explicit ownership/licensing decision.
+
+---
+
+## 2. Target first-hour journey
+
+| Time | Player experience | Systems proved |
+|---:|---|---|
+| 0–3 min | Wake as a small slime beneath the Cradle Bloom | slime presentation, starter spawn, quest onboarding |
+| 3–7 min | Weaken and absorb Purrli instead of killing it | WoW combat, capturable state, Absorb, first card/fragment |
+| 7–10 min | Complete the Warden's test and earn **Human Shape** | reversible transformation, persistence, equipment-safe display |
+| 10–15 min | Craft **Wind Curl** at a forge and place it on the action bar | recipe validation, fragment consumption, native spell delivery |
+| 15–30 min | Complete quests across Sky Nursery and meet the first Gaunt | quest chain, original narrative, mob adaptations, collection |
+| 30–45 min | Enter a short party-compatible dungeon and absorb its alpha | instance lifecycle, boss rules, party credit, rare fragment |
+| 45–55 min | Refine a two-spell build and defeat the Sky-Nest Alpha | spell synergy, progression, boss encounter |
+| 55–60 min | See the first island lose color and fall; unlock Stormbreak access | Act 1 promise, collection payoff, battleground discovery |
+
+**First-hour acceptance (Phase 6 gate):** a fresh player reaches Human Shape without GM commands, crafts at least one usable action-bar spell, absorbs at least three creatures, completes one coherent story arc, and can log out/in without losing progression. Earlier phases may close only their explicitly staged subsystem acceptance; this end-to-end criterion is rerun after Phases 4 and 5 exist.
+
+---
+
+## 3. System architecture
+
+### Server — `mod-morphdeck`
+
+Owns:
+
+- Mote identity, active form and transformation authorization;
+- quest/story progression and content-specific hooks;
+- weakened/capturable creature state and absorption validation;
+- card, fragment, recipe and crafted-spell persistence;
+- spell-crafting rules, costs, loadout restrictions and migrations;
+- collection progression, rewards and audit events;
+- Stormbreak queue, instance, match and cleanup state.
+
+Use AzerothCore-native `CreatureScript`, `PlayerScript`, `SpellScript`, `AuraScript`, quest/gossip and instance hooks. Stormbreak may reuse queue/portal surfaces, but its lifecycle remains owned by `mod-morphdeck`; do not migrate it into core DBC-backed Battleground internals. Long-lived references use GUIDs, not raw pointers. Persist form flags, never raw display IDs; reapply the authorized form aura on login and map change.
+
+### Client — WoWee
+
+Owns presentation and requests only:
+
+- form visuals and transformation feedback;
+- MorphDeck collection screen;
+- fragment inventory and forge recipe UI;
+- crafted-spell tooltips, spellbook/action-bar integration;
+- quest/story presentation;
+- Stormbreak queue, HUD, result and return surfaces.
+
+The client never decides capture success, recipe validity, damage, cooldowns, rewards or match results. A single versioned client↔server MorphDeck message contract covers collection, forge, crafted-spell/action-bar and Stormbreak presentation; Stormbreak bindings and crafted spells must not create parallel action-bar systems.
+
+### Data/content
+
+- World SQL: quests, NPCs, creature templates/spawns, loot and gossip.
+- Characters-DB module SQL: cards, fragments, recipes, crafted spell loadout, active form and narrative flags, installed only through `modules/mod-morphdeck/data/sql`; module-private schema never enters core pending SQL directories.
+- Curated visual mapping: MorphDeck creature → approved WoW display/animation/VFX/audio set.
+- Custom WOM/WOT/WOL/WCRT assets only where WoW-native reuse cannot meet the art direction.
+
+---
+
+## 4. Acceptance evidence rule
+
+A checkbox closes only with fresh evidence linked in this document:
+
+- unit/integration test output;
+- clean client/server build logs;
+- SQL verification and migration rerun;
+- server event logs with character/match GUID correlation;
+- real framebuffer screenshots or video;
+- two-client lifecycle transcript where multiplayer is claimed;
+- Sentinel review at every phase gate.
+
+A command-only or mocked flow cannot close player-facing acceptance. Evidence runners follow the existing Stormbreak discipline: assertions are pinned to committed HEAD blobs; checked implementation files must be clean; order is **commit implementation → run acceptance → commit evidence log**. Existing Stormbreak proofs are cross-linked rather than copied or rerun without reason.
+
+---
+
+# PHASES
+
+## Phase 0 — Repository, scope and release baseline
+
+**Goal:** establish a safe, reproducible foundation before adding campaign systems.
+
+### Steps
+
+- [ ] **P0.1** Inventory server branch, client `master` ahead-by-31 commits, dirty files, untracked evidence/tools and ownership.
+- [ ] **P0.2** Split client release work from new MorphDeck campaign work; preserve unrelated local files.
+- [ ] **P0.3** Record exact server/client/database start procedure with secrets redacted, including the prebuilt `unit_tests` prerequisite, SQL codestyle remote-branch shim if still required, and commit-before-acceptance ordering.
+- [ ] **P0.4** Produce a clean arm64 client build and clean AzerothCore module build.
+- [x] **P0.5** Verify auth → realm → character list → world login → player spawn.
+- [ ] **P0.5a** Run a transport baseline with two accounts and two simultaneous real clients: both reach `SMSG_LOGIN_VERIFY_WORLD`, occupy one normal-world zone and see each other before any match test.
+- [x] **P0.5b** Define and version the MorphDeck client↔server message contract and shared action-bar contract before collection, forge or Stormbreak UX implementation.
+- [x] **P0.6** Produce an **internal/private** versioned WoWee client artifact with checksum, release notes and revision compatibility record.
+- [ ] **P0.7** Record client-code and bundled-asset ownership/licensing status; external publication remains blocked until explicitly cleared.
+
+### Current Phase 0 evidence status — 2026-07-17
+
+| Step | Status | Evidence / next proof |
+|---|---|---|
+| P0.1 | PARTIAL | `p0-baseline/repository-inventory.txt` pins revisions/dirty paths and `clean-worktrees.txt` records isolated clean detached worktrees; ownership of pre-existing local paths remains unresolved, so they stay preserved. |
+| P0.2 | PASS (baseline) | Clean detached release/build worktrees now exist at both pinned commits without modifying the dirty checkouts; future campaign/release implementation still uses separate named branches. |
+| P0.3 | PASS (docs) | `p0-baseline/procedures-and-release-boundary.md` records redacted startup/build/test prerequisites, SQL-codestyle handling and committed-HEAD acceptance order. |
+| P0.4 | PASS | Fresh isolated builds passed at pinned revisions: WoWee `9ffd254d36b69576c6a584ded597ffcb6f313544` produced arm64 `wowee` + `wowee_editor` and 32/32 CTest PASS; AzerothCore `62115d0594d4224df98f2a1fcde266dad903f1e4` produced arm64 `worldserver`, `authserver` and `unit_tests`. Server suite: 5968 tests PASS, exit 0. Evidence: `p0-baseline/client-arm64-*`, `server-module-macos-r2*.log`. |
+| P0.5 | PASS | Fresh live client reached `SMSG_LOGIN_VERIFY_WORLD` with `state=IN_WORLD`, maintained established auth/world sockets, and wrote a 1280×720 in-client Vulkan framebuffer capture showing the player, terrain and full HUD. PNG SHA-256: `76cdac46e244face47ecbeb6d976f5e82a525327cf9d4270b8c437af6cc6978e`; near-black pixels only 0.006151. Evidence: `p0-baseline/p0.5-one-client-world-entry-20260717.txt`, `p0.7-one-client-world-entry-internal-20260717-192735.png`. The earlier all-black external PNG was a macOS capture-path failure, not a renderer failure. No credentials or `login.cfg` values were read. |
+| P0.5a | OPEN | `p0-baseline/runtime-inspection-20260717.txt` confirms the transport prerequisites only; no fresh two-account/two-real-client normal-world mutual-visibility proof exists. |
+| P0.5b | PASS | `modules/mod-morphdeck/src/morphdeck_protocol.h` defines protocol v1 and one shared action-bar route for crafted spells and Stormbreak abilities. `MorphDeckProtocol.*` ran 4/4 PASS, including a deterministic encode/decode round trip and rejection of version drift, unknown messages and invalid slots. Evidence: `p0-baseline/morphdeck-protocol-reconfigure.log`, `morphdeck-protocol-build.log`. |
+| P0.6 | PASS | Private macOS arm64 artifact created at `~/Documents/WoWee-private-releases/wowee-macos-arm64-p0-20260717-client-9ffd254-server-62115d0.zip` (66,676,835 bytes; 239 files; SHA-256 `80ea17eaeb37effcef2e4077d0831b6300bd8e897e88eb6e966ceb6f79a54d58`). It records client `9ffd254d36b69576c6a584ded597ffcb6f313544`, server `62115d0594d4224df98f2a1fcde266dad903f1e4`, release notes, dependencies and protocol v1 compatibility. Named archive/member, payload-content and Mach-O private-path scans returned zero matches; internal and archive checksums PASS. Evidence: `p0-baseline/private-release-artifact.txt`, `private-release-scan.log`. No external upload occurred. |
+| P0.7 | PASS (docs) | GPLv2 server, MIT client software, and all-rights-reserved Kelsi Davis audio boundary recorded; external publication remains blocked. |
+
+### Acceptance
+
+- [ ] Worktrees are classified; no unknown file is deleted, overwritten or silently committed.
+- [ ] Fresh build succeeds from documented revisions.
+- [x] Client reaches `SMSG_LOGIN_VERIFY_WORLD` and renders the player in-world.
+- [x] Internal artifact contains no credential, local login config or private path, verified by named archive-member, payload-content and Mach-O private-path scans with zero matches.
+- [x] Internal client revision and server-compatible revision are recorded; no external upload or third-party push occurred.
+- [ ] Two simultaneous real clients pass the normal-world transport baseline.
+- [x] Versioned MorphDeck message/action-bar contract exists and has one dummy round-trip probe.
+
+**Gate:** no campaign implementation until client/server baseline is reproducible.
+**Evidence:** `evidence/morphdeck-mmo/p0-baseline/` (`README.md`, `repository-inventory.txt`, `procedures-and-release-boundary.md`)
+**Sentinel:** required after the remaining runtime and two-client transport proofs.
+
+---
+
+## Phase 1 — Stormbreak as a real WoWee battleground
+
+**Goal:** close only the player-facing delta left after `STORMBREAK_PROGRESS.md` C1–C25, without rebuilding already accepted match logic. Existing proofs under `evidence/stormbreak-phase-a/`, `stormbreak-phase-e/` and `stormbreak-phase-f/` remain canonical and are mapped below.
+
+### Existing-proof reconciliation
+
+| Step | Existing proof | Remaining delta |
+|---|---|---|
+| lifecycle, six-contestant match, result/replay/cleanup | C1–C25 and 25/25 acceptance | re-verify only after player-surface changes |
+| disconnect/reconnect | existing C8 runtime evidence | add second-human correlation and explicit abandon path |
+| live client + bot combat | C24 live-proven | replace one-human-plus-bots proof with two authenticated human clients + four AI |
+| world discoverability | not covered | new portal/NPC/queue surface |
+| command-free abilities | not fully covered | new shared action-bar bindings |
+
+### Steps
+
+- [ ] **P1.1** Add world portal/NPC, queue/join surface and server authorization.
+- [ ] **P1.2** Use the Phase 0 shared action-bar contract to replace player-facing chat abilities with dedicated bindings.
+- [ ] **P1.3** Add functional dash/cast/state feedback; premium VFX/audio/accessibility polish remains Phase 7.
+- [ ] **P1.4** Support two authenticated human clients in one match; fill remaining contestant slots with four AI for the six-contestant contract.
+- [ ] **P1.5** Test ready/countdown/fight/elimination/result/replay/return with both clients and correlate the same match GUID/events across both session logs.
+- [ ] **P1.6** Reuse and cross-link C8 disconnect/reconnect proof, then add a two-human rerun and explicit abandon path.
+- [ ] **P1.7** Re-verify that all temporary state is removed and normal-world position/stats are restored, including cosmetic-only external reward classification.
+
+### Acceptance
+
+- [ ] Two separate accounts and two real WoWee clients enter the same match—no second-player server mock.
+- [ ] Both clients see a consistent roster, countdown, combat events, storm state and final result.
+- [ ] A can damage/eliminate B only through authorized match actions; stale or duplicate requests are rejected.
+- [ ] Replay creates a fresh match ID and no reward/result duplication.
+- [ ] Return, logout, disconnect and restart leave no Stormbreak aura, HP, cooldown, position or temporary progression in normal MMORPG play.
+- [ ] Portal/NPC and gameplay require no GM/chat command.
+
+**Clarification:** yes—the required test is a real two-player match simulation. For deterministic QA, inputs may be scripted, but both players must traverse the full auth/client/world path.
+**Evidence:** existing canonical proofs stay under `evidence/stormbreak-phase-a/`, `stormbreak-phase-e/` and `stormbreak-phase-f/`; only the delta is added under `evidence/morphdeck-mmo/p1-stormbreak-two-client/`.
+**Gate:** merge Stormbreak PR only after this pass and Sentinel approval.
+
+---
+
+## Phase 2 — Mote identity: Slime → Human Shape
+
+**Goal:** make the protagonist fantasy real without creating a fragile custom race.
+
+### Steps
+
+- [ ] **P2.1** Define the supported underlying race/class baseline and slime display mapping.
+- [ ] **P2.2** On first login, spawn every fresh character on the dedicated MorphDeck realm at the starter location and apply Slime Form server-side with correct scale, movement, selection and nameplate; do not modify character creation UI.
+- [ ] **P2.3** Implement server-owned `Human Shape` as a learned transformation spell/aura.
+- [ ] **P2.4** Grant Human Shape through a minimal early quest implemented in this phase; Phase 3 later expands the narrative chain. Measure from first world-spawn to server-recorded spell-learn event on N≥3 fresh-account runs, median ≤10 minutes.
+- [ ] **P2.5** Define form rules for combat, mount, swimming, death, resurrection, equipment display, logout and zoning.
+- [ ] **P2.6** Add explicit Slime ↔ Human toggle feedback and persistence.
+
+### Acceptance
+
+- [ ] Fresh character appears as slime to self and another client.
+- [ ] Human Shape is earned through normal play within ten minutes and appears in spellbook/action bar.
+- [ ] Toggle is server-authoritative, has readable feedback and cannot be spoofed by the client.
+- [ ] Human form supports normal WoW combat, gear, quests and social play.
+- [ ] Death/resurrection, map transfer and relog restore the intended form flag and reapply its aura without persisting or corrupting raw display IDs.
+- [ ] MorphDeck powers remain usable under the explicitly documented form rules.
+
+**Evidence:** `evidence/morphdeck-mmo/p2-mote-human/`
+**Gate:** identity must feel stable before broad quest content is authored; frozen slime display/scale is also an explicit prerequisite for Phases 3 and 4.
+**Sentinel:** required.
+
+---
+
+## Phase 3 — Sky Nursery narrative and quest foundation
+
+**Goal:** deliver the canonical Gluttony/Hunger opening as a WoW-native quest experience.
+
+### Steps
+
+- [ ] **P3.1** Adapt Act 1 into a WoWee quest chain: awakening, first taste, Warden test, fading nests, first forge, Ruin Belt, Sky-Nest Alpha. Use the Phase 2 minimal Human Shape quest plus temporary server-owned absorption/forge quest objectives until Phases 4–5 replace them; full chain closure is rerun after Phase 5.
+- [ ] **P3.2** Build NPC roles and dialogue around Mote, the Hunger, the Gaunt and preservation-through-absorption.
+- [ ] **P3.3** Use existing WoW-readable zones/assets first; add custom set dressing only where necessary.
+- [ ] **P3.4** Add quest markers, objectives, party credit, failure recovery and relog persistence.
+- [ ] **P3.5** End the slice with the first island losing color/falling and the Act 2 hook.
+
+### Acceptance
+
+- [ ] Fresh character completes the ordered chain without GM commands or manual DB edits.
+- [ ] Quest objectives cannot double-credit, skip prerequisites or lose progress on relog.
+- [ ] Party members receive correct independent credit.
+- [ ] Dialogue clearly establishes: Mote preserves what it absorbs; the Hunger erases what it consumes.
+- [ ] One recorded fresh-account run completes in 40–75 minutes, with a per-quest timing budget; the full combat/crafting chain is rerun after Phase 5.
+
+**Evidence:** `evidence/morphdeck-mmo/p3-sky-nursery-quests/`
+**Gate:** N≥2 fresh players answer a three-question comprehension check (Mote's goal, preservation vs. Hunger, next objective) with ≥80% aggregate correctness; named playtest sign-off is recorded. Phase 3 receives a staged pass before Phases 4–5 and a full closure rerun afterward.
+**Sentinel:** required.
+
+---
+
+## Phase 4 — MorphDeck creatures and absorption loop
+
+**Goal:** make original MorphDeck mobs play naturally inside WoW combat.
+
+### Steps
+
+- [ ] **P4.1** Create a versioned creature registry: MorphDeck ID, name, family, WoW display, scale, animation set, combat kit, card and fragment drops.
+- [ ] **P4.2** Ship the first 12 Sky Nursery creatures with curated WoW-native visuals.
+- [ ] **P4.3** Add server AI, aggro, leash, respawn, elite and party-scaling rules.
+- [ ] **P4.4** Implement `Weakened` at a validated health/encounter threshold and the explicit `Absorb` action, including readable failure UX for death-before-absorb, interruption, invalid owner and expired weakened state.
+- [ ] **P4.5** Persist cards and fragments exactly once; add anti-farm/idempotency rules plus a duplicate/replay injection probe derived from the Stormbreak probe tooling.
+- [ ] **P4.6** Add collection presentation, silhouettes, discovered lore and absorbed-state feedback.
+
+### Acceptance
+
+- [ ] Twelve distinct creatures are identifiable by silhouette, name and combat behavior.
+- [ ] Normal damage alone cannot silently grant a card; Absorb requires a valid weakened target.
+- [ ] Two players competing/assisting on one target receive deterministic, documented credit.
+- [ ] Duplicate packets, repeated death hooks and relog cannot duplicate cards or fragments.
+- [ ] Collection survives logout/restart and displays the same truth on client and server.
+
+**Evidence:** `evidence/morphdeck-mmo/p4-creatures-absorb/`
+**Gate:** N≥3 fresh-player 10-minute fight → weaken → absorb → inspect-card runs; ≥2/3 complete without intervention and rate clarity/control ≥4/5 in a recorded two-question check before roster scale.
+**Sentinel:** required.
+
+---
+
+## Phase 5 — WoW-native spell crafting
+
+**Goal:** craft personal combat abilities from creature fragments without bypassing WoW combat rules.
+
+### Recipe model
+
+A recipe combines approved components, for example:
+
+- **Core/verb:** bolt, leap, guard, snare, pulse;
+- **essence/family:** wind, pollen, dew, root, ember;
+- **modifier:** range, area, duration, power, mobility.
+
+The server resolves the combination against a versioned whitelist and grants a predefined spell implementation. Crafted abilities use native target validation, GCD, cooldown, resource cost, range, LOS, aura and combat-log behavior.
+
+### Steps
+
+- [ ] **P5.0** Extend the existing WCRT/catalog pipeline and Phase 0 action-bar/message contracts; prove one dummy predefined crafted spell renders tooltip/icon/cast/cooldown end to end before authoring recipes.
+- [ ] **P5.1** Define fragment taxonomy, recipe schema, balance budget and invalid-combination rules.
+- [ ] **P5.2** Build forge NPC/UI with preview, cost, confirmation and audit record.
+- [ ] **P5.3** Implement four launch recipes: Wind Curl, Pollen Pounce, Cozy Dew Guard and Sky Hop Dash.
+- [ ] **P5.4** Integrate crafted spells into spellbook/action bar, tooltips and cooldown UI.
+- [ ] **P5.5** Persist known recipes and equipped crafted-spell loadout.
+- [ ] **P5.6** Add recipe versioning/refund/migration behavior for balance changes.
+
+### Acceptance
+
+- [ ] Valid recipe consumes exact fragments once and grants the exact spell once.
+- [ ] Invalid, insufficient, replayed and concurrent craft requests fail safely without item loss.
+- [ ] Crafted spell works through normal WoW targeting, GCD, range, LOS, resource and cooldown rules.
+- [ ] Another client sees casts, auras, movement and impacts consistently.
+- [ ] Spell survives relog/restart and can be placed on the action bar.
+- [ ] Balance change can migrate/refund a recipe without corrupting the character.
+
+**Evidence:** `evidence/morphdeck-mmo/p5-spell-crafting/`
+**Gate:** document two loadouts using different mechanics—not only coefficient changes—that both clear the same encounter in fresh combat logs; Sentinel confirms the choice is legible.
+**Sentinel:** required.
+
+---
+
+## Phase 6 — Dungeon, alpha and multiplayer PvE slice
+
+**Goal:** prove MorphDeck systems under party and boss conditions.
+
+### Steps
+
+- [ ] **P6.1** Build Hollow Larder/Nursery as a 3-room, solo-first, party-compatible instance.
+- [ ] **P6.2** Add deliberate absorb-order mechanic and Broodmother Bunbelle encounter.
+- [ ] **P6.3** Add alpha capture authorization, party rewards and rare fragment.
+- [ ] **P6.4** Test solo, two-player party, wipe/reset, disconnect/rejoin and repeated runs.
+- [ ] **P6.5** Complete Sky-Nest Alpha world encounter and Act 1 payoff.
+
+### Acceptance
+
+- [ ] Solo and two-player party can complete the instance without commands.
+- [ ] Encounter resets cleanly after wipe and never duplicates boss/card rewards.
+- [ ] Party quest, fragment and collection credit follow documented eligibility rules.
+- [ ] Disconnect/rejoin restores correct instance and quest state or safely returns the player.
+- [ ] Alpha absorption reads as rescue/preservation, not ordinary corpse loot.
+
+**Evidence:** `evidence/morphdeck-mmo/p6-pve-slice/`
+**Gate:** complete fresh-account first-hour playtest passes end to end.
+**Sentinel:** required.
+
+---
+
+## Phase 7 — Player-facing polish and accessibility
+
+**Goal:** remove prototype friction and reach a coherent premium MMORPG slice.
+
+### Steps
+
+- [ ] **P7.1** Replace debug/chat surfaces with final UI and keybindings.
+- [ ] **P7.2** Add form, absorb, craft, card, quest and battleground VFX/audio feedback.
+- [ ] **P7.3** Add color-independent warnings, readable text scaling, remappable inputs and reduced-flash options.
+- [ ] **P7.4** Profile client/server frame time, network traffic and six-contestant/party load.
+- [ ] **P7.5** Run clean install, fresh account, upgrade/migration and rollback tests.
+
+### Acceptance
+
+- [ ] Core first-hour and Stormbreak flows require no console/chat command.
+- [ ] Critical state is readable without relying on color alone.
+- [ ] No credential, private path or QA-only control ships in the player build.
+- [ ] Performance stays within the measured release budget on target Mac hardware.
+- [ ] Fresh install and upgrade from prior release both complete successfully.
+
+**Evidence:** `evidence/morphdeck-mmo/p7-polish-release/`
+**Gate:** release candidate requires Sentinel PASS and a recorded player burn.
+
+---
+
+## Phase 8 — Content scale roadmap
+
+**Goal:** expand only after the first-hour vertical slice is fun and technically stable.
+
+### Steps
+
+- [ ] **P8.1** Ruin Belt and the Feast Court/appeasement arc.
+- [ ] **P8.2** Bramblewine Reach and indulgence arc.
+- [ ] **P8.3** Simmering Shelves and industry arc.
+- [ ] **P8.4** Saltglass Steppes and preservation arc.
+- [ ] **P8.5** Swallowed Sky, Tongueless Throat and Last Feast finale.
+- [ ] **P8.6** Scale registry toward 137 creatures + hidden legendary while preserving per-creature quality.
+- [ ] **P8.7** Add repeatable dungeons, social progression and optional **cosmetic-only external** battleground rewards; match power/rewards remain internal and PvP never gates campaign progress.
+
+### Scale acceptance
+
+- [ ] Every zone ships with a complete narrative arc, creature set, spell-fragment choices, dungeon/boss proof and regression suite.
+- [ ] No batch of creatures ships without readable silhouette, distinct behavior and collection value.
+- [ ] PvE story completion never requires Stormbreak participation.
+- [ ] Stormbreak produces no external character power or campaign progression; any external reward is cosmetic-only and included in the GUID-correlated before/after state diff.
+
+**Evidence:** one versioned pack per zone under `evidence/morphdeck-mmo/p8-content-packs/`.
+**Gate:** each zone pack receives its own acceptance rerun and Sentinel PASS; unchecked Phase 8 scope never enters first release-candidate completion math.
+
+---
+
+## 5. Cross-phase acceptance matrix
+
+| ID | Contract | Closure proof |
+|---|---|---|
+| MMO-AC-01 | WoWee is the only canonical runtime | architecture review + no Godot dependency in builds |
+| MMO-AC-02 | Fresh player starts as slime | two-client visual proof + new-character test |
+| MMO-AC-03 | Human Shape earned ≤10 min | N≥3 fresh-account runs; timer from first world-spawn to server learn event; median ≤10 min + persistence test |
+| MMO-AC-04 | MorphDeck absorption is authoritative/idempotent | unit tests + live duplicate/relog probes |
+| MMO-AC-05 | Spell crafting uses WoW combat grammar | combat log + two-client cast evidence |
+| MMO-AC-06 | Campaign persists across logout/restart | DB assertions + relog/restart video/log |
+| MMO-AC-07 | Stormbreak is isolated battleground state | GUID-correlated before/after diff classifying match-internal, cosmetic-only external and forbidden power/campaign fields |
+| MMO-AC-08 | Real two-human-client Stormbreak works | two accounts, two clients, same match ID and correlated event logs |
+| MMO-AC-09 | No player-facing command dependency | clean first-hour and battleground burn |
+| MMO-AC-10 | Original story remains coherent in WoW visuals | N≥2 fresh players; three-question comprehension check; ≥80% aggregate |
+| MMO-AC-11 | Internal release is reproducible, credential-safe and not externally distributed | clean build, named artifact scan, checksum, revision record and ownership boundary |
+| MMO-AC-12 | Every phase passes Sentinel | linked review verdict before promotion |
+
+---
+
+## 6. Primary risks and chosen mitigations
+
+1. **Custom-race instability** → supported base race + server-authoritative display/aura forms first.
+2. **Spell-system explosion** → finite recipe grammar, whitelisted implementations and versioned balance budgets.
+3. **WoW assets making creatures feel generic** → curated silhouette/scale/VFX/behavior mapping; custom assets only for high-value failures.
+4. **Capture race conditions in parties** → GUID-based ownership/eligibility and exactly-once DB transactions.
+5. **Campaign and Stormbreak state leakage** → separate state models, snapshot/restore contract and before/after persistence diffs.
+6. **Client branch/release fragility** → Phase 0 release hygiene before new feature work.
+7. **Story feeling pasted onto Azeroth** → make Sky Nursery an authored MorphDeck region using WoW visual grammar, not a renamed stock quest chain.
+8. **137-creature scope outrunning quality** → prove 12-creature slice; expand by reviewed zone packs only.
+
+---
+
+## 7. Sentinel plan gate
+
+- **2026-07-17 — PASS (`sentinel-wowee-mmo-plan-r4`)**: all prior blockers R1–R8 resolved; no regressions found. The review confirmed Stormbreak proof reconciliation, internal-only artifact/licensing boundaries, Phase 2–5 dependency staging, reward isolation, measurable gates, the Human Shape timer, MorphDeck realm identity and the versioned client↔server/action-bar contract.
+- **Non-blocking note:** pin the 55–60 minute Stormbreak-access unlock to an explicit Phase 6 step before the first-hour content burn.
+
+## 8. Next executable step
+
+Continue **Phase 0** with the sole runtime gate still open: the two-client normal-world mutual-visibility transport baseline. Clean arm64 builds, fresh one-client rendered world entry, protocol v1/shared action-bar contract and the scanned internal/private WoWee artifact now pass. In parallel, freeze—design only—the exact Slime/Human Shape rules and first-hour quest IDs; no campaign implementation begins before the Phase 0 Sentinel PASS.

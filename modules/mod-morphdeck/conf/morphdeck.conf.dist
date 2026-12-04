@@ -19,3 +19,24 @@
 
 MorphDeck.Enable = 1
 MorphDeck.LoginMessage = 1
+
+#
+# MorphDeck.Events.RetentionDays
+#   Description: GM-0 event firehose retention window in days (pruned at startup).
+#   Default:     30
+#
+
+MorphDeck.Events.RetentionDays = 30
+
+#
+# REQUIRED core setting (worldserver.conf, not this file):
+#
+#   ValidateSkillLearnedBySpells = 0
+#
+#   A Mote has no class. Forge recipes (morphdeck_forge.h) grant stock spells
+#   across class lines (Raptor Strike, Fire Blast, Moonfire, PW:Shield...).
+#   With the core default (1) every such spell is deleted at the next login
+#   ("has spell (N) that teach skill (M) which is invalid for the race/class").
+#   The forge re-applies persisted recipes on login, but the spell would still
+#   vanish between that hook and the validator. Set it to 0 on MorphDeck realms.
+#

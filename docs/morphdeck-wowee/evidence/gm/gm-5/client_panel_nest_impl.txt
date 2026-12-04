@@ -1,0 +1,15 @@
+# GM-5.2/5.4 client — deck_collection_panel NEST parsing (2026-07-22)
+
+Repo: ~/.openclaw/workspace/tmp/wowee-mac/WoWee (branch master)
+ src/ui/game_screen.cpp                   |  18 ++++
+ src/ui/keybinding_manager.cpp            |   4 +
+ 23 files changed, 496 insertions(+), 5 deletions(-)
+
+Implemented per GM5_CLIENT_CONTRACT.md §2/§4:
+- NEST verb parsed in applyFeedLine (family=/state= fields, snapshot-scoped)
+- clear-on-absence: nestStates_ replaced wholesale at END commit
+- fading: card greyed/desaturated + wilt glyph + contract tooltip
+- dead: tombstone (RIP) overlay on every card of the family + contract tooltip
+- state applies on next .morphdeck sync (panel open) — no restart (AC1)
+
+Build: cmake --build build --target wowee -> [14/14] Linking bin/wowee OK

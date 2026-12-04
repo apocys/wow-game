@@ -1,0 +1,5 @@
+== MDP payload leak audit (2026-07-18 22:41:06 CEST) ==
+server docker logs ac-worldserver: 0 occurrences
+client build/bin/logs/wowee.log:   0 occurrences
+client /tmp/wowee-run.log:         0 occurrences
+screenshots: 0 occurrences across all p1.2-*.png crops (image-model verified)

@@ -1,0 +1,47 @@
+Running main() from /Users/apocys/.openclaw/workspace/tmp/wow-game/build/googletest/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = StormbreakGate.*:MorphDeckProtocol.*
+[==========] Running 17 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 10 tests from MorphDeckProtocol
+[ RUN      ] MorphDeckProtocol.VersionAndVocabularyArePinned
+[       OK ] MorphDeckProtocol.VersionAndVocabularyArePinned (0 ms)
+[ RUN      ] MorphDeckProtocol.DummyRoundTripPreservesSharedActionBarBinding
+[       OK ] MorphDeckProtocol.DummyRoundTripPreservesSharedActionBarBinding (0 ms)
+[ RUN      ] MorphDeckProtocol.StormbreakUsesSameActionBarRoute
+[       OK ] MorphDeckProtocol.StormbreakUsesSameActionBarRoute (0 ms)
+[ RUN      ] MorphDeckProtocol.TextFramingRoundTripsActionBarActivation
+[       OK ] MorphDeckProtocol.TextFramingRoundTripsActionBarActivation (0 ms)
+[ RUN      ] MorphDeckProtocol.TextFramingRejectsMalformedAndSemanticallyInvalidLines
+[       OK ] MorphDeckProtocol.TextFramingRejectsMalformedAndSemanticallyInvalidLines (0 ms)
+[ RUN      ] MorphDeckProtocol.ReplayGuardAcceptsOnlyStrictlyNewerRequests
+[       OK ] MorphDeckProtocol.ReplayGuardAcceptsOnlyStrictlyNewerRequests (0 ms)
+[ RUN      ] MorphDeckProtocol.RejectsVersionDriftUnknownMessagesAndInvalidSlots
+[       OK ] MorphDeckProtocol.RejectsVersionDriftUnknownMessagesAndInvalidSlots (0 ms)
+[ RUN      ] MorphDeckProtocol.HookActivatesOnlyForAddonSelfWhisper
+[       OK ] MorphDeckProtocol.HookActivatesOnlyForAddonSelfWhisper (0 ms)
+[ RUN      ] MorphDeckProtocol.HookConsumesMalformedWithoutDispatchAndIgnoresNormalChat
+[       OK ] MorphDeckProtocol.HookConsumesMalformedWithoutDispatchAndIgnoresNormalChat (0 ms)
+[ RUN      ] MorphDeckProtocol.HookReplayCannotRecastAndOutOfMatchRemembersNothing
+[       OK ] MorphDeckProtocol.HookReplayCannotRecastAndOutOfMatchRemembersNothing (0 ms)
+[----------] 10 tests from MorphDeckProtocol (0 ms total)
+
+[----------] 7 tests from StormbreakGate
+[ RUN      ] StormbreakGate.DecisionTableIsComplete
+[       OK ] StormbreakGate.DecisionTableIsComplete (0 ms)
+[ RUN      ] StormbreakGate.OnlyEnterOkAdmitsAndOnlyLeaveOkReleases
+[       OK ] StormbreakGate.OnlyEnterOkAdmitsAndOnlyLeaveOkReleases (0 ms)
+[ RUN      ] StormbreakGate.FeedbackLinesAreTheFrozenC25ChatOutputs
+[       OK ] StormbreakGate.FeedbackLinesAreTheFrozenC25ChatOutputs (0 ms)
+[ RUN      ] StormbreakGate.NpcEntryIsOutsideEveryMatchSummonAndRivalEntry
+[       OK ] StormbreakGate.NpcEntryIsOutsideEveryMatchSummonAndRivalEntry (0 ms)
+[ RUN      ] StormbreakGate.GossipContractIsDistinctAndStable
+[       OK ] StormbreakGate.GossipContractIsDistinctAndStable (0 ms)
+[ RUN      ] StormbreakGate.ArenaGatePlacementIsInsideEveryStormRadius
+[       OK ] StormbreakGate.ArenaGatePlacementIsInsideEveryStormRadius (0 ms)
+[ RUN      ] StormbreakGate.ArenaGateReusesTheOneGatekeeperTemplate
+[       OK ] StormbreakGate.ArenaGateReusesTheOneGatekeeperTemplate (0 ms)
+[----------] 7 tests from StormbreakGate (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 17 tests from 2 test suites ran. (1 ms total)
+[  PASSED  ] 17 tests.

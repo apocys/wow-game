@@ -1,0 +1,83 @@
+
+#################### C.1 step 7 — back in hops, turn in 900005 at the Forge Warden, 900006 at the Warden ####################
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc120002e5 quest=900005 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc120002e5 quest=900006 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc0f0002e2 quest=900006 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+MOTE CHAT: Mote|r: far above, an island's color goes out — and then the island follows it down. The Hunger finishes what it marks. The Warden speaks of a storm to break.
+C.1 FINAL: 900005 rewarded=1 900006 rewarded=1
+
+#################### C.2 — Hunger arc 900007..900011 ####################
+start: 900006 rewarded=1 hp=72 lvl=1
+
+== 1. Warden -> accept Hunger Made Flesh (900007: 4 Hungerlings)
+QUEST DETAILS npc=0xf1300dbc0f0002e2 quest=900007 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900007 status=3
+
+== 2. Walk to the Hungerling pack (wolf field, -8815,-128), kill 4 (melee + Wind Curl)
+CAST spell=5708 target=0xf1300dbc360002e8
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+KILL 3/4 complete
+TARGET SELECTED guid=0xf1300dbc360002eb dist=46.5928 hp=43
+CAST spell=5708 target=0xf1300dbc360002eb
+CAST spell=5708 target=0xf1300dbc360002eb
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+KILL 4/4 complete
+900007 status=1 kills=4 hp=72
+
+== 3. Back to the Warden -> turn in 900007, accept What You Keep (900008: 3 absorbs)
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc0f0002e2 quest=900007 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc0f0002e2 quest=900008 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900007 rewarded=1 900008 status=3
+
+== 4. Absorb Purrli x3 (respawn 60s) — each absorb = one What-You-Keep credit
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET WEAKENED hp=6/33 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+  absorb 1 -> credit=1 status=3
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET WEAKENED hp=5/33 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+  absorb 2 -> credit=2 status=3
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET WEAKENED hp=5/33 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+  absorb 3 -> credit=3 status=1
+
+== 5. Warden -> turn in 900008, accept The Gaunt's Bargain (900009); Sable -> turn in, accept The Hungermaw (900010)
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc0f0002e2 quest=900008 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc0f0002e2 quest=900009 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc110002e4 quest=900009 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc110002e4 quest=900010 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900008 rewarded=1 900009 rewarded=1 900010 status=3
+
+== 6. Kill the Hungermaw Stalker (wolf field, -8800,-128)
+CAST spell=5708 target=0xf1300dbc380002ec
+CAST FAILED spell=5708 reason=67
+CAST spell=5708 target=0xf1300dbc380002ec
+CAST spell=5708 target=0xf1300dbc380002ec
+CAST spell=5708 target=0xf1300dbc380002ec
+CAST spell=5708 target=0xf1300dbc380002ec
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+KILL 1/1 complete
+900010 status=1 hp=1
+
+== 7. Sable -> turn in 900010, accept Stormbreak's Call (900011); Warden -> turn in
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+FINAL: 900010 rewarded=0 900011 rewarded=0
+
+#################### PERSISTENCE — relog with the real client, screenshot at the hub, DB state after logout ####################
+<result>The password was changed&#xD;
+screenshot bytes: 2130455
+FINAL STATE: lvl=2 hp=1 form=Human cards=1 spells=5708 recipe=1:5708 rewarded=900001,900002,900003,900004,900005,900006,900007,900008,900009
+GATE_C_DONE

@@ -1,0 +1,35 @@
+# P1.1 explicit Warden Leave — topology blocker
+captured=2026-07-18 08:05:49 CEST
+required_route=map 44 -> direct gossip `Leave the Stormbreak.` -> map 0
+
+## Live world rows
+9000011	900111	0	-8949.95	-132.49	83.53
+900104	Storm Warden	Stormbreak Warden	0	stormbreak_rival
+900111	Stormbreak Warden	Gatekeeper of the Stormbreak	1	stormbreak_warden_gate
+0
+
+Interpretation:
+- entry 900111 is the gossip-capable gatekeeper (npcflag=1, stormbreak_warden_gate), but its only spawn is map 0.
+- map 44 contains zero entry-900111 gatekeepers.
+- entry 900104 is the arena Storm Warden/rival; npcflag=0 and ScriptName=stormbreak_rival, so it cannot expose gate gossip.
+
+## Source correlation
+2268:        handler->PSendSysMessage(Gate::Feedback(LeaveStormbreak(player)));
+2706:class WardenGate final : public CreatureScript
+2715:            AddGossipItemFor(player, GOSSIP_ICON_CHAT, Gate::LeaveLabel,
+2718:            AddGossipItemFor(player, GOSSIP_ICON_BATTLE, Gate::EnterLabel,
+2734:            verdict = LeaveStormbreak(player);
+
+## Spawn SQL correlation
+24:SET @WARDEN_ENTRY := 900111;
+25:SET @WARDEN_GUID  := 9000011;
+27:DELETE FROM `creature` WHERE `guid` = @WARDEN_GUID;
+28:DELETE FROM `creature_template_model` WHERE `CreatureID` = @WARDEN_ENTRY;
+29:DELETE FROM `creature_template` WHERE `entry` = @WARDEN_ENTRY;
+41:  @WARDEN_ENTRY, 0, 0, 0, 0, 0,
+52:VALUES (@WARDEN_ENTRY, 0, 1141, 1.25, 1.0, 12340);
+56:INSERT INTO `creature` (
+62:  @WARDEN_GUID, @WARDEN_ENTRY, 0, 12, 87, 1, 1, 0,
+
+## Summon search
+NO_MATCH: no runtime SummonCreature route for Gate::NpcEntry/900111

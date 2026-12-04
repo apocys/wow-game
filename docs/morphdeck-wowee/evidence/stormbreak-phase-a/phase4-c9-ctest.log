@@ -1,0 +1,156 @@
+# Stormbreak C9 (two-slot ranked loadout) — verification evidence
+# Captured: 2026-07-15T16:12:47Z
+# Commit under test: 1bd5ff925e9b59acde181d587541dfe5cf0690e3 (feat(stormbreak): add two-slot ranked loadout (C9))
+# Toolchain: Homebrew googletest 1.17.0, C++20, standalone pure-header harness (no MySQL/core)
+# Harness: scratchpad sb-tests/ (out of repo); sources = modules/mod-morphdeck/tests/Stormbreak*Test.cpp
+#
+# --- codestyle-cpp.py ---
+Multiple blank lines check : Passed
+Trailing whitespace check : Passed
+GetCounter() check : Passed
+Misc codestyle check : Passed
+GetTypeId() check : Passed
+NpcFlagHelpers check : Passed
+ItemFlagHelpers check : Passed
+ItemTemplateFlagHelpers check : Passed
+Everything looks good
+#
+# === ctest --output-on-failure ===
+Test project /private/tmp/claude-501/-Users-apocys--openclaw-workspace-tmp-wow-game/d28cb84f-3c9a-44c0-aecd-acd212643ee9/scratchpad/sb-tests/build
+      Start  1: StormbreakAttribution.PlayerKillerResolvesToPlayerSlot
+ 1/45 Test  #1: StormbreakAttribution.PlayerKillerResolvesToPlayerSlot .....................   Passed    0.00 sec
+      Start  2: StormbreakAttribution.EachRivalKillerResolvesToItsOwnSlot
+ 2/45 Test  #2: StormbreakAttribution.EachRivalKillerResolvesToItsOwnSlot ..................   Passed    0.00 sec
+      Start  3: StormbreakAttribution.UnknownKillerIsUnowned
+ 3/45 Test  #3: StormbreakAttribution.UnknownKillerIsUnowned ...............................   Passed    0.00 sec
+      Start  4: StormbreakAttribution.NoKillerSentinelIsUnowned
+ 4/45 Test  #4: StormbreakAttribution.NoKillerSentinelIsUnowned ............................   Passed    0.00 sec
+      Start  5: StormbreakAttribution.EmptyRivalSlotsAreNeverMatched
+ 5/45 Test  #5: StormbreakAttribution.EmptyRivalSlotsAreNeverMatched .......................   Passed    0.00 sec
+      Start  6: StormbreakAttribution.UnownedSlotIsRejectedByLedgerAsInvalidOwner
+ 6/45 Test  #6: StormbreakAttribution.UnownedSlotIsRejectedByLedgerAsInvalidOwner ..........   Passed    0.00 sec
+      Start  7: StormbreakAttribution.AttributedBotOwnerIsCreditedThroughTheLedger
+ 7/45 Test  #7: StormbreakAttribution.AttributedBotOwnerIsCreditedThroughTheLedger .........   Passed    0.00 sec
+      Start  8: StormbreakAttribution.FutureGenerationClaimForAttributedOwnerPaysNothing
+ 8/45 Test  #8: StormbreakAttribution.FutureGenerationClaimForAttributedOwnerPaysNothing ...   Passed    0.00 sec
+      Start  9: StormbreakAttribution.ReplayInvalidatesPreReplayKillAttribution
+ 9/45 Test  #9: StormbreakAttribution.ReplayInvalidatesPreReplayKillAttribution ............   Passed    0.00 sec
+      Start 10: StormbreakLedgerOwner.RegistrationMarksValidOwners
+10/45 Test #10: StormbreakLedgerOwner.RegistrationMarksValidOwners .........................   Passed    0.00 sec
+      Start 11: StormbreakLedgerOwner.OutOfRangeSlotIsNeverValidOrRegistrable
+11/45 Test #11: StormbreakLedgerOwner.OutOfRangeSlotIsNeverValidOrRegistrable ..............   Passed    0.01 sec
+      Start 12: StormbreakLedgerClaim.InvalidOwnerRejectedWithNoMutation
+12/45 Test #12: StormbreakLedgerClaim.InvalidOwnerRejectedWithNoMutation ...................   Passed    0.00 sec
+      Start 13: StormbreakLedgerClaim.EverySlotCanBeCreditedIndependently
+13/45 Test #13: StormbreakLedgerClaim.EverySlotCanBeCreditedIndependently ..................   Passed    0.00 sec
+      Start 14: StormbreakLedgerClaim.DuplicateTokenNeverPaysTwice
+14/45 Test #14: StormbreakLedgerClaim.DuplicateTokenNeverPaysTwice .........................   Passed    0.00 sec
+      Start 15: StormbreakLedgerClaim.RepeatedClaimsOfSameTokenGrantOnlyOnce
+15/45 Test #15: StormbreakLedgerClaim.RepeatedClaimsOfSameTokenGrantOnlyOnce ...............   Passed    0.00 sec
+      Start 16: StormbreakLedgerClaim.InterleavedOwnerClaimsStayIsolatedAndExactOnce
+16/45 Test #16: StormbreakLedgerClaim.InterleavedOwnerClaimsStayIsolatedAndExactOnce .......   Passed    0.00 sec
+      Start 17: StormbreakLedgerClaim.ValidBotOwnerGainsModelXpAndLevels
+17/45 Test #17: StormbreakLedgerClaim.ValidBotOwnerGainsModelXpAndLevels ...................   Passed    0.00 sec
+      Start 18: StormbreakLedgerClaim.StaleGenerationTokenRejected
+18/45 Test #18: StormbreakLedgerClaim.StaleGenerationTokenRejected .........................   Passed    0.00 sec
+      Start 19: StormbreakLedgerClaim.StormglassSaturatesAtCeiling
+19/45 Test #19: StormbreakLedgerClaim.StormglassSaturatesAtCeiling .........................   Passed    0.00 sec
+      Start 20: StormbreakLedgerClaim.XpSaturatesAtCeilingWhenCapped
+20/45 Test #20: StormbreakLedgerClaim.XpSaturatesAtCeilingWhenCapped .......................   Passed    0.00 sec
+      Start 21: StormbreakLedgerReset.ResetInvalidatesOutstandingTokensAndClearsTallies
+21/45 Test #21: StormbreakLedgerReset.ResetInvalidatesOutstandingTokensAndClearsTallies ....   Passed    0.00 sec
+      Start 22: StormbreakLoadout.FreshBoardIsEmpty
+22/45 Test #22: StormbreakLoadout.FreshBoardIsEmpty ........................................   Passed    0.00 sec
+      Start 23: StormbreakLoadout.ShardEquipsEmptyLowestSlot
+23/45 Test #23: StormbreakLoadout.ShardEquipsEmptyLowestSlot ...............................   Passed    0.00 sec
+      Start 24: StormbreakLoadout.SameFamilyShardRanksUp
+24/45 Test #24: StormbreakLoadout.SameFamilyShardRanksUp ...................................   Passed    0.00 sec
+      Start 25: StormbreakLoadout.RankCapsAtThree
+25/45 Test #25: StormbreakLoadout.RankCapsAtThree ..........................................   Passed    0.00 sec
+      Start 26: StormbreakLoadout.SecondFamilyTakesSecondSlot
+26/45 Test #26: StormbreakLoadout.SecondFamilyTakesSecondSlot ..............................   Passed    0.00 sec
+      Start 27: StormbreakLoadout.FullBoardNewFamilyReplacesLowestRank
+27/45 Test #27: StormbreakLoadout.FullBoardNewFamilyReplacesLowestRank .....................   Passed    0.00 sec
+      Start 28: StormbreakLoadout.ReplacementTieBreaksByLowestIndex
+28/45 Test #28: StormbreakLoadout.ReplacementTieBreaksByLowestIndex ........................   Passed    0.00 sec
+      Start 29: StormbreakLoadout.ReplacementIsDeterministicAcrossRuns
+29/45 Test #29: StormbreakLoadout.ReplacementIsDeterministicAcrossRuns .....................   Passed    0.00 sec
+      Start 30: StormbreakLoadout.FindSlotLocatesAndMisses
+30/45 Test #30: StormbreakLoadout.FindSlotLocatesAndMisses .................................   Passed    0.00 sec
+      Start 31: StormbreakLoadout.AllFourFamiliesAreDistinctAndAssignable
+31/45 Test #31: StormbreakLoadout.AllFourFamiliesAreDistinctAndAssignable ..................   Passed    0.00 sec
+      Start 32: StormbreakLoadout.GaleArcSeedMatchesRuntime
+32/45 Test #32: StormbreakLoadout.GaleArcSeedMatchesRuntime ................................   Passed    0.00 sec
+      Start 33: StormbreakCappedHeal.HealBelowMaxAddsAmount
+33/45 Test #33: StormbreakCappedHeal.HealBelowMaxAddsAmount ................................   Passed    0.00 sec
+      Start 34: StormbreakCappedHeal.HealClampsToMax
+34/45 Test #34: StormbreakCappedHeal.HealClampsToMax .......................................   Passed    0.00 sec
+      Start 35: StormbreakCappedHeal.HealNeverWrapsPastCeiling
+35/45 Test #35: StormbreakCappedHeal.HealNeverWrapsPastCeiling .............................   Passed    0.00 sec
+      Start 36: StormbreakSaturatingAdd.AddsNormallyAndSaturates
+36/45 Test #36: StormbreakSaturatingAdd.AddsNormallyAndSaturates ...........................   Passed    0.00 sec
+      Start 37: StormbreakProgression.XpBelowThresholdDoesNotLevel
+37/45 Test #37: StormbreakProgression.XpBelowThresholdDoesNotLevel .........................   Passed    0.00 sec
+      Start 38: StormbreakProgression.XpThresholdsAdvanceOneLevelAtATime
+38/45 Test #38: StormbreakProgression.XpThresholdsAdvanceOneLevelAtATime ...................   Passed    0.00 sec
+      Start 39: StormbreakProgression.LargeGrantStopsAtLevelCap
+39/45 Test #39: StormbreakProgression.LargeGrantStopsAtLevelCap ............................   Passed    0.00 sec
+      Start 40: StormbreakProgression.FullHealthModelTopsOffEachLevel
+40/45 Test #40: StormbreakProgression.FullHealthModelTopsOffEachLevel ......................   Passed    0.00 sec
+      Start 41: StormbreakProgression.WoundedModelHealsByHpPerLevelNotToFull
+41/45 Test #41: StormbreakProgression.WoundedModelHealsByHpPerLevelNotToFull ...............   Passed    0.00 sec
+      Start 42: StormbreakProgression.HpNeverExceedsGrownMaxAcrossManyLevels
+42/45 Test #42: StormbreakProgression.HpNeverExceedsGrownMaxAcrossManyLevels ...............   Passed    0.00 sec
+      Start 43: StormbreakProgression.XpSaturatesAtCeiling
+43/45 Test #43: StormbreakProgression.XpSaturatesAtCeiling .................................   Passed    0.00 sec
+      Start 44: StormbreakReconnect.OnArenaMapIsStranded
+44/45 Test #44: StormbreakReconnect.OnArenaMapIsStranded ...................................   Passed    0.00 sec
+      Start 45: StormbreakReconnect.OffArenaMapIsNotStranded
+45/45 Test #45: StormbreakReconnect.OffArenaMapIsNotStranded ...............................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 45
+
+Total Test time (real) =   0.19 sec
+
+# === gtest summary: ./stormbreak_unit_tests --gtest_filter='StormbreakLoadout.*' ===
+Running main() from /private/tmp/googletest-20250910-5249-qce8ci/googletest-1.17.0/googletest/src/gtest_main.cc
+Note: Google Test filter = StormbreakLoadout.*
+[==========] Running 11 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 11 tests from StormbreakLoadout
+[ RUN      ] StormbreakLoadout.FreshBoardIsEmpty
+[       OK ] StormbreakLoadout.FreshBoardIsEmpty (0 ms)
+[ RUN      ] StormbreakLoadout.ShardEquipsEmptyLowestSlot
+[       OK ] StormbreakLoadout.ShardEquipsEmptyLowestSlot (0 ms)
+[ RUN      ] StormbreakLoadout.SameFamilyShardRanksUp
+[       OK ] StormbreakLoadout.SameFamilyShardRanksUp (0 ms)
+[ RUN      ] StormbreakLoadout.RankCapsAtThree
+[       OK ] StormbreakLoadout.RankCapsAtThree (0 ms)
+[ RUN      ] StormbreakLoadout.SecondFamilyTakesSecondSlot
+[       OK ] StormbreakLoadout.SecondFamilyTakesSecondSlot (0 ms)
+[ RUN      ] StormbreakLoadout.FullBoardNewFamilyReplacesLowestRank
+[       OK ] StormbreakLoadout.FullBoardNewFamilyReplacesLowestRank (0 ms)
+[ RUN      ] StormbreakLoadout.ReplacementTieBreaksByLowestIndex
+[       OK ] StormbreakLoadout.ReplacementTieBreaksByLowestIndex (0 ms)
+[ RUN      ] StormbreakLoadout.ReplacementIsDeterministicAcrossRuns
+[       OK ] StormbreakLoadout.ReplacementIsDeterministicAcrossRuns (0 ms)
+[ RUN      ] StormbreakLoadout.FindSlotLocatesAndMisses
+[       OK ] StormbreakLoadout.FindSlotLocatesAndMisses (0 ms)
+[ RUN      ] StormbreakLoadout.AllFourFamiliesAreDistinctAndAssignable
+[       OK ] StormbreakLoadout.AllFourFamiliesAreDistinctAndAssignable (0 ms)
+[ RUN      ] StormbreakLoadout.GaleArcSeedMatchesRuntime
+[       OK ] StormbreakLoadout.GaleArcSeedMatchesRuntime (0 ms)
+[----------] 11 tests from StormbreakLoadout (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 11 tests.
+
+# === full gtest run summary tail ===
+[----------] 2 tests from StormbreakReconnect (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 45 tests from 9 test suites ran. (0 ms total)
+[  PASSED  ] 45 tests.
+
+# RESULT: 45/45 tests passed (34 pre-existing + 11 new StormbreakLoadout), 0 failures.

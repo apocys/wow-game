@@ -1,0 +1,426 @@
+[2026-07-14 18:48:16.619] [INFO ] === Wowee Native Client ===
+[2026-07-14 18:48:16.620] [INFO ] Starting application...
+[2026-07-14 18:48:16.620] [INFO ] Initializing Wowee Native Client
+[2026-07-14 18:48:16.620] [INFO ] System RAM detected: 48 GB
+[2026-07-14 18:48:16.620] [INFO ] Initializing window: Wowee
+[2026-07-14 18:48:16.733] [INFO ] Initializing Vulkan context
+[2026-07-14 18:48:16.735] [INFO ] Vulkan instance created (instance API version: 1.4.350)
+[2026-07-14 18:48:16.736] [INFO ] GPU: Apple M4 Pro (vendor 0x106b)
+[2026-07-14 18:48:16.736] [INFO ] Vulkan device: Apple M4 Pro
+[2026-07-14 18:48:16.736] [INFO ] Vulkan API version: 1.2.334
+[2026-07-14 18:48:16.736] [INFO ] Depth resolve support: YES
+[2026-07-14 18:48:16.736] [INFO ] Graphics queue family 0 supports 1 queue(s)
+[2026-07-14 18:48:16.736] [INFO ] Enabling shaderFloat16 for FSR2 compute shaders
+[2026-07-14 18:48:16.741] [INFO ] Vulkan logical device created
+[2026-07-14 18:48:16.741] [INFO ] VMA allocator created
+[2026-07-14 18:48:16.939] [INFO ] Pipeline cache loaded from disk (341852 bytes)
+[2026-07-14 18:48:16.940] [INFO ] Vulkan swapchain created: 1280x720 (2 images)
+[2026-07-14 18:48:16.940] [INFO ] Sampler anisotropy supported: YES
+[2026-07-14 18:48:16.940] [INFO ] Vulkan context initialized successfully
+[2026-07-14 18:48:16.940] [INFO ] Window initialized successfully (Vulkan)
+[2026-07-14 18:48:16.940] [INFO ] Initializing renderer (Vulkan)
+[2026-07-14 18:48:16.940] [INFO ] Camera reset to default position
+[2026-07-14 18:48:16.941] [INFO ] Per-frame Vulkan resources created (shadow map 4096x4096)
+[2026-07-14 18:48:16.941] [INFO ] Initializing sky system
+[2026-07-14 18:48:16.941] [INFO ] Initializing skybox
+[2026-07-14 18:48:16.946] [INFO ] Skybox initialized
+[2026-07-14 18:48:16.946] [INFO ] Initializing celestial renderer (Vulkan)
+[2026-07-14 18:48:16.958] [INFO ] Celestial renderer initialized
+[2026-07-14 18:48:16.958] [INFO ] Initializing star field
+[2026-07-14 18:48:16.959] [DEBUG] Generated 1000 stars
+[2026-07-14 18:48:16.959] [INFO ] Star field initialized: 1000 stars
+[2026-07-14 18:48:16.959] [INFO ] Initializing cloud system (Vulkan)
+[2026-07-14 18:48:16.961] [INFO ] Cloud system initialized: 512 triangles
+[2026-07-14 18:48:16.961] [INFO ] Initializing lens flare system
+[2026-07-14 18:48:16.962] [INFO ] Lens flare system initialized: 8 elements
+[2026-07-14 18:48:16.962] [INFO ] Sky system initialized successfully
+[2026-07-14 18:48:16.962] [INFO ] Initializing weather system
+[2026-07-14 18:48:16.963] [INFO ] Weather system initialized
+[2026-07-14 18:48:16.963] [INFO ] Initializing lightning system...
+[2026-07-14 18:48:16.965] [INFO ] Lightning system initialized
+[2026-07-14 18:48:16.965] [INFO ] Initializing swim effects
+[2026-07-14 18:48:16.967] [INFO ] Swim effects initialized
+[2026-07-14 18:48:16.967] [INFO ] Initializing mount dust effects
+[2026-07-14 18:48:16.968] [INFO ] Mount dust effects initialized
+[2026-07-14 18:48:16.969] [INFO ] Vulkan sub-renderers initialized (Phase 3)
+[2026-07-14 18:48:16.970] [INFO ] Zone manager initialized: 20 zones, 191 tile mappings
+[2026-07-14 18:48:16.970] [INFO ] Multithreaded rendering: 3 worker threads, 7 secondary buffers [ENABLED]
+[2026-07-14 18:48:16.970] [INFO ] Renderer initialized
+[2026-07-14 18:48:19.095] [INFO ] AudioEngine initialized (miniaudio, backend: CoreAudio)
+[2026-07-14 18:48:19.095] [INFO ] AudioCoordinator initialized with 10 audio managers
+[2026-07-14 18:48:19.095] [INFO ] Initializing UI manager
+[2026-07-14 18:48:19.110] [INFO ] UI manager initialized successfully (Vulkan)
+[2026-07-14 18:48:19.110] [DEBUG] AuthHandler created
+[2026-07-14 18:48:19.110] [DEBUG] GameHandler created
+[2026-07-14 18:48:19.110] [INFO ] WardenModuleManager: Cache directory: /Users/apocys/.local/share/wowee/warden_cache
+[2026-07-14 18:48:19.111] [INFO ] Previous message repeated 1 times
+[2026-07-14 18:48:19.111] [INFO ] ExpansionRegistry: loaded 'Turtle WoW' (Turtle) v1.18.0 build=7234
+[2026-07-14 18:48:19.111] [INFO ] ExpansionRegistry: loaded 'Classic' (Classic) v1.12.1 build=5875
+[2026-07-14 18:48:19.111] [INFO ] ExpansionRegistry: loaded 'The Burning Crusade' (TBC) v2.4.3 build=8606
+[2026-07-14 18:48:19.112] [INFO ] ExpansionRegistry: loaded 'Wrath of the Lich King' (WotLK) v3.3.5a build=12340
+[2026-07-14 18:48:19.112] [INFO ] ExpansionRegistry: discovered 4 expansion(s), active=wotlk
+[2026-07-14 18:48:19.114] [INFO ] OpcodeTable: loaded 1306 opcodes from ./Data/expansions/wotlk/opcodes.json
+[2026-07-14 18:48:19.114] [INFO ] UpdateFieldTable: loaded 62 fields from ./Data/expansions/wotlk/update_fields.json
+[2026-07-14 18:48:19.114] [INFO ] DBCLayout: loaded 39 layouts from ./Data/expansions/wotlk/dbc_layouts.json
+[2026-07-14 18:48:19.114] [INFO ] Expansion data path for CSV DBCs: ./Data/expansions/wotlk
+[2026-07-14 18:48:19.114] [INFO ] Attempting to load WoW assets from: ./Data
+[2026-07-14 18:48:19.114] [INFO ] Initializing asset manager with data path: ./Data
+[2026-07-14 18:48:19.191] [INFO ] Loaded asset manifest: 79887 entries in 76ms (base: ./Data/.)
+[2026-07-14 18:48:19.207] [INFO ] Asset manager initialized: 79887 files indexed (file cache: 3431 MB)
+[2026-07-14 18:48:19.207] [INFO ] Asset manager initialized successfully
+[2026-07-14 18:48:19.207] [DEBUG] Loading DBC: CharSections.dbc
+[2026-07-14 18:48:19.210] [DEBUG] Loading DBC: 3671 records, 10 fields, 40 bytes/record, 198838 string bytes
+[2026-07-14 18:48:19.210] [INFO ] Loaded DBC: CharSections.dbc (3671 records)
+[2026-07-14 18:48:19.210] [INFO ] CharSections.dbc: detected Classic-style layout (variation-first at field 4)
+[2026-07-14 18:48:19.210] [INFO ] CharSections cache built: 6241 entries
+[2026-07-14 18:48:19.210] [INFO ] Building creature display lookups from DBC files
+[2026-07-14 18:48:19.210] [DEBUG] Loading DBC: CreatureDisplayInfo.dbc
+[2026-07-14 18:48:19.211] [DEBUG] Loading DBC: 10534 records, 12 fields, 48 bytes/record, 25639 string bytes
+[2026-07-14 18:48:19.211] [INFO ] Loaded DBC: CreatureDisplayInfo.dbc (10534 records)
+[2026-07-14 18:48:19.212] [INFO ] Loaded 10534 display→model mappings
+[2026-07-14 18:48:19.212] [DEBUG] Loading DBC: CreatureDisplayInfoExtra.dbc
+[2026-07-14 18:48:19.212] [DEBUG] Loading DBC: 6939 records, 19 fields, 76 bytes/record, 251115 string bytes
+[2026-07-14 18:48:19.212] [INFO ] Loaded DBC: CreatureDisplayInfoExtra.dbc (6939 records)
+[2026-07-14 18:48:19.213] [DEBUG] Loaded 6939 humanoid display extra entries (6931 with baked textures, 10 equip slots, 19 DBC fields, bakeField=18)
+[2026-07-14 18:48:19.213] [DEBUG] Loading DBC: CreatureModelData.dbc
+[2026-07-14 18:48:19.214] [DEBUG] Loading DBC: 430 records, 16 fields, 64 bytes/record, 15023 string bytes
+[2026-07-14 18:48:19.214] [INFO ] Loaded DBC: CreatureModelData.dbc (430 records)
+[2026-07-14 18:48:19.214] [INFO ] Loaded 430 model→path mappings
+[2026-07-14 18:48:19.214] [INFO ] Taxi mount displayIds: gryphon=7270 wyvern=11012
+[2026-07-14 18:48:19.214] [DEBUG] Loading DBC: CharHairGeosets.dbc
+[2026-07-14 18:48:19.214] [DEBUG] Loading DBC: 148 records, 6 fields, 24 bytes/record, 1 string bytes
+[2026-07-14 18:48:19.214] [INFO ] Loaded DBC: CharHairGeosets.dbc (148 records)
+[2026-07-14 18:48:19.214] [INFO ] Loaded 145 hair geoset mappings from CharHairGeosets.dbc
+[2026-07-14 18:48:19.214] [DEBUG] Loading DBC: CharacterFacialHairStyles.dbc
+[2026-07-14 18:48:19.214] [DEBUG] Loading DBC: 136 records, 9 fields, 36 bytes/record, 1 string bytes
+[2026-07-14 18:48:19.214] [INFO ] Loaded DBC: CharacterFacialHairStyles.dbc (136 records)
+[2026-07-14 18:48:19.214] [INFO ] Loaded 136 facial hair geoset mappings from CharacterFacialHairStyles.dbc
+[2026-07-14 18:48:19.214] [INFO ] Building gameobject display lookups from DBC files
+[2026-07-14 18:48:19.214] [DEBUG] Loading DBC: GameObjectDisplayInfo.dbc
+[2026-07-14 18:48:19.215] [DEBUG] Loading DBC: 1638 records, 12 fields, 48 bytes/record, 102200 string bytes
+[2026-07-14 18:48:19.215] [INFO ] Loaded DBC: GameObjectDisplayInfo.dbc (1638 records)
+[2026-07-14 18:48:19.215] [INFO ] Loaded 1622 gameobject display mappings
+[2026-07-14 18:48:19.215] [INFO ] Loading TransportAnimation.dbc...
+[2026-07-14 18:48:19.216] [DEBUG] Loading DBC: 630 records, 7 fields, 28 bytes/record, 1 string bytes
+[2026-07-14 18:48:19.216] [INFO ] TransportAnimation.dbc: 630 records, 7 fields per record
+[2026-07-14 18:48:19.216] [INFO ]   DEBUG Record 0:  [0]=86 [1]=2074 [2]=0 [3]=0 [4]=0 [5]=0 [6]=0
+[2026-07-14 18:48:19.216] [INFO ]   DEBUG Record 1:  [0]=87 [1]=2074 [2]=1033 [3]=0 [4]=10.087 [5]=-1.1e-05 [6]=0
+[2026-07-14 18:48:19.216] [INFO ]   DEBUG Record 2:  [0]=88 [1]=2074 [2]=1767 [3]=0 [4]=16.749 [5]=0.528741 [6]=0
+[2026-07-14 18:48:19.216] [INFO ] TA raw rec 0 entry=2074 t=0 raw=(0,0,0) u32=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [0] entry=2074 t=0 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] TA raw rec 1 entry=2074 t=1033 raw=(0,10.087,-1.1e-05) u32=(0,1092707458,3073936548)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [1] entry=2074 t=1033 raw=(0,10.087,-1.1e-05)
+[2026-07-14 18:48:19.216] [INFO ] TA raw rec 2 entry=2074 t=1767 raw=(0,16.749,0.528741) u32=(0,1099300352,1057446802)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [2] entry=2074 t=1767 raw=(0,16.749,0.528741)
+[2026-07-14 18:48:19.216] [INFO ] TA raw rec 3 entry=2074 t=2500 raw=(0,24.7452,1.56538) u32=(0,1103492663,1070095967)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [3] entry=2074 t=2500 raw=(0,24.7452,1.56538)
+[2026-07-14 18:48:19.216] [INFO ] TA raw rec 4 entry=2074 t=3333 raw=(0,0,0) u32=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [4] entry=2074 t=3333 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] TA raw rec 5 entry=2093 t=0 raw=(0,0,0) u32=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] TA raw rec 6 entry=2093 t=4400 raw=(0,0,66.735) u32=(0,0,1116043341)
+[2026-07-14 18:48:19.216] [INFO ] TA raw rec 7 entry=2093 t=6167 raw=(0,0,66.735) u32=(0,0,1116043341)
+[2026-07-14 18:48:19.216] [INFO ] TA raw rec 8 entry=2093 t=9967 raw=(0,0,0) u32=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] TA raw rec 9 entry=2093 t=11933 raw=(0,0,0) u32=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [133] entry=20655 t=0 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [134] entry=20655 t=167 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [135] entry=20655 t=3500 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [136] entry=20655 t=7000 raw=(0,0,96.5014)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [137] entry=20655 t=11833 raw=(0,0,96.5014)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [138] entry=20655 t=15167 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [139] entry=20655 t=16667 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [146] entry=20657 t=0 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [147] entry=20657 t=3333 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [148] entry=20657 t=3500 raw=(0,0,-8.13034)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [149] entry=20657 t=14833 raw=(0,0,-8.13034)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [150] entry=20657 t=15000 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [151] entry=20657 t=16667 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [270] entry=149046 t=0 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [271] entry=149046 t=4667 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [272] entry=149046 t=4867 raw=(0,0,-0.465549)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [273] entry=149046 t=5733 raw=(0,0,-0.744283)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [274] entry=149046 t=5933 raw=(0,0,-0.744283)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [275] entry=149046 t=11700 raw=(0,0,-27.207)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [276] entry=149046 t=12067 raw=(0,0,-27.0185)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [277] entry=149046 t=12433 raw=(0,0,-27.207)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [278] entry=149046 t=17433 raw=(0,0,-27.2156)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [279] entry=149046 t=17667 raw=(0,0,-27.5995)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [280] entry=149046 t=24367 raw=(0,0,-0.005079)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [281] entry=149046 t=24533 raw=(0,0,-0.059845)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [282] entry=149046 t=24767 raw=(0,0,-0.005079)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [283] entry=149046 t=24967 raw=(0,0,-0.059845)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [284] entry=149046 t=25233 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [285] entry=149046 t=29500 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [286] entry=149046 t=29667 raw=(0,0,-0.465549)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [287] entry=149046 t=29900 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [288] entry=149046 t=30500 raw=(0,0,-0.744283)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [289] entry=149046 t=36533 raw=(0,0,-27.207)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [290] entry=149046 t=36900 raw=(0,0,-27.0185)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [291] entry=149046 t=37267 raw=(0,0,-27.207)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [292] entry=149046 t=42133 raw=(0,0,-27.2156)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [293] entry=149046 t=42367 raw=(0,0,-27.5995)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [294] entry=149046 t=49067 raw=(0,0,-0.005079)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [295] entry=149046 t=49233 raw=(0,0,-0.059845)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [296] entry=149046 t=49467 raw=(0,0,-0.005079)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [297] entry=149046 t=49667 raw=(0,0,-0.059845)
+[2026-07-14 18:48:19.216] [INFO ] RAW DBC [298] entry=149046 t=49933 raw=(0,0,0)
+[2026-07-14 18:48:19.216] [INFO ] COORD CONVERT: entry=2074 t=0 serverPos=(0, 0, 0) → canonical=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ] COORD CONVERT: entry=2074 t=1033 serverPos=(0, 10.087, -1.1e-05) → canonical=(-10.087, -0, -1.1e-05)
+[2026-07-14 18:48:19.216] [INFO ] COORD CONVERT: entry=2074 t=1767 serverPos=(0, 16.749, 0.528741) → canonical=(-16.749, -0, 0.528741)
+[2026-07-14 18:48:19.216] [INFO ] COORD CONVERT: entry=2074 t=2500 serverPos=(0, 24.7452, 1.56538) → canonical=(-24.7452, -0, 1.56538)
+[2026-07-14 18:48:19.216] [INFO ] COORD CONVERT: entry=2074 t=3333 serverPos=(0, 0, 0) → canonical=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 2074: 5 waypoints + wrap, 4166ms duration (wrap=833ms, t0_normalized=0ms) rangeXY=(24.7452,0) rangeZ=1.56539 [XY-PATH] firstOffset=(-0, -0, 0) midOffset=(-24.7452, -0, 1.56538) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 2093: 5 waypoints + wrap, 14916ms duration (wrap=2983ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=66.735 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 0) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 2565: 5 waypoints + wrap, 8291ms duration (wrap=1658ms, t0_normalized=0ms) rangeXY=(0,24.7452) rangeZ=1.56539 [XY-PATH] firstOffset=(-0, -0, 0) midOffset=(-0, 24.7452, 1.56538) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 4170: 13 waypoints + wrap, 32535ms duration (wrap=2502ms, t0_normalized=0ms) rangeXY=(5e-06,5e-06) rangeZ=61.2443 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(2e-06, -2e-06, -61.2443) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 4171: 15 waypoints + wrap, 32142ms duration (wrap=2142ms, t0_normalized=0ms) rangeXY=(3e-06,0) rangeZ=61.4981 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-3e-06, -0, 61.4981) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 4172: 13 waypoints + wrap, 32535ms duration (wrap=2502ms, t0_normalized=0ms) rangeXY=(5e-06,5e-06) rangeZ=61.2443 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(2e-06, -2e-06, -61.2443) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 4173: 15 waypoints + wrap, 32142ms duration (wrap=2142ms, t0_normalized=0ms) rangeXY=(2e-06,3e-06) rangeZ=61.4981 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-2e-06, 3e-06, 61.4981) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 11898: 14 waypoints + wrap, 32307ms duration (wrap=2307ms, t0_normalized=0ms) rangeXY=(2e-06,7e-06) rangeZ=129.3 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(1e-06, -7e-06, -129.3) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 11899: 13 waypoints + wrap, 32500ms duration (wrap=2500ms, t0_normalized=0ms) rangeXY=(1e-06,5e-06) rangeZ=129.554 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(1e-06, 5e-06, 129.554) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 20649: 6 waypoints + wrap, 20000ms duration (wrap=3333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=96.5014 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 41.0356) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 20650: 6 waypoints + wrap, 20000ms duration (wrap=3333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=4.65003 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 4.65002) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 20651: 6 waypoints + wrap, 20000ms duration (wrap=3333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=8.13034 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 8.13034) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 20652: 6 waypoints + wrap, 20000ms duration (wrap=3333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=96.5014 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 96.5014) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 20653: 6 waypoints + wrap, 20000ms duration (wrap=3333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=4.65003 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 4.65002) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 20654: 5 waypoints + wrap, 20833ms duration (wrap=4166ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=8.13034 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 8.13034) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 20655 t=0 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 20655 t=167 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 20655 t=3500 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 20655 t=7000 server=(0,0,96.5014) → canon=(-0,-0,96.5014)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 20655 t=11833 server=(0,0,96.5014) → canon=(-0,-0,96.5014)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 20655 t=15167 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 20655 t=16667 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 20655: 7 waypoints + wrap, 19444ms duration (wrap=2777ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=96.5014 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 96.5014) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 20656: 6 waypoints + wrap, 20000ms duration (wrap=3333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=4.65003 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 4.65002) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 20657 t=0 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 20657 t=3333 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 20657 t=3500 server=(0,0,-8.13034) → canon=(-0,-0,-8.13034)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 20657 t=14833 server=(0,0,-8.13034) → canon=(-0,-0,-8.13034)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 20657 t=15000 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 20657 t=16667 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 20657: 6 waypoints + wrap, 20000ms duration (wrap=3333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=8.13034 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, -8.13034) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 47296: 15 waypoints + wrap, 32142ms duration (wrap=2142ms, t0_normalized=0ms) rangeXY=(5e-06,5e-06) rangeZ=71.4762 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-5e-06, -5e-06, 71.4762) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 47297: 13 waypoints + wrap, 32535ms duration (wrap=2502ms, t0_normalized=0ms) rangeXY=(8e-06,1.2e-05) rangeZ=71.2224 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(2e-06, 6e-06, -71.2224) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 80022: 15 waypoints + wrap, 28571ms duration (wrap=1904ms, t0_normalized=0ms) rangeXY=(0.003554,0.004069) rangeZ=12.0797 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, -12.0797) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 80023: 15 waypoints + wrap, 28571ms duration (wrap=1904ms, t0_normalized=0ms) rangeXY=(3e-06,0.006513) rangeZ=100.09 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, 3e-06, -100.082) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 85556: 11 waypoints + wrap, 14666ms duration (wrap=1333ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=44.5466 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, -43.8892) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 128970: 5 waypoints + wrap, 8333ms duration (wrap=1666ms, t0_normalized=0ms) rangeXY=(0.536559,0.443128) rangeZ=11.7492 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0.536559, -0.443128, -11.7492) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 149045: 44 waypoints + wrap, 51094ms duration (wrap=1161ms, t0_normalized=0ms) rangeXY=(0.019674,0.005122) rangeZ=61.4829 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 59.8386) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=0 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=4667 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=4867 server=(0,0,-0.465549) → canon=(-0,-0,-0.465549)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=5733 server=(0,0,-0.744283) → canon=(-0,-0,-0.744283)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=5933 server=(0,0,-0.744283) → canon=(-0,-0,-0.744283)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=11700 server=(0,0,-27.207) → canon=(-0,-0,-27.207)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=12067 server=(0,0,-27.0185) → canon=(-0,-0,-27.0185)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=12433 server=(0,0,-27.207) → canon=(-0,-0,-27.207)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=17433 server=(0,0,-27.2156) → canon=(-0,-0,-27.2156)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=17667 server=(0,0,-27.5995) → canon=(-0,-0,-27.5995)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=24367 server=(0,0,-0.005079) → canon=(-0,-0,-0.005079)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=24533 server=(0,0,-0.059845) → canon=(-0,-0,-0.059845)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=24767 server=(0,0,-0.005079) → canon=(-0,-0,-0.005079)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=24967 server=(0,0,-0.059845) → canon=(-0,-0,-0.059845)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=25233 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=29500 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=29667 server=(0,0,-0.465549) → canon=(-0,-0,-0.465549)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=29900 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=30500 server=(0,0,-0.744283) → canon=(-0,-0,-0.744283)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=36533 server=(0,0,-27.207) → canon=(-0,-0,-27.207)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=36900 server=(0,0,-27.0185) → canon=(-0,-0,-27.0185)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=37267 server=(0,0,-27.207) → canon=(-0,-0,-27.207)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=42133 server=(0,0,-27.2156) → canon=(-0,-0,-27.2156)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=42367 server=(0,0,-27.5995) → canon=(-0,-0,-27.5995)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=49067 server=(0,0,-0.005079) → canon=(-0,-0,-0.005079)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=49233 server=(0,0,-0.059845) → canon=(-0,-0,-0.059845)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=49467 server=(0,0,-0.005079) → canon=(-0,-0,-0.005079)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=49667 server=(0,0,-0.059845) → canon=(-0,-0,-0.059845)
+[2026-07-14 18:48:19.216] [INFO ] CONVERT 149046 t=49933 server=(0,0,0) → canon=(-0,-0,0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 149046: 29 waypoints + wrap, 51716ms duration (wrap=1783ms, t0_normalized=0ms) rangeXY=(0,0) rangeZ=27.5995 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0, -0, 0) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 152614: 5 waypoints + wrap, 8333ms duration (wrap=1666ms, t0_normalized=0ms) rangeXY=(0.536558,0.443128) rangeZ=12.8273 [Z-ONLY] firstOffset=(-0, -0, 0) midOffset=(-0.536558, -0.443128, -12.8273) lastOffset=(-0, -0, 0)
+[2026-07-14 18:48:19.216] [DEBUG] DBC path entry=176080 nPts=53 [0] t=0 raw=(0,0,0) [13] t=32663 raw=(1381.21,-5e-06,-121.811) [26] t=71667 raw=(2482.28,0,0.186536)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 176080: 53 waypoints + wrap, 146089ms duration (wrap=2756ms, t0_normalized=0ms) rangeXY=(2482.28,6e-06) rangeZ=122.151 [XY-PATH] firstOffset=(0, 0, 0) midOffset=(2273.85, 0, -0.115364) lastOffset=(0, 0, 0)
+[2026-07-14 18:48:19.216] [DEBUG] DBC path entry=176081 nPts=55 [0] t=0 raw=(0,0,0) [13] t=25648 raw=(1085.07,-6e-06,-121.964) [27] t=71167 raw=(2482.3,0,0.186536)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 176081: 55 waypoints + wrap, 145987ms duration (wrap=2654ms, t0_normalized=0ms) rangeXY=(2482.3,6e-06) rangeZ=122.151 [XY-PATH] firstOffset=(0, 0, 0) midOffset=(2293.63, 0, -0.115364) lastOffset=(0, 0, 0)
+[2026-07-14 18:48:19.216] [DEBUG] DBC path entry=176082 nPts=55 [0] t=0 raw=(0,0,0) [13] t=25648 raw=(-1084.7,-8.8e-05,-121.964) [27] t=71167 raw=(-2483,-0.000217,0.186536)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 176082: 55 waypoints + wrap, 145987ms duration (wrap=2654ms, t0_normalized=0ms) rangeXY=(2483,0.000217) rangeZ=122.151 [XY-PATH] firstOffset=(0, 0, 0) midOffset=(-2293.26, -0.0002, -0.115364) lastOffset=(0, 0, 0)
+[2026-07-14 18:48:19.216] [DEBUG] DBC path entry=176083 nPts=55 [0] t=0 raw=(0,0,0) [13] t=26104 raw=(-1104.47,-8.8e-05,-121.964) [27] t=70733 raw=(-2481.77,-0.000217,-1.02749)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 176083: 55 waypoints + wrap, 145987ms duration (wrap=2654ms, t0_normalized=0ms) rangeXY=(2481.77,0.000217) rangeZ=121.964 [XY-PATH] firstOffset=(0, 0, 0) midOffset=(-2313.03, -0.000203, -0.115364) lastOffset=(0, 0, 0)
+[2026-07-14 18:48:19.216] [DEBUG] DBC path entry=176084 nPts=53 [0] t=0 raw=(0,0,0) [13] t=32663 raw=(-1381.21,-0.000119,-121.811) [26] t=71667 raw=(-2483.32,-0.000217,0.186536)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 176084: 53 waypoints + wrap, 146089ms duration (wrap=2756ms, t0_normalized=0ms) rangeXY=(2483.32,0.000217) rangeZ=122.151 [XY-PATH] firstOffset=(0, 0, 0) midOffset=(-2273.85, -0.0002, -0.115364) lastOffset=(0, 0, 0)
+[2026-07-14 18:48:19.216] [DEBUG] DBC path entry=176085 nPts=55 [0] t=0 raw=(0,0,0) [13] t=26104 raw=(-1104.85,6e-06,-121.964) [27] t=70733 raw=(-2481.65,0,-1.02749)
+[2026-07-14 18:48:19.216] [INFO ]   Transport 176085: 55 waypoints + wrap, 145987ms duration (wrap=2654ms, t0_normalized=0ms) rangeXY=(2481.65,6e-06) rangeZ=121.964 [XY-PATH] firstOffset=(0, 0, 0) midOffset=(-2313.41, 0, -0.115364) lastOffset=(0, 0, 0)
+[2026-07-14 18:48:19.216] [INFO ] Loaded 33 transport paths from TransportAnimation.dbc
+[2026-07-14 18:48:19.216] [INFO ] Loading TaxiPathNode.dbc...
+[2026-07-14 18:48:19.216] [DEBUG] Loading DBC: 9582 records, 9 fields, 36 bytes/record, 1 string bytes
+[2026-07-14 18:48:19.216] [INFO ] TaxiPathNode.dbc: 9582 records, 9 fields per record
+[2026-07-14 18:48:19.217] [INFO ] Loaded 281 TaxiPathNode transport paths (288 total taxi paths)
+[2026-07-14 18:48:19.217] [INFO ] LuaEngine: initialized (Lua 5.1)
+[2026-07-14 18:48:19.218] [DEBUG] AddonManager: skipping LoadOnDemand addon: blizzard_auctionui
+[2026-07-14 18:48:19.218] [DEBUG] AddonManager: skipping LoadOnDemand addon: blizzard_battlefieldminimap
+[2026-07-14 18:48:19.219] [DEBUG] AddonManager: skipping LoadOnDemand addon: blizzard_bindingui
+[2026-07-14 18:48:19.219] [DEBUG] AddonManager: skipping LoadOnDemand addon: blizzard_combattext
+[2026-07-14 18:48:19.219] [DEBUG] AddonManager: skipping LoadOnDemand addon: blizzard_craftui
+[2026-07-14 18:48:19.219] [DEBUG] AddonManager: skipping LoadOnDemand addon: blizzard_gmsurveyui
+[2026-07-14 18:48:19.220] [DEBUG] AddonManager: skipping LoadOnDemand addon: blizzard_inspectui
+[2026-07-14 18:48:19.220] [DEBUG] AddonManager: skipping LoadOnDemand addon: blizzard_macroui
+[2026-07-14 18:48:19.220] [DEBUG] AddonManager: skipping LoadOnDemand addon: blizzard_raidui
+[2026-07-14 18:48:19.220] [DEBUG] AddonManager: skipping LoadOnDemand addon: blizzard_talentui
+[2026-07-14 18:48:19.220] [DEBUG] AddonManager: skipping LoadOnDemand addon: blizzard_tradeskillui
+[2026-07-14 18:48:19.221] [DEBUG] AddonManager: skipping LoadOnDemand addon: blizzard_trainerui
+[2026-07-14 18:48:19.221] [INFO ] AddonManager: scanned 0 addons
+[2026-07-14 18:48:19.221] [INFO ] Addon system initialized, found 0 addon(s)
+[2026-07-14 18:48:19.221] [INFO ] Application initialized successfully
+[2026-07-14 18:48:19.221] [INFO ] Starting main loop
+[2026-07-14 18:48:19.221] [WARN ] Failed to set main thread affinity tag (error 46)
+[2026-07-14 18:48:19.237] [INFO ] Reloading expansion data for: Wrath of the Lich King
+[2026-07-14 18:48:19.240] [INFO ] OpcodeTable: loaded 1306 opcodes from ./Data/expansions/wotlk/opcodes.json
+[2026-07-14 18:48:19.240] [INFO ] UpdateFieldTable: loaded 62 fields from ./Data/expansions/wotlk/update_fields.json
+[2026-07-14 18:48:19.240] [INFO ] DBCLayout: loaded 39 layouts from ./Data/expansions/wotlk/dbc_layouts.json
+[2026-07-14 18:48:19.240] [INFO ] Expansion data path for CSV DBCs: ./Data/expansions/wotlk
+[2026-07-14 18:48:19.240] [INFO ] Cleared DBC cache
+[2026-07-14 18:48:19.240] [INFO ] Previous message repeated 1 times
+[2026-07-14 18:48:19.240] [INFO ] GameHandler: DBC caches cleared for expansion switch
+[2026-07-14 18:48:19.241] [INFO ] Building creature display lookups from DBC files
+[2026-07-14 18:48:19.241] [DEBUG] Loading DBC: CreatureDisplayInfo.dbc
+[2026-07-14 18:48:19.241] [DEBUG] Loading DBC: 10534 records, 12 fields, 48 bytes/record, 25639 string bytes
+[2026-07-14 18:48:19.241] [INFO ] Loaded DBC: CreatureDisplayInfo.dbc (10534 records)
+[2026-07-14 18:48:19.242] [INFO ] Loaded 10534 display→model mappings
+[2026-07-14 18:48:19.242] [DEBUG] Loading DBC: CreatureDisplayInfoExtra.dbc
+[2026-07-14 18:48:19.242] [DEBUG] Loading DBC: 6939 records, 19 fields, 76 bytes/record, 251115 string bytes
+[2026-07-14 18:48:19.242] [INFO ] Loaded DBC: CreatureDisplayInfoExtra.dbc (6939 records)
+[2026-07-14 18:48:19.243] [DEBUG] Loaded 6939 humanoid display extra entries (6931 with baked textures, 10 equip slots, 19 DBC fields, bakeField=18)
+[2026-07-14 18:48:19.243] [DEBUG] Loading DBC: CreatureModelData.dbc
+[2026-07-14 18:48:19.243] [DEBUG] Loading DBC: 430 records, 16 fields, 64 bytes/record, 15023 string bytes
+[2026-07-14 18:48:19.243] [INFO ] Loaded DBC: CreatureModelData.dbc (430 records)
+[2026-07-14 18:48:19.243] [INFO ] Loaded 430 model→path mappings
+[2026-07-14 18:48:19.243] [INFO ] Taxi mount displayIds: gryphon=7270 wyvern=11012
+[2026-07-14 18:48:19.243] [DEBUG] Loading DBC: CharHairGeosets.dbc
+[2026-07-14 18:48:19.243] [DEBUG] Loading DBC: 148 records, 6 fields, 24 bytes/record, 1 string bytes
+[2026-07-14 18:48:19.243] [INFO ] Loaded DBC: CharHairGeosets.dbc (148 records)
+[2026-07-14 18:48:19.243] [INFO ] Loaded 145 hair geoset mappings from CharHairGeosets.dbc
+[2026-07-14 18:48:19.243] [DEBUG] Loading DBC: CharacterFacialHairStyles.dbc
+[2026-07-14 18:48:19.243] [DEBUG] Loading DBC: 136 records, 9 fields, 36 bytes/record, 1 string bytes
+[2026-07-14 18:48:19.243] [INFO ] Loaded DBC: CharacterFacialHairStyles.dbc (136 records)
+[2026-07-14 18:48:19.243] [INFO ] Loaded 136 facial hair geoset mappings from CharacterFacialHairStyles.dbc
+[2026-07-14 18:48:19.243] [INFO ] Login info loaded from /Users/apocys/.wowee/login.cfg
+[2026-07-14 18:48:19.269] [INFO ] Auth screen background loaded: 1408x768
+[2026-07-14 18:48:19.269] [INFO ] Music manager initialized
+[2026-07-14 18:48:19.276] [INFO ] AudioEngine::playMusic - data size: 5341313 bytes, volume: 0
+[2026-07-14 18:48:19.277] [INFO ] Decoder created - format: 5, channels: 2, sampleRate: 48000
+[2026-07-14 18:48:19.277] [INFO ] Music playback started successfully - volume: 0, loop: 1, is_playing: 1
+[2026-07-14 18:48:19.277] [INFO ] Music: Playing file assets/Original Music/Loot the Dogs.mp3
+[2026-07-14 18:48:19.277] [INFO ] AuthScreen: Playing login intro track: assets/Original Music/Loot the Dogs.mp3
+[2026-07-14 18:48:27.255] [INFO ] Connecting to auth server: 127.0.0.1:3724
+[2026-07-14 18:48:27.256] [INFO ] Connecting to 127.0.0.1:3724
+[2026-07-14 18:48:27.256] [INFO ] Connected to 127.0.0.1:3724
+[2026-07-14 18:48:27.256] [DEBUG] Auth state: 0 -> 1
+[2026-07-14 18:48:27.256] [INFO ] Connected to auth server
+[2026-07-14 18:48:27.256] [INFO ] Login info saved to /Users/apocys/.wowee/login.cfg
+[2026-07-14 18:48:27.256] [INFO ] Starting authentication for user (with hash): WOWEEPROBE
+[2026-07-14 18:48:27.256] [DEBUG] SRP instance created
+[2026-07-14 18:48:27.256] [DEBUG] Initializing SRP with username and pre-computed hash: WOWEEPROBE
+[2026-07-14 18:48:27.256] [DEBUG] SRP initialized with hash
+[2026-07-14 18:48:27.256] [DEBUG] Sending LOGON_CHALLENGE
+[2026-07-14 18:48:27.256] [DEBUG] Built LOGON_CHALLENGE packet for account: WOWEEPROBE
+[2026-07-14 18:48:27.256] [DEBUG]   Payload size: 40 bytes
+[2026-07-14 18:48:27.256] [DEBUG]   Total size: 43 bytes
+[2026-07-14 18:48:27.256] [DEBUG] Sending packet: opcode=0x0 size=44 bytes
+[2026-07-14 18:48:27.256] [DEBUG] Auth state: 1 -> 2
+[2026-07-14 18:48:27.289] [DEBUG] Received 119 bytes from server
+[2026-07-14 18:48:27.289] [DEBUG] Parsing packet: opcode=0x0 size=119 bytes
+[2026-07-14 18:48:27.289] [INFO ] Auth pkt 0x0 (119B): 000000f07df5535a9056cb47dad14922054f06046379d5f24cea24287a123bda3c3f72010720b79b...
+[2026-07-14 18:48:27.289] [DEBUG] Handling LOGON_CHALLENGE response
+[2026-07-14 18:48:27.289] [INFO ] LOGON_CHALLENGE response: Success
+[2026-07-14 18:48:27.289] [DEBUG] Parsed LOGON_CHALLENGE response:
+[2026-07-14 18:48:27.289] [DEBUG]   B size: 32 bytes
+[2026-07-14 18:48:27.289] [DEBUG]   g size: 1 bytes
+[2026-07-14 18:48:27.289] [DEBUG]   N size: 32 bytes
+[2026-07-14 18:48:27.289] [DEBUG]   salt size: 32 bytes
+[2026-07-14 18:48:27.289] [DEBUG]   Security flags: 0
+[2026-07-14 18:48:27.289] [INFO ] Challenge: N=32B g=1B salt=32B secFlags=0x0
+[2026-07-14 18:48:27.289] [DEBUG] Feeding SRP challenge data
+[2026-07-14 18:48:27.289] [DEBUG]   B size: 32 bytes
+[2026-07-14 18:48:27.289] [DEBUG]   g size: 1 bytes
+[2026-07-14 18:48:27.289] [DEBUG]   N size: 32 bytes
+[2026-07-14 18:48:27.289] [DEBUG]   salt size: 32 bytes
+[2026-07-14 18:48:27.289] [DEBUG] SRP challenge data loaded
+[2026-07-14 18:48:27.290] [DEBUG] Computed x (salted password hash)
+[2026-07-14 18:48:27.290] [DEBUG] Computing client ephemeral
+[2026-07-14 18:48:27.291] [DEBUG] Generated valid client ephemeral after 1 attempts
+[2026-07-14 18:48:27.291] [DEBUG] Computing session key
+[2026-07-14 18:48:27.291] [DEBUG] Scrambler u calculated
+[2026-07-14 18:48:27.291] [DEBUG] Session key S calculated
+[2026-07-14 18:48:27.291] [DEBUG] Interleaved session key K created (40 bytes)
+[2026-07-14 18:48:27.291] [DEBUG] Computing authentication proofs
+[2026-07-14 18:48:27.291] [DEBUG] Client proof M1 calculated (20 bytes)
+[2026-07-14 18:48:27.291] [DEBUG]   M1 hash input sizes: Ng_xor=20 user=20 s=32 A=32 B=32 K=40
+[2026-07-14 18:48:27.291] [DEBUG] Expected server proof M2 calculated (20 bytes)
+[2026-07-14 18:48:27.291] [INFO ] SRP ready: A=280fcfd7559c4dc5... M1=d5da660ef59b5c8a... s_nat=32 A_nat=32 B_nat=32
+[2026-07-14 18:48:27.291] [DEBUG] Auth state: 2 -> 3
+[2026-07-14 18:48:27.291] [DEBUG] Sending LOGON_PROOF
+[2026-07-14 18:48:27.291] [WARN ] Integrity hash not computed (missing: /Users/apocys/twmoa_1180/wow.exe). Server may reject classic clients without it. Set WOWEE_INTEGRITY_DIR to your client folder.
+[2026-07-14 18:48:27.291] [DEBUG] Built LOGON_PROOF packet:
+[2026-07-14 18:48:27.291] [DEBUG]   A size: 32 bytes
+[2026-07-14 18:48:27.291] [DEBUG]   M1 size: 20 bytes
+[2026-07-14 18:48:27.291] [DEBUG]   Total size: 74 bytes
+[2026-07-14 18:48:27.291] [DEBUG] Sending packet: opcode=0x1 size=75 bytes
+[2026-07-14 18:48:27.291] [DEBUG] Auth state: 3 -> 6
+[2026-07-14 18:48:27.298] [DEBUG] Received 4 bytes from server
+[2026-07-14 18:48:27.298] [DEBUG] Parsing packet: opcode=0x1 size=4 bytes
+[2026-07-14 18:48:27.298] [INFO ] Auth pkt 0x1 (4B): 01040000
+[2026-07-14 18:48:27.298] [DEBUG] Handling LOGON_PROOF response
+[2026-07-14 18:48:27.298] [INFO ] LOGON_PROOF response status: 4
+[2026-07-14 18:48:27.298] [ERROR] LOGON_PROOF failed with status: 4
+[2026-07-14 18:48:27.298] [ERROR] Authentication failed: Login failed: Account not found - check your username
+[2026-07-14 18:48:27.298] [DEBUG] Auth state: 6 -> 10
+[2026-07-14 18:58:39.959] [INFO ] Connecting to auth server: 127.0.0.1:3724
+[2026-07-14 18:58:39.960] [INFO ] Connecting to 127.0.0.1:3724
+[2026-07-14 18:58:39.960] [INFO ] Connected to 127.0.0.1:3724
+[2026-07-14 18:58:39.960] [DEBUG] Auth state: 10 -> 1
+[2026-07-14 18:58:39.960] [INFO ] Connected to auth server
+[2026-07-14 18:58:39.961] [INFO ] Login info saved to /Users/apocys/.wowee/login.cfg
+[2026-07-14 18:58:39.961] [INFO ] Starting authentication for user: WOWEEPROBE
+[2026-07-14 18:58:39.961] [DEBUG] SRP instance created
+[2026-07-14 18:58:39.961] [DEBUG] Initializing SRP with username: WOWEEPROBE
+[2026-07-14 18:58:39.961] [DEBUG] SRP initialized
+[2026-07-14 18:58:39.961] [DEBUG] Sending LOGON_CHALLENGE
+[2026-07-14 18:58:39.961] [DEBUG] Built LOGON_CHALLENGE packet for account: WOWEEPROBE
+[2026-07-14 18:58:39.961] [DEBUG]   Payload size: 40 bytes
+[2026-07-14 18:58:39.961] [DEBUG]   Total size: 43 bytes
+[2026-07-14 18:58:39.961] [DEBUG] Sending packet: opcode=0x0 size=44 bytes
+[2026-07-14 18:58:39.961] [DEBUG] Auth state: 1 -> 2
+[2026-07-14 18:58:39.969] [DEBUG] Received 119 bytes from server
+[2026-07-14 18:58:39.969] [DEBUG] Parsing packet: opcode=0x0 size=119 bytes
+[2026-07-14 18:58:39.969] [INFO ] Auth pkt 0x0 (119B): 00000028553a5242b9965ce0c35664c2f5f08c1efd51dfd286383c63870a6412e24c3a010720b79b...
+[2026-07-14 18:58:39.969] [DEBUG] Handling LOGON_CHALLENGE response
+[2026-07-14 18:58:39.969] [INFO ] LOGON_CHALLENGE response: Success
+[2026-07-14 18:58:39.969] [DEBUG] Parsed LOGON_CHALLENGE response:
+[2026-07-14 18:58:39.969] [DEBUG]   B size: 32 bytes
+[2026-07-14 18:58:39.969] [DEBUG]   g size: 1 bytes
+[2026-07-14 18:58:39.969] [DEBUG]   N size: 32 bytes
+[2026-07-14 18:58:39.969] [DEBUG]   salt size: 32 bytes
+[2026-07-14 18:58:39.969] [DEBUG]   Security flags: 0
+[2026-07-14 18:58:39.969] [INFO ] Challenge: N=32B g=1B salt=32B secFlags=0x0
+[2026-07-14 18:58:39.969] [DEBUG] Feeding SRP challenge data
+[2026-07-14 18:58:39.969] [DEBUG]   B size: 32 bytes
+[2026-07-14 18:58:39.969] [DEBUG]   g size: 1 bytes
+[2026-07-14 18:58:39.969] [DEBUG]   N size: 32 bytes
+[2026-07-14 18:58:39.969] [DEBUG]   salt size: 32 bytes
+[2026-07-14 18:58:39.969] [DEBUG] SRP challenge data loaded
+[2026-07-14 18:58:39.969] [DEBUG] Computed x (salted password hash)
+[2026-07-14 18:58:39.969] [DEBUG] Computing client ephemeral
+[2026-07-14 18:58:39.969] [DEBUG] Generated valid client ephemeral after 1 attempts
+[2026-07-14 18:58:39.969] [DEBUG] Computing session key
+[2026-07-14 18:58:39.969] [DEBUG] Scrambler u calculated
+[2026-07-14 18:58:39.969] [DEBUG] Session key S calculated
+[2026-07-14 18:58:39.969] [DEBUG] Interleaved session key K created (40 bytes)
+[2026-07-14 18:58:39.969] [DEBUG] Computing authentication proofs
+[2026-07-14 18:58:39.969] [DEBUG] Client proof M1 calculated (20 bytes)
+[2026-07-14 18:58:39.969] [DEBUG]   M1 hash input sizes: Ng_xor=20 user=20 s=32 A=32 B=32 K=40
+[2026-07-14 18:58:39.969] [DEBUG] Expected server proof M2 calculated (20 bytes)
+[2026-07-14 18:58:39.969] [INFO ] SRP ready: A=b44ee0bdb37d42f3... M1=a3ae18eee9feefcd... s_nat=32 A_nat=32 B_nat=32
+[2026-07-14 18:58:39.969] [DEBUG] Auth state: 2 -> 3
+[2026-07-14 18:58:39.969] [DEBUG] Sending LOGON_PROOF
+[2026-07-14 18:58:39.970] [WARN ] Integrity hash not computed (missing: /Users/apocys/twmoa_1180/wow.exe). Server may reject classic clients without it. Set WOWEE_INTEGRITY_DIR to your client folder.
+[2026-07-14 18:58:39.970] [DEBUG] Built LOGON_PROOF packet:
+[2026-07-14 18:58

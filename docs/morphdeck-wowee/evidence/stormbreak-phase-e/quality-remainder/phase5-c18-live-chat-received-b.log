@@ -1,0 +1,225 @@
+# WoWee chat log started 2026-07-16 18:28:31.822
+# timestamp	source	type	sender	sender_guid	receiver	receiver_guid	channel	message
+2026-07-16 18:28:37.678	local	SYSTEM	System					MOTD: Welcome to an AzerothCore server.
+2026-07-16 18:28:37.678	local	SYSTEM	System					MOTD: |cffFF4A2DThis server runs on AzerothCore|r |cff3CE7FFwww.azerothcore.org|r
+2026-07-16 18:28:37.764	local	SYSTEM	System					GM mode is ON
+2026-07-16 18:28:37.764	server	SYSTEM	System					|cff66ccffMorphDeck|r: module loaded. Use .morphdeck status
+2026-07-16 18:28:37.764	local	SYSTEM	System					Joined channel: General
+2026-07-16 18:28:37.764	local	SYSTEM	System					Joined channel: Trade
+2026-07-16 18:28:37.764	local	SYSTEM	System					Joined channel: LocalDefense
+2026-07-16 18:28:37.910	local	SYSTEM	System					Joined channel: LookingForGroup
+2026-07-16 18:28:37.910	local	SYSTEM	System					Joined channel: Local
+2026-07-16 18:28:43.317	local	SAY	Morphhero	0x0000000000000001				.revive
+2026-07-16 18:28:43.344	local	SYSTEM	System					Joined channel: General - Elwynn Forest
+2026-07-16 18:28:43.344	local	SYSTEM	System					Joined channel: LocalDefense - Elwynn Forest
+2026-07-16 18:28:43.344	local	SYSTEM	System					Joined channel: WorldDefense
+2026-07-16 18:28:44.323	local	SAY	Morphhero	0x0000000000000001				.cheat god on
+2026-07-16 18:28:44.331	server	SYSTEM	System					Godmode is ON. You won't take damage.
+2026-07-16 18:28:45.322	local	SAY	Morphhero	0x0000000000000001				.modify hp 8000
+2026-07-16 18:28:45.338	server	SYSTEM	System					You changed HP of |cffffffff|Hplayer:Morphhero|h[Morphhero]|h|r to 8000/8000.
+2026-07-16 18:28:46.819	local	SAY	Morphhero	0x0000000000000001				.stormbreak enter
+2026-07-16 18:28:47.749	server	SYSTEM	System					Stormbreak: entering arena.
+2026-07-16 18:28:47.916	local	SYSTEM	System					Stormbreak — 3
+2026-07-16 18:28:48.863	local	SYSTEM	System					Stormbreak — 2
+2026-07-16 18:28:49.840	local	SYSTEM	System					Stormbreak — 1
+2026-07-16 18:28:50.839	local	SYSTEM	System					FIGHT!
+2026-07-16 18:28:50.841	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30
+2026-07-16 18:28:50.841	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-16 18:28:50.841	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-16 18:28:50.841	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-16 18:28:50.847	server	SYSTEM	System					SBREC|v=1|phase=POPULATION|rivals=5|normals=12|elites=2|caches=5|motes=3|wisps=3
+2026-07-16 18:28:53.842	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:28:53.842	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:28:53.842	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=1|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:28:55.334	server	SYSTEM	System					SBREC|v=1|phase=EMBER|owner=bot|slot=2|rank=1|burst=18|targets=1|radius=30
+2026-07-16 18:28:56.331	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+2026-07-16 18:28:56.331	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+2026-07-16 18:28:56.331	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=1|restored=1
+2026-07-16 18:28:56.339	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=2
+2026-07-16 18:28:56.839	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=2|kind=elite|level=2|xp=30|sg=25|remaining=13
+2026-07-16 18:28:57.350	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=1
+2026-07-16 18:28:58.349	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=0
+2026-07-16 18:29:00.833	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=4
+2026-07-16 18:29:00.833	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=3
+2026-07-16 18:29:00.833	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=2
+2026-07-16 18:29:00.833	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=1
+2026-07-16 18:29:01.164	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=5
+2026-07-16 18:29:01.376	server	SYSTEM	System					SBREC|v=1|phase=EMBER|owner=bot|slot=1|rank=1|burst=18|targets=1|radius=30
+2026-07-16 18:29:01.684	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=5|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:29:02.378	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=2
+2026-07-16 18:29:02.879	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=12|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:29:02.879	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=1|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:29:03.360	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=1
+2026-07-16 18:29:04.180	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=5|restored=1
+2026-07-16 18:29:04.360	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=0
+2026-07-16 18:29:05.380	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+2026-07-16 18:29:05.381	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=1|restored=1
+2026-07-16 18:29:05.858	server	SYSTEM	System					SBREC|v=1|phase=SHRINK|radius=20
+2026-07-16 18:29:05.858	local	SYSTEM	System					The storm shrinks!
+2026-07-16 18:29:05.858	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=5|kind=normal|level=1|xp=10|sg=5|remaining=11
+2026-07-16 18:29:05.858	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=3|kind=normal|level=1|xp=10|sg=5|remaining=10
+2026-07-16 18:29:08.853	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=4|kind=normal|level=1|xp=10|sg=5|remaining=8
+2026-07-16 18:29:08.884	server	SYSTEM	System					SBREC|v=1|phase=EMBER|owner=bot|slot=1|rank=1|burst=18|targets=1|radius=20
+2026-07-16 18:29:09.854	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=5|kind=normal|level=1|xp=20|sg=10|remaining=7
+2026-07-16 18:29:09.889	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=2
+2026-07-16 18:29:10.898	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=1
+2026-07-16 18:29:11.899	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=0
+2026-07-16 18:29:11.899	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=4|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:29:11.900	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=12|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:29:13.034	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:29:13.414	server	SYSTEM	System					SBREC|v=1|phase=EMBER|owner=bot|slot=4|rank=1|burst=18|targets=1|radius=20
+2026-07-16 18:29:14.396	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=4|restored=1
+2026-07-16 18:29:14.396	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+2026-07-16 18:29:14.404	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=4|dmg=4|ticks_left=2
+2026-07-16 18:29:14.863	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=4|kind=normal|level=1|xp=20|sg=10|remaining=6
+2026-07-16 18:29:15.404	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=4|dmg=4|ticks_left=1
+2026-07-16 18:29:15.523	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+2026-07-16 18:29:16.415	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=4|dmg=4|ticks_left=0
+2026-07-16 18:29:18.393	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=1|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:29:20.904	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=1|restored=1
+2026-07-16 18:29:24.873	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=4|kind=normal|level=2|xp=30|sg=15|remaining=4
+2026-07-16 18:29:27.823	local	SAY	Morphhero	0x0000000000000001				.stormbreak replay
+2026-07-16 18:29:27.843	server	SYSTEM	System					Stormbreak: replaying — fresh match.
+2026-07-16 18:29:28.830	local	SYSTEM	System					Stormbreak — 3
+2026-07-16 18:29:29.831	local	SYSTEM	System					Stormbreak — 2
+2026-07-16 18:29:30.828	local	SYSTEM	System					Stormbreak — 1
+2026-07-16 18:29:31.851	local	SYSTEM	System					FIGHT!
+2026-07-16 18:29:31.854	server	SYSTEM	System					SBREC|v=1|phase=FIGHT|radius=30
+2026-07-16 18:29:31.854	server	SYSTEM	System					SBREC|v=1|phase=HELLO|proto=1|abilities=galearc,ember,dew,root|cost=0
+2026-07-16 18:29:31.854	server	SYSTEM	System					SBREC|v=1|phase=LOADOUT|slot0=galearc:1|slot1=none:0
+2026-07-16 18:29:31.854	local	SYSTEM	System					Loadout: Gale Arc R1 / None R0
+2026-07-16 18:29:31.869	server	SYSTEM	System					SBREC|v=1|phase=POPULATION|rivals=5|normals=12|elites=2|caches=5|motes=3|wisps=3
+2026-07-16 18:29:34.832	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=3|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:29:34.832	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=2|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:29:34.832	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=1|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:29:36.339	server	SYSTEM	System					SBREC|v=1|phase=EMBER|owner=bot|slot=2|rank=1|burst=18|targets=1|radius=30
+2026-07-16 18:29:36.339	server	SYSTEM	System					SBREC|v=1|phase=EMBER|owner=bot|slot=1|rank=1|burst=18|targets=1|radius=30
+2026-07-16 18:29:37.349	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=3|restored=1
+2026-07-16 18:29:37.349	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=2|restored=1
+2026-07-16 18:29:37.349	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=1|restored=1
+2026-07-16 18:29:37.349	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=2
+2026-07-16 18:29:37.349	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=2
+2026-07-16 18:29:38.341	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=1
+2026-07-16 18:29:38.341	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=1
+2026-07-16 18:29:39.342	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=2|dmg=4|ticks_left=0
+2026-07-16 18:29:39.342	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=0
+2026-07-16 18:29:41.834	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=4
+2026-07-16 18:29:41.834	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=3
+2026-07-16 18:29:41.834	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=2
+2026-07-16 18:29:41.834	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=1
+2026-07-16 18:29:42.154	server	SYSTEM	System					SBREC|v=1|phase=AIDODGE|slot=5
+2026-07-16 18:29:42.689	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=5|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:29:43.863	server	SYSTEM	System					SBREC|v=1|phase=ROOT|owner=bot|slot=1|rank=1|dmg=10|slow_rate=0.55|dur_ms=2500|targets=1
+2026-07-16 18:29:45.195	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=5|restored=1
+2026-07-16 18:29:45.379	server	SYSTEM	System					SBREC|v=1|phase=EMBER|owner=bot|slot=1|rank=1|burst=18|targets=1|radius=30
+2026-07-16 18:29:46.377	server	SYSTEM	System					SBREC|v=1|phase=ROOTEND|owner=bot|slot=1|restored=1
+2026-07-16 18:29:46.378	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=2
+2026-07-16 18:29:46.852	server	SYSTEM	System					SBREC|v=1|phase=SHRINK|radius=20
+2026-07-16 18:29:46.852	local	SYSTEM	System					The storm shrinks!
+2026-07-16 18:29:46.852	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=3|kind=normal|level=1|xp=10|sg=5|remaining=11
+2026-07-16 18:29:47.373	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=1
+2026-07-16 18:29:48.382	server	SYSTEM	System					SBREC|v=1|phase=BURN|owner=bot|slot=1|dmg=4|ticks_left=0
+2026-07-16 18:29:48.830	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 18:29:48.849	server	SYSTEM	System					You are outdoors
+2026-07-16 18:29:48.849	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 18:29:48.849	server	SYSTEM	System					X: -266.66666 Y: -266.66666 Z: 99.66411 Orientation: 0
+2026-07-16 18:29:48.849	server	SYSTEM	System					grid[32,32]cell[4,4] InstanceID: 1
+2026-07-16 18:29:48.849	server	SYSTEM	System					 ZoneX: 53.425762 ZoneY: 91.767784
+2026-07-16 18:29:48.849	server	SYSTEM	System					GroundZ: 99.66411 FloorZ: 99.66411 Have height data (Map: 1 VMap: 1 MMap: 1)
+2026-07-16 18:29:50.816	local	SAY	Morphhero	0x0000000000000001				.go xyz -240.988 -258.323
+2026-07-16 18:29:51.848	local	SYSTEM	System					The storm burns!
+2026-07-16 18:29:53.323	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 18:29:53.343	server	SYSTEM	System					You are outdoors
+2026-07-16 18:29:53.343	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 18:29:53.343	server	SYSTEM	System					X: -240.988 Y: -258.323 Z: 99.955574 Orientation: 0
+2026-07-16 18:29:53.343	server	SYSTEM	System					grid[32,32]cell[3,3] InstanceID: 1
+2026-07-16 18:29:53.344	server	SYSTEM	System					 ZoneX: 53.378757 ZoneY: 91.5508
+2026-07-16 18:29:53.344	server	SYSTEM	System					GroundZ: 99.955315 FloorZ: 99.955315 Have height data (Map: 1 VMap: 1 MMap: 1)
+2026-07-16 18:29:53.840	local	SYSTEM	System					The storm burns!
+2026-07-16 18:29:55.856	local	SYSTEM	System					The storm burns!
+2026-07-16 18:29:56.944	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=1|kind=elite|level=2|xp=30|sg=25|remaining=9
+2026-07-16 18:29:57.843	local	SYSTEM	System					The storm burns!
+2026-07-16 18:29:59.943	local	SYSTEM	System					The storm burns!
+2026-07-16 18:29:59.943	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=4|kind=normal|level=1|xp=10|sg=5|remaining=8
+2026-07-16 18:30:00.814	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 18:30:00.826	server	SYSTEM	System					You are outdoors
+2026-07-16 18:30:00.826	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 18:30:00.826	server	SYSTEM	System					X: -240.988 Y: -258.323 Z: 99.955574 Orientation: 0
+2026-07-16 18:30:00.826	server	SYSTEM	System					grid[32,32]cell[3,3] InstanceID: 1
+2026-07-16 18:30:00.826	server	SYSTEM	System					 ZoneX: 53.378757 ZoneY: 91.5508
+2026-07-16 18:30:00.826	server	SYSTEM	System					GroundZ: 99.955315 FloorZ: 99.955315 Have height data (Map: 1 VMap: 1 MMap: 1)
+2026-07-16 18:30:01.849	local	SYSTEM	System					The storm burns!
+2026-07-16 18:30:03.845	local	SYSTEM	System					The storm burns!
+2026-07-16 18:30:05.845	local	SYSTEM	System					The storm burns!
+2026-07-16 18:30:05.860	server	SYSTEM	System					SBREC|v=1|phase=KILL|owner=bot|slot=4|kind=normal|level=1|xp=20|sg=10|remaining=5
+2026-07-16 18:30:07.849	local	SYSTEM	System					The storm burns!
+2026-07-16 18:30:09.815	local	SAY	Morphhero	0x0000000000000001				.go xyz -266.667 -246.667
+2026-07-16 18:30:11.824	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 18:30:11.827	server	SYSTEM	System					You are outdoors
+2026-07-16 18:30:11.827	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 18:30:11.827	server	SYSTEM	System					X: -266.667 Y: -246.667 Z: 101.090744 Orientation: 2.443461
+2026-07-16 18:30:11.827	server	SYSTEM	System					grid[32,32]cell[4,3] InstanceID: 1
+2026-07-16 18:30:11.827	server	SYSTEM	System					 ZoneX: 53.313095 ZoneY: 91.767784
+2026-07-16 18:30:11.827	server	SYSTEM	System					GroundZ: 100.03893 FloorZ: 100.03893 Have height data (Map: 1 VMap: 1 MMap: 1)
+2026-07-16 18:30:13.820	local	SAY	Morphhero	0x0000000000000001				.go xyz -285.688 -260.486
+2026-07-16 18:30:13.852	local	SYSTEM	System					The storm burns!
+2026-07-16 18:30:15.813	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 18:30:15.829	server	SYSTEM	System					You are outdoors
+2026-07-16 18:30:15.829	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 18:30:15.829	server	SYSTEM	System					X: -285.8016 Y: -260.83566 Z: 100.67442 Orientation: 2.443461
+2026-07-16 18:30:15.829	server	SYSTEM	System					grid[32,32]cell[4,3] InstanceID: 1
+2026-07-16 18:30:15.829	server	SYSTEM	System					 ZoneX: 53.392914 ZoneY: 91.929474
+2026-07-16 18:30:15.829	server	SYSTEM	System					GroundZ: 104.93837 FloorZ: -200000 Have height data (Map: 1 VMap: 1 MMap: 1)
+2026-07-16 18:30:15.846	local	SYSTEM	System					The storm burns!
+2026-07-16 18:30:17.813	local	SAY	Morphhero	0x0000000000000001				.go xyz -278.423 -282.847
+2026-07-16 18:30:17.844	local	SYSTEM	System					The storm burns!
+2026-07-16 18:30:19.819	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 18:30:19.834	server	SYSTEM	System					You are outdoors
+2026-07-16 18:30:19.834	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 18:30:19.834	server	SYSTEM	System					X: -278.423 Y: -282.847 Z: 97.928345 Orientation: 2.443461
+2026-07-16 18:30:19.834	server	SYSTEM	System					grid[32,32]cell[4,4] InstanceID: 1
+2026-07-16 18:30:19.834	server	SYSTEM	System					 ZoneX: 53.516907 ZoneY: 91.86712
+2026-07-16 18:30:19.834	server	SYSTEM	System					GroundZ: 96.67651 FloorZ: 96.67651 Have height data (Map: 1 VMap: 1 MMap: 1)
+2026-07-16 18:30:19.857	local	SYSTEM	System					The storm burns!
+2026-07-16 18:30:21.810	local	SAY	Morphhero	0x0000000000000001				.go xyz -254.911 -282.847
+2026-07-16 18:30:23.821	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 18:30:23.848	server	SYSTEM	System					You are outdoors
+2026-07-16 18:30:23.848	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 18:30:23.848	server	SYSTEM	System					X: -254.911 Y: -282.847 Z: 101.08262 Orientation: 2.443461
+2026-07-16 18:30:23.848	server	SYSTEM	System					grid[32,32]cell[3,4] InstanceID: 1
+2026-07-16 18:30:23.848	server	SYSTEM	System					 ZoneX: 53.516907 ZoneY: 91.66844
+2026-07-16 18:30:23.848	server	SYSTEM	System					GroundZ: 99.98459 FloorZ: 99.98459 Have height data (Map: 1 VMap: 1 MMap: 1)
+2026-07-16 18:30:25.811	local	SAY	Morphhero	0x0000000000000001				.go xyz -240.988 -258.323
+2026-07-16 18:30:25.851	local	SYSTEM	System					The storm burns!
+2026-07-16 18:30:27.820	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 18:30:27.835	server	SYSTEM	System					You are outdoors
+2026-07-16 18:30:27.835	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 18:30:27.835	server	SYSTEM	System					X: -240.988 Y: -258.323 Z: 99.955574 Orientation: 2.443461
+2026-07-16 18:30:27.835	server	SYSTEM	System					grid[32,32]cell[3,3] InstanceID: 1
+2026-07-16 18:30:27.835	server	SYSTEM	System					 ZoneX: 53.378757 ZoneY: 91.5508
+2026-07-16 18:30:27.835	server	SYSTEM	System					GroundZ: 99.955315 FloorZ: 99.955315 Have height data (Map: 1 VMap: 1 MMap: 1)
+2026-07-16 18:30:27.853	local	SYSTEM	System					The storm burns!
+2026-07-16 18:30:29.810	local	SAY	Morphhero	0x0000000000000001				.go xyz -266.667 -266.667
+2026-07-16 18:30:31.311	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 18:30:31.315	server	SYSTEM	System					You are outdoors
+2026-07-16 18:30:31.315	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 18:30:31.315	server	SYSTEM	System					X: -266.667 Y: -266.667 Z: 99.664154 Orientation: 2.443461
+2026-07-16 18:30:31.315	server	SYSTEM	System					grid[32,32]cell[4,4] InstanceID: 1
+2026-07-16 18:30:31.315	server	SYSTEM	System					 ZoneX: 53.425762 ZoneY: 91.767784
+2026-07-16 18:30:31.315	server	SYSTEM	System					GroundZ: 99.66411 FloorZ: 99.66411 Have height data (Map: 1 VMap: 1 MMap: 1)
+2026-07-16 18:30:33.819	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 18:30:33.835	server	SYSTEM	System					You are outdoors
+2026-07-16 18:30:33.836	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 18:30:33.836	server	SYSTEM	System					X: -266.667 Y: -266.667 Z: 99.664154 Orientation: 2.443461
+2026-07-16 18:30:33.836	server	SYSTEM	System					grid[32,32]cell[4,4] InstanceID: 1
+2026-07-16 18:30:33.836	server	SYSTEM	System					 ZoneX: 53.425762 ZoneY: 91.767784
+2026-07-16 18:30:33.836	server	SYSTEM	System					GroundZ: 99.66411 FloorZ: 99.66411 Have height data (Map: 1 VMap: 1 MMap: 1)
+2026-07-16 18:30:39.321	local	SAY	Morphhero	0x0000000000000001				.gps
+2026-07-16 18:30:39.337	server	SYSTEM	System					You are outdoors
+2026-07-16 18:30:39.337	server	SYSTEM	System					Map: 44 (<unused> Monastery) Zone: 0 (<unknown>) Area: 0 (<unknown>) Phase: 4294967295
+2026-07-16 18:30:39.337	server	SYSTEM	System					X: -274.6386 Y: -257.18558 Z: 101.216446 Orientation: 2.443461
+2026-07-16 18:30:39.337	server	SYSTEM	System					grid[32,32]cell[4,3] InstanceID: 1
+2026-07-16 18:30:39.337	server	SYSTEM	System					 ZoneX: 53.37235 ZoneY: 91.835144
+2026-07-16 18:30:39.337	server	SYSTEM	System					GroundZ: 100.35814 FloorZ: 100.35814 Have height data (Map: 1 VMap: 1 MMap: 1)
+2026-07-16 18:30:40.812	local	SAY	Morphhero	0x0000000000000001				.stormbreak leave
+2026-07-16 18:30:46.953	server	SYSTEM	System					Stormbreak: returned.

@@ -1,0 +1,28 @@
+start pos=-8946,-129,83.5 900005=3
+GOTO done
+  hop -> -8900,-160,82
+GOTO done
+  hop -> -8840,-205,82
+GOTO done
+  hop -> -8790,-240,81.5
+GOTO done
+  hop -> -8775,-250,81
+== fight the Sky-Nest Alpha
+SPELL_GO
+TARGET HP UPDATE guid=0xf1300dbc13000201 hp=0
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+KILL 1/1 complete
+PLAYER HP 60/72
+PLAYER HP 72/72
+900005=1 hp=72 pos=-8771,-253,81
+== back in hops, turn in at Forge Warden + Warden
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc12000200 quest=900005 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+QUEST DETAILS npc=0xf1300dbc12000200 quest=900006 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+QUEST OFFER_REWARD npc=0xf1300dbc0f0001fd quest=900006 -> CMSG_QUESTGIVER_CHOOSE_REWARD
+QUEST COMPLETE (SMSG_QUESTGIVER_QUEST_COMPLETE)
+MOTE CHAT: Mote|r: far above, an island's color goes out — and then the island follows it down. The Hunger finishes what it marks. The Warden speaks of a storm to break.
+FINAL: 900005 rewarded=1 900006 rewarded=1
+C1B_DONE

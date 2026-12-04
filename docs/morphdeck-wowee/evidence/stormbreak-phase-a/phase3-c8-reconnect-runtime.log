@@ -1,0 +1,188 @@
+# Stormbreak C8 — reconnect eject (stranded-in-arena forfeit): RUNTIME EVIDENCE
+# Captured: 2026-07-15 (UTC times inline below)
+# Repo: /Users/apocys/.openclaw/workspace/tmp/wow-game
+# Branch: apomac/stormbreak-arena  Commit: 34bc9e6bcca3f8d462780ab645fb15531911ff80
+#   (feat(stormbreak): eject stranded players on reconnect (C8))
+# Runtime: docker ac-worldserver (acore/ac-wotlk-worldserver:master, image 4eb647dc351a,
+#          REBUILT from this commit at 2026-07-15 13:42 +0200), ac-authserver, mysql 8.4.
+# Probe: ../wowee-mac/WoWee/build/bin/world_entry_probe (same harness as the C7 gate:
+#        --chat-seq / --no-swing / SBREC + system-chat capture; run from its bin/ dir so
+#        the relative Data/expansions/wotlk/opcodes.json table resolves).
+# Account WOWEEPROBE (gmlevel 3), character Morphhero (guid 1), homebind = map 0
+#   (Northshire, -8949.95,-132.493,83.5312).
+#
+# GOAL: prove the C8 OnPlayerLogin eject end-to-end in-world — a player saved on the arena
+#       map (44) with no live session logs in, is ejected to homebind (match forfeit) with a
+#       single  SBREC|v=1|phase=FORFEIT|reason=reconnect  record, the eject persists, no ghost
+#       session/summon survives, and a normal off-arena login is a no-op (control).
+#
+# ============================================================================
+# RESULT: PASS — the reconnect eject fires exactly as designed.
+#   A player genuinely stranded on map 44 (entered the arena, disconnected, session timed out
+#   with the saved position on map 44) is, on next login, ejected to homebind (map 0) with one
+#   FORFEIT record and no replayed rewards; the eject persists to the DB; `/stormbreak status`
+#   reports "outside" (no ghost session); and a normal map-0 login emits no record and no
+#   teleport. Re-entering after the eject mints a fresh level-1 match. Pure ctest still 34/34.
+# ============================================================================
+#
+# ==========================================================================
+# STEP 1 — REBUILD + REDEPLOY the worldserver at commit 34bc9e6
+# ==========================================================================
+# The running container before this gate was a PRE-C8 build — its binary did NOT contain the
+# reconnect strings (verified: `grep -a 'phase=FORFEIT|match forfeit (reconnect)'` on
+# /azerothcore/env/dist/bin/worldserver returned nothing). So a genuine rebuild was required.
+#
+#   $ docker compose build ac-worldserver          # baked-binary image, COPY src + modules
+#     ... Image acore/ac-wotlk-worldserver:master Built   (exit 0)
+#   $ docker compose up -d --force-recreate ac-worldserver
+#     ... Container ac-worldserver Started            (exit 0)
+#
+# Post-rebuild binary now contains the C8 eject string (grep -a on the in-container binary):
+#   match forfeit (reconnect)
+#
+# Worldserver banner from the freshly-recreated container (env/dist/logs/Server.log):
+AzerothCore rev. 34bc9e6bcca3+ 2026-07-15 13:15:06 +0200 (apomac/stormbreak-arena branch) (Unix, RelWithDebInfo, Static) (worldserver-daemon) ready...
+#   WORLD: World Initialized In 0 Minutes 5 Seconds
+#   docker image: acore/ac-wotlk-worldserver:master  id 4eb647dc351a  (created 2026-07-15 13:42:38 +0200)
+#   Errors.log after boot: only pre-existing, C8-unrelated asset placeholders
+#     ("Creature (Entry: 900000) does not have any existing display id ...";
+#      "creature (SpawnId: 9000010) ... not existed map (Id: 9000), skipped.") — no C8 errors.
+#
+# ==========================================================================
+# STEP 2 — ctest after the rebuild: 34/34 green
+# ==========================================================================
+# Command: ctest --output-on-failure -R Stormbreak   (2026-07-15T11:44:10Z)
+#   The four module test sources (Progression 11 + Ledger 12 + Attribution 9 + Reconnect 2 = 34)
+#   are dependency-free beyond Define.h, so they build via the same standalone GoogleTest ctest
+#   harness the C7 gate used (GTest from build/googletest, clang -std=c++20) — the identical
+#   sources the module registers into unit_tests via ACORE_MODULE_TEST_SOURCES. Full run saved
+#   alongside this file's capture session; tail:
+#
+#   Start 33: StormbreakReconnect.OnArenaMapIsStranded
+#   33/34 Test #33: StormbreakReconnect.OnArenaMapIsStranded ...................   Passed    0.00 sec
+#   Start 34: StormbreakReconnect.OffArenaMapIsNotStranded
+#   34/34 Test #34: StormbreakReconnect.OffArenaMapIsNotStranded ...............   Passed    0.00 sec
+#   100% tests passed, 0 tests failed out of 34
+#
+# ==========================================================================
+# STEP 3 — RECONNECT SCENARIO (genuine two-session reproduction)
+# ==========================================================================
+# Reproduction design (no DB shortcuts for the stranding itself): a probe ENTERS the arena and
+# disconnects; the server's linkless session times out (SocketTimeOutTimeActive=60000) and on
+# that logout SaveToDB persists the character on map 44 with the session gone — the exact
+# "stranded, no live match" state C8 fixes. A SECOND, fresh login then exercises the eject.
+#
+# --------------------------------------------------------------------------
+# 3a. PROBE #1 — enter the arena to create the stranded state
+#     Pre-reset Morphhero offline position to map 0 so `enter` crosses map 0 -> 44
+#     (mirrors the documented C7 observe-window setup).
+#     probe: world_entry_probe 127.0.0.1 3724 WOWEEPROBE STORM123 Morphhero \
+#              --observe-ms 10000 --chat-seq "1500=.stormbreak enter" --no-swing
+#     wall: 2026-07-15T11:48:52Z -> 11:49:04Z   (probe exit=0)
+# --------------------------------------------------------------------------
+CHAR name='Morphhero' guid=1 map=0 pos=-8949.95,-132.493,83.5312
+VERIFY_WORLD PASS map=0 pos=-8949.95,-132.493,83.5312 orientation=0
+SEQ[1500ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
+NEW_WORLD PASS map=44 pos=0,0,20 orientation=0; WORLDPORT_ACK sent
+STORMBREAK CHAT: Stormbreak: entering arena.
+SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30
+#  ... match runs (bot<->PvE-mob combat from the C7 fix), then the probe disconnects ...
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=NOT-SEEN
+#
+#  Post-disconnect DB poll (acore_characters.characters guid=1) — the linkless session lingers
+#  online for ~60 s, then times out and SaveToDB flushes the STRANDED position:
+#    11:49:.. online=1 map=0     (session still linkless; not yet saved)
+#    11:50:55Z online=0 map=44   <== STRANDED STATE PERSISTED: offline, saved on arena map 44
+#
+# --------------------------------------------------------------------------
+# 3b. PROBE #2 — fresh login on the stranded map -> C8 EJECT  (the gate)
+#     probe: world_entry_probe 127.0.0.1 3724 WOWEEPROBE STORM123 Morphhero \
+#              --observe-ms 15000 --chat-seq "6000=.stormbreak status" --no-swing
+#     wall: 2026-07-15T11:51:09Z -> 11:51:24Z   (probe exit=0)
+# --------------------------------------------------------------------------
+CHAR name='Morphhero' guid=1 map=44 pos=0,0,20                         # <- loads on the stranded arena map
+CHARENUM PASS found='Morphhero' guid=1
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+VERIFY_WORLD PASS map=44 pos=0,0,20 orientation=0                      # <- in world on map 44 at login
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+SBREC CHAT: SBREC|v=1|phase=FORFEIT|reason=reconnect                   # <- A2: the ONE FORFEIT record
+NEW_WORLD PASS map=0 pos=-8949.95,-132.493,83.5312 orientation=0; WORLDPORT_ACK sent   # <- A1: ejected to homebind
+TELEPORT observation window reset for 15000 ms
+BONUS entry 900001 ...   (x6)                                          # <- map-0 world entity (900001), NOT an arena summon
+SEQ[6000ms] CMSG_MESSAGECHAT sent text='.stormbreak status'
+STORMBREAK CHAT: Stormbreak: outside.                                  # <- A4: no ghost session (Sessions has no entry)
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=PASS
+#
+#  Observations from this capture:
+#   * Exactly ONE  SBREC|v=1|phase=FORFEIT|reason=reconnect  (grep -c FORFEIT = 1).
+#   * NO reward record replayed — zero KILL / CACHE / MOTE / LEVELUP lines (A3: fresh snapshot,
+#     not a replay; the disconnected match's records are gone).
+#   * The only BONUS entries in the stream are entry 900001 (a map-0 world creature) AFTER the
+#     eject — NOT any Stormbreak arena summon (900100 bot / 900101 boundary / 900102 wisp /
+#     900103 marauder / 900104 warden / 900105 cache / 900106 mote). No summon followed the
+#     player, and none was visible on map 44 at login (A5: no orphan leak; session #1's
+#     Cleanup(false) at its logout despawned every summon before this login began).
+#
+#  Post-eject DB poll — the eject PERSISTS (not just an in-memory teleport):
+#    11:51..-11:52:24Z online=1 map=44   (session live; map-0 teleport not yet flushed)
+#    11:52:29Z         online=0 map=0    <== EJECT PERSISTED: saved on homebind map 0, off arena
+#
+# --------------------------------------------------------------------------
+# 3c. PROBE #3 — CONTROL: normal off-arena login is a no-op
+#     Character now saved on map 0. A fresh login must emit NO record and perform NO teleport.
+#     probe: world_entry_probe 127.0.0.1 3724 WOWEEPROBE STORM123 Morphhero \
+#              --observe-ms 12000 --chat-seq "6000=.stormbreak status" --no-swing
+#     wall: 2026-07-15T11:53:00Z -> 11:53:12Z   (probe exit=0)
+# --------------------------------------------------------------------------
+CHAR name='Morphhero' guid=1 map=0 pos=-8949.95,-132.493,83.5312
+VERIFY_WORLD PASS map=0 pos=-8949.95,-132.493,83.5312 orientation=0
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+SEQ[6000ms] CMSG_MESSAGECHAT sent text='.stormbreak status'
+STORMBREAK CHAT: Stormbreak: outside.
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=PASS
+#   assertions on this capture:  grep -c FORFEIT = 0   ;   grep -c NEW_WORLD = 0
+#   => A2 control: NO FORFEIT record; no eject teleport; player stays on map 0 (single
+#      IsStrandedInArena(0,44)=false compare, no-op).
+#
+# --------------------------------------------------------------------------
+# 3d. PROBE #4 — re-enter after eject: a FRESH level-1 match starts  (A6)
+#     probe: world_entry_probe 127.0.0.1 3724 WOWEEPROBE STORM123 Morphhero \
+#              --observe-ms 12000 --chat-seq "1500=.stormbreak enter;5000=.stormbreak status" --no-swing
+#     wall: 2026-07-15T11:53:38Z -> 11:53:52Z   (probe exit=0)
+# --------------------------------------------------------------------------
+VERIFY_WORLD PASS map=0 pos=-8949.95,-132.493,83.5312 orientation=0
+SEQ[1500ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
+NEW_WORLD PASS map=44 pos=0,0,20 orientation=0; WORLDPORT_ACK sent
+STORMBREAK CHAT: Stormbreak: entering arena.
+SEQ[5000ms] CMSG_MESSAGECHAT sent text='.stormbreak status'
+STORMBREAK CHAT: Stormbreak: inside — level 1 xp 0 hp 100/100 sg 0.    # <- fresh State: level 1, no carried progression
+SBREC CHAT: SBREC|v=1|phase=FIGHT|radius=30                            # <- new match begins
+#   The fresh match's summons carry higher GUID counters (0x67..0x7c) than the forfeited
+#   match's (0x19..0x2e in PROBE #1) — a brand-new generation of summons on map 44, confirming
+#   the eject left no stale state and re-entry mints a clean session (A6).
+#
+# ==========================================================================
+# ACCEPTANCE CRITERIA — all satisfied in-world
+# ==========================================================================
+#  A1  reconnect-in-arena -> off map 44:  PROBE#2 NEW_WORLD map=44 -> map=0 (homebind) + DB
+#         persisted online=0 map=0.                                              PASS
+#  A2  exactly ONE FORFEIT on the stranded login (PROBE#2, count=1); ZERO on the
+#         off-arena control login (PROBE#3, count=0).                            PASS
+#  A3  no reward record (KILL/CACHE/MOTE/LEVELUP) replayed on reconnect — PROBE#2
+#         emitted only the FORFEIT snapshot.                                     PASS
+#  A4  Sessions has no entry after eject — `/stormbreak status` == "outside" in
+#         PROBE#2 (post-eject) and PROBE#3.                                      PASS
+#  A5  zero Stormbreak arena summons (900100-900106) leaked to/left on the map —
+#         none in PROBE#2's stream; session#1 Cleanup(false) despawned them at logout. PASS
+#  A6  re-enter after eject mints a fresh level-1 match with a new summon
+#         generation (PROBE#4).                                                  PASS
+#  ctest  Progression 11 + Ledger 12 + Attribution 9 + Reconnect 2 = 34/34 green. PASS
+#
+# ==========================================================================
+# VERDICT: PASS. C8 reconnect handling verified end-to-end in-world on a worldserver
+#   rebuilt from commit 34bc9e6. A genuinely-stranded player (entered arena -> disconnect ->
+#   session timeout with saved position on map 44) is ejected to homebind on next login with a
+#   single  SBREC|v=1|phase=FORFEIT|reason=reconnect  record, the eject persists to the DB, no
+#   ghost session or orphan summon survives, and a normal off-arena login is a no-op. Re-entry
+#   after eject starts a fresh level-1 match. No code changes were needed. ctest 34/34.
+# ==========================================================================

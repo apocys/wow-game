@@ -1,0 +1,12 @@
+# P1.2 live acceptance attempt 2 — 2026-07-18 19:23–19:33 CEST
+instruction=GUI IS NOW UNLOCKED (19:23 GMT+2)
+observed=lock screen persisted through entire window:
+  p1.2-04-after-wake.png  19:24  lock screen, 'Mot de passe' prompt
+  p1.2-05-state-check.png 19:30  lock screen
+  p1.2-06-final-check.png 19:32  lock screen
+polling=wowee window count 0 for 10x30s (19:25:33..19:30:05)
+HIDIdleTime=11709s at 19:31 -> ~3.25h since last physical keyboard/mouse input;
+  the machine was not physically touched during or before the attempt window.
+client=PID 49590 launched, no stdout, never reached login server (0 server log lines); terminated cleanly
+worldserver=left running rev cd70d5f30387+, AddonChannel=1, hook armed
+credentials/login.cfg=untouched; no synthetic unlock attempted

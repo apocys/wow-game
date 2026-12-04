@@ -1,0 +1,4 @@
+client_stdout_MDP=0
+client_wowee_log_MDP=0
+server_live_MDP=0
+visual_MDP=0 (reviewed live screenshots; literal MDP: absent)

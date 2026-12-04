@@ -1,0 +1,26 @@
+start: 900006 rewarded=1 hp=102 lvl=3
+
+== 1. Warden -> accept Hunger Made Flesh (900007: 4 Hungerlings)
+QUEST DETAILS npc=0xf1300dbc0f0002e1 quest=900007 -> CMSG_QUESTGIVER_ACCEPT_QUEST
+900007 status=3
+
+== 2. Walk to the Hungerling pack (wolf field, -8815,-128), kill 4 (melee + Wind Curl)
+CAST spell=2973 target=0xf1300dbc36001e5a
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc36001e5a
+CAST FAILED spell=2973 reason=30
+CAST spell=2973 target=0xf1300dbc36001e5a
+CAST FAILED spell=2973 reason=30
+KILL 4/4 complete
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+900007 status=1 kills=4 hp=102
+
+== 3. Back to the Warden -> turn in 900007, accept What You Keep (900008: 3 absorbs)
+900007 rewarded=0 900008 status=-
+
+== 4. Absorb Purrli x3 (respawn 60s) — each absorb = one What-You-Keep credit
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+TARGET WEAKENED hp=4/33 (<=20%) — holding
+ABSORB WIRE sent (panel path: .morphdeck absorb)
+  absorb 1 -> credit=0 status=-
+C2_DONE

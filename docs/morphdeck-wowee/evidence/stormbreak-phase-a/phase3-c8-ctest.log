@@ -1,0 +1,75 @@
+# C8 ctest run 2026-07-15T11:44:10Z
+# ctest --output-on-failure -R Stormbreak
+Test project /private/tmp/claude-501/-Users-apocys--openclaw-workspace-tmp-wow-game/19050288-612b-49a3-9747-c60b80db74e8/scratchpad/sb-tests/build
+      Start  1: StormbreakCappedHeal.HealBelowMaxAddsAmount
+ 1/34 Test  #1: StormbreakCappedHeal.HealBelowMaxAddsAmount ................................   Passed    0.00 sec
+      Start  2: StormbreakCappedHeal.HealClampsToMax
+ 2/34 Test  #2: StormbreakCappedHeal.HealClampsToMax .......................................   Passed    0.00 sec
+      Start  3: StormbreakCappedHeal.HealNeverWrapsPastCeiling
+ 3/34 Test  #3: StormbreakCappedHeal.HealNeverWrapsPastCeiling .............................   Passed    0.00 sec
+      Start  4: StormbreakSaturatingAdd.AddsNormallyAndSaturates
+ 4/34 Test  #4: StormbreakSaturatingAdd.AddsNormallyAndSaturates ...........................   Passed    0.00 sec
+      Start  5: StormbreakProgression.XpBelowThresholdDoesNotLevel
+ 5/34 Test  #5: StormbreakProgression.XpBelowThresholdDoesNotLevel .........................   Passed    0.00 sec
+      Start  6: StormbreakProgression.XpThresholdsAdvanceOneLevelAtATime
+ 6/34 Test  #6: StormbreakProgression.XpThresholdsAdvanceOneLevelAtATime ...................   Passed    0.00 sec
+      Start  7: StormbreakProgression.LargeGrantStopsAtLevelCap
+ 7/34 Test  #7: StormbreakProgression.LargeGrantStopsAtLevelCap ............................   Passed    0.00 sec
+      Start  8: StormbreakProgression.FullHealthModelTopsOffEachLevel
+ 8/34 Test  #8: StormbreakProgression.FullHealthModelTopsOffEachLevel ......................   Passed    0.00 sec
+      Start  9: StormbreakProgression.WoundedModelHealsByHpPerLevelNotToFull
+ 9/34 Test  #9: StormbreakProgression.WoundedModelHealsByHpPerLevelNotToFull ...............   Passed    0.00 sec
+      Start 10: StormbreakProgression.HpNeverExceedsGrownMaxAcrossManyLevels
+10/34 Test #10: StormbreakProgression.HpNeverExceedsGrownMaxAcrossManyLevels ...............   Passed    0.00 sec
+      Start 11: StormbreakProgression.XpSaturatesAtCeiling
+11/34 Test #11: StormbreakProgression.XpSaturatesAtCeiling .................................   Passed    0.00 sec
+      Start 12: StormbreakLedgerOwner.RegistrationMarksValidOwners
+12/34 Test #12: StormbreakLedgerOwner.RegistrationMarksValidOwners .........................   Passed    0.00 sec
+      Start 13: StormbreakLedgerOwner.OutOfRangeSlotIsNeverValidOrRegistrable
+13/34 Test #13: StormbreakLedgerOwner.OutOfRangeSlotIsNeverValidOrRegistrable ..............   Passed    0.00 sec
+      Start 14: StormbreakLedgerClaim.InvalidOwnerRejectedWithNoMutation
+14/34 Test #14: StormbreakLedgerClaim.InvalidOwnerRejectedWithNoMutation ...................   Passed    0.00 sec
+      Start 15: StormbreakLedgerClaim.EverySlotCanBeCreditedIndependently
+15/34 Test #15: StormbreakLedgerClaim.EverySlotCanBeCreditedIndependently ..................   Passed    0.00 sec
+      Start 16: StormbreakLedgerClaim.DuplicateTokenNeverPaysTwice
+16/34 Test #16: StormbreakLedgerClaim.DuplicateTokenNeverPaysTwice .........................   Passed    0.00 sec
+      Start 17: StormbreakLedgerClaim.RepeatedClaimsOfSameTokenGrantOnlyOnce
+17/34 Test #17: StormbreakLedgerClaim.RepeatedClaimsOfSameTokenGrantOnlyOnce ...............   Passed    0.00 sec
+      Start 18: StormbreakLedgerClaim.InterleavedOwnerClaimsStayIsolatedAndExactOnce
+18/34 Test #18: StormbreakLedgerClaim.InterleavedOwnerClaimsStayIsolatedAndExactOnce .......   Passed    0.00 sec
+      Start 19: StormbreakLedgerClaim.ValidBotOwnerGainsModelXpAndLevels
+19/34 Test #19: StormbreakLedgerClaim.ValidBotOwnerGainsModelXpAndLevels ...................   Passed    0.00 sec
+      Start 20: StormbreakLedgerClaim.StaleGenerationTokenRejected
+20/34 Test #20: StormbreakLedgerClaim.StaleGenerationTokenRejected .........................   Passed    0.00 sec
+      Start 21: StormbreakLedgerClaim.StormglassSaturatesAtCeiling
+21/34 Test #21: StormbreakLedgerClaim.StormglassSaturatesAtCeiling .........................   Passed    0.00 sec
+      Start 22: StormbreakLedgerClaim.XpSaturatesAtCeilingWhenCapped
+22/34 Test #22: StormbreakLedgerClaim.XpSaturatesAtCeilingWhenCapped .......................   Passed    0.00 sec
+      Start 23: StormbreakLedgerReset.ResetInvalidatesOutstandingTokensAndClearsTallies
+23/34 Test #23: StormbreakLedgerReset.ResetInvalidatesOutstandingTokensAndClearsTallies ....   Passed    0.00 sec
+      Start 24: StormbreakAttribution.PlayerKillerResolvesToPlayerSlot
+24/34 Test #24: StormbreakAttribution.PlayerKillerResolvesToPlayerSlot .....................   Passed    0.00 sec
+      Start 25: StormbreakAttribution.EachRivalKillerResolvesToItsOwnSlot
+25/34 Test #25: StormbreakAttribution.EachRivalKillerResolvesToItsOwnSlot ..................   Passed    0.00 sec
+      Start 26: StormbreakAttribution.UnknownKillerIsUnowned
+26/34 Test #26: StormbreakAttribution.UnknownKillerIsUnowned ...............................   Passed    0.00 sec
+      Start 27: StormbreakAttribution.NoKillerSentinelIsUnowned
+27/34 Test #27: StormbreakAttribution.NoKillerSentinelIsUnowned ............................   Passed    0.00 sec
+      Start 28: StormbreakAttribution.EmptyRivalSlotsAreNeverMatched
+28/34 Test #28: StormbreakAttribution.EmptyRivalSlotsAreNeverMatched .......................   Passed    0.00 sec
+      Start 29: StormbreakAttribution.UnownedSlotIsRejectedByLedgerAsInvalidOwner
+29/34 Test #29: StormbreakAttribution.UnownedSlotIsRejectedByLedgerAsInvalidOwner ..........   Passed    0.00 sec
+      Start 30: StormbreakAttribution.AttributedBotOwnerIsCreditedThroughTheLedger
+30/34 Test #30: StormbreakAttribution.AttributedBotOwnerIsCreditedThroughTheLedger .........   Passed    0.00 sec
+      Start 31: StormbreakAttribution.FutureGenerationClaimForAttributedOwnerPaysNothing
+31/34 Test #31: StormbreakAttribution.FutureGenerationClaimForAttributedOwnerPaysNothing ...   Passed    0.00 sec
+      Start 32: StormbreakAttribution.ReplayInvalidatesPreReplayKillAttribution
+32/34 Test #32: StormbreakAttribution.ReplayInvalidatesPreReplayKillAttribution ............   Passed    0.00 sec
+      Start 33: StormbreakReconnect.OnArenaMapIsStranded
+33/34 Test #33: StormbreakReconnect.OnArenaMapIsStranded ...................................   Passed    0.00 sec
+      Start 34: StormbreakReconnect.OffArenaMapIsNotStranded
+34/34 Test #34: StormbreakReconnect.OffArenaMapIsNotStranded ...............................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 34
+
+Total Test time (real) =   0.09 sec

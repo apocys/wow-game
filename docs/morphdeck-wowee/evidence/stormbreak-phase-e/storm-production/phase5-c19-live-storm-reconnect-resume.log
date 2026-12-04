@@ -1,0 +1,19 @@
+[21:35:38.687] AUTH Proof SUCCESS session_key_bytes=40
+[21:35:38.732] REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+[21:35:38.844] WORLD CHALLENGE server_seed=0x8ebaeed2
+[21:35:38.849] WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+[21:35:38.894] CHAR name='Morphhero' guid=1 map=0 pos=-8949.95,-132.493,83.5312
+[21:35:38.894] CHARENUM PASS found='Morphhero' guid=1
+[21:35:38.894] LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+[21:35:38.922] VERIFY_WORLD PASS map=44 pos=-266.667,-266.667,101 orientation=1.5708
+[21:35:38.937] IN-WORLD, observing update stream for 220000 ms...
+[21:35:40.945] SEQ[2000ms] CMSG_MESSAGECHAT sent text='.revive'
+[21:35:42.158] SEQ[3200ms] CMSG_MESSAGECHAT sent text='.cheat god on'
+[21:35:43.179] SEQ[4200ms] CMSG_MESSAGECHAT sent text='.modify hp 8000'
+[21:35:44.452] SEQ[5500ms] CMSG_MESSAGECHAT sent text='.stormbreak enter'
+[21:35:44.497] STORMBREAK CHAT: Stormbreak: already inside.
+[21:36:02.751] SBREC CHAT: SBREC|v=1|phase=SHRINK|radius=5|phase_n=4|dmg_pct=16
+[21:36:02.786] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=2|dmg=6048|hp=31752
+[21:36:02.786] SBREC CHAT: SBREC|v=1|phase=AISTORM|slot=3|dmg=6048|hp=31752
+[21:36:03.835] packets: update_object=2 compressed_update_object=27 watched_entry_refs=0 unique_guids=0
+[21:36:03.835] VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=NOT-SEEN

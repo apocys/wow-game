@@ -1,0 +1,18 @@
+WoWee Phase 0 runtime inspection — 2026-07-17
+
+Fresh runtime gate status: OPEN (not overclaimed).
+
+- Docker Desktop: running.
+- Database container: running/healthy.
+- Auth port 3724: listening; auth container is an older compose instance whose working-directory label points outside the pinned Phase 0 worktree.
+- World port 8085: listening; world container is mounted from the current WoWee server workspace.
+- Screen Recording permission: granted.
+- Accessibility permission: granted.
+- No WoWee GUI process was running at inspection time.
+- No account/password/hash/login.cfg value was read, printed, copied or modified.
+
+Safe diagnostic outcome:
+- Network listeners and framebuffer automation prerequisites exist.
+- P0.5 remains OPEN because no fresh release-candidate client framebuffer/world-spawn proof was produced.
+- P0.5a remains OPEN because no two simultaneous authenticated real clients and mutual rendered visibility proof was produced.
+- Existing credentials are intentionally not discoverable through this evidence procedure. A future run must receive them interactively or through an already-approved ignored secret injector, and must align auth/world services to the pinned runtime before acceptance.

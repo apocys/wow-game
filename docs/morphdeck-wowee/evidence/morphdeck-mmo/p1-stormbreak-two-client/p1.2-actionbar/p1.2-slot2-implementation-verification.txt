@@ -1,0 +1,9 @@
+timestamp=2026-07-20T07:28:57Z
+commit=db8009065e75524b272a90d8960e4f8684292634
+build=cmake --build build --target unit_tests -j4: PASS
+focused=StormbreakLoadout.*: 11/11 PASS
+relevant=MorphDeckProtocol.*:StormbreakGate.*:StormbreakLoadout.*: 28/28 PASS
+full=11471 tests enumerated; 5985 executed, 5486 disabled; 0 failures
+codestyle=Everything looks good
+docker_live_rebuild=BLOCKED before compile: Docker BuildKit metadata request for ubuntu:24.04 timed out three times; current ac-worldserver image remains pre-fix
+live_key2=OPEN: no physical key-2 Ember Bloom cast has been captured on the fixed binary

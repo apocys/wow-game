@@ -1,0 +1,20 @@
+--- client stdout lifecycle-safe extract (no credentials/argv) ---
+203:[2026-07-18 06:55:14.004] [WARN ] SLOW update stage 'renderer->update': 75.2557ms
+204:[2026-07-18 06:56:46.581] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc000000000000a)
+205:[2026-07-18 06:56:54.080] [WARN ] No model path for gameobject displayId 7546 (guid 0x1fc000000000000b)
+206:[2026-07-18 06:57:34.466] [WARN ] No model path for gameobject displayId 7446 (guid 0x1fc0000000000011)
+207:[2026-07-18 06:57:40.422] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+208:[2026-07-18 06:57:40.422] [WARN ] SLOW packet handler: 76.6916ms wire=0x3e logical=SMSG_NEW_WORLD size=20 state=IN_WORLD
+209:[2026-07-18 06:57:40.422] [WARN ] SLOW queued packet handling: 76.7169ms
+210:[2026-07-18 06:57:40.422] [WARN ] SLOW update stage 'gameHandler->update': 76.7352ms
+211:[2026-07-18 06:57:40.447] [WARN ] Map change: cleaning up old map 0 before loading map 44
+212:[2026-07-18 06:57:42.114] [WARN ] Main-loop stall detected (1769ms) — requesting mouse capture release
+213:[2026-07-18 06:57:42.833] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+214:[2026-07-18 06:57:53.789] [WARN ] Watchdog: force-released mouse capture on main thread
+215:[2026-07-18 06:57:53.884] [WARN ] Animation 24 not found in model 5049, using default
+216:[2026-07-18 06:57:53.922] [WARN ] Animation 10 not found in model 5049, using default
+217:[2026-07-18 06:59:35.460] [WARN ] RX SILENCE: No packets from server for 10005ms — possible soft disconnect
+218:[2026-07-18 07:00:13.776] [WARN ] World transfer keepalive: sending immediate ping after MSG_MOVE_WORLDPORT_ACK
+219:[2026-07-18 07:00:13.802] [WARN ] Map change: cleaning up old map 44 before loading map 0
+220:[2026-07-18 07:00:13.812] [WARN ] No DBC hair match for style=0 color=0 race=1 sex=0
+221:[2026-07-18 07:00:15.422] [WARN ] Main-loop stall detected (1647ms) — requesting mouse capture release

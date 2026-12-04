@@ -1,0 +1,265 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
+..\FrameXML\UI.xsd">
+	<Script file="StormbreakHUD.lua"/>
+
+	<!-- Reusable ability-tile template: a tinted swatch, glyph, three rank pips,
+	     a top-anchored cooldown swipe overlay, and a countdown number. -->
+	<Frame name="StormbreakHUDTileTemplate" virtual="true">
+		<Size>
+			<AbsDimension x="42" y="46"/>
+		</Size>
+		<Layers>
+			<Layer level="BACKGROUND">
+				<Texture name="$parentSwatch">
+					<Size>
+						<AbsDimension x="42" y="34"/>
+					</Size>
+					<Anchors>
+						<Anchor point="TOP"/>
+					</Anchors>
+					<Color r="1.0" g="1.0" b="1.0" a="1.0"/>
+				</Texture>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString name="$parentGlyph" inherits="GameFontNormalLarge" text="">
+					<Anchors>
+						<Anchor point="CENTER" relativeTo="$parentSwatch">
+							<Offset>
+								<AbsDimension x="0" y="0"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="0.05" g="0.05" b="0.05" a="1.0"/>
+				</FontString>
+			</Layer>
+			<Layer level="OVERLAY">
+				<Texture name="$parentCooldown" hidden="true">
+					<Size>
+						<AbsDimension x="42" y="0"/>
+					</Size>
+					<Anchors>
+						<Anchor point="TOP" relativeTo="$parentSwatch"/>
+					</Anchors>
+					<Color r="0.0" g="0.0" b="0.0" a="0.6"/>
+				</Texture>
+				<FontString name="$parentCooldownText" inherits="NumberFontNormalLarge" text="" hidden="true">
+					<Anchors>
+						<Anchor point="CENTER" relativeTo="$parentSwatch"/>
+					</Anchors>
+					<Color r="1.0" g="1.0" b="1.0" a="1.0"/>
+				</FontString>
+				<Texture name="$parentPip1">
+					<Size>
+						<AbsDimension x="10" y="4"/>
+					</Size>
+					<Anchors>
+						<Anchor point="BOTTOMLEFT">
+							<Offset>
+								<AbsDimension x="3" y="2"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="0.25" g="0.25" b="0.25" a="0.8"/>
+				</Texture>
+				<Texture name="$parentPip2">
+					<Size>
+						<AbsDimension x="10" y="4"/>
+					</Size>
+					<Anchors>
+						<Anchor point="LEFT" relativeTo="$parentPip1" relativePoint="RIGHT">
+							<Offset>
+								<AbsDimension x="3" y="0"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="0.25" g="0.25" b="0.25" a="0.8"/>
+				</Texture>
+				<Texture name="$parentPip3">
+					<Size>
+						<AbsDimension x="10" y="4"/>
+					</Size>
+					<Anchors>
+						<Anchor point="LEFT" relativeTo="$parentPip2" relativePoint="RIGHT">
+							<Offset>
+								<AbsDimension x="3" y="0"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="0.25" g="0.25" b="0.25" a="0.8"/>
+				</Texture>
+			</Layer>
+		</Layers>
+	</Frame>
+
+	<Frame name="StormbreakHUDFrame" parent="UIParent" frameStrata="MEDIUM" hidden="true">
+		<Size>
+			<AbsDimension x="240" y="164"/>
+		</Size>
+		<Anchors>
+			<Anchor point="TOP" relativeTo="UIParent" relativePoint="TOP">
+				<Offset>
+					<AbsDimension x="0" y="-150"/>
+				</Offset>
+			</Anchor>
+		</Anchors>
+		<Layers>
+			<Layer level="BACKGROUND">
+				<Texture name="StormbreakHUDBg" setAllPoints="true">
+					<Color r="0.02" g="0.03" b="0.06" a="0.78"/>
+				</Texture>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString name="StormbreakHUDTitle" inherits="GameFontNormalSmall" text="STORMBREAK">
+					<Anchors>
+						<Anchor point="TOP">
+							<Offset>
+								<AbsDimension x="0" y="-4"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="0.7" g="0.85" b="1.0" a="1.0"/>
+				</FontString>
+			</Layer>
+		</Layers>
+		<Frames>
+			<!-- Body group (normal operation) -->
+			<Frame name="StormbreakHUDBody" setAllPoints="true">
+				<Frames>
+					<Frame name="StormbreakHUDTile1" inherits="StormbreakHUDTileTemplate">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="28" y="-22"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Frame>
+					<Frame name="StormbreakHUDTile2" inherits="StormbreakHUDTileTemplate">
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="StormbreakHUDTile1" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="6" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Frame>
+					<Frame name="StormbreakHUDTile3" inherits="StormbreakHUDTileTemplate">
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="StormbreakHUDTile2" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="6" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Frame>
+					<Frame name="StormbreakHUDTile4" inherits="StormbreakHUDTileTemplate">
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="StormbreakHUDTile3" relativePoint="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="6" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Frame>
+				</Frames>
+				<Layers>
+					<Layer level="BACKGROUND">
+						<Texture name="StormbreakHUDHealthBg">
+							<Size>
+								<AbsDimension x="160" y="14"/>
+							</Size>
+							<Anchors>
+								<Anchor point="TOPLEFT" relativeTo="StormbreakHUDTile1" relativePoint="BOTTOMLEFT">
+									<Offset>
+										<AbsDimension x="0" y="-6"/>
+									</Offset>
+								</Anchor>
+							</Anchors>
+							<Color r="0.15" g="0.05" b="0.05" a="0.9"/>
+						</Texture>
+					</Layer>
+					<Layer level="ARTWORK">
+						<Texture name="StormbreakHUDHealthFill">
+							<Size>
+								<AbsDimension x="158" y="12"/>
+							</Size>
+							<Anchors>
+								<Anchor point="LEFT" relativeTo="StormbreakHUDHealthBg" relativePoint="LEFT">
+									<Offset>
+										<AbsDimension x="1" y="0"/>
+									</Offset>
+								</Anchor>
+							</Anchors>
+							<Color r="0.22" g="0.80" b="0.28" a="1.0"/>
+						</Texture>
+					</Layer>
+					<Layer level="OVERLAY">
+						<Texture name="StormbreakHUDHealthShield" hidden="true">
+							<Size>
+								<AbsDimension x="1" y="12"/>
+							</Size>
+							<Anchors>
+								<Anchor point="LEFT" relativeTo="StormbreakHUDHealthBg" relativePoint="LEFT">
+									<Offset>
+										<AbsDimension x="1" y="0"/>
+									</Offset>
+								</Anchor>
+							</Anchors>
+							<Color r="0.40" g="0.82" b="1.0" a="0.55"/>
+						</Texture>
+						<FontString name="StormbreakHUDHealthText" inherits="GameFontHighlightSmall" text="HP">
+							<Anchors>
+								<Anchor point="CENTER" relativeTo="StormbreakHUDHealthBg"/>
+							</Anchors>
+						</FontString>
+					</Layer>
+				</Layers>
+			</Frame>
+			<!-- Version-mismatch banner (hidden unless incompatible) -->
+			<Frame name="StormbreakHUDError" setAllPoints="true" hidden="true">
+				<Layers>
+					<Layer level="OVERLAY">
+						<FontString name="StormbreakHUDErrorText" inherits="GameFontRedLarge" text="" justifyH="CENTER">
+							<Anchors>
+								<Anchor point="CENTER"/>
+							</Anchors>
+						</FontString>
+					</Layer>
+				</Layers>
+			</Frame>
+		</Frames>
+		<Layers>
+			<Layer level="OVERLAY">
+				<FontString name="StormbreakHUDStatsText" inherits="GameFontHighlight" text="">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeTo="StormbreakHUDHealthBg" relativePoint="BOTTOMLEFT">
+							<Offset>
+								<AbsDimension x="0" y="-4"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString name="StormbreakHUDStatusText" inherits="GameFontNormal" text="" justifyH="LEFT">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeTo="StormbreakHUDStatsText" relativePoint="BOTTOMLEFT">
+							<Offset>
+								<AbsDimension x="0" y="-3"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+				</FontString>
+			</Layer>
+		</Layers>
+		<Scripts>
+			<OnLoad>
+				StormbreakHUD_OnLoad();
+			</OnLoad>
+			<OnEvent>
+				StormbreakHUD_OnEvent();
+			</OnEvent>
+			<OnUpdate>
+				StormbreakHUD_OnUpdate(arg1);
+			</OnUpdate>
+		</Scripts>
+	</Frame>
+</Ui>

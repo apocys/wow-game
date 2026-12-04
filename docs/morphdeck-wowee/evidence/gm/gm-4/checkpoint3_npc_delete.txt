@@ -1,0 +1,13 @@
+LIFECYCLE 2026-07-22: DEATH: fam_fox (Fox) fading 4d (>= 3) with 0 absorbs -> mark dead, remove 1 spawn(s), announce.
+LIFECYCLE 2026-07-22: batch lifecycle-2026-07-22.json (LIVE) ->
+batch 45325d4f: 3 action(s), mode=LIVE
+  [0] nest_set_state: EXECUTED — `morphdeck nest set-state fam_fox dead`
+  [1] npc_delete: FAILED — `npc delete 9000120`
+  [2] announce: EXECUTED — `announce A silence falls: the fox nest has faded from the world. Their essence no longer flows.`
+
+LIFECYCLE 2026-07-22: no transitions due
+LIFECYCLE 2026-07-22: SWEEP: fam_fox (Fox) is dead but 1 spawn(s) linger -> retry removal.
+LIFECYCLE 2026-07-22: batch lifecycle-2026-07-22.json (LIVE) ->
+batch 3adea64d: 1 action(s), mode=LIVE
+  [0] npc_delete: EXECUTED — `npc delete 9000120`
+

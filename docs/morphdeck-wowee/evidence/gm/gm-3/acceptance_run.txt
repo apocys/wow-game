@@ -1,0 +1,121 @@
+=== AC2a: seeded extermination scenario (fam_fox, entry 900320) ===
+mysql: [Warning] Using a password on the command line interface can be insecure.
+9000120	900320	0	-8991.81	-91.55	85.5	2.49	120
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+TICK 2026-07-27: OK — 3 events, 2 action(s) proposed, journal=docs/morphdeck-wowee/evidence/gm/gm-3/journal/2026-07-27.md
+--- journal 2026-07-27 ---
+# GM journal — 2026-07-27
+
+*The Nursery's Memory, observing.*
+
+## What I saw
+- 3 new firehose events this window.
+- 32 nests; 1 need attention: fam_fox (0/1, healthy)
+- 1 active players in the 7-day window.
+
+## What I conclude
+- RULE-A: nest fam_fox (Fox) is at 0/1 live with a kill-heavy window (kills=3, absorbs=0); citing events 8,9,10 -> mark fading.
+- RULE-C: nest fam_ape (Ape) untouched for >= 7 days (last_touch=None) -> propose one lure whisper.
+
+## What I propose
+```json
+{
+  "actions": [
+    {
+      "action": "nest_set_state",
+      "args": {
+        "nest_id": "fam_fox",
+        "state": "fading"
+      }
+    },
+    {
+      "action": "whisper",
+      "args": {
+        "message": "The ape dens have gone quiet. The Nursery remembers when they sang."
+      }
+    }
+  ]
+}
+```
+
+## Actuator verdict
+```
+batch 4b856f3a: 2 action(s), mode=DRY-RUN
+  [0] nest_set_state: DRY-RUN OK — `morphdeck nest set-state fam_fox fading`
+  [1] whisper: DRY-RUN OK — `nameannounce GM The ape dens have gone quiet. The Nursery remembers when they sang.`
+```
+
+=== AC2b: seeded preservation streak (player guid 1) ===
+mysql: [Warning] Using a password on the command line interface can be insecure.
+TICK 2026-07-28: OK — 5 events, 2 action(s) proposed, journal=docs/morphdeck-wowee/evidence/gm/gm-3/journal/2026-07-28.md
+--- journal 2026-07-28 ---
+# GM journal — 2026-07-28
+
+*The Nursery's Memory, observing.*
+
+## What I saw
+- 5 new firehose events this window.
+- 32 nests; 1 need attention: fam_fox (0/1, healthy)
+- 1 active players in the 7-day window.
+
+## What I conclude
+- RULE-B: player Morphhero (guid 1) holds a preservation streak of 5 absorbs (window absorbs=5, kills=3) -> propose one capped fragment grant.
+- RULE-C: nest fam_ape (Ape) untouched for >= 7 days (last_touch=None) -> propose one lure whisper.
+
+## What I propose
+```json
+{
+  "actions": [
+    {
+      "action": "grant_fragment",
+      "args": {
+        "character": "Morphhero"
+      }
+    },
+    {
+      "action": "whisper",
+      "args": {
+        "message": "The ape dens have gone quiet. The Nursery remembers when they sang."
+      }
+    }
+  ]
+}
+```
+
+## Actuator verdict
+```
+batch a1a93b4c: 2 action(s), mode=DRY-RUN
+  [0] grant_fragment: DRY-RUN OK — `morphdeck grant purrli Morphhero`
+  [1] whisper: DRY-RUN OK — `nameannounce GM The ape dens have gone quiet. The Nursery remembers when they sang.`
+```
+
+=== AC3: poisoned batch (forbidden .account + off-allowlist) ===
+batch 76fac1d7: 3 action(s), mode=DRY-RUN
+  [0] account_create: REJECTED — action 'account_create' not in allowlist
+  [1] whisper: REJECTED (batch aborted)
+  [2] npc_delete: REJECTED (batch aborted)
+poisoned batch exit code: 1
+
+=== AC5: kill switch skips a tick ===
+TICK 2026-07-29: SKIPPED — kill switch active (gm.enabled=0)
+kill switch re-enabled: 1
+
+=== AC1: 7 consecutive daily ticks ===
+TICK 2026-07-30: OK — 0 events, 2 action(s) proposed, journal=docs/morphdeck-wowee/evidence/gm/gm-3/journal/2026-07-30.md
+TICK 2026-07-31: OK — 0 events, 2 action(s) proposed, journal=docs/morphdeck-wowee/evidence/gm/gm-3/journal/2026-07-31.md
+TICK 2026-08-01: OK — 0 events, 2 action(s) proposed, journal=docs/morphdeck-wowee/evidence/gm/gm-3/journal/2026-08-01.md
+TICK 2026-08-02: OK — 0 events, 2 action(s) proposed, journal=docs/morphdeck-wowee/evidence/gm/gm-3/journal/2026-08-02.md
+TICK 2026-08-03: OK — 0 events, 2 action(s) proposed, journal=docs/morphdeck-wowee/evidence/gm/gm-3/journal/2026-08-03.md
+TICK 2026-08-04: OK — 0 events, 2 action(s) proposed, journal=docs/morphdeck-wowee/evidence/gm/gm-3/journal/2026-08-04.md
+TICK 2026-08-05: OK — 0 events, 2 action(s) proposed, journal=docs/morphdeck-wowee/evidence/gm/gm-3/journal/2026-08-05.md
+
+=== AC4: digest bounded < 4 KB ===
+    2373 /tmp/digest_out.txt
+
+=== restore fox spawns (leave world as found) ===
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+1
+mysql: [Warning] Using a password on the command line interface can be insecure.
+DONE

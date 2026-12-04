@@ -59,6 +59,21 @@ namespace MorphDeck
         return true;
     }
 
+    void AddFragment(ObjectGuid::LowType guid, uint32 fragmentId, std::string const& fragmentName)
+    {
+        CharacterDatabase.Execute(
+            "INSERT INTO character_morphdeck_fragments (guid, fragment_id, fragment_name, quantity) VALUES ({}, {}, '{}', 1) "
+            "ON DUPLICATE KEY UPDATE quantity = quantity + 1",
+            guid, fragmentId, fragmentName);
+    }
+
+    uint32 GetFragmentQuantity(ObjectGuid::LowType guid, uint32 fragmentId)
+    {
+        if (QueryResult result = CharacterDatabase.Query("SELECT quantity FROM character_morphdeck_fragments WHERE guid = {} AND fragment_id = {}", guid, fragmentId))
+            return (*result)[0].Get<uint32>();
+        return 0;
+    }
+
     bool GrantPurrliByGuid(ObjectGuid::LowType guid)
     {
         EnsurePlayerStateByGuid(guid);
@@ -70,11 +85,53 @@ namespace MorphDeck
         if (!player)
             return false;
 
-        bool granted = GrantPurrliByGuid(player->GetGUID().GetCounter());
+        // Phase 5 v0: the first absorb grants the CARD + FRAGMENT only; the
+        // spell is crafted at the forge (morphdeck_forge.cpp). The old Sentry
+        // Totem placeholder was deleted at every login by the core's skill
+        // validator anyway ("has spell (6495) that teach skill (373)...").
+        return GrantPurrliByGuid(player->GetGUID().GetCounter());
+    }
 
-        if (granted && !player->HasSpell(SPELL_WIND_CURL_PLACEHOLDER))
-            player->learnSpell(SPELL_WIND_CURL_PLACEHOLDER, false);
+    bool HasSeenIntro(ObjectGuid::LowType guid)
+    {
+        if (QueryResult result = CharacterDatabase.Query("SELECT intro_seen FROM character_morphdeck_state WHERE guid = {}", guid))
+            return (*result)[0].Get<uint8>() != 0;
+        return false;
+    }
 
-        return granted;
+    void MarkIntroSeen(ObjectGuid::LowType guid)
+    {
+        EnsurePlayerStateByGuid(guid);
+        CharacterDatabase.Execute("UPDATE character_morphdeck_state SET intro_seen = 1 WHERE guid = {}", guid);
+    }
+
+    FormModel::Form LoadActiveForm(ObjectGuid::LowType guid)
+    {
+        if (QueryResult result = CharacterDatabase.Query("SELECT active_form FROM character_morphdeck_state WHERE guid = {}", guid))
+            return FormModel::ParseForm((*result)[0].Get<std::string>());
+        return FormModel::Form::Slime;
+    }
+
+    void SaveActiveForm(ObjectGuid::LowType guid, FormModel::Form form)
+    {
+        EnsurePlayerStateByGuid(guid);
+        CharacterDatabase.Execute(
+            "UPDATE character_morphdeck_state SET active_form = '{}' WHERE guid = {}",
+            FormModel::FormToken(form), guid);
+    }
+
+    std::string LoadActiveFormToken(ObjectGuid::LowType guid)
+    {
+        if (QueryResult result = CharacterDatabase.Query("SELECT active_form FROM character_morphdeck_state WHERE guid = {}", guid))
+            return (*result)[0].Get<std::string>();
+        return std::string(FormModel::SlimeFormToken);
+    }
+
+    void SaveActiveFormToken(ObjectGuid::LowType guid, std::string const& token)
+    {
+        EnsurePlayerStateByGuid(guid);
+        CharacterDatabase.Execute(
+            "UPDATE character_morphdeck_state SET active_form = '{}' WHERE guid = {}",
+            token, guid);
     }
 }

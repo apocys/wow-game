@@ -1,0 +1,18 @@
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0xfe01d6d
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Morphhero' guid=1 map=44 pos=-266.667,-266.667,101
+CHARENUM PASS found='Morphhero' guid=1
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=1
+VERIFY_WORLD PASS map=44 pos=-266.667,-266.667,101 orientation=1.5708
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+SBREC CHAT: SBREC|v=1|phase=FORFEIT|reason=reconnect
+HUD: Stormbreak — match forfeit (reconnect).
+NEW_WORLD PASS map=0 pos=-8949.95,-132.493,83.5312 orientation=1.5708; WORLDPORT_ACK sent
+IN-WORLD, observing update stream for 30000 ms...
+TELEPORT observation window reset for 30000 ms
+BONUS entry 900001 guid=0xf1300dbba103aafb low=240379 seen in update stream
+BONUS entry 900001 guid=0xf1300dbba10003aa low=938 seen in update stream
+packets: update_object=2 compressed_update_object=7 watched_entry_refs=2 unique_guids=2
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS bonus-entity=PASS

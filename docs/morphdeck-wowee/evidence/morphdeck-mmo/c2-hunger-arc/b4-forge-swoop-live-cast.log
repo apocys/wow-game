@@ -1,0 +1,64 @@
+AUTH Proof SUCCESS session_key_bytes=40
+REALM PASS name='AzerothCore' address='127.0.0.1:8085' id=1 count=1
+WORLD CHALLENGE server_seed=0xcecb8d1f
+WORLDAUTH PASS SMSG_AUTH_RESPONSE success
+CHAR name='Apo' guid=2 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Apocys' guid=3 map=0 pos=-8946,-129,83.5
+CHAT LANG race=5 lang=33
+CHAR name='Test' guid=4 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Miniapo' guid=5 map=0 pos=-8699.78,-39.4506,107.763
+CHAR name='Final' guid=6 map=0 pos=-8699.78,-39.4506,107.763
+CHARENUM PASS found='Apocys' guid=3
+LOGIN PASS CMSG_PLAYER_LOGIN sent guid=3
+VERIFY_WORLD PASS map=0 pos=-8946,-129,83.5 orientation=2.98294
+GOTO -8850,-130: 96.0052 yd
+GOTO done
+IN-WORLD, kill mode: hunting entry 900150...
+PLAYER HP 102/102
+SPELL_GO
+MORPHDECK CHAT: MorphDeck|r: module loaded. Use .morphdeck status
+MOTE CHAT: Mote|r: Human Shape learned. You are in Human Shape.
+PURRLI FOUND guid=0xf1300dbc360003ff pos=-8840,-148,81.5 hp=43 idle
+PURRLI FOUND guid=0xf1300dbc360003fd pos=-8833.28,-112,81.5424 hp=43 idle
+TARGET SELECTED guid=0xf1300dbc360003ff dist=18.3996 hp=43
+CMSG_SET_SELECTION sent target=0xf1300dbc360003ff
+WALK to target: 16.3802 yd in 23 heartbeats
+WALK done at -8842.21,-144.089
+CAST spell=5708 target=0xf1300dbc360003ff
+CMSG_ATTACKSWING sent target=0xf1300dbc360003ff
+PURRLI FOUND guid=0xf1300dbc360003fe pos=-8809.88,-131,83.0447 hp=43 idle
+PURRLI FOUND guid=0xf1300dbc36000400 pos=-8788.05,-109.908,83.1679 hp=33 idle
+RE-APPROACH 6.10425 yd
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTART received
+ATTACKERSTATEUPDATE attacker=0xf1300dbc360003ff target=0x3 dmg=0 overkill=0
+SMSG_ATTACKSTART received
+SPELL_GO
+TARGET HP UPDATE guid=0xf1300dbc360003ff hp=23
+CAST spell=5708 target=0xf1300dbc360003ff
+CAST FAILED spell=5708 reason=67
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc360003ff dmg=3 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc360003ff hp=20
+ATTACKERSTATEUPDATE attacker=0xf1300dbc360003ff target=0x3 dmg=1 overkill=0
+PLAYER HP 101/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc360003ff dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc360003ff hp=18
+ATTACKERSTATEUPDATE attacker=0xf1300dbc360003ff target=0x3 dmg=1 overkill=0
+PLAYER HP 100/102
+ATTACKERSTATEUPDATE attacker=0x3 target=0xf1300dbc360003ff dmg=2 overkill=0
+KILLING BLOW dealt by player session (overkill=0)
+TARGET HP UPDATE guid=0xf1300dbc360003ff hp=16
+ATTACKERSTATEUPDATE attacker=0xf1300dbc360003ff target=0x3 dmg=0 overkill=0
+CAST spell=5708 target=0xf1300dbc360003ff
+SPELL_GO
+PARTYKILLLOG killer=0x3 victim=0xf1300dbc360003ff
+SMSG_ATTACKSTOP received
+SMSG_ATTACKSTOP received
+TARGET HP UPDATE guid=0xf1300dbc360003ff hp=0
+TARGET DEAD (UNIT_FIELD_HEALTH=0)
+KILL 1/1 complete
+PLAYER HP 102/102
+VERDICT realm=PASS worldauth=PASS charenum=PASS login=PASS verify-world=PASS purrli-found=PASS kill=PASS kills-done=1/1 kill-log=PASS grant-chat=PASS
