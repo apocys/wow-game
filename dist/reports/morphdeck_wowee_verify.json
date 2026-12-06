@@ -40,33 +40,18 @@
     {
       "path": "content/creatures/purrli.yaml",
       "exists": true,
-      "bytes": 697,
-      "sha256": "94ab450acdb151703c214ac9dab8f4b4e9b4dd4b1a5abc62d1c95d9615862f56"
+      "bytes": 709,
+      "sha256": "0b3c4a2ddd90f3808c11dcf6108d85942ddaf16443ae31b4e122c58330437c5f"
     },
     {
       "path": "dist/wowee/catalogs/purrli.wcrt.json",
       "exists": true,
-      "bytes": 1097,
-      "sha256": "a0cb309fbdaaffa89a7de38676d561087f67dfa6d24f7784cc4825a8607ec4bb"
-    },
-    {
-      "path": "dist/sql/world/2026_07_11_00_morphdeck_purrli.sql",
-      "exists": true,
-      "bytes": 2025,
-      "sha256": "3eed0e93b10b6395a459ce7fdaa48a78ba81b5c33a8948dc1c9badd367572694"
-    },
-    {
-      "path": "dist/sql/world/verify_morphdeck_purrli.sql",
-      "exists": true,
-      "bytes": 297,
-      "sha256": "aeb8e38497bf2e3e8be6ef6569e35958aa1fac30bb226708e809024e81624b05"
+      "bytes": 1133,
+      "sha256": "10b2c2ac90560f949823e6664384bd555699f0340dd0e76df63e109f0c932f12"
     }
   ],
   "checks": {
     "catalog_no_playability_claim": true,
-    "catalog_entry_910001": true,
-    "sql_delete_before_insert": true,
-    "sql_schema_drift_columns": true,
-    "sql_uses_prepare": true
+    "catalog_entry_900001": true
   }
 }

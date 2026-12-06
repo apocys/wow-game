@@ -1,6 +1,10 @@
 #
 # MorphDeck AzerothCore module configuration
 #
+# Every key can also be set from the environment (docker compose), using the core's conversion rule:
+#   MorphDeck.Enable                  -> AC_MORPH_DECK_ENABLE
+#   MorphDeck.WindCurl.EnergyCost     -> AC_MORPH_DECK_WIND_CURL_ENERGY_COST
+#
 
 [worldserver]
 
@@ -9,13 +13,89 @@
 ########################################
 #
 # MorphDeck.Enable
-#   Description: Enable MorphDeck AzerothCore adaptation scripts.
-#   Default:     1
-#
-# MorphDeck.LoginMessage
-#   Description: Show a small confirmation message when a player logs in.
+#   Description: Master switch. When 0, MorphDeck hooks and player commands are inert: kills do not bond,
+#                the Wind Curl item cannot be used, and players see "MorphDeck is disabled". World content
+#                (Warden, Thornback, quest First Thorn) stays in the world and the quest remains completable.
+#                Character deletion still removes MorphDeck rows.
+#   Env:         AC_MORPH_DECK_ENABLE
 #   Default:     1
 #
 
 MorphDeck.Enable = 1
+
+#
+# MorphDeck.LoginMessage
+#   Description: Show a one-line MorphDeck hint to players at login.
+#   Env:         AC_MORPH_DECK_LOGIN_MESSAGE
+#   Default:     1
+#
+
 MorphDeck.LoginMessage = 1
+
+#
+# MorphDeck.GroupBondRange
+#   Description: Yards within which group members who share the kill (tapped) also bond the creature.
+#                0 disables group bonding (only the killer, or the owner of the killing pet, bonds).
+#                Valid range: 0 - 500.
+#   Env:         AC_MORPH_DECK_GROUP_BOND_RANGE
+#   Default:     74.0
+#
+
+MorphDeck.GroupBondRange = 74.0
+
+#
+# MorphDeck.WindCurl.MaxEnergy
+#   Description: Maximum Wind Curl energy. Energy starts full. Valid range: 1 - 10000.
+#   Env:         AC_MORPH_DECK_WIND_CURL_MAX_ENERGY
+#   Default:     100
+#
+
+MorphDeck.WindCurl.MaxEnergy = 100
+
+#
+# MorphDeck.WindCurl.EnergyCost
+#   Description: Energy spent per use of the Wind Curl item. Clamped to MaxEnergy.
+#   Env:         AC_MORPH_DECK_WIND_CURL_ENERGY_COST
+#   Default:     35
+#
+
+MorphDeck.WindCurl.EnergyCost = 35
+
+#
+# MorphDeck.WindCurl.RegenPerMinute
+#   Description: Energy regained per minute, including while offline. 0 disables regeneration.
+#   Env:         AC_MORPH_DECK_WIND_CURL_REGEN_PER_MINUTE
+#   Default:     20
+#
+
+MorphDeck.WindCurl.RegenPerMinute = 20
+
+#
+# MorphDeck.WindCurl.AnnounceUse
+#   Description: Print the remaining energy in chat after each Wind Curl use.
+#   Env:         AC_MORPH_DECK_WIND_CURL_ANNOUNCE_USE
+#   Default:     1
+#
+
+MorphDeck.WindCurl.AnnounceUse = 1
+
+###################################################################################################
+# PRODUCTION NOTES
+#
+#   The shipped defaults above are the safe production defaults.
+#
+#   Every key can be overridden by an environment variable on the ac-worldserver container (names
+#   listed with each key above); the variable wins over this file, and works even if this file is
+#   absent. The production compose profile (deploy/docker-compose.prod.yml) sets
+#   AC_MORPH_DECK_ENABLE from MORPHDECK_ENABLE in deploy/.env.
+#
+#   To disable MorphDeck without rebuilding set MorphDeck.Enable = 0 (or MORPHDECK_ENABLE=0 in
+#   deploy/.env, then recreate the worldserver container): content stays in the world, hooks and the
+#   Wind Curl item become inert, the quest remains completable.
+#
+#   In Docker this file is read from env/dist/etc/modules/morphdeck.conf; the container copies only
+#   the .dist file there, so create morphdeck.conf from it once (RUNBOOK §2). Without it the server
+#   logs a missing-file error and runs on the compiled defaults plus environment overrides.
+#
+#   Operations (deploy, upgrade, backup, logs): docs/prod-readiness/RUNBOOK.md
+###################################################################################################

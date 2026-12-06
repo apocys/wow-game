@@ -22,7 +22,7 @@ mkdir -p "$(dirname "$REPORT")" "$(dirname "$EVID")"
   echo '$ scripts/morphdeck-wowee/build_all.sh'
 } > "$EVID"
 if scripts/morphdeck-wowee/build_all.sh >> "$EVID" 2>&1; then
-  echo '- PASS: `scripts/morphdeck-wowee/build_all.sh` built assets/catalog/SQL and verification report.' >> "$REPORT"
+  echo '- PASS: `scripts/morphdeck-wowee/build_all.sh` built assets/catalog and verification report (server SQL lives in modules/mod-morphdeck/data/sql).' >> "$REPORT"
 else
   echo "- FAIL: build_all failed; see $EVID." >> "$REPORT"
   exit 1
@@ -41,7 +41,7 @@ fi
   docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Ports}}' | grep -E '(^NAMES|ac-)' || true
 } >> "$EVID"
 if docker ps --format '{{.Names}}' | grep -Eq '^ac-database$'; then
-  echo '- Existing `ac-database` container found; live import can be attempted manually with dist SQL after operator confirmation.' >> "$REPORT"
+  echo '- Existing `ac-database` container found; module SQL is applied by the core DB updater (ac-db-import), not by hand.' >> "$REPORT"
 else
   echo '- BLOCKED: no running AzerothCore `ac-database` container found. Starting/building the full AzerothCore stack would require heavy image builds and client-data/worldserver prerequisites beyond this clean artifact gate.' >> "$REPORT"
 fi

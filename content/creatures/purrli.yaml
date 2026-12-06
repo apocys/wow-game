@@ -1,10 +1,10 @@
 schema_version: 1.0.0
 id: purrli
-entry: 910001
-model_id: 910001
+entry: 900001
+display_ids: [5555, 5556, 5585]
 name: Purrli
-subname: MorphDeck Clean Sample
-claim: catalog_and_sql_candidate_only_no_playability_claim
+subname: Wind Curl Cat
+claim: catalog_only_server_sql_is_owned_by_modules_mod-morphdeck
 provenance: original_generated
 asset:
   manifest_id: purrli_clean_sample

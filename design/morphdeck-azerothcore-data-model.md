@@ -1,3 +1,5 @@
+> ID allocations and schema in this document are superseded by docs/prod-readiness/SPEC-00-conventions-and-ids.md.
+
 # MorphDeck AzerothCore Data Model
 
 ## Character DB tables

@@ -29,7 +29,7 @@ def main():
       'format':'wowee-clean-catalog-candidate', 'format_version':'0.1.0',
       'no_playability_claim': True,
       'creatures':[{
-        'id':data['id'], 'entry':data['entry'], 'display_id':data['model_id'], 'name':data['name'], 'subname':data['subname'],
+        'id':data['id'], 'entry':data['entry'], 'display_ids':[int(x) for x in str(data['display_ids']).strip('[]').split(',')], 'name':data['name'], 'subname':data['subname'],
         'provenance':data['provenance'], 'asset':data['asset'], 'stats':data['stats'], 'spawn':data['spawn'], 'animations':data['animations']
       }]
     }

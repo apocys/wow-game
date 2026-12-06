@@ -1,0 +1,29 @@
+# Maintenance overlay: run the production stack CLOSED to players.
+#
+# REQUIRES Docker Compose >= 2.24 (`!reset`). Always layer it AFTER the production override:
+#
+#   docker compose --env-file deploy/.env -f docker-compose.yml -f deploy/docker-compose.prod.yml \
+#     -f deploy/docker-compose.maintenance.yml up -d
+#
+# Effect: ac-authserver (3724) and ac-worldserver (8085) publish no host ports, so no game client can log in or
+# reach the world, while the whole stack (database, db-import, auth, world) still starts and runs. The containers are
+# recreated with this setting, so it survives restarts/recreation for as long as every `up` includes this file.
+# deploy/smoke.sh needs no published port: it uses only `docker inspect`, `docker logs` and `docker exec`.
+#
+# Reopen ONLY after deploy/smoke.sh passed, by running `up -d` WITHOUT this file (Compose recreates the two servers
+# with their ports; online players: none, because nobody could connect):
+#
+#   docker compose --env-file deploy/.env -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d
+#
+# Check which state the realm is in: `docker port ac-authserver; docker port ac-worldserver` print nothing while
+# closed. Used by RUNBOOK §3 (upgrade) and §4 (rollback).
+#
+# Limits: it closes the host's published ports only. Processes on the Docker host itself (or on ac-network) can still
+# reach the containers' internal addresses; that is the operator, not players.
+
+services:
+  ac-authserver:
+    ports: !reset []
+
+  ac-worldserver:
+    ports: !reset []
