@@ -112,7 +112,7 @@
       <pre><code id="wcrt-code">loading…</code></pre>
     </div>
     <div class="code-panel">
-      <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">dist/sql/world/2026_07_11_00_morphdeck_purrli.sql</span></div>
+      <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-title">modules/mod-morphdeck/data/sql/db-world/2026_07_10_01_morphdeck_purrli_world.sql</span></div>
       <pre><code id="sql-code">loading…</code></pre>
     </div>
   </div>
@@ -230,11 +230,11 @@ async function loadExcerpt(url, el, maxLines) {
     const lines = t.split('\n');
     el.textContent = lines.slice(0, maxLines).join('\n') + (lines.length > maxLines ? '\n…' : '');
   } catch (e) {
-    el.textContent = '⚠ could not load ' + url + ' (serve from repo root: demo/run-demo.sh)';
+    el.textContent = '⚠ could not load ' + url + ' (serve with demo/run-demo.sh)';
   }
 }
 loadExcerpt('/dist/wowee/catalogs/purrli.wcrt.json', document.getElementById('wcrt-code'), 34);
-loadExcerpt('/dist/sql/world/2026_07_11_00_morphdeck_purrli.sql', document.getElementById('sql-code'), 22);
+loadExcerpt('/modules/mod-morphdeck/data/sql/db-world/2026_07_10_01_morphdeck_purrli_world.sql', document.getElementById('sql-code'), 22);
 </script>
 </body>
 </html>

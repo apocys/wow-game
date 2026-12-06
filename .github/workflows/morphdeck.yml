@@ -1,0 +1,204 @@
+# MorphDeck CI for this repository.
+#
+# The upstream AzerothCore workflows in this directory are all gated with
+# `if: github.repository == 'azerothcore/azerothcore-wotlk'`, so none of them run here. This workflow is the
+# only CI for the fork. Do not edit the upstream workflow files (they are replaced on every upstream sync).
+#
+# Jobs:
+#   lint        always: module lint + ID check, shell syntax, prod compose profile renders and is locked down.
+#   changes     decides whether the expensive build is needed.
+#   build-test  only when module/core/build files change (or on manual dispatch): builds `unit_tests` with the
+#               module compiled in statically and runs the Morphdeck* tests.
+name: morphdeck
+
+on:
+  pull_request:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # lint.sh asserts the four applied module SQL files are byte-identical to this ref (SPEC-00 §3.1).
+      MORPHDECK_FROZEN_BASE: ${{ github.event.pull_request.base.sha || 'HEAD~1' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Make the frozen-file base ref available
+        run: |
+          if ! git cat-file -e "${MORPHDECK_FROZEN_BASE}^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$MORPHDECK_FROZEN_BASE"
+          fi
+          git log -1 --oneline "$MORPHDECK_FROZEN_BASE"
+
+      - name: Tool versions
+        run: |
+          python3 --version
+          docker compose version
+          shellcheck --version | head -n 2
+
+      - name: Module lint and ID check
+        run: bash modules/mod-morphdeck/tools/lint.sh
+
+      - name: Shell syntax
+        run: |
+          # `bash -n a b c` parses only `a` (the rest are its arguments), so check each file on its own.
+          status=0
+          for f in deploy/*.sh demo/run-demo.sh; do
+            if bash -n "$f"; then echo "syntax ok: $f"; else echo "syntax FAIL: $f"; status=1; fi
+          done
+          shellcheck -x deploy/*.sh demo/run-demo.sh || status=1
+          exit "$status"
+
+      - name: No hardcoded DB passwords (SPEC-M3 §3)
+        run: |
+          if grep -rnE "\-ppassword|MYSQL_PW=|:-password" demo docs/morphdeck deploy scripts tools; then
+            echo "Hardcoded password found (see matches above)."
+            exit 1
+          fi
+
+      - name: Production compose profile
+        run: |
+          DOCKER_DB_ROOT_PASSWORD=ci docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml config -q
+
+          # Must refuse to render without the password.
+          if env -u DOCKER_DB_ROOT_PASSWORD \
+            docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml config -q 2>err.txt; then
+            echo "compose rendered without DOCKER_DB_ROOT_PASSWORD"; exit 1
+          fi
+          grep -q "set DOCKER_DB_ROOT_PASSWORD in deploy/.env" err.txt
+
+          DOCKER_DB_ROOT_PASSWORD=sentinel-xyz \
+            docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml config --format json > rendered.json
+          if grep -q ";password;" rendered.json; then
+            echo "default DB password still present in rendered config"; exit 1
+          fi
+          python3 - <<'PY'
+          import json
+          s = json.load(open("rendered.json"))["services"]
+          assert not s["ac-database"].get("ports"), s["ac-database"].get("ports")
+          world = [p["target"] for p in s["ac-worldserver"]["ports"]]
+          assert world == [8085], world
+          print("ac-database publishes nothing; ac-worldserver publishes only", world)
+          PY
+
+          # Maintenance overlay (RUNBOOK §3/§4): the stack renders and publishes no port at all.
+          DOCKER_DB_ROOT_PASSWORD=sentinel-xyz docker compose -f docker-compose.yml \
+            -f deploy/docker-compose.prod.yml -f deploy/docker-compose.maintenance.yml config --format json \
+            > rendered-maint.json
+          python3 - <<'PY'
+          import json
+          s = json.load(open("rendered-maint.json"))["services"]
+          published = {n: c["ports"] for n, c in s.items() if c.get("ports")}
+          assert not published, published
+          assert "ac-authserver" in s and "ac-worldserver" in s
+          print("maintenance overlay: no service publishes a port")
+          PY
+
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      build: ${{ steps.filter.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            build:
+              - 'modules/mod-morphdeck/**'
+              - 'src/**'
+              - 'CMakeLists.txt'
+              - 'deps/**'
+              - '.github/workflows/morphdeck.yml'
+
+  build-test:
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CC: clang-18
+      CXX: clang++-18
+      CCACHE_DIR: ${{ github.workspace }}/var/ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_HASHDIR: "1"
+      CCACHE_MAXSIZE: 5G
+      CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime
+      CCACHE_COMPRESS: "1"
+      CCACHE_COMPILERCHECK: content
+    steps:
+      - uses: actions/checkout@v4
+
+      # Package list replicated from .github/actions/linux-build/action.yml. That composite action is not reused:
+      # it has no input to build only `unit_tests`, and it also installs, clones ac-data, starts MySQL and
+      # dry-runs both servers, which this job does not need.
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get -y remove needrestart || true
+          sudo apt-get -y install ccache clang-18 cmake curl google-perftools \
+            libmysqlclient-dev make unzip build-essential cmake-data \
+            libboost-all-dev libbz2-dev libncurses5-dev libmysql++-dev \
+            libreadline6-dev libssl-dev libtool openssl zlib1g-dev
+
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/var/ccache
+          key: ccache-morphdeck-${{ runner.os }}-clang18-${{ github.sha }}
+          restore-keys: |
+            ccache-morphdeck-${{ runner.os }}-clang18-
+
+      - name: Configure
+        run: |
+          mkdir -p "$CCACHE_DIR"
+          ccache -z || true
+          cmake -S . -B build \
+            -DCMAKE_C_COMPILER="$CC" \
+            -DCMAKE_CXX_COMPILER="$CXX" \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_TESTING=ON \
+            -DMODULES=static \
+            -DSCRIPTS=static \
+            -DTOOLS_BUILD=none \
+            -DNOPCH=0 \
+            -DWITH_WARNINGS=ON \
+            -DCMAKE_C_FLAGS="-Werror" \
+            -DCMAKE_CXX_FLAGS="-Werror"
+
+      - name: Build unit_tests
+        run: cmake --build build --target unit_tests -j "$(($(nproc) + 2))"
+
+      - name: Run Morphdeck unit tests
+        working-directory: build
+        run: |
+          count="$(./src/test/unit_tests --gtest_list_tests --gtest_filter='Morphdeck*' | grep -c '^  ' || true)"
+          echo "Morphdeck tests found: $count"
+          if [ "$count" -eq 0 ]; then
+            echo "No Morphdeck* tests were compiled into unit_tests (is mod-morphdeck.cmake registering them?)"
+            exit 1
+          fi
+          ./src/test/unit_tests --gtest_filter='Morphdeck*'
+
+      - name: ccache stats
+        if: always()
+        run: ccache -s || true

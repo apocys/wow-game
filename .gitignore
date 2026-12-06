@@ -11,6 +11,8 @@
 !/modules/CMakeLists.txt
 !/modules/*.h
 !/modules/*.cmake
+!/modules/mod-morphdeck
+!/modules/mod-morphdeck/**
 /build*/
 /var/*
 !/var/build/.gitkeep
@@ -121,3 +123,6 @@ __pycache__/
 
 # MorphDeck/WoWee temporary third-party downloads
 external/
+
+# MorphDeck production secrets (copy of deploy/.env.example; never commit)
+/deploy/.env

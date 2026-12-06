@@ -6,14 +6,14 @@ One command to get ready:
 ./demo/run-demo.sh
 ```
 
-It brings up the Docker stack (if needed), waits for `World Initialized`, prints the Purrli DB proof, and serves the showcase at **http://localhost:8088/demo/showcase/**.
+It reports the Docker stack (read-only: if a service is down it prints the start command; `./demo/run-demo.sh --start` starts the **dev** stack and refuses on a production host), waits for `World Initialized`, prints the Purrli DB proof, and serves the showcase at **http://127.0.0.1:8088/demo/showcase/** (localhost only, from the allowlisted staging copy `var/demo-www/` — never the repository root).
 
 ---
 
 ## Walkthrough (≈5 min)
 
 ### 0:00 — Open the showcase
-Open http://localhost:8088/demo/showcase/ in a browser.
+Open http://127.0.0.1:8088/demo/showcase/ in a browser.
 
 > "MorphDeck is our own collect-and-evolve game built on AzerothCore — a WoW-like world with 100% original assets. You start as a Mote, absorb creatures into a 12-card deck. The first creature is Purrli, who carries the Wind Curl fragment."
 
@@ -53,8 +53,8 @@ Expected: `morphdeck status` confirms the module is loaded; the grant returns
 
 ### 3:45 — DB proof
 ```bash
-docker exec ac-database mysql -uroot -ppassword acore_characters \
-  -e "SELECT * FROM character_morphdeck_cards; SELECT * FROM character_morphdeck_fragments; SELECT * FROM character_morphdeck_state;"
+docker exec ac-database sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot acore_characters \
+  -e "SELECT * FROM character_morphdeck_cards; SELECT * FROM character_morphdeck_fragments; SELECT * FROM character_morphdeck_state;"'
 ```
 
 > "Persisted server-side: Purrli card (creature entry 900001), the Wind Curl fragment, and the Mote's evolution state — deck capacity 12. Same rows you see in the 'Verified live' panel of the showcase."
@@ -73,10 +73,8 @@ Scroll to **Proof, honestly labeled**.
 | Restart the whole stack | `docker compose restart ac-database ac-authserver ac-worldserver` |
 | Worldserver stuck / killed by Ctrl-C | `docker compose up -d ac-worldserver && docker logs -f ac-worldserver` (wait for `World Initialized`) |
 | Re-grant after a DB wipe | `docker attach ac-worldserver` → `morphdeck grant purrli Morphhero` → detach `Ctrl-p Ctrl-q` |
-| Re-seed Purrli world SQL | `docker exec -i ac-database mysql -uroot -ppassword acore_world < dist/sql/world/2026_07_11_00_morphdeck_purrli.sql` |
-| Verify world seed | `docker exec -i ac-database mysql -uroot -ppassword acore_world < dist/sql/world/verify_morphdeck_purrli.sql` |
 | Web server died | re-run `./demo/run-demo.sh` (idempotent) |
-| Check web server log | `tail /tmp/morphdeck-demo-http.log` |
+| Check web server log | `tail var/demo-http.log` |
 
 ## Fallback: server down (showcase-only mode)
 

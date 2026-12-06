@@ -57,9 +57,9 @@ JOIN character_morphdeck_fragments f ON f.guid=s.guid WHERE s.guid=1;
 cd /Users/apocys/.openclaw/workspace/tmp/wow-game
 mkdir -p env/dist/etc/modules && cp modules/mod-morphdeck/conf/morphdeck.conf.dist env/dist/etc/modules/morphdeck.conf
 docker compose up -d ac-database && docker compose up ac-db-import
-docker compose exec -T ac-database sh -lc 'mysql -uroot -ppassword acore_characters' < modules/mod-morphdeck/data/sql/db-characters/2026_07_10_00_morphdeck_state.sql
-docker compose exec -T ac-database sh -lc 'mysql -uroot -ppassword acore_world' < modules/mod-morphdeck/data/sql/db-world/2026_07_10_00_morphdeck_acore_string.sql
-docker compose exec -T ac-database sh -lc 'mysql -uroot -ppassword acore_world' < modules/mod-morphdeck/data/sql/db-world/2026_07_10_01_morphdeck_purrli_world.sql
+docker compose exec -T ac-database sh -lc 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot acore_characters' < modules/mod-morphdeck/data/sql/db-characters/2026_07_10_00_morphdeck_state.sql
+docker compose exec -T ac-database sh -lc 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot acore_world' < modules/mod-morphdeck/data/sql/db-world/2026_07_10_00_morphdeck_acore_string.sql
+docker compose exec -T ac-database sh -lc 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot acore_world' < modules/mod-morphdeck/data/sql/db-world/2026_07_10_01_morphdeck_purrli_world.sql
 docker compose up ac-client-data-init      # ~3.1G download, be patient
 docker compose up -d ac-authserver ac-worldserver
 docker attach ac-worldserver               # then: morphdeck status  (detach: Ctrl-P Ctrl-Q)

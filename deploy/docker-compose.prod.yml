@@ -1,0 +1,64 @@
+# Production override for the AzerothCore + MorphDeck stack.
+#
+# REQUIRES Docker Compose >= 2.24 (uses the `!reset` and `!override` YAML tags).
+# Check with: docker compose version
+#
+# Usage (from the repository root):
+#
+#   docker compose --env-file deploy/.env \
+#     -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --build
+#
+# What this file changes compared with the upstream docker-compose.yml:
+#   - DOCKER_DB_ROOT_PASSWORD is mandatory (no `password` fallback); compose refuses to render without it.
+#   - MySQL (3306) is not published; other containers reach it on ac-network.
+#   - SOAP (7878) is not published, and SOAP/RA are pinned off via environment.
+#   - Container logs are size-capped (json-file, 5 x 20 MB) for world and auth.
+#   - ac-worldserver gets stop_grace_period 2m: on SIGTERM (`docker compose stop`) the worldserver kicks and saves
+#     every online player before it exits (Main.cpp SignalHandler -> World::StopNow -> KickAll); Docker's default
+#     10 s would SIGKILL a busy realm mid-save.
+#   - AC_UPDATES_EXCEPTION_SHUTDOWN_DELAY for ac-db-import lives here (the base file still carries the same line
+#     from local commit 32b5720 until the next upstream sync; see UPSTREAM.md).
+#
+# Do not edit docker-compose.yml itself: it is an upstream file. Runbook: docs/prod-readiness/RUNBOOK.md
+
+services:
+  ac-database:
+    ports: !reset []
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DOCKER_DB_ROOT_PASSWORD:?set DOCKER_DB_ROOT_PASSWORD in deploy/.env}
+    healthcheck:
+      # Same check as the base file, but the password goes through MYSQL_PWD instead of the mysql command line.
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" /usr/bin/mysql --user=root --execute \"SHOW DATABASES;\""]
+
+  ac-db-import:
+    environment:
+      AC_UPDATES_EXCEPTION_SHUTDOWN_DELAY: "10000"
+      AC_LOGIN_DATABASE_INFO: "ac-database;3306;root;${DOCKER_DB_ROOT_PASSWORD:?set DOCKER_DB_ROOT_PASSWORD in deploy/.env};acore_auth"
+      AC_WORLD_DATABASE_INFO: "ac-database;3306;root;${DOCKER_DB_ROOT_PASSWORD:?set DOCKER_DB_ROOT_PASSWORD in deploy/.env};acore_world"
+      AC_CHARACTER_DATABASE_INFO: "ac-database;3306;root;${DOCKER_DB_ROOT_PASSWORD:?set DOCKER_DB_ROOT_PASSWORD in deploy/.env};acore_characters"
+
+  ac-worldserver:
+    environment:
+      AC_LOGIN_DATABASE_INFO: "ac-database;3306;root;${DOCKER_DB_ROOT_PASSWORD:?set DOCKER_DB_ROOT_PASSWORD in deploy/.env};acore_auth"
+      AC_WORLD_DATABASE_INFO: "ac-database;3306;root;${DOCKER_DB_ROOT_PASSWORD:?set DOCKER_DB_ROOT_PASSWORD in deploy/.env};acore_world"
+      AC_CHARACTER_DATABASE_INFO: "ac-database;3306;root;${DOCKER_DB_ROOT_PASSWORD:?set DOCKER_DB_ROOT_PASSWORD in deploy/.env};acore_characters"
+      AC_SOAP_ENABLED: "0"
+      AC_RA_ENABLE: "0"
+      AC_MORPH_DECK_ENABLE: "${MORPHDECK_ENABLE:-1}"
+    stop_grace_period: 2m
+    ports: !override
+      - ${DOCKER_WORLD_EXTERNAL_PORT:-8085}:8085
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  ac-authserver:
+    environment:
+      AC_LOGIN_DATABASE_INFO: "ac-database;3306;root;${DOCKER_DB_ROOT_PASSWORD:?set DOCKER_DB_ROOT_PASSWORD in deploy/.env};acore_auth"
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"

@@ -1,18 +1,63 @@
 /*
- * MorphDeck AzerothCore module — developer commands.
+ * MorphDeck AzerothCore module — chat/console commands. Thin: logic lives in morphdeck_mgr.
+ *
+ * | Command                         | Account level     |
+ * |---------------------------------|-------------------|
+ * | .morphdeck                      | SEC_PLAYER        |
+ * | .morphdeck status [name]        | SEC_PLAYER        |
+ * | .morphdeck deck                 | SEC_PLAYER        |
+ * | .morphdeck grant <card> [name]  | SEC_GAMEMASTER    |
+ * | .morphdeck reset [name]         | SEC_ADMINISTRATOR |
+ *
+ * The world `command` table rows (2026_12_06_02 / 2026_12_08_01) carry the same levels; the core lets the DB
+ * value override the compiled one, so keep both in sync.
+ * A name argument to `status` is only honoured for GMs and the console; players always see their own deck.
+ * Grant, reset and offline status run on the character DB's FIFO async queue (see morphdeck_db.h). Each write is
+ * verified by a read queued behind it; the reply follows that read on a later world tick, in command order. A
+ * failed or unconfirmed write is reported to the invoker and makes an online target reload from the database.
  */
 
-#include "CharacterCache.h"
 #include "Chat.h"
 #include "CommandScript.h"
-#include "ObjectAccessor.h"
-#include "ObjectMgr.h"
-#include "Optional.h"
+#include "Log.h"
 #include "Player.h"
-#include "RBAC.h"
-#include "morphdeck_state.h"
+#include "Util.h"
+#include "WorldSession.h"
+#include "morphdeck_chat.h"
+#include "morphdeck_config.h"
+#include "morphdeck_defs.h"
+#include "morphdeck_mgr.h"
 
 using namespace Acore::ChatCommands;
+
+namespace
+{
+    /// Resolves the target: explicit name, else self in-game. Console without a name is an error.
+    bool ResolveTarget(ChatHandler* handler, Optional<PlayerIdentifier>& target)
+    {
+        if (target)
+            return true;
+
+        if (handler->IsConsole())
+        {
+            MorphDeck::ReplyInOrder(handler, MorphDeck::Format(nullptr, MorphDeck::TEXT_USAGE_NAME));
+            handler->SetSentErrorMessage(true);
+            return false;
+        }
+
+        target = PlayerIdentifier::FromSelf(handler);
+        return target.has_value();
+    }
+
+    MorphDeck::CardDef const* FindGrantableCard(std::string_view name)
+    {
+        for (MorphDeck::CardDef const& def : MorphDeck::CARD_DEFS)
+            if (def.creatureEntry && StringEqualI(def.name, name))
+                return &def;
+
+        return nullptr;
+    }
+}
 
 class MorphdeckCommandScript : public CommandScript
 {
@@ -21,16 +66,13 @@ public:
 
     ChatCommandTable GetCommands() const override
     {
-        static ChatCommandTable morphdeckGrantCommandTable =
-        {
-            { "purrli", HandleMorphdeckGrantPurrliCommand, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::Yes }
-        };
-
         static ChatCommandTable morphdeckCommandTable =
         {
-            { "status", HandleMorphdeckStatusCommand, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::Yes },
-            { "grant",  morphdeckGrantCommandTable },
-            { "",       HandleMorphdeckStatusCommand, rbac::RBAC_PERM_COMMAND_SERVER_INFO, Console::Yes }
+            { "status", HandleStatusCommand, SEC_PLAYER,        Console::Yes },
+            { "deck",   HandleDeckCommand,   SEC_PLAYER,        Console::No  },
+            { "grant",  HandleGrantCommand,  SEC_GAMEMASTER,    Console::Yes },
+            { "reset",  HandleResetCommand,  SEC_ADMINISTRATOR, Console::Yes },
+            { "",       HandleSelfCommand,   SEC_PLAYER,        Console::Yes }
         };
 
         static ChatCommandTable commandTable =
@@ -41,77 +83,91 @@ public:
         return commandTable;
     }
 
-    static bool HandleMorphdeckStatusCommand(ChatHandler* handler)
+    static bool HandleStatusCommand(ChatHandler* handler, Optional<PlayerIdentifier> target)
     {
-        Player* player = handler->GetPlayer();
-        if (!player)
+        using namespace MorphDeck;
+
+        if (!GetConfig().IsEnabled())
         {
-            handler->PSendSysMessage("MorphDeck status: module loaded. Use in-game .morphdeck status for character deck state.");
-            handler->PSendSysMessage("Next milestone: spawn/kill Purrli entry {} -> Deck 1/12 -> Wind Curl.", MorphDeck::CREATURE_PURRLI_ENTRY);
+            Send(handler, TEXT_DISABLED);
             return true;
         }
 
-        MorphDeck::EnsurePlayerState(player);
-        MorphDeck::PlayerSummary summary = MorphDeck::LoadSummary(player->GetGUID().GetCounter());
-        handler->PSendSysMessage("MorphDeck: Deck {}/12, fragments {}, Wind Curl energy {}, Purrli {}.",
-            summary.cardCount,
-            summary.fragmentCount,
-            summary.windCurlEnergy,
-            summary.hasPurrli ? "owned" : "missing");
-        handler->PSendSysMessage("Visual rule: reuse AzerothCore/WoW models/spells first; preserve cute card-creature identity.");
+        // Players may only inspect their own deck.
+        if (!handler->IsConsole() && !handler->IsAvailable(SEC_GAMEMASTER))
+            target.reset();
+
+        if (!ResolveTarget(handler, target))
+            return false;
+
+        CommandStatus(InvokerFor(handler), target->GetGUID(), target->GetName());
         return true;
     }
 
-    static bool HandleMorphdeckGrantPurrliCommand(ChatHandler* handler, Optional<std::string> charName)
+    // Bare `.morphdeck`: the invoker's own status. It takes no argument, so text after it (for example `grant` or
+    // `reset` typed by an account below their level, which hides those sub-commands) fails to parse and the core
+    // shows the sub-command list, instead of reading the word as a character name.
+    static bool HandleSelfCommand(ChatHandler* handler)
     {
+        return HandleStatusCommand(handler, std::nullopt);
+    }
+
+    static bool HandleDeckCommand(ChatHandler* handler)
+    {
+        using namespace MorphDeck;
+
+        if (!GetConfig().IsEnabled())
+        {
+            Send(handler, TEXT_DISABLED);
+            return true;
+        }
+
         Player* player = handler->GetPlayer();
+        if (!player)
+            return false;
 
-        // In-game, no name argument: grant to self (original behaviour, includes spell learn).
-        if (player && !charName)
+        RequireLoad(player);
+        if (!GetData(player)->loaded)
         {
-            if (MorphDeck::GrantPurrli(player))
-                handler->PSendSysMessage("MorphDeck: Purrli granted. Deck 1/12. Wind Curl fragment unlocked.");
-            else
-                handler->PSendSysMessage("MorphDeck: Purrli already owned.");
+            Send(handler, TEXT_NOT_LOADED);
             return true;
         }
 
-        // Console/SOAP (or in-game with explicit name): resolve character by name.
-        if (!charName)
+        handler->SendSysMessage(FormatDeckHeader(player));
+        for (DeckLine const& line : FormatDeckLines(player))
+            handler->SendSysMessage(line.text);
+
+        return true;
+    }
+
+    static bool HandleGrantCommand(ChatHandler* handler, std::string cardName, Optional<PlayerIdentifier> target)
+    {
+        using namespace MorphDeck;
+
+        CardDef const* def = FindGrantableCard(cardName);
+        if (!def)
         {
-            handler->PSendSysMessage("MorphDeck: usage from console: morphdeck grant purrli <charName>");
+            ReplyInOrder(handler, Acore::StringFormat(
+                "MorphDeck: unknown or not yet obtainable card '{}'. Grantable: purrli.", cardName));
+            handler->SetSentErrorMessage(true);
             return false;
         }
 
-        std::string name = *charName;
-        if (!normalizePlayerName(name))
-        {
-            handler->PSendSysMessage("MorphDeck: invalid character name '{}'.", name);
+        if (!ResolveTarget(handler, target))
             return false;
-        }
 
-        ObjectGuid guid = sCharacterCache->GetCharacterGuidByName(name);
-        if (!guid)
-        {
-            handler->PSendSysMessage("MorphDeck: character '{}' not found.", name);
+        CommandGrant(InvokerFor(handler), target->GetGUID(), target->GetName(), *def);
+        return true;
+    }
+
+    static bool HandleResetCommand(ChatHandler* handler, Optional<PlayerIdentifier> target)
+    {
+        using namespace MorphDeck;
+
+        if (!ResolveTarget(handler, target))
             return false;
-        }
 
-        // Prefer the full Player path when the character is online (spell learn side effect).
-        if (Player* target = ObjectAccessor::FindPlayerByName(name))
-        {
-            if (MorphDeck::GrantPurrli(target))
-                handler->PSendSysMessage("MorphDeck: Purrli granted to {} (online). Deck 1/12. Wind Curl fragment unlocked.", name);
-            else
-                handler->PSendSysMessage("MorphDeck: {} already owns Purrli.", name);
-            return true;
-        }
-
-        if (MorphDeck::GrantPurrliByGuid(guid.GetCounter()))
-            handler->PSendSysMessage("MorphDeck: Purrli granted to {} (guid {}). Deck 1/12. Wind Curl fragment unlocked.", name, guid.GetCounter());
-        else
-            handler->PSendSysMessage("MorphDeck: {} already owns Purrli.", name);
-
+        CommandReset(InvokerFor(handler), target->GetGUID(), target->GetName());
         return true;
     }
 };

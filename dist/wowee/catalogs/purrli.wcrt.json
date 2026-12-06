@@ -12,8 +12,12 @@
         "manifest_id": "purrli_clean_sample",
         "thumbnail": "dist/previews/purrli_clean_sample.svg"
       },
-      "display_id": 910001,
-      "entry": 910001,
+      "display_ids": [
+        5555,
+        5556,
+        5585
+      ],
+      "entry": 900001,
       "id": "purrli",
       "name": "Purrli",
       "provenance": "original_generated",
@@ -35,7 +39,7 @@
         "speed_run": 1.14286,
         "speed_walk": 1.0
       },
-      "subname": "MorphDeck Clean Sample"
+      "subname": "Wind Curl Cat"
     }
   ],
   "format": "wowee-clean-catalog-candidate",
