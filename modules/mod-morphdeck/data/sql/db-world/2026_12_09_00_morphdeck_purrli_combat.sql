@@ -10,9 +10,9 @@
 --    0, so it is not tameable.
 -- 2. DamageModifier 0.5 -> 0.25 (its original M0 value): it now hits back, so keep it harmless to a level-1
 --    character (about 1.3 damage every 2 s at level 5).
--- 3. flags_extra |= CREATURE_FLAG_EXTRA_NO_PLAYER_DAMAGE_REQ (0x00200000). Without it, a kill made only by a pet
---    (no damage from the player itself) clears the tap in Unit::Kill (IsDamageEnoughForLootingAndReward), and the
---    bond needs the tap, so the owner got no bond. The tap itself still has to belong to a player or a player's pet.
-UPDATE `creature_template`
-SET `type` = 1, `AIName` = 'ReactorAI', `DamageModifier` = 0.25, `flags_extra` = `flags_extra` | 0x00200000
-WHERE `entry` = 900001;
+-- 3. flags_extra = CREATURE_FLAG_EXTRA_NO_PLAYER_DAMAGE_REQ (0x00200000 = 2097152; Purrli had no other extra flags,
+--    see 2026_07_10_01). Without it, a kill made only by a pet (no damage from the player itself) clears the tap in
+--    Unit::Kill (IsDamageEnoughForLootingAndReward), and the bond needs the tap, so the owner got no bond. The tap
+--    itself still has to belong to a player or a player's pet.
+UPDATE `creature_template` SET `type` = 1, `AIName` = 'ReactorAI', `DamageModifier` = 0.25 WHERE `entry` = 900001;
+UPDATE `creature_template` SET `flags_extra` = 2097152 WHERE `entry` = 900001;
