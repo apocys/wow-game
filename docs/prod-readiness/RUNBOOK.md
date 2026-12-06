@@ -581,7 +581,9 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
 
 - [ ] **H1** Playtest with a real 3.3.5a (12340) client, one Alliance and one Horde level-1 character, following
       `docs/prod-readiness/PLAYTEST.md`: spawn positions on the ground, Warden/Thornback displays, Wind Curl
-      tooltip and failure message, speed effect and 30 s cooldown, item icons.
+      tooltip and failure message, speed effect and 30 s cooldown, item icons. Every applicable non-visual row already
+      passed over the real protocol (WoWee headless driver; D6 not applicable, no pre-M2 characters), see
+      `PLAYTEST-WOWEE-2026-12-06.md`; H1 is the visual pass.
 - [ ] **H1b** Rehearse the upgrade (§3) and rollback (§4) end to end on a staging stack. **Required** before the
       first production upgrade. The rehearsal must include the maintenance sequence and its checks:
       `dc stop ac-worldserver ac-authserver` → `deploy/backup.sh --with-world pre-upgrade` → `dcm up -d` →

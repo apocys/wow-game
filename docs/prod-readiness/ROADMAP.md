@@ -146,7 +146,9 @@ Not implementable by an agent. Listed so nobody mistakes M0–M3 for "launched".
 - [ ] H1 **Playtest with a real 3.3.5a client**, one Alliance and one Horde level-1 character, following
       `docs/prod-readiness/PLAYTEST.md` (written in M2). Specifically confirm: spawn positions are on the ground
       and not inside geometry; Warden/Thornback displays look right; the Wind Curl tooltip and failure message
-      read correctly; the speed effect and the 30 s cooldown behave; item icons render.
+      read correctly; the speed effect and the 30 s cooldown behave; item icons render. The applicable non-visual rows
+      (all but D6, which needs pre-M2 characters) already passed over the real protocol with the WoWee headless
+      driver (`PLAYTEST-WOWEE-2026-12-06.md`).
 - [ ] H2 Choose and set real secrets (`deploy/.env`), realm name and public address (`realmlist` row).
 - [ ] H3 Provide hosting, DNS, firewall (3724 and 8085 only), TLS-less protocol caveat acknowledged.
 - [ ] H4 Decide whether to graft upstream git history (SPEC-M3 §8). Requires history-changing git commands.

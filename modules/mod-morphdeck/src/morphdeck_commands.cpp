@@ -3,7 +3,8 @@
  *
  * | Command                         | Account level     |
  * |---------------------------------|-------------------|
- * | .morphdeck [status] [name]      | SEC_PLAYER        |
+ * | .morphdeck                      | SEC_PLAYER        |
+ * | .morphdeck status [name]        | SEC_PLAYER        |
  * | .morphdeck deck                 | SEC_PLAYER        |
  * | .morphdeck grant <card> [name]  | SEC_GAMEMASTER    |
  * | .morphdeck reset [name]         | SEC_ADMINISTRATOR |
@@ -71,7 +72,7 @@ public:
             { "deck",   HandleDeckCommand,   SEC_PLAYER,        Console::No  },
             { "grant",  HandleGrantCommand,  SEC_GAMEMASTER,    Console::Yes },
             { "reset",  HandleResetCommand,  SEC_ADMINISTRATOR, Console::Yes },
-            { "",       HandleStatusCommand, SEC_PLAYER,        Console::Yes }
+            { "",       HandleSelfCommand,   SEC_PLAYER,        Console::Yes }
         };
 
         static ChatCommandTable commandTable =
@@ -101,6 +102,14 @@ public:
 
         CommandStatus(InvokerFor(handler), target->GetGUID(), target->GetName());
         return true;
+    }
+
+    // Bare `.morphdeck`: the invoker's own status. It takes no argument, so text after it (for example `grant` or
+    // `reset` typed by an account below their level, which hides those sub-commands) fails to parse and the core
+    // shows the sub-command list, instead of reading the word as a character name.
+    static bool HandleSelfCommand(ChatHandler* handler)
+    {
+        return HandleStatusCommand(handler, std::nullopt);
     }
 
     static bool HandleDeckCommand(ChatHandler* handler)

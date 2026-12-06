@@ -51,7 +51,7 @@ reported to the invoker and logged.
 | `src/morphdeck_config.*` | Config cache. |
 | `src/morphdeck_db.*` | **All** SQL. Integer-only parameters; everything (commands included) on the async character-DB queue, no sync queries or direct commits. |
 | `src/morphdeck_mgr.*` | Per-player state (`Player::CustomData`), bond/grant/reset, energy, item. |
-| `src/morphdeck_player.cpp` | Login, bond on creature death (`UnitScript::OnUnitDeath`, credit by tap: loot recipient + recipient group in range), delete, item-use gate and spend hooks. |
+| `src/morphdeck_player.cpp` | Login, bond on creature death (`UnitScript::OnUnitDeath`, credit by tap: loot recipient + recipient group in range, read after the core's kill rewards, so it matches who gets the loot; if the tapper has left the map the core may hand the kill to the killer's group, and the bond follows), delete, item-use gate and spend hooks. |
 | `src/morphdeck_commands.cpp` | `.morphdeck` commands. |
 | `src/morphdeck_warden.cpp` | Warden gossip (deck page, item re-issue). |
 | `tests/` | GoogleTest suites, linked into the core `unit_tests` target via `mod-morphdeck.cmake`. |

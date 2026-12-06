@@ -81,7 +81,11 @@ and shows no quest progress text. (Alternatively use a separate fresh character 
 
 ## B. Purrli bond (M0/M2)
 
-**B1. Solo bond.** Kill a Purrli yourself. Expected: chat
+**B1. Solo bond.** Kill a Purrli yourself. Purrli fights back weakly (about 1 damage every 2 s) and does not run
+away or heal to full during a sustained attack (2026_12_09_00), so a level-1 character can finish it (about 35–50 s
+in the WoWee retest). It gives XP. If you stop attacking and leave the area it chases you for a while (it is
+faster than you), then evades, returns home at full health, and can be pulled again, as any neutral beast does
+(in the WoWee retest it gave up about 80 yards out). Expected: chat
 `MorphDeck: Purrli bonded. Deck 1/12. Fragment unlocked: Wind Curl.` (names as shown in game), then
 `MorphDeck: you receive the Wind Curl.`; item **Wind Curl** in bags with an icon and a `Use:` tooltip line. A
 second Purrli kill says the resonance is already part of your deck and gives no second item.
@@ -93,7 +97,9 @@ second Purrli kill says the resonance is already part of your deck and gives no 
 
 **B2. Pet kill.** On a fresh character with a pet (warlock Imp at level 1, or a hunter after `.levelup 9` and
 taming), let the **pet** land the final hit on Purrli. Expected: the owner bonds (same messages as B1). Bond
-credit follows the creature's tap (loot recipient / recipient group), not who landed the final hit.
+credit follows the creature's tap (loot recipient / recipient group), not who landed the final hit. Run it with
+two fresh owners (or `.morphdeck reset <name>` and check `Deck 0/12` in between): one where the owner also hits
+Purrli, one where **only the pet** damages it (the owner never attacks). Both bond with the first-bond messages.
 
 | Faction | Result | Notes (class used) |
 |---|---|---|
@@ -111,7 +117,9 @@ second member shows `Deck 0/12`.
 | Horde (Valley of Trials) | | |
 
 **B4. Bags full at bond.** Fresh character with full bags kills Purrli. Expected: bond message, then
-`your bags are full. Ask Warden Bramblewick for your Wind Curl.` Make room and relog: the item arrives.
+`your bags are full. Ask Warden Bramblewick for your Wind Curl.` Make room, then either ask the Warden
+(`I lost my Wind Curl.`) or log out fully and log back in: the item arrives. A client that drops and reconnects
+while the character is still in the world does not run the login hooks, so that reconnect alone does not issue it.
 
 | Faction | Result | Notes |
 |---|---|---|
@@ -219,7 +227,8 @@ it gives the item back and closes the window; talking again, the option is gone.
 | Horde (Valley of Trials) | | |
 
 **D4. Player cannot grant or reset.** On the level-0 account: `.morphdeck grant purrli` and `.morphdeck reset`
-are refused (no such command / no permission). `.morphdeck` and `.morphdeck deck` work.
+are refused: the reply is the `.morphdeck` sub-command list (status, deck), and nothing is granted or reset.
+`.morphdeck` and `.morphdeck deck` work.
 
 | Faction | Result | Notes |
 |---|---|---|
