@@ -149,11 +149,23 @@ Not implementable by an agent. Listed so nobody mistakes M0–M3 for "launched".
       read correctly; the speed effect and the 30 s cooldown behave; item icons render. The applicable non-visual rows
       (all but D6, which needs pre-M2 characters) already passed over the real protocol with the WoWee headless
       driver (`PLAYTEST-WOWEE-2026-12-06.md`).
-- [ ] H2 Choose and set real secrets (`deploy/.env`), realm name and public address (`realmlist` row).
-- [ ] H3 Provide hosting, DNS, firewall (3724 and 8085 only), TLS-less protocol caveat acknowledged.
-- [ ] H4 Decide whether to graft upstream git history (SPEC-M3 §8). Requires history-changing git commands.
-- [ ] H5 Legal/ToS decision on running a public 3.3.5a realm. Out of the agent's remit entirely.
-- [ ] H6 Push or archive the external WoWee client checkout (not needed for this slice).
+- [ ] H1b Rehearse the upgrade and the rollback end to end on a staging stack (RUNBOOK §3, §4). Reopened
+      2026-12-24. Completed so far, on the owner's Mac with the headless client probe: the closed-window probes,
+      the migration counts (1 file on upgrade, 0 on rollback), both smoke tests, the refusal of a daily backup,
+      the restore, and a login after each reopen. Open until the current procedure has been run exactly as
+      written, with `deploy/clientprobe.py` from the kit, on staging restored from a recent backup that contains
+      a known character, and that character's restoration is verified. Details and limits: RUNBOOK §11.
+- [ ] H2 Choose and set real secrets (`deploy/.env`), realm name and public address (`realmlist` row). Approach
+      decided 2026-12-06 (RUNBOOK §11); open until set on the host.
+- [ ] H3 Provide hosting, DNS, firewall (3724 and 8085 only), TLS-less protocol caveat acknowledged. Host decided
+      2026-12-24: the owner's Mac (RUNBOOK §11). Open until the router forwards both ports and a client on the
+      home network and a client outside it have both connected.
+- [x] H4 Decide whether to graft upstream git history (SPEC-M3 §8). Requires history-changing git commands.
+      Decided 2026-12-06: not now (RUNBOOK §11).
+- [x] H5 Legal/ToS decision on running a 3.3.5a realm. Out of the agent's remit entirely. Decided by the owner
+      2026-12-06: private, invite-only realm (RUNBOOK §11).
+- [x] H6 Decide the disposition of the external WoWee client checkout (push or archive; not needed for this
+      slice). Decided 2026-12-06: deferred, not a launch blocker (RUNBOOK §11).
 
 ## 4. Explicitly out of scope
 
