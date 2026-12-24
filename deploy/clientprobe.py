@@ -8,11 +8,13 @@ server authentication (AUTH_OK) and the character list. It does not enter the wo
                                                     [--delete-character NAME]
         WORLD is "realm" (default: the address the realm list advertises) or HOST:PORT to override it.
         Either way the first realm's ID is sent to the world server, which checks it.
-        Exit 0 only after world AUTH_OK and a character list. Exit 1: a step failed and is printed
-        ("ConnectionRefusedError" on the authserver port = realm closed). Exit 64: usage.
+        Exit 0 only after world AUTH_OK and a character list. Exit 1: a network or protocol step failed and is
+        printed ("ConnectionRefusedError" on the authserver port = realm closed). Exit 64: usage; HOST, PORT,
+        ACCOUNT and WORLD are checked before any connection is opened.
         The character names on the account are printed. --create-character first creates NAME
         (human warrior; letters only, 2-12) over the protocol, as the client's create screen does;
-        --delete-character NAME deletes one of the account's characters the same way.
+        --delete-character NAME deletes one of the account's characters the same way. Both check the final
+        character list: NAME must be in it after a create and absent after a delete, or the exit is 1.
     CLIENTPROBE_PASSWORD=... deploy/clientprobe.py mksql ACCOUNT
         Prints one INSERT that creates ACCOUNT (level 0) with that password, for a staging or test stack.
         ACCOUNT must be 3-16 characters A-Z, 0-9 or _. The INSERT fails if the account already exists;
@@ -36,6 +38,8 @@ SERVER_ENCRYPTION_KEY = bytes.fromhex("CC98AE04E897EACA12DDC09342915357")  # src
 SERVER_DECRYPTION_KEY = bytes.fromhex("C2B3723CC6AED9B5343C53EE2F4367CE")
 REALM_FLAG_SPECIFYBUILD = 0x04
 ACCOUNT_RE = re.compile(r"[A-Z0-9_]{3,16}")
+LOGIN_ACCOUNT_RE = re.compile(r"[A-Za-z0-9_]{1,32}")  # acore_auth.account.username is varchar(32)
+PORT_RE = re.compile(r"[0-9]{1,5}")
 SMSG_AUTH_CHALLENGE, CMSG_AUTH_SESSION, SMSG_AUTH_RESPONSE = 0x1EC, 0x1ED, 0x1EE
 CMSG_CHAR_ENUM, SMSG_CHAR_ENUM, AUTH_OK = 0x037, 0x03B, 0x0C
 CMSG_CHAR_CREATE, SMSG_CHAR_CREATE, CHAR_CREATE_SUCCESS = 0x036, 0x03A, 0x2F
@@ -159,7 +163,11 @@ def auth_login(host, port, user, password):
         off += 1
         if flags & REALM_FLAG_SPECIFYBUILD:
             off += 5
+        if off > len(data):
+            raise RuntimeError("realm list: truncated realm entry")
         realms.append((realm_id, realm_name, address))
+    if off + 2 != len(data):  # 3.x trailer: uint8 0x10, uint8 0x00
+        raise RuntimeError(f"realm list: {len(data) - off} trailing bytes, expected 2")
     sock.close()
     return key, realms
 
@@ -277,11 +285,30 @@ def main(argv):
                 print(f"{flag}: NAME must be 2-12 letters", file=sys.stderr)
                 return 64
     create, delete = opts.get("--create-character"), opts.get("--delete-character")
-    if len(argv) not in (4, 5) or not argv[2].isdigit():
+    def valid_port(text):
+        return bool(PORT_RE.fullmatch(text)) and 1 <= int(text) <= 65535
+
+    def usage(why):
+        print(f"login: {why}", file=sys.stderr)
+        return 64
+
+    if len(argv) not in (4, 5):
         print(__doc__, file=sys.stderr)
         return 64
-    host, port, user = argv[1], int(argv[2]), argv[3]
+    host, port_text, user = argv[1], argv[2], argv[3]
     world = argv[4] if len(argv) == 5 else "realm"
+    # Local arguments are checked before any connection, so exit 1 always means a network or protocol step failed.
+    if not re.fullmatch(r"[A-Za-z0-9.:\[\]-]{1,253}", host):
+        return usage(f"bad HOST {host!r}")
+    if not valid_port(port_text):
+        return usage(f"PORT must be 1-65535 in ASCII digits, got {port_text!r}")
+    if not LOGIN_ACCOUNT_RE.fullmatch(user):
+        return usage("ACCOUNT must be 1-32 characters A-Z, a-z, 0-9 or _")
+    if world != "realm":
+        whost, _, wport = world.rpartition(":")
+        if not re.fullmatch(r"[A-Za-z0-9.-]{1,253}", whost) or not valid_port(wport):
+            return usage(f"WORLD must be 'realm' or HOST:PORT, got {world!r}")
+    port = int(port_text)
     try:
         key, realms = auth_login(host, port, user, password)
         print("login OK")
@@ -291,10 +318,16 @@ def main(argv):
             raise RuntimeError("realm list is empty")
         realm_id, _, advertised = realms[0]
         address = advertised if world == "realm" else world
-        if not re.fullmatch(r"[^:\s]+:\d{1,5}", address):
-            raise RuntimeError(f"bad world address {address!r}")
+        ahost, _, aport = address.rpartition(":")
+        if not ahost or not (PORT_RE.fullmatch(aport) and 1 <= int(aport) <= 65535):
+            raise RuntimeError(f"bad world address {address!r}")  # server-advertised: a protocol failure
         names = world_login(address, realm_id, user, key, create, delete)
         print(f"character list received: {len(names)} character(s): {', '.join(names) or '-'}")
+        lowered = [n.lower() for n in names]
+        if create and create.lower() not in lowered:
+            raise RuntimeError(f"'{create}' is not in the character list after the create")
+        if delete and delete.lower() in lowered:
+            raise RuntimeError(f"'{delete}' is still in the character list after the delete")
     except (OSError, RuntimeError, ValueError, IndexError, struct.error) as e:
         print(f"FAILED: {type(e).__name__}: {e}")
         return 1

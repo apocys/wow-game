@@ -149,12 +149,19 @@ Not implementable by an agent. Listed so nobody mistakes M0–M3 for "launched".
       read correctly; the speed effect and the 30 s cooldown behave; item icons render. The applicable non-visual rows
       (all but D6, which needs pre-M2 characters) already passed over the real protocol with the WoWee headless
       driver (`PLAYTEST-WOWEE-2026-12-06.md`).
-- [ ] H1b Rehearse the upgrade and the rollback end to end on a staging stack (RUNBOOK §3, §4). Reopened
-      2026-12-24. Completed so far, on the owner's Mac with the headless client probe: the closed-window probes,
-      the migration counts (1 file on upgrade, 0 on rollback), both smoke tests, the refusal of a daily backup,
-      the restore, and a login after each reopen. Open until the current procedure has been run exactly as
-      written, with `deploy/clientprobe.py` from the kit, on staging restored from a recent backup that contains
-      a known character, and that character's restoration is verified. Details and limits: RUNBOOK §11.
+- [ ] H1b Rehearse the upgrade and the rollback end to end on a staging stack (RUNBOOK §3, §4). Open. Completed
+      so far, on 2026-12-24, for the procedure as written in release `5444cb1`, on the owner's Mac (Docker
+      Desktop), with `deploy/clientprobe.py` from the kit: staging was restored from a backup holding a known
+      character; that character was listed after the upgrade and after the rollback, and a character created on
+      the new release was gone after the rollback. Also shown: the refused probes while closed, the migration
+      counts (1 file on upgrade, 0 on rollback), both smoke tests, the refusal of a daily backup, and a login
+      after each reopen. Stand-ins: log following and console input were scripted. Why it stays open: the
+      harness of that run was loose (any exit 1 counted as closed, some counts printed without being checked,
+      an unconditional completion message), and §3 and §4 changed afterwards (probe account recorded only after
+      it was created, stack- and release-specific rollback image tag, recovery after a failed reopen). Remaining:
+      one run of the revised procedure with a strict harness. Not covered either way: a Linux host, a check
+      from another machine, the real game client (H1). Details and limits: RUNBOOK §11. Repeat whenever the
+      deploy tooling changes.
 - [ ] H2 Choose and set real secrets (`deploy/.env`), realm name and public address (`realmlist` row). Approach
       decided 2026-12-06 (RUNBOOK §11); open until set on the host.
 - [ ] H3 Provide hosting, DNS, firewall (3724 and 8085 only), TLS-less protocol caveat acknowledged. Host decided

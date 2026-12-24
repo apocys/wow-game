@@ -140,4 +140,4 @@ UNION ALL SELECT 'acore_world.updates', COUNT(*) FROM acore_world.updates;
 info "Restore complete. Start the servers CLOSED to players (maintenance overlay), smoke-test, then reopen:"
 info "  docker compose --env-file deploy/.env -f docker-compose.yml -f deploy/docker-compose.prod.yml \\"
 info "    -f deploy/docker-compose.maintenance.yml up -d"
-info "  (RUNBOOK §3 step 8-9 / §4 step 5; from the rollback kit use \$KIT/docker-compose.*.yml)"
+info "  (RUNBOOK §3 step 8-9 / §4 step 6; from the rollback kit use \$KIT/docker-compose.*.yml)"

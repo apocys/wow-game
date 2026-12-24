@@ -8,8 +8,9 @@ Spec: `SPEC-M3-ops-deployment.md`. Upstream provenance and core updates: `UPSTRE
 `bash -n` / `shellcheck` checks of `deploy/*.sh`, `deploy/{backup,restore,smoke}.sh` against a **mocked**
 `docker` binary, and `deploy/init-dirs.sh` as a non-root user against scratch directories (its `sudo`/`chown` path
 was not run). Every other command is marked *(not executed by the agent)* per section; run it yourself the first
-time with care. Later, on 2026-12-24, §3 and §4 were rehearsed on a staging stack; what that covered and what is
-still to do is recorded under H1b in §11 (open).
+time with care. Later, on 2026-12-24, an earlier version of §3 and §4 was rehearsed on a staging stack (Docker
+Desktop on a Mac). Both sections changed after that run; what it covered and what remains is recorded under H1b
+in §11.
 
 All commands run from the repository root. Define these shell functions once per terminal (bash or zsh):
 
@@ -188,6 +189,11 @@ Compose v5.2.0, `config` only, no `up`).
    ```
 
    Detach with **Ctrl-p Ctrl-q**. Ctrl-C stops the worldserver.
+   After every detach, check that the worldserver is still running:
+   `docker inspect -f '{{.State.Running}}' ac-worldserver` must print `true`. Do not judge by the exit status of
+   `docker attach`: on the tested setup (Docker Desktop 29.x on macOS) it was 1 after a clean detach, with the
+   worldserver still running. The console prompt (`AC>`) and the replies quoted in this runbook (`Account
+   deleted: <NAME>`, no reply to `announce`) were seen on that same setup only.
    The account password is typed into the server console; it does not reach shell history.
 
 8. Set the realm's public address (what clients connect to after login) and name:
@@ -238,8 +244,10 @@ plain `docker compose up` (dev default `password`) keeps that password until it 
 
 ## 3. Upgrade
 
-*(not executed by the agent when written; an earlier version was rehearsed on a staging stack on 2026-12-24, the
-procedure as now written has not been run: see H1b in §11)*
+*(not executed by the agent when written. The version in release `5444cb1` was rehearsed on 2026-12-24 on a
+staging stack under Docker Desktop on a Mac. Changed since and not run: the probe account blocks, the rollback
+image tag, the saved logs and the recovery after a failed reopen. Not rehearsed on a Linux host; branches that
+run did not take are untested. H1b in §11 is open)*
 
 The order matters: everything slow happens while the old release still serves players; the realm is closed only
 for stop → final backup → migrate → smoke, so the final backup contains every player action of the old release.
@@ -263,11 +271,18 @@ only. `login HOST PORT ACCOUNT [WORLD]` does what a game client does up to the c
 authserver, the realm list, world-server authentication (`AUTH_OK`; it sends the advertised realm's ID) and the
 character list, whose names it prints. `WORLD` defaults to `realm`, the world address the realm list advertises;
 `HOST:PORT` overrides it. It does not enter the world, so it does not replace a game client for gameplay checks
-(H1). Exit status: 0 only after `AUTH_OK` and the character list. 1 when a step failed; it prints `FAILED:` and the
-reason, and `ConnectionRefusedError` on the authserver port means the realm is closed. 64 for a usage error, which
-includes an empty `CLIENTPROBE_PASSWORD`: the probe then connected to nothing, so 64 proves nothing. The procedure
-uses the probe twice: closed, it must fail with status 1 (step 8); reopened, it must pass (step 9). It needs a test
-account, created in step 5 and deleted in step 9.
+(H1). Exit status:
+
+- 0 only after `AUTH_OK` and a character list that parsed completely. A truncated realm list is a failure.
+- 1 when a network or protocol step failed, and only then. It prints `FAILED:` and the reason. Exit 1 alone does
+  not mean "closed": a wrong password or an unknown account also ends in 1. Closed is `FAILED:
+  ConnectionRefusedError` on the authserver port **and** exit 1.
+- 64 for a usage error: an empty `CLIENTPROBE_PASSWORD`, or a bad `HOST`, `PORT`, `ACCOUNT` (an empty
+  `$PROBE_ACCT` included) or `WORLD`. These are checked before any connection is opened, so 64 proves nothing
+  about the realm.
+
+The procedure uses the probe twice: closed, it must fail with `ConnectionRefusedError` and status 1 (step 8);
+reopened, it must pass (step 9). It needs a test account, created in step 5 and deleted in step 9.
 
 The account's password is read from the environment variable `CLIENTPROBE_PASSWORD`. What that protects: the
 password is not in the probe's arguments (process list, shell history) and not in the SQL that `mksql` prints (a
@@ -276,10 +291,11 @@ terminal, and its value appears in trace output if xtrace (`set -x`) is on. Step
 before generating it, and step 9 unsets it. The account has level 0 and lives only for the procedure.
 
 `--create-character NAME` and `--delete-character NAME` create and delete a character over the protocol, as the
-client's character screen does. They are for staging only ("Rehearsing on staging" in §4), **never for the live
-realm**, where the procedure uses plain `login`. The reason was seen on a live realm: if the reply to a create is
-cut off, the worldserver's in-memory character cache can miss the new character. The server then ignores a later
-`--delete-character` without answering, which the probe reports as `FAILED: ... timed out`, until a worldserver
+client's character screen does. Both then read the character list again: `NAME` must be in it after a create and
+absent after a delete, or the exit status is 1. They are for staging only ("Rehearsing on staging" in §4), **never for
+the live realm**, where the procedure uses plain `login`. The reason was seen on a live realm: if the reply to a
+create is cut off, the worldserver's in-memory character cache can miss the new character. The server then ignores a
+later `--delete-character` without answering, which the probe reports as `FAILED: ... timed out`, until a worldserver
 restart reloads the cache. Tests of the probe itself belong on staging for the same reason.
 
 Secondary, optional layer (not a substitute): `UPDATE acore_auth.realmlist SET allowedSecurityLevel = 1 WHERE id =
@@ -300,12 +316,23 @@ reopening; the port overlay has neither problem.
 2. **Keep the current images** for a fast rollback (no rebuild needed later):
 
    ```bash
-   for s in db-import worldserver authserver; do
-     docker tag "acore/ac-wotlk-$s:morphdeck" "acore/ac-wotlk-$s:pre-upgrade"
-   done
+   unset ROLLBACK_TAG
+   IMAGE_TAG="$(sed -n 's/^DOCKER_IMAGE_TAG=//p' deploy/.env)"       # reads that one line only
+   PREV_SHORT="$(git rev-parse --short=12 "$PREV")"
+   if [ -n "$IMAGE_TAG" ] && [ -n "$PREV_SHORT" ]; then
+     ROLLBACK_TAG="pre-upgrade-$IMAGE_TAG-$PREV_SHORT"
+     for s in db-import worldserver authserver; do
+       docker tag "acore/ac-wotlk-$s:$IMAGE_TAG" "acore/ac-wotlk-$s:$ROLLBACK_TAG" || { unset ROLLBACK_TAG; break; }
+     done
+   fi
+   echo "rollback images: ${ROLLBACK_TAG:-NONE - stop here}"
+   # expect: rollback images: pre-upgrade-morphdeck-<12 hex digits>
    ```
 
-   (`morphdeck` is `DOCKER_IMAGE_TAG` from `deploy/.env`; adjust if you changed it.)
+   The tag names the stack (`DOCKER_IMAGE_TAG` of this checkout's `deploy/.env`) and the release it keeps
+   (`$PREV`). A staging stack on the same Docker daemon has another `DOCKER_IMAGE_TAG`, so a rehearsal cannot
+   overwrite the main realm's rollback images, and an older kit's images are not overwritten by a later upgrade.
+   Step 5 writes both tags into the kit; §4 step 2 and the cleanup in step 9 read them from there.
 
 3. **Fetch and check out the release** (realm open; running containers do not read the working tree except the
    `env/dist` bind mounts, which a checkout does not touch):
@@ -329,30 +356,43 @@ reopening; the port overlay has neither problem.
 
    ```bash
    KIT="/var/tmp/morphdeck-rollback-$(date -u +%Y%m%dT%H%M%SZ)"
-   mkdir -m 700 "$KIT" && cp -p deploy/*.sh deploy/clientprobe.py deploy/docker-compose.prod.yml \
-     deploy/docker-compose.maintenance.yml "$KIT/"
-   echo "$PREV" > "$KIT/PREVIOUS_COMMIT"; echo "$KIT"   # write the path down
+   [ -n "$PREV" ] && [ -n "$IMAGE_TAG" ] && [ -n "$ROLLBACK_TAG" ] && mkdir -m 700 "$KIT" &&
+     cp -p deploy/*.sh deploy/clientprobe.py deploy/docker-compose.prod.yml \
+       deploy/docker-compose.maintenance.yml "$KIT/" &&
+     echo "$PREV" > "$KIT/PREVIOUS_COMMIT" && echo "$IMAGE_TAG" > "$KIT/IMAGE_TAG" &&
+     echo "$ROLLBACK_TAG" > "$KIT/ROLLBACK_TAG" && echo "kit: $KIT" || echo "kit NOT complete: stop here" >&2
+   # expect: kit: /var/tmp/morphdeck-rollback-<timestamp>   (write the path down)
    ```
 
    `deploy/.env` is deliberately not copied: it is gitignored, so a checkout never removes it.
 
-   Create the probe's test account (level 0, no characters). Its name is unique to this run; it is kept in a shell
-   variable and in the kit, for the cleanup. Paste the block (bash or zsh):
+   Create the probe's test account (level 0, no characters). Its name is unique to this run. Paste the first
+   block (bash or zsh); it only chooses the name and the password:
 
    ```bash
    set +x                                         # tracing off before the password exists
    PROBE_ACCT="PROBE$(date -u +%m%d%H%M%S)"       # e.g. PROBE1224093015 (3-16 characters of A-Z 0-9 _)
-   echo "$PROBE_ACCT" >> "$KIT/PROBE_ACCOUNTS"    # every probe account of this upgrade, one per line
    CLIENTPROBE_PASSWORD="$(openssl rand -hex 16)"
    if [ "${#CLIENTPROBE_PASSWORD}" -eq 32 ]; then export CLIENTPROBE_PASSWORD
    else unset CLIENTPROBE_PASSWORD; echo "password generation failed: stop here" >&2; fi
    ```
 
-   If that printed nothing, create the account and check that the probe passes on the open realm:
+   If that printed nothing, create the account. The second block writes the name into `$KIT/PROBE_ACCOUNTS`, the
+   list the cleanup deletes from, only after the `INSERT` succeeded:
 
    ```bash
-   "$KIT/clientprobe.py" mksql "$PROBE_ACCT" \
-     | docker exec -i ac-database sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot'
+   PROBE_SQL="$("$KIT/clientprobe.py" mksql "$PROBE_ACCT")" && [ -n "$PROBE_SQL" ] &&
+     printf '%s\n' "$PROBE_SQL" |
+       docker exec -i ac-database sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot' &&
+     echo "$PROBE_ACCT" >> "$KIT/PROBE_ACCOUNTS" && echo "created and recorded: $PROBE_ACCT" ||
+     { unset PROBE_ACCT; echo "probe account NOT created, nothing recorded: stop here" >&2; }
+   unset PROBE_SQL
+   # expect: created and recorded: PROBE<digits>
+   ```
+
+   Then check that the probe passes on the open realm:
+
+   ```bash
    "$KIT/clientprobe.py" login 127.0.0.1 3724 "$PROBE_ACCT"; echo "exit $?"
    # expect: login OK / realm <id> '<name>' -> <address> / world login OK (AUTH_OK) /
    #         character list received: 0 character(s): - / exit 0
@@ -362,8 +402,15 @@ reopening; the port overlay has neither problem.
    probe" above for what that does and does not protect).
 
    `mksql` checks the name and prints a single `INSERT`; it never deletes or changes an account. If the name is
-   already taken, MySQL rejects the `INSERT` (duplicate entry) and nothing changes. That is by design: set a new
-   `PROBE_ACCT` (run the first block again) instead of removing the existing account.
+   already taken, MySQL rejects the `INSERT` (`Duplicate entry`; `username` has a unique key) and nothing
+   changes. The block then prints `NOT created`, records nothing and unsets `PROBE_ACCT`, so that the existing
+   account, which is somebody else's, can never reach the cleanup's `account delete`. The same happens when
+   `mksql` refuses the name, prints nothing, or the database cannot be reached. After a failure, run the first
+   block again for a new name; do not remove the existing account and do not edit `PROBE_ACCOUNTS` by hand.
+   `PROBE_ACCOUNTS` holds every probe account this upgrade created, one per line. The control flow of the block
+   was checked 2026-12-24 in bash and zsh with stub commands in place of `clientprobe.py` and `docker` (success,
+   `mksql` refusing, empty output, duplicate, database down): the name was recorded in the success case only.
+   It was not run against a database.
 
    Without a fourth argument the probe connects to the world address the realm list advertises, as a game client
    does. Run on the host itself, that works only if the host can reach its own advertised address (on a home
@@ -374,9 +421,10 @@ reopening; the port overlay has neither problem.
    (`printf '%s\n' "$CLIENTPROBE_PASSWORD"`), on a screen nobody else reads.
 
 6. **Announce and stop the servers.** From the worldserver console (`docker attach ac-worldserver`, detach with
-   Ctrl-p Ctrl-q): `announce Realm restarts for an upgrade in 5 minutes.` (repeat as needed). Do **not** use
-   `server shutdown`: the containers have `restart: unless-stopped`, so Docker would start the old worldserver
-   again. Then:
+   Ctrl-p Ctrl-q): `announce Realm restarts for an upgrade in 5 minutes.` (repeat as needed). On the tested
+   setup (§2 step 7) the console shows only a new `AC>` prompt for it, no confirmation. After the detach, check
+   that the worldserver is still running (§2 step 7). Do **not** use `server shutdown`: the containers have
+   `restart: unless-stopped`, so Docker would start the old worldserver again. Then:
 
    ```bash
    dc stop ac-worldserver ac-authserver
@@ -408,8 +456,9 @@ reopening; the port overlay has neither problem.
    ```
 
    The probe line is the "a client cannot reach the realm list" check: it cannot even connect to the authserver.
-   Any other outcome (`login OK`, a different error, or exit 64, which means the probe did not run) means the
-   closure is not proven: stop and find out why before going on. If players connect through a router, repeat the
+   Both parts are required: the text `FAILED: ConnectionRefusedError` and exit 1. Any other outcome (`login OK`,
+   exit 1 with a different error, or exit 64, which means the probe connected to nothing) means the closure is
+   not proven: stop and find out why before going on. If players connect through a router, repeat the
    probe from outside against the public address; there the failure can be a timeout instead of a refusal.
 
    Compose runs `ac-db-import` to completion before (re)starting the servers (`depends_on: condition:
@@ -423,8 +472,9 @@ reopening; the port overlay has neither problem.
    docker logs ac-db-import           # lists the update files applied in this run
    docker logs -f ac-worldserver      # wait for World Initialized (Ctrl-C stops following)
    deploy/smoke.sh --expect M2; echo "exit $?"             # must be 0. If not: stop here, roll back (§4)
-   echo "SELECT NOW();" | docker exec -i ac-database sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot -N'
-   # write that down: the reopen time, on the database's clock
+   echo "SELECT NOW();" |
+     docker exec -i ac-database sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot -N' |
+     tee -a "$KIT/REOPEN_TIMES"       # the reopen time, on the database's clock: one line per reopen
    dc up -d                           # reopen = recreate auth/world WITH their ports. Only after smoke passed
    docker port ac-authserver; docker port ac-worldserver   # now 3724/tcp and 8085/tcp
    docker logs -f ac-worldserver      # the reopen restarted it: wait for World Initialized again
@@ -433,15 +483,22 @@ reopening; the port overlay has neither problem.
    ```
 
    Reopening recreates `ac-authserver` and `ac-worldserver` (a few seconds of restart; nobody is online, because
-   nobody could connect).
+   nobody could connect). Every reopen appends its time to `$KIT/REOPEN_TIMES`, also when this step is repeated
+   after a fix: the recovery below needs the **earliest** one, so never overwrite that file.
 
    - A failure **before** `dc up -d` (`ac-db-import`, `World Initialized`, smoke): do **not** reopen. Roll back
      (§4) while the realm is still closed; no player data is involved.
    - A failure **after** `dc up -d` (a port is missing, or the probe does not exit 0): the realm is open and
      players may already be writing. Do not go to §4 directly: follow "If a check fails after the reopen" below.
 
-   Keep `$KIT`, the `pre-upgrade` backup and the `:pre-upgrade` images until the release has run for a while;
-   then `docker image rm acore/ac-wotlk-{db-import,worldserver,authserver}:pre-upgrade` and delete `$KIT`.
+   Keep `$KIT`, the `pre-upgrade` backup and the rollback images until the release has run for a while. Then
+   remove the images of this kit, and only then delete `$KIT` (set `KIT` again first in a new terminal):
+
+   ```bash
+   for s in db-import worldserver authserver; do
+     docker image rm "acore/ac-wotlk-$s:$(cat "$KIT/ROLLBACK_TAG")"
+   done
+   ```
 
    Once the probe has passed, remove its account and drop the password from the terminal. From the worldserver
    console (`docker attach ac-worldserver`, detach with Ctrl-p Ctrl-q), once for each name that
@@ -450,6 +507,10 @@ reopening; the port overlay has neither problem.
    ```
    account delete <name>
    ```
+
+   On the tested setup (§2 step 7) the console answers `Account deleted: <NAME>`. Delete only names from that
+   file: step 5 records a name there only after it created the account. After the detach, check that the
+   worldserver is still running (§2 step 7). Then, back in the shell:
 
    ```bash
    unset CLIENTPROBE_PASSWORD PROBE_ACCT
@@ -472,35 +533,86 @@ probe does not exit 0. The realm is open, so players can log in and write data. 
 grounds for a database rollback: several of its causes are on the probe's side.
 
 1. **Close the realm again at once**, with the same overlay as before. Online players are kicked and saved, as in
-   step 6:
+   step 6. Closing recreates both containers, and their console logs go with the old containers, so save those
+   first (two quick commands; if one fails, close anyway):
 
    ```bash
+   docker logs ac-worldserver > "$KIT/open-worldserver-$(date -u +%H%M%S).log" 2>&1
+   docker logs ac-authserver > "$KIT/open-authserver-$(date -u +%H%M%S).log" 2>&1
    dcm up -d                          # in §4: dckm up -d
    ```
+
+   `env/dist/logs/Server.log` and `Errors.log` are overwritten by the start that closes the realm (§7), so the
+   two saved files are the only logs of the open window. *(The two `docker logs` lines were added after the
+   rehearsal and have not been run.)*
 
 2. **Verify that it is closed:**
 
    ```bash
    docker port ac-authserver; docker port ac-worldserver   # must print nothing
    "$KIT/clientprobe.py" login 127.0.0.1 3724 "$PROBE_ACCT"; echo "exit $?"
-   # must FAIL: FAILED: ConnectionRefusedError ... / exit 1 (exit 64: the probe did not run, nothing is proven)
+   # must FAIL: FAILED: ConnectionRefusedError ... / exit 1
+   # (another error with exit 1, or exit 64: closure not proven)
    ```
 
-3. **Assess what was written while it was open.** Use the reopen time noted in step 9 (§4 step 6):
+3. **Assess what was written while it was open.** Take the **earliest** reopen time since the databases were
+   last in a known state: the first line of `$KIT/REOPEN_TIMES` (`cat "$KIT/REOPEN_TIMES"`). A retry of step 9
+   adds a line; the earlier windows count too. In §4, take the first line written after the restore of §4
+   step 4: the restore discarded what earlier windows wrote.
 
    ```bash
-   T='<reopen time, as printed: YYYY-MM-DD hh:mm:ss>'
-   echo "SELECT id, username, joindate, last_login FROM acore_auth.account
+   T='<earliest reopen time, as printed: YYYY-MM-DD hh:mm:ss>'
+   echo "SELECT id, username, joindate, last_login, last_ip FROM acore_auth.account
            WHERE last_login >= '$T' OR joindate >= '$T';
          SELECT guid, account, name, creation_date, FROM_UNIXTIME(logout_time) FROM acore_characters.characters
            WHERE creation_date >= '$T' OR logout_time >= UNIX_TIMESTAMP('$T');" \
      | docker exec -i ac-database sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot -t'
    ```
 
-   The first list shows accounts that logged in or were created since the reopen, the second characters that were
-   created or logged out since. The probe account appears in the first list if its login got that far; ignore it.
-   Nothing else listed: no player got in. These two queries show who was there, not everything they changed (mail,
-   auctions, guilds, ...): for every real account listed, assume it wrote data.
+   The first list is a sample of accounts that logged in on the authserver or were created since `$T`, the second
+   of characters that were created or logged out since. The probe account appears in the first list if its
+   login got that far; ignore it.
+
+   - **A real account or character is listed:** a player got in. Assume it wrote data: the lists show who was
+     there, not what they changed (mail, auctions, guilds, ...).
+   - **Nothing else is listed: inconclusive.** It does not show that no player got in. What the queries miss:
+     - `last_login` is written only by a full login on the authserver (`LOGIN_UPD_LOGONPROOF`). The world server
+       accepts the session key that an earlier authserver login left in `acore_auth.account` and then updates
+       `last_ip` only (`WorldSocket::HandleAuthSessionCallback`, `LOGIN_UPD_LAST_IP`); the authserver's
+       reconnect path updates nothing. A player can therefore reach the world with an old `last_login`.
+     - A character that was deleted during the window has no row left for the second query to find.
+
+   What else to inspect before deciding:
+
+   - **The saved logs of the open window** (point 1):
+
+     ```bash
+     grep -E 'Login Character|Create Character|deleted character|authenticated|Authentication failed' \
+       "$KIT"/open-worldserver-*.log
+     grep -E 'authenticated|tried to login' "$KIT"/open-authserver-*.log
+     ```
+
+     With the stock logger settings these logs can confirm a login, not exclude one. The worldserver logs
+     errors only (`Logger.root=2`): a refused world login is there (`Authentication failed for account`), but
+     `Login Character`, `Create Character` and `deleted character` are info lines of `entities.player` and
+     `entities.player.character`, and a successful world authentication is a debug line of `network`. The
+     authserver logs at info level: a wrong password is there (`tried to login with invalid password`), a
+     successful authentication is a debug line of `server.authserver`. Those lines exist only if the loggers
+     were raised in the `.conf` files before the reopen (§7 explains the format).
+   - **`acore_auth.account.last_ip`** of every account (`SELECT id, username, last_login, last_ip FROM
+     acore_auth.account;`). A successful world login overwrites it with the client's address, without a time.
+     A value that differs from what you know of that account (for instance its row in the `pre-upgrade` backup)
+     means a login since then; an unchanged value means nothing. Under Docker Desktop every client has the
+     same address (§2 step 8), so this shows nothing there.
+   - **Characters that disappeared:** compare the `name` column of `acore_characters.characters` with the
+     characters you expect, or with the `pre-upgrade` backup. A missing one was deleted during the window.
+   - **After a rollback, the restore's `pre-restore` backup** (`var/backups/acore-<timestamp>-pre-restore.sql.gz`).
+     `restore.sh` takes it before it overwrites anything, so it is the complete copy of what the databases held
+     when the window ended, including everything the checks above cannot show. Keep it until every affected
+     player has been heard.
+
+   If nothing shows a player and nothing excludes one, treat the window as possibly written to: say so when you
+   announce a rollback.
 
 4. **Only now decide** between fixing forward and rolling back.
 
@@ -513,10 +625,15 @@ grounds for a database rollback: several of its causes are on the probe's side.
      a missing probe account). Correct it while closed, then repeat step 9 (§4 step 6) from the smoke line. No
      data is lost.
    - **Roll back** (§4) only for a defect of the release that cannot be corrected in place. The restore returns
-     every database to the `pre-upgrade` backup, so it **discards every write found in point 3**. `restore.sh`
-     keeps a copy of them in its `pre-restore` backup, but nothing merges them back: tell the affected players
-     before you restore. If the failure came after §4's own reopen, the old release is already running on the
-     restored data; rolling back again means repeating §4 from step 4, with the same loss.
+     every database to the `pre-upgrade` backup, so it **discards every write of the open windows**, those
+     found in point 3 and those it could not show. `restore.sh` keeps a copy of them in its `pre-restore`
+     backup, but nothing merges them back: tell the affected players before you restore. Start §4 at its
+     step 1: point 1 above left the servers running under the maintenance overlay, and `restore.sh` refuses to
+     run while `ac-worldserver` or `ac-authserver` is running.
+   - If the failure came after §4's own reopen, the old release is already running on the restored data.
+     Rolling back again also starts at **§4 step 1** (stop the servers). Steps 2 and 3 change nothing the
+     second time; step 4 restores the same `pre-upgrade` backup, with the same loss, and takes another
+     `pre-restore` backup.
 
 Notes:
 
@@ -532,8 +649,10 @@ Notes:
 
 ## 4. Rollback
 
-*(not executed by the agent when written; an earlier version was rehearsed on a staging stack on 2026-12-24, the
-procedure as now written has not been run: see H1b in §11)*
+*(not executed by the agent when written. The version in release `5444cb1` was rehearsed on 2026-12-24 on a
+staging stack under Docker Desktop on a Mac. Changed since and not run: the probe account blocks, the rollback
+image tag, the saved logs and the recovery after a failed reopen. Not rehearsed on a Linux host; branches that
+run did not take are untested. H1b in §11 is open)*
 
 **REQUIRED before the first production upgrade: rehearse this whole section on a staging stack** that holds data
 restored from a recent backup, including a character you know ("Rehearsing on staging" at the end of this
@@ -541,7 +660,7 @@ section), and again whenever the deploy tooling changes. An unrehearsed rollback
 
 Prerequisites, all produced by §3: `$PREV` (previous commit), `$KIT` (rollback kit outside the checkout), the
 `acore-<timestamp>-pre-upgrade.sql.gz` backup taken **with `--with-world`** after the servers were stopped, and
-ideally the `:pre-upgrade` images.
+ideally the rollback images of §3 step 2 (their tag is in `$KIT/ROLLBACK_TAG`).
 
 What the pre-upgrade backup covers: `acore_characters`, `acore_auth` **and `acore_world`** (`backup.sh
 --with-world`). A plain `deploy/backup.sh` (daily) has no `acore_world` and is **not** a rollback source.
@@ -557,7 +676,8 @@ Use the kit's scripts and overlay throughout: after the checkout, `deploy/` may 
 
 ```bash
 KIT=/var/tmp/morphdeck-rollback-<timestamp>          # from §3 step 5
-PREV="$(cat "$KIT/PREVIOUS_COMMIT")"
+PREV="$(cat "$KIT/PREVIOUS_COMMIT")"; IMAGE_TAG="$(cat "$KIT/IMAGE_TAG")"; ROLLBACK_TAG="$(cat "$KIT/ROLLBACK_TAG")"
+echo "previous commit $PREV, images :$ROLLBACK_TAG -> :$IMAGE_TAG"   # all three must be non-empty
 dck() { docker compose --env-file deploy/.env -f docker-compose.yml -f "$KIT/docker-compose.prod.yml" "$@"; }
 dckm() { dck -f "$KIT/docker-compose.maintenance.yml" "$@"; }   # closed to players (see §3)
 export MORPHDECK_REPO_ROOT="$PWD"                    # kit scripts act on this checkout (deploy/.env, var/backups)
@@ -568,23 +688,28 @@ export MORPHDECK_REPO_ROOT="$PWD"                    # kit scripts act on this c
 
 The realm stays closed from step 1 until the smoke test in step 6 passed: every start uses `dckm`.
 
-Coming from a check that failed **after** the reopen of §3 step 9: do "If a check fails after the reopen" (§3)
-first. This section starts only once that has closed the realm, listed the writes made while it was open, and
-ended in the decision to roll back.
+Coming from a check that failed **after** a reopen (§3 step 9, or step 6 below): do "If a check fails after the
+reopen" (§3) first. This section starts only once that has closed the realm, assessed the writes made while it
+was open, and ended in the decision to roll back. It always starts at step 1, also when it is repeated.
 
-1. Close the realm: `dck stop ac-worldserver ac-authserver` (then check the exit code as in §3 step 6). If you are
-   rolling back from a failure before the reopen in §3 step 9, the realm is already closed; stop the servers anyway
-   (the restore refuses while they run).
+1. Stop the servers: `dck stop ac-worldserver ac-authserver` (then check the exit code as in §3 step 6). Do this
+   in every case. Rolling back from a failure before the reopen in §3 step 9, or after "If a check fails after
+   the reopen", the realm is already closed, but the servers are running under the maintenance overlay, and the
+   restore in step 4 refuses while they run.
 2. Put the old images back (fast path):
 
    ```bash
    for s in db-import worldserver authserver; do
-     docker tag "acore/ac-wotlk-$s:pre-upgrade" "acore/ac-wotlk-$s:morphdeck"
+     docker tag "acore/ac-wotlk-$s:$ROLLBACK_TAG" "acore/ac-wotlk-$s:$IMAGE_TAG" || break
    done
    ```
 
+   No output means all three were tagged. The tags come from the kit, so they are those of this stack and of
+   the release in `$PREV`, not another checkout's. An error (`No such image`) means the rollback images are
+   gone: rebuild in step 3.
+
 3. Return the tree to the previous release: `git checkout "$PREV"`. `deploy/.env`, `var/backups/` and `env/dist/`
-   are untracked/ignored and survive. If you skipped step 2 (no `:pre-upgrade` images), rebuild now:
+   are untracked/ignored and survive. If step 2 failed or was skipped (no rollback images), rebuild now:
    `dck build ac-db-import ac-worldserver ac-authserver`.
 4. Restore the pre-upgrade backup — all three databases — in **rollback mode**:
 
@@ -596,7 +721,7 @@ ended in the decision to roll back.
    `acore_auth`, `acore_characters` and `acore_world` (and is complete: ends in `Dump completed`). A daily backup
    (no `acore_world`) is refused with `REFUSED (--rollback)` and nothing is changed: find the `--with-world`
    `pre-upgrade` file. Only then does it take its own `pre-restore` backup of the same databases (the copy of the
-   failed release's data, for forensics) and restore.
+   failed release's data, for forensics) and restore. Its closing hint points to step 6 for the closed start.
 5. **Set up the probe credential** now: after the restore, before the first probe. The restored `acore_auth` has
    the accounts of the `pre-upgrade` backup, so the probe account of §3 step 5 is back, with the password it had
    then.
@@ -604,9 +729,10 @@ ended in the decision to roll back.
    - Same terminal as §3, `PROBE_ACCT` and `CLIENTPROBE_PASSWORD` still set: nothing to create.
    - Password lost (new terminal, or already unset in §3 step 9): the restored account is unusable, because
      nothing can recover its password. Create a fresh account under a new name: run the first block of §3 step 5
-     (`set +x` ... `fi`), then its `mksql` line. The database is running and the servers are stopped, which is
-     fine for the `INSERT`. Skip the `login` line: the realm is closed. `$KIT/PROBE_ACCOUNTS` now lists both
-     names, the restored one and the new one; both are deleted at the end.
+     (`set +x` ... `fi`), then its second block (`PROBE_SQL=...` ... `unset PROBE_SQL`), which must print
+     `created and recorded`. The database is running and the servers are stopped, which is fine for the
+     `INSERT`. Skip the third block (`login`): the realm is closed. `$KIT/PROBE_ACCOUNTS` now lists both names,
+     the restored one and the new one; both are deleted at the end.
 
    Check before going on (prints the name, never the password):
 
@@ -624,8 +750,9 @@ ended in the decision to roll back.
    docker logs ac-db-import           # should apply nothing new: the world updates table matches $PREV
    docker logs -f ac-worldserver      # wait for World Initialized (Ctrl-C stops following)
    deploy/smoke.sh; echo "exit $?"    # the old release's smoke test: must be 0. If not: stay closed, find out why
-   echo "SELECT NOW();" | docker exec -i ac-database sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot -N'
-   # write that down: the reopen time, on the database's clock
+   echo "SELECT NOW();" |
+     docker exec -i ac-database sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot -N' |
+     tee -a "$KIT/REOPEN_TIMES"       # the reopen time, on the database's clock: one line per reopen
    dck up -d                          # reopen. Only after smoke passed
    docker port ac-authserver; docker port ac-worldserver   # now 3724/tcp and 8085/tcp
    docker logs -f ac-worldserver      # the reopen restarted it: wait for World Initialized again
@@ -633,7 +760,8 @@ ended in the decision to roll back.
    # must pass: ... character list received ... / exit 0
    ```
 
-   The probe is the kit's copy (§3 step 5), because the old release's `deploy/` may not have it.
+   The probe is the kit's copy (§3 step 5), because the old release's `deploy/` may not have it. As in §3
+   step 8, "closed" needs both `FAILED: ConnectionRefusedError` and exit 1.
 
    If a port is missing or the probe fails **after** `dck up -d`, the realm is open: follow "If a check fails
    after the reopen" (§3) with `dckm` / `dck`. Do not restore again on the strength of a probe failure.
@@ -645,7 +773,8 @@ ended in the decision to roll back.
 
    When the probe has passed, clean up as in §3 step 9: `account delete <name>` for **every** name in
    `$KIT/PROBE_ACCOUNTS` (the restore brought back an account that §3 had already deleted), then
-   `unset CLIENTPROBE_PASSWORD PROBE_ACCT`.
+   `unset CLIENTPROBE_PASSWORD PROBE_ACCT`. The rollback images and `$KIT` are removed as in §3 step 9, once
+   the rollback has settled.
 
 What a rollback loses: everything players did on the new release (characters, accounts and world data all return
 to the moment of the pre-upgrade backup). Nothing between that backup and the upgrade is lost, because the servers
@@ -662,6 +791,11 @@ volume. The compose files give the containers fixed names (`ac-database`, `ac-wo
 ports, so a staging stack cannot run next to the main realm on one host: the main realm is down for the whole
 rehearsal. Announce it, and run nothing below in the main realm's checkout.
 
+Staging's `deploy/.env` must set a `DOCKER_IMAGE_TAG` of its own (for example `staging`), different from the main
+realm's. Both stacks use the same Docker daemon: with the same tag, staging's builds would replace the images
+the main realm starts from. The rollback tag of §3 step 2 contains `DOCKER_IMAGE_TAG`, so with different tags a
+rehearsal also leaves the rollback images of a production kit alone.
+
 The rehearsal must start from data of the **old** release that came out of a backup and contains a character you
 know, so that the rollback can be seen to bring that character back.
 
@@ -675,9 +809,10 @@ know, so that the rollback can be seen to bring that character back.
   make the backup on staging itself, steps 1 to 6.
 
 1. Check out the old release in the staging checkout and deploy it (§2 steps 1 to 6).
-2. Create a seed account and a known character with the probe, over the protocol. The probe is the one of the
-   release you will install; the old release may not have it. The seed account is separate from the probe account
-   that §3 step 5 creates later, and keeps its own password in a variable that is not exported:
+2. Create a seed account with SQL (the probe's `mksql`), then a known character over the protocol (the probe's
+   `--create-character`). The probe is the one of the release you will install; the old release may not have
+   it. The seed account is separate from the probe account that §3 step 5 creates later, and keeps its own
+   password in a variable that is not exported:
 
    ```bash
    set +x
@@ -686,8 +821,20 @@ know, so that the rollback can be seen to bring that character back.
    SEED_PASSWORD="$(openssl rand -hex 16)"
    [ "${#SEED_PASSWORD}" -eq 32 ] || echo "password generation failed: stop here" >&2
    seedprobe() { CLIENTPROBE_PASSWORD="$SEED_PASSWORD" python3 "$SEED_DIR/clientprobe.py" "$@"; }
-   seedprobe mksql "$SEED_ACCT" \
-     | docker exec -i ac-database sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot'
+   SEED_SQL="$(seedprobe mksql "$SEED_ACCT")" && [ -n "$SEED_SQL" ] &&
+     printf '%s\n' "$SEED_SQL" |
+       docker exec -i ac-database sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot' &&
+     echo "seed account created: $SEED_ACCT" ||
+     { unset SEED_ACCT; echo "seed account NOT created: stop here" >&2; }
+   unset SEED_SQL
+   # expect: seed account created: SEED<digits>
+   ```
+
+   `SEED_ACCT` stays set only if the `INSERT` succeeded. If the name was taken, or `mksql` or the database
+   failed, it is unset: the account of that name is not yours, and step 8 must not delete it. Run the block
+   again for a new name. (Same control flow as the block in §3 step 5, checked the same way with stubs.)
+
+   ```bash
    seedprobe login 127.0.0.1 3724 "$SEED_ACCT" --create-character Rehearsal; echo "exit $?"
    # expect: ... character 'Rehearsal' created / character list received: 1 character(s): Rehearsal / exit 0
    ```
@@ -716,7 +863,10 @@ know, so that the rollback can be seen to bring that character back.
 
    `var/backups/` is on the host and is not touched.
 5. Deploy fresh, still the old release: `dc up -d`, wait for `World Initialized`. `ac-db-import` builds empty
-   databases; the seed account and `Rehearsal` are gone.
+   databases. Check that the seed account is gone: `seedprobe login 127.0.0.1 3724 "$SEED_ACCT"; echo "exit $?"`
+   must fail with `FAILED: ... logon challenge refused, error 4` and exit 1. That shows that the account can no
+   longer authenticate. It does not look at the character table; for that, `SELECT COUNT(*) FROM
+   acore_characters.characters;` must print 0.
 6. Restore the backup in normal mode (no `--rollback`: a plain backup has no `acore_world`, and the world database
    was just rebuilt by the same release):
 
@@ -739,9 +889,10 @@ know, so that the rollback can be seen to bring that character back.
 
    After the §4 reopen, that line is the evidence that a restored character survives upgrade and rollback.
 8. Clean up: `seedprobe login 127.0.0.1 3724 "$SEED_ACCT" --delete-character Rehearsal`, then
-   `account delete <seed account>` from the console, then `unset SEED_PASSWORD SEED_ACCT`, delete `$SEED_DIR`, and
-   the probe account cleanup of §4 step 6. Take staging down (`dc down`) and bring the main realm back up
-   (`dc up -d` in its own checkout).
+   `account delete <seed account>` from the console, with the name `echo "$SEED_ACCT"` prints (empty: step 2
+   created no account, delete nothing). Then `unset SEED_PASSWORD SEED_ACCT`, delete `$SEED_DIR`, and do the
+   probe account cleanup of §4 step 6 and the image and kit cleanup of §3 step 9. Take staging down (`dc down`)
+   and bring the main realm back up (`dc up -d` in its own checkout).
 
 ## 5. Backup and restore
 
@@ -951,76 +1102,151 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
       passed over the real protocol (WoWee headless driver; D6 not applicable, no pre-M2 characters), see
       `PLAYTEST-WOWEE-2026-12-06.md`; H1 is the visual pass.
 - [ ] **H1b** Rehearse the upgrade (§3) and rollback (§4) end to end on a staging stack. **Required** before the
-      first production upgrade. *Reopened 2026-12-24:* a first rehearsal passed (below), but the procedure was
-      changed afterwards and staging held no characters.
+      first production upgrade, and again whenever the deploy tooling changes (§4). **Open.** A run on
+      2026-12-24 completed the results listed below for the procedure as written in release `5444cb1`. It does
+      not close the item, for two reasons: its harness was loose (see "The harness"), and §3 and §4 were
+      changed after it (see "Changed after the run"). **What remains:** one run of the revised §3 and §4, with a
+      strict harness.
 
-      **What remains:** one run of §3 and §4 **exactly as now written**, with `deploy/clientprobe.py` from the
+      **What this item asks for:** one run of §3 and §4 exactly as written, with `deploy/clientprobe.py` from the
       kit, on a staging stack restored from a recent backup that contains a known character ("Rehearsing on
-      staging" in §4), with that character's restoration verified after the rollback. Tick this item when that run
-      has passed with no step changed, or after the text has been corrected to match what had to be changed and
-      the run repeated.
-
-      The run must include the maintenance sequence and its checks:
+      staging" in §4), with that character's restoration verified after the rollback. The run includes the
+      maintenance sequence and its checks:
       `dc stop ac-worldserver ac-authserver` → `deploy/backup.sh --with-world pre-upgrade` → `dcm up -d` →
       `docker port ac-authserver; docker port ac-worldserver` print nothing **and** a 3.3.5a client cannot reach
       the login screen's realm list → `deploy/smoke.sh --expect M2` → `dc up -d` → ports listed, client logs in.
       Then the rollback path: `"$KIT/restore.sh" --rollback <daily backup>` is **refused** with nothing changed,
       `"$KIT/restore.sh" --rollback <pre-upgrade backup>` restores, `dckm up -d` (ports closed), smoke, `dck up -d`.
+      The "3.3.5a client" is the headless probe, as §3 step 8 defines the check.
 
-      **Completed so far** (rehearsal of 2026-12-24) on the owner's Mac (Docker Desktop), by a script that ran §3
-      and §4 in order and stopped at the first failed check. The staging stack had its own checkout, compose
-      project, database volume and image tag. Release `d2fc655` was deployed, upgraded to `a62a181` (§3), then
-      rolled back to `d2fc655` (§4). The "3.3.5a client" was the headless client probe (an earlier draft of
-      `deploy/clientprobe.py` with the same protocol steps), connecting to 127.0.0.1; the staging realm advertised
-      `127.0.0.1:8085`. Results:
-      - Old release, open: the probe logged in (SRP6 login, realm list, world `AUTH_OK`, character list).
-      - Upgrade: worldserver exit code 0 after the stop. The `pre-upgrade` backup held all three databases
-        (79,091,358 bytes, about 79 MB). After `dcm up -d`: `docker port` empty, TCP connects to 3724 and 8085
-        refused, and the probe failed with `ConnectionRefusedError`. `ac-db-import` applied exactly one update
-        file, `2026_12_09_00_morphdeck_purrli_combat.sql`. `deploy/smoke.sh --expect M2` passed while closed. Both
-        ports were polled once a second, from the moment the stop command had returned until just before the
-        reopen, and no connect succeeded. After the reopen: both ports published and accepting, and the probe
-        logged in.
-      - Rollback: `"$KIT/restore.sh" --rollback` refused a daily backup (`REFUSED (--rollback)`, "Nothing was
-        changed"); the sampled rows and the listing of the backup directory were the same before and after. It
-        then restored the `pre-upgrade` backup, taking its own `pre-restore` backup first. After `dckm up -d`:
-        ports closed and the probe refused as above, `ac-db-import` applied 0 update files, the old release's
-        smoke test passed, and no connect succeeded in the same once-a-second polling, again started after the
-        stop command had returned. After the reopen: ports published and the probe logged in.
-      - State after the rollback, same as before the upgrade: the Purrli `creature_template` row had its old
-        values, the update file's row was gone from `acore_world.updates`, the test account made before the
-        upgrade was kept, and a marker account inserted by SQL on the new release was gone.
+      **A strict harness** for the remaining run: it captures the exit status of every command it relies on; it
+      accepts "closed" only as `FAILED: ConnectionRefusedError` together with exit 1; it compares every count it
+      reports (update files applied, characters, accounts, rows of `acore_world.updates`) with an expected
+      value and stops on a difference; it prints its completion message only if every check passed; and it uses
+      the blocks of §3 and §4 unchanged, including the rollback tag and the probe account blocks.
 
-      Deviations and limits of that rehearsal:
-      - Staging was a fresh deploy of the old release, not a restore of a backup as §4 asks. Production already
-        ran the new release, so a backup of it could not exercise the migration. The databases therefore held no
-        characters: restoring character rows was not exercised, only the account markers. §4 now says how to
-        build such a backup on staging itself.
-      - The probe steps as now written in §3 and §4 were not run: the kit copy of `deploy/clientprobe.py`, a probe
-        account named per run, `mksql` (insert only), `CLIENTPROBE_PASSWORD`, the credential step after the
-        restore, the recovery after a failed post-reopen check, and the `account delete` cleanup.
-      - Both reopens were run as `up -d --no-build`; the runbook writes `dc up -d` / `dck up -d`.
-      - The wait for the world server after each reopen tolerated a failure, so it proves nothing by itself. The
-        evidence that the reopened realm was ready is the probe's successful login.
-      - The polling covers the time after each stop command returned. The seconds while the servers were shutting
-        down are not covered by it.
-      - The main realm was stopped for the duration: the two stacks share the fixed container names, so they
-        cannot run side by side.
-      - The preflight on the Mac was `df -h .` only; there is no `/var/lib/docker` on the host there.
-      - The in-game `announce` of §3 step 6 was skipped (it needs an attached console).
-      - The kit was staged in a temporary directory, not under `/var/tmp`. Image tag `staging` stood in for
-        `morphdeck`.
-      - `deploy/smoke.sh --expect M2` was also used for the old release in §4 step 6 (it supports M2), where the
-        runbook shows plain `deploy/smoke.sh`.
-      - The probe is not the game client and does not enter the world. While closed, it was refused at the
-        authserver port, before any login.
-      - "Nothing changed" on the refused restore was checked on sampled rows and the backup directory listing,
-        not by comparing whole databases.
+      **Completed so far (run of 2026-12-24).** A script ran "Rehearsing on staging" steps 1 to 8, with §3 and
+      §4 inside step 7, in one bash process. Staging had its own checkout, compose project, database volume
+      (`wow-game-staging_ac-database`) and image tag. The old release was `d2fc655`, the new one `5444cb1`. The
+      main realm was down for the run and was started again afterwards; its `deploy/smoke.sh --expect M2`
+      passed. Every probe connected to 127.0.0.1, and the staging realm advertised `127.0.0.1:8085`. Results:
+      - Staging steps 1 to 6: `d2fc655` was deployed with §2 steps 1 and 3 to 6 (smoke `--expect M2` passed).
+        The seed account was created with SQL (`mksql` of the `5444cb1` probe, piped into the database); the
+        character `Rehearsal` was created over the protocol with the same probe. The `rehearsal-seed` backup
+        (`acore_auth` and `acore_characters`, 27,194 bytes) was made on staging itself: the "no production data
+        at the old release" branch. The mount line named staging's volume, which was removed. After the fresh
+        deploy the seed login was refused (`logon challenge refused, error 4`): the seed account could not
+        authenticate. The character table was not inspected at that point. The restore in normal mode took its
+        `pre-restore` backup first and left `acore_world` untouched; afterwards the seed login listed
+        `Rehearsal`.
+      - Upgrade (§3): the tree was clean. The probe account was created with the kit's `mksql` and logged in on the
+        open realm. The announce of §3 step 6 was typed into the staging console, and the worldserver was still
+        running after the detach. Worldserver exit code 0 after the stop. The `pre-upgrade` backup held all
+        three databases (79,092,751 bytes). After `dcm up -d`: `docker port` printed nothing and the kit's
+        probe failed with `ConnectionRefusedError`, exit 1. `ac-db-import` applied exactly one update file,
+        `2026_12_09_00_morphdeck_purrli_combat.sql`. `deploy/smoke.sh --expect M2` passed while closed. A port
+        watcher tried to connect to both ports from after the stop until just before the reopen. It logs
+        successful connects only, and its files were empty: no successful connect was recorded. The files hold
+        no count of the attempts made. After `dc up -d`: both ports published, the probe logged in (exit 0),
+        and the seed login listed `Rehearsal`. `account delete` from the console answered `Account deleted:
+        <NAME>`, and no probe account was left.
+      - Rollback (§4): worldserver exit code 0 after the stop. `"$KIT/restore.sh" --rollback` refused the daily
+        backup (`REFUSED (--rollback)`, "Nothing was changed", exit 1); the account names, the character names,
+        the row count of `acore_world.updates` and the listing of the backup directory were the same before and
+        after. It then restored the `pre-upgrade` backup in rollback mode, taking its own three-database
+        `pre-restore` backup first. Row counts after the restore: 1 character, and 2758 rows in
+        `acore_world.updates`, the count the old release had after the seed restore. Step 5 took the "password
+        lost" branch, because §3 step 9 had unset the password: a second probe account was created, and
+        `$KIT/PROBE_ACCOUNTS` listed both names. After `dckm up -d`: `docker port` printed nothing, the probe
+        was refused (exit 1), `ac-db-import` applied 0 update files, the old release's plain `deploy/smoke.sh`
+        passed, and the port watcher's files were empty again. After `dck up -d`: both ports published and the
+        probe logged in (exit 0).
+      - **The known character after the rollback:** the seed login printed `1 character(s): Rehearsal`. That
+        line was checked in the output (`tee` and `grep`); the probe's exit status was not captured for this
+        check. The restored character survived the upgrade and the rollback, and `Afterup`, created on the new
+        release, was gone. No row for the `purrli_combat` update file was left in `acore_world.updates`. The
+        Purrli `creature_template` row (entry 900001) read type 8, empty `AIName`, `flags_extra` 0; this run
+        did not record those values before the upgrade.
+      - Cleanup: both probe accounts were deleted from the console (the restore had brought the first one back).
+        `Rehearsal` was deleted over the protocol, then the seed account from the console. 0 accounts and 0
+        characters were left, staging was taken down, and `MORPHDECK_REPO_ROOT` was unset.
+
+      **The harness** of that run, and why the results above are not a pass of "exactly as written":
+      - It treated any exit 1 of the probe as "closed". The output of the run showed `ConnectionRefusedError`
+        each time; the harness did not require it.
+      - It printed some of the counts above without comparing them with an expected value.
+      - Its completion message was unconditional.
+      - The final seed check did not capture the exit status (above).
+
+      Stand-ins for interactive steps (same commands, driven by the script):
+      - `docker logs -f ac-worldserver` was replaced by polling `docker logs` for `World Initialized`, counted
+        only from the container's last start.
+      - Console input (the announce and every `account delete`) went through a pty helper that ran
+        `docker attach ac-worldserver`, typed the line, and detached with Ctrl-p Ctrl-q. It never sent EOF or
+        Ctrl-C. On this setup (Docker Desktop 29.x on macOS) `docker attach` returned exit status 1 on each
+        detach, the worldserver stayed running, the prompt was `AC>` and the reply to a delete was `Account
+        deleted: <NAME>`. Other Docker versions were not tried; §2 step 7 says to check the worldserver
+        instead of the status.
+
+      Choices the text allows:
+      - `DOCKER_IMAGE_TAG=staging` in staging's `deploy/.env`, with the tag commands of §3 step 2 and §4 step 2
+        adjusted by hand, as their notes then said. The main realm's `:morphdeck` images were not touched.
+      - §2 step 2 was skipped: it is for rootful Docker on Linux. The preflight was `df -h .` only (§3 step 1).
+
+      Additions that were not in the runbook when the run was made:
+      - A daily backup (`deploy/backup.sh`) taken after the §3 reopen. It is the file whose refusal was checked
+        at the start of §4 step 4.
+      - The character `Afterup`, created on the new release after the §3 reopen, to show that the rollback
+        removes what was written on the new release.
+      - A seed login after the wipe in staging step 5. It showed that the seed account could not authenticate.
+        That probe line has since been added to staging step 5.
+
+      Limits:
       - Everything ran on the Mac against 127.0.0.1. No check was made from another machine, and the procedure
-        was not rehearsed on a Linux host.
-      - After the last rehearsal check, the script's own teardown stopped with an error: `MORPHDECK_REPO_ROOT`
-        (§4) was still exported and pointed at the staging checkout, which had just been removed, so a smoke test
-        of another checkout failed to start. No rehearsal check was affected; §4 now says to unset the variable.
+        was not rehearsed on a Linux host (`sudo deploy/init-dirs.sh`, `df -h /var/lib/docker`).
+      - The probe is not the game client and does not enter the world (H1). While closed, it was refused at the
+        authserver port, before any login.
+      - The announcement of the main realm's downtime, which "Rehearsing on staging" asks for, was not made or
+        recorded. The only announce on record is the staging upgrade's (§3 step 6).
+      - The stop followed the announce at once, with nobody online: the five-minute wait and the saving of
+        online players at the stop were not exercised.
+      - The port watcher covers the time after each stop command returned. The seconds while the servers were
+        shutting down are not covered by it.
+      - "Nothing changed" on the refused restore was checked on the four comparisons named above, not by
+        comparing whole databases.
+      - Not exercised, because nothing failed or the branch did not apply: "If a check fails after the reopen"
+        (§3), the same-terminal branch of §4 step 5, the rebuild in §4 step 3 (no rollback images), a backup
+        copied from production with its `realmlist` fix, and an old release without `deploy/backup.sh` or
+        `deploy/smoke.sh`.
+      - An earlier attempt of this script stopped at its first build, because Docker Desktop was not running.
+
+      **Changed after the run.** Two groups:
+      - Corrections made right after the run. Wording only: the exit status of `docker attach` on detach (§2
+        step 7), and what the console shows for `announce` and `account delete` (§3 steps 6 and 9). Added
+        text: a tag note in §4 step 2 (replaced since, see below). Added command: the post-wipe probe line in
+        staging step 5. In `deploy/restore.sh`, the closing hint now names §4 step 6 instead of step 5 (in the
+        working tree; §4 step 4 quotes it).
+      - Changes after review, **none of them run against Docker**:
+        - §3 step 5 and staging step 2: a probe or seed account name is recorded only after its `INSERT`
+          succeeded; on a duplicate name nothing is recorded and the variable is unset. Control flow checked
+          in bash and zsh with stub commands.
+        - §3 steps 2, 5 and 9, §4 preamble and step 2: the rollback images are tagged
+          `pre-upgrade-<DOCKER_IMAGE_TAG>-<short commit>` instead of the shared `pre-upgrade`, and the kit
+          records both tags (`IMAGE_TAG`, `ROLLBACK_TAG`). Control flow checked the same way.
+        - §3 step 9 and §4 step 6: every reopen time is appended to `$KIT/REOPEN_TIMES`.
+        - "If a check fails after the reopen": the console logs are saved before the realm is closed again; an
+          empty query result is inconclusive; logs, `last_ip` and the `pre-restore` backup are named as
+          further evidence; a rollback always starts at §4 step 1.
+        - `deploy/clientprobe.py`: usage errors (exit 64) are detected before any connection, exit 1 always
+          means a failed network or protocol step, a truncated realm list is rejected, and
+          `--create-character` / `--delete-character` verify the final character list.
+
+      **First rehearsal** (2026-12-24, earlier; `d2fc655` → `a62a181` → `d2fc655`, same Mac): the maintenance
+      sequence, the refusal of a daily backup, the restore and both reopens passed with an earlier draft of the
+      probe. It did not close this item: staging was a fresh deploy with no characters, the probe steps of §3
+      and §4 were written afterwards, both reopens ran as `up -d --no-build`, and the announce was skipped. Its
+      teardown showed that an exported `MORPHDECK_REPO_ROOT` makes `deploy/*.sh` of another checkout act on the
+      wrong one; §4 says to unset it.
 - [ ] **H2** Choose and set real secrets (`deploy/.env`; rotate an existing volume per §2), realm name and public
       address (`realmlist`). *Decided 2026-12-06:* the secrets are generated on the production host (§2 step 1) and
       never leave it. The realm address is the host's public address. Neither is recorded in this public repository.
