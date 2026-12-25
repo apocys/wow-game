@@ -9,13 +9,15 @@ Spec: `SPEC-M3-ops-deployment.md`. Upstream provenance and core updates: `UPSTRE
 `docker` binary, and `deploy/init-dirs.sh` as a non-root user against scratch directories (its `sudo`/`chown` path
 was not run). Every other command is marked *(not executed by the agent)* per section; run it yourself the first
 time with care. Later, §3, §4 and "Rehearsing on staging" were rehearsed on a staging stack (Docker Desktop on
-a Mac): on 2026-12-24 as written in release `7b10554`, and on 2026-12-25 as written in release `203ae3c`,
-after a revision (reopen gate, closed check, staging overlay, probe credential after a restore). The last run
-of 2026-12-25 added drills against the stack: the gate failing in four ways and a retry after the correction,
-two closures that must not count as proven, and "If a check fails after the reopen" three times, each followed
-by a rollback. Every check of that run passed, and it covers every criterion of H1b, which is closed for
-release `203ae3c`. What the run showed, where its script differs from the text, and what was not exercised (a
-Linux host, among others) is recorded under H1b in §11.
+a Mac): on 2026-12-24 as written in release `7b10554`, on 2026-12-25 as written in release `203ae3c`, after a
+revision (reopen gate, closed check, staging overlay, probe credential after a restore), and the same day as
+written in release `5dc255f`. That last run has the drills against the stack: the gate failing in four ways
+and a retry after the correction, two closures that must not count as proven, and "If a check fails after the
+reopen" three times, each followed by a rollback. New in it: `engine_check` against the Mac's engine, and a
+`dck up -d` that failed after a passed gate, followed by the four steps of "Repeating the gate line" (§3
+step 9, second case). Every check of that run passed, and it covers every criterion of H1b, which is closed
+for release `5dc255f`. What the run showed, where its script differs from the text, and what was not exercised
+(a Linux host, among others) is recorded under H1b in §11.
 
 All commands run from the repository root. Define these shell functions once per terminal (bash or zsh):
 
@@ -256,16 +258,17 @@ plain `docker compose up` (dev default `password`) keeps that password until it 
 
 ## 3. Upgrade
 
-*(not executed by the agent when written. Rehearsed as written in release `203ae3c` on 2026-12-25, on a staging
+*(not executed by the agent when written. Rehearsed as written in release `5dc255f` on 2026-12-25, on a staging
 stack under Docker Desktop on a Mac: every check of the run passed, with nobody online. That run included the
 gate functions, the closed check in step 8, the record in step 7 and the gated reopen in step 9. As drills in
 step 9 it also showed the gate failing on the smoke command, on a failing timestamp query, on a timestamp query
 that succeeds but prints an HTML table, and on the append, a retry of the gate line after the correction, and
 `closed_check` rejecting a failed `docker port` and a world-only refusal. "If a check fails after the reopen"
-ran three times as a drill, once after this section's reopen. Not run against a stack: a fix forward after a
-reopen, the repeat after a failed `dc up -d` (step 9), and a query that prints nothing or two lines. Not
-rehearsed on a Linux host; branches that run did not take are untested. Record, deviations and limits: H1b in
-§11)*
+ran three times as a drill, once after this section's reopen. The repeat after a failed `up -d` (step 9,
+"Repeating the gate line", second case) ran once in that run, in §4 step 6 with `dckm` and `dck`, not with
+this section's `dcm` and `dc`. Not run against a stack: a fix forward after a reopen, and a query that prints
+nothing or two lines. Not rehearsed on a Linux host; branches that run did not take are untested. Record,
+deviations and limits: H1b in §11)*
 
 The order matters: everything slow happens while the old release still serves players; the realm is closed only
 for stop → final backup → migrate → smoke, so the final backup contains every player action of the old release.
@@ -386,7 +389,8 @@ The control flow of both functions was checked 2026-12-25 in bash and zsh with s
 `world-connect`, `login OK`, another error with exit 1, exit 64, ports listed, and a failing `docker port`; only
 the first printed `closed: proven`. `reopen_gate`: all three succeed, the smoke command fails, the query fails,
 the query prints nothing or two lines, and the append fails; the reopen stub ran in the first case only. Against
-a stack (H1b run of 2026-12-25, §11): `closed: proven` twelve times and `reopen gate passed` four times;
+a stack (H1b run for release `5dc255f`, 2026-12-25, §11): `closed: proven` thirteen times and `reopen gate
+passed` five times, once before a `dck up -d` that failed (step 9, "Repeating the gate line");
 `reopen_gate` failed on the smoke command (`false`), on the timestamp query (database paused), on a query that
 exited 0 and printed one line of HTML (a `mysql` client option file in the container) and on the append
 (read-only file), each time with no reopen and no `reopen` line; `closed_check` did not prove a closure with a
@@ -621,7 +625,7 @@ prints nothing or two lines among them.
      It must print `healthy`. Then run the gate line again (`reopen_gate deploy/smoke.sh --expect M2 && dc up -d`). The
      health check matters because `ac-db-import`, `ac-authserver` and `ac-worldserver` depend on `ac-database` with
      `condition: service_healthy` (`docker-compose.yml`): while it reports `unhealthy`, the `dc up -d` after the passed
-     gate is refused, which is the next case. *(In the H1b run of 2026-12-25 the database had been paused for the
+     gate is refused, which is the next case. *(In the H1b run for `5dc255f` (§11) the database had been paused for the
      timestamp drill; the check printed `healthy` before the retry, and the retry passed.)*
    - **The `dc up -d` after a passed gate failed.** The gate has already appended a `reopen` line, and Compose
      may have recreated the game containers before it stopped. Count that line as a window that was possibly
@@ -660,10 +664,19 @@ prints nothing or two lines among them.
 
      *(Seen 2026-12-25 in aborted H1b attempt 3: shortly after the database had been paused for a drill, `dc
      up -d` was refused after a passed gate with the error quoted above, and it left `ac-authserver` and
-     `ac-worldserver` in the state `Created`, not running. These four steps were written afterwards and
-     were not run against a stack. Their blocks carry no `#` comment. Their lines were fed 2026-12-25 to an
+     `ac-worldserver` in the state `Created`, not running. These four steps were written afterwards.
+     Their blocks carry no `#` comment. Their lines were fed 2026-12-25 to an
      interactive bash and to an interactive zsh without `interactive_comments`, with stub commands: each
-     stub received the arguments as written, and the stub `dc up -d` ran only after a passing stub gate.)*
+     stub received the arguments as written, and the stub `dc up -d` ran only after a passing stub gate.
+     Against a stack they ran once, in the H1b run for release `5dc255f` (§11), in the form of §4 step 6:
+     `dckm`, `dck` and that step's gate line. A listener on 127.0.0.1:3724 made `dck up -d` fail after a
+     passed gate, with `ports are not available: ... bind: address already in use`. Compose had started
+     `ac-worldserver` before it stopped, and `ac-authserver` was left `created`. After the listener was
+     removed, step 1 ended in `closed: proven`, the world initialized, the database reported `healthy`,
+     and the gate line passed and reopened. The `reopen` line of the failed `up` stayed in the file, and
+     the next recovery took it as its start time. No port watcher ran from the failed `up` to that
+     closure. Not run against a stack: these steps with `dcm` and `dc`, an unhealthy database as the
+     cause, and a `dcm up -d` that fails as well.)*
    Keep `$KIT`, the `pre-upgrade` backup and the rollback images until the release has run for a while. Then
    remove the images of this kit, and only then delete `$KIT` (set `KIT` again first in a new terminal):
 
@@ -720,7 +733,7 @@ grounds for a database rollback: several of its causes are on the probe's side.
 
    `env/dist/logs/Server.log` and `Errors.log` are overwritten by the start that closes the realm (§7), so the
    two saved files are the only logs of the open window. *(The two `docker logs` lines ran three times, in the
-   drills of the H1b run of 2026-12-25, once with `dcm` and twice with `dckm`: each time both files were
+   drills of the H1b run for `5dc255f` (§11), once with `dcm` and twice with `dckm`: each time both files were
    written and not empty.)*
 
 2. **Verify that it is closed:**
@@ -858,17 +871,20 @@ Notes:
 
 ## 4. Rollback
 
-*(not executed by the agent when written. Rehearsed as written in release `203ae3c` on 2026-12-25, on a staging
+*(not executed by the agent when written. Rehearsed as written in release `5dc255f` on 2026-12-25, on a staging
 stack under Docker Desktop on a Mac: every check of the run passed, with nobody online. The section ran three
 times in that run, each time from step 1 after a drill of "If a check fails after the reopen": first after the
-upgrade's reopen, then after its own reopen, twice. So the `restore` line of step 4, step 5, the closed check
-and the gated reopen of step 6 each ran three times, with the staging overlay. Step 5 took each of its
+upgrade's reopen, then after its own reopen, twice. So the `restore` line of step 4 and step 5 each ran three
+times, with the staging overlay. Step 6 completed three reopens, one in each pass. Its gate passed four times
+and the closure was proven four times: once in each pass, and once more each in the first pass, where an `up`
+failed after a passed gate and the repeat closed again, proved the closure and reopened. Step 5 took each of its
 branches once: `probe credential valid`, a fresh account from a new terminal, and a credential erased by the
-restore. Not run: the rebuild in step 3 and a failing gate in step 6 (the gate's failures were shown in §3
-step 9). The refused restore was compared on sampled values only, and so was the world database after each
-rollback.
-Not rehearsed on a Linux host; branches that run did not take are untested. Record, deviations and limits:
-H1b in §11)*
+restore. In the first pass the `dck up -d` of step 6 was made to fail after a passed gate (a listener held
+127.0.0.1:3724), and the second case of "Repeating the gate line" (§3 step 9) followed as written and
+reopened; no port watcher ran during that repeat. Not run: the rebuild in step 3 and a failing gate in step 6
+(the gate's failures were shown in §3 step 9). The refused restore was compared on sampled values only, and so
+was the world database after each rollback. Not rehearsed on a Linux host; branches that run did not take are
+untested. Record, deviations and limits: H1b in §11)*
 
 **REQUIRED before the first production upgrade: rehearse this whole section on a staging stack** that holds data
 restored from a recent backup, including a character you know ("Rehearsing on staging" at the end of this
@@ -1011,8 +1027,8 @@ was open, and ended in the decision to roll back. It always starts at step 1, al
 
    The control flow of the three blocks was checked 2026-12-25 in bash and zsh with stub commands: a list with
    an erased name, an empty account list, a failing query, a missing list; and a credential that is the
-   backup's, a different name, no password, and no `BACKUP_PROBE_ACCOUNT` file. Against a database (H1b run of
-   2026-12-25, §11) they ran three times: with the backup's credential still in the terminal (`probe
+   backup's, a different name, no password, and no `BACKUP_PROBE_ACCOUNT` file. Against a database (H1b run
+   for `5dc255f`, §11) they ran three times: with the backup's credential still in the terminal (`probe
    credential valid`), with a list that held only the restored name and no credential in the terminal, and
    with a list that held an erased name while the terminal still held its credential.
 
@@ -1143,8 +1159,12 @@ reads the version only. It does not read the gateway mode or the daemon options:
 prerequisite is not checked by this block. *(Checked 2026-12-25 in
 bash and zsh on a Mac with a stub `docker`. Status 0 with the pass line: 28.0.0, 28.1.2, 29.0.0 and 100.0.0.
 Status 1 with a message and no pass line: 27.5.1, 9.9.9, `28.0.0-rc.1`, `28.0.0+dfsg1`, `28.0`,
-`unknown`, an empty string, two lines, and a `docker version` that exits 1 after printing `28.0.0`. Not run on
-a Linux host, and nothing here tested from a second machine whether a loopback port can be reached.)*
+`unknown`, an empty string, two lines, and a `docker version` that exits 1 after printing `28.0.0`. Against a
+real engine it ran once, as written, in the H1b run for release `5dc255f` (§11): under Docker Desktop on a Mac
+it printed `engine 29.6.1: 28.0.0 or later` with status 0. The prerequisite is written for Linux and that
+engine was a Mac's, so this shows the pass case on a real `docker version` and nothing more; the failing cases
+ran with the stub only. Not run on a Linux host, and nothing here tested from a second machine whether a
+loopback port can be reached.)*
 
 Staging's `deploy/.env` must set a `DOCKER_IMAGE_TAG` of its own (for example `staging`), different from the main
 realm's. Both stacks use the same Docker daemon: with the same tag, staging's builds would replace the images
@@ -1204,9 +1224,10 @@ know, so that the rollback can be seen to bring that character back.
    2026-12-25 in bash and zsh with a stub `docker`: two loopback lines pass; a line on another address, one
    line only, no output and a failing `docker port` do not. `docker compose config` with the three files
    showed `127.0.0.1:3724` and `127.0.0.1:8085`, and no published port with the maintenance overlay added.
-   Against a stack, in the H1b run of 2026-12-25 (§11), the seven scheduled `staging_ports` checks passed
-   (three starts, four reopens). The extra worldserver restart of the world-only drill had no port check. The
-   failing cases were not run there.)*
+   Against a stack, in the H1b run for `5dc255f` (§11), the seven scheduled `staging_ports` checks passed
+   (three starts, four reopens). The extra worldserver restart of the world-only drill had no port check,
+   and neither had the `dck up -d` that failed in the listener drill after it had started `ac-worldserver`.
+   The failing cases were not run there.)*
 1. Check out the old release in the staging checkout and deploy it (§2 steps 1 to 6), with the `dc` of step 0.
    Then `staging_ports` must print `staging ports: 127.0.0.1 only`.
 2. Create a seed account with SQL (the probe's `mksql`), then a known character over the protocol (the probe's
@@ -1556,24 +1577,36 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
       `PLAYTEST-WOWEE-2026-12-06.md`; H1 is the visual pass.
 - [x] **H1b** Rehearse the upgrade (§3) and rollback (§4) end to end on a staging stack. **Required** before the
       first production upgrade, and again whenever the deploy tooling changes (§4). **Done for release
-      `203ae3c` on 2026-12-25**, on Docker Desktop on a Mac, with nobody online: one recorded run shows
-      every criterion below against the staging stack. The item opens again for any release that changes
-      `deploy/`, §3, §4 or the staging section.
+      `5dc255f` on 2026-12-25**, on Docker Desktop on a Mac, with nobody online: one recorded run shows
+      every criterion below against the staging stack, and the two steps that the record for `203ae3c`
+      left open. The item opens again for any release that changes `deploy/`. It also opens again for any
+      change to §3, §4 or the staging section that alters what the operator does or what counts as passing:
+      a command, a step, a prerequisite, an expected output or a criterion, wherever in the section it is
+      written. Only an edit that leaves both unchanged, such as a rehearsal record or a status note, does
+      not reopen it. The edits that record this run change status notes only.
 
       **Summary.** A strict scripted run took "Rehearsing on staging", §3, "If a check fails after the
-      reopen" and §4 as written in release `203ae3c`, and added drills for the failure cases that the
-      criteria below name. Every check of the script passed (106 `PASS` lines, then the completion message;
-      exit 0). The run's record follows: the criteria, what the run completed for each one, the other
-      results, every difference between the script and the text, what was not exercised, and the known
-      limits.
+      reopen" and §4 as written in release `5dc255f`, and added drills for the failure cases that the
+      criteria below name. Every check of the script passed (114 `PASS` lines, then the completion message;
+      exit 0). The run's record follows: the criteria, what the run completed for each one, the two newly
+      exercised steps, the other results, every difference between the script and the text, what was not
+      exercised, and the known limits.
 
-      **What remains.** Nothing for the criteria of release `203ae3c`. The previous record still owed one
-      drill of criterion 1: a timestamp query that succeeds and prints something other than one
-      `YYYY-MM-DD hh:mm:ss` line. This run has it against the stack, like the other gate drills: `reopen
-      gate FAILED: not one timestamp line`, no `up`, no `reopen` line, `closed: proven` (item 1 below).
-      Two things stay outside the result. The text added to §3 step 9 and to the staging section after
-      `203ae3c` (the repeat after a failed `up`, the stricter `engine_check`) was not part of the run. And
-      everything under "Not exercised by the run" is still unrehearsed.
+      **Why the item was open for `5dc255f`, and what remains.** Release `5dc255f` changed no file under
+      `deploy/`. It added text to §3 step 9 (the repeat after a failed `up`: "Repeating the gate line",
+      second case) and made the `engine_check` of the staging section stricter. Neither had run against a
+      stack. This run has both (below), and it repeats every drill of the run for `203ae3c`. Nothing
+      remains for the criteria. Two things qualify the result. In rollback pass 1 the interval from the
+      start of the listener drill to the reopen had no port watcher, and in that interval the failed `dck
+      up -d` had started `ac-worldserver` without the maintenance overlay. And everything under "Not
+      exercised by the run" is still unrehearsed.
+
+      **Where the evidence is.** The run's script, its transcript and its logs (port watchers, compose
+      output, restores, builds) are kept by the owner in a folder outside this repository. The raw logs of
+      the three runs before it, the recorded run for `203ae3c` among them, were in the Mac's temporary
+      folder, which was cleared when the Mac rebooted on 2026-12-25: they are no longer available. The
+      harness was rebuilt from the same versions for this run. This run is the evidence for `5dc255f`;
+      what is said below about earlier runs rests on the records written at the time.
 
       **The criteria.** They were committed with release `203ae3c` and are unchanged:
       1. **Gated reopen** (§3 step 9, §4 step 6, `reopen_gate`). With the smoke command failing, with the
@@ -1597,9 +1630,9 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
          same-terminal branch (`probe credential valid`) is shown once. The cleanup deletes exactly the names
          left in `$KIT/PROBE_ACCOUNTS`, each of which exists.
 
-      **Evidence per criterion (run of 2026-12-25).** All four criteria are met. All of this is against
-      the staging stack, not against stub commands. The gate drills ran in §3 step 9, between the closed
-      start of step 8 and the reopen.
+      **Evidence per criterion (run of 2026-12-25 for `5dc255f`).** All four criteria are met. All of this
+      is against the staging stack, not against stub commands. The gate drills ran in §3 step 9, between
+      the closed start of step 8 and the reopen.
       1. **Gated reopen.**
          - Smoke command failing: the gate line ran with `false` as the smoke command. It printed `reopen
            gate FAILED: smoke test exited 1. Do NOT reopen`, and the `dc up -d` after `&&` did not run.
@@ -1625,14 +1658,17 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
            as written, `reopen_gate deploy/smoke.sh --expect M2 && dc up -d`, printed `SMOKE OK (M0, M1,
            M2)` and `reopen gate passed: <time>`, and the `up` ran. `REOPEN_TIMES` then held exactly one
            `reopen` line, and `staging_ports` listed both ports.
-         - The gate passed three more times, in §4 step 6 of each rollback pass (the old release's
-           `deploy/smoke.sh`, `dck`). For all four passed gates the script required the `SMOKE OK` text,
-           the gate message and the completed `up`.
+         - The gate passed four more times, in §4 step 6 (the old release's `deploy/smoke.sh`, `dck`): once
+           at the reopen of each rollback pass, and once more in pass 1, before the `dck up -d` that the
+           listener drill made fail (below). For all five passed gates the script required the `SMOKE OK`
+           text and the gate message; for the four reopens also the completed `up`, and for the fifth a
+           failed one.
       2. **Closed check.**
-         - `closed: proven` was printed twelve times: §3 step 8, after each of the four gate failures, once
-           more after the `docker port` drill, at recovery point 2 of each of the three recoveries, and in
-           §4 step 6 of each of the three passes. Each time the output showed `docker port: status 0,
-           output ""`, `FAILED: auth-connect: ConnectionRefusedError` and `probe: exit 1`.
+         - `closed: proven` was printed thirteen times: §3 step 8, after each of the four gate failures,
+           once more after the `docker port` drill, at recovery point 2 of each of the three recoveries, in
+           §4 step 6 of each of the three passes, and after the `dckm up -d` that closed staging again in
+           the listener drill. Each time the output showed `docker port: status 0, output ""`, `FAILED:
+           auth-connect: ConnectionRefusedError` and `probe: exit 1`.
          - A failed `docker port`: `ac-authserver` was renamed while staging was closed. `closed_check`
            printed `docker port: status 1`, the same `auth-connect` refusal and exit 1, and `closure NOT
            proven: stop here`. The failed `docker port` was the only condition that differed from a proven
@@ -1646,10 +1682,11 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
          step 0 or the `dck`/`dckm` of staging step 7. `staging_ports` printed two publications on 127.0.0.1
          and `staging ports: 127.0.0.1 only` seven times, at the seven checks the procedure schedules: after
          the starts of staging steps 1, 5 and 6 (the first two before any restore) and after each of the
-         four reopens. One more start had no port check: the `dc start ac-worldserver` that ended the
-         world-only drill. Under the maintenance overlay
-         `docker port` printed nothing (item 2). At the end the main realm was started with the standard
-         definition; `docker port` listed 3724 and 8085 on all interfaces again.
+         four reopens. Two more starts had no port check: the `dc start ac-worldserver` that ended the
+         world-only drill, and the `dck up -d` that failed in the listener drill after it had started
+         `ac-worldserver` (below). Under the maintenance overlay `docker port` printed nothing (item 2).
+         At the end the main realm was started with the standard definition; `docker port` listed 3724
+         and 8085 on all interfaces again.
       4. **Probe credential across a repeated rollback.** §4 ran three times. Each pass restored the same
          `pre-upgrade` backup and printed `restore recorded in REOPEN_TIMES`; after each restore the
          reconcile left only the backup's account in `$KIT/PROBE_ACCOUNTS`.
@@ -1666,13 +1703,44 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
          - The order differs from the criterion's wording: the first restore took the `valid` branch, the
            second the fresh one and the third the erased one. All three branches ran.
          - Each of the three recoveries read `$T` from the file as it then stood (`reopen`; `reopen restore
-           reopen`; `reopen restore reopen restore reopen`). Each time `$T` was the `reopen` after the last
-           `restore`, compared with a second computation. At the end the file read `reopen restore reopen
-           restore reopen restore reopen` (compared).
+           reopen reopen`; `reopen restore reopen reopen restore reopen`). Each time `$T` was the first
+           `reopen` after the last `restore`, compared with a second computation. In the second recovery
+           that was the line of the gate whose `up` had failed, 12 s before the line of the real reopen:
+           the earlier start time that §3 step 9 describes. At the end the file read `reopen restore
+           reopen reopen restore reopen restore reopen` (compared).
          - The cleanup of §4 step 6 ran once, after pass 3. It deleted the two names left in the list from
            the console, each with the reply `Account deleted: <NAME>`; no `PROBE%` account was left
            (compared with 0).
-
+      **The two steps exercised for the first time (same run).**
+      - **`engine_check`** ran as written, after staging step 0 and before any restore, against the real
+        engine: Docker Desktop on the Mac. It printed `engine 29.6.1: 28.0.0 or later` with status 0; the
+        script required the status and the form of that line. The prerequisite is written for Linux, and
+        this was a Mac's engine: the run shows the function passing on what a real `docker version`
+        prints, and nothing about a Linux host or about who can reach a loopback port. The failing cases
+        ran with a stub `docker` only. The run restored no production backup (synthetic-seed branch).
+      - **The repeat after a failed `up`** ("Repeating the gate line", second case), in rollback pass 1 at
+        §4 step 6, so with `dckm`, `dck` and that step's gate line:
+        - Staging was closed and proven closed, `ac-db-import` had applied nothing, and the world was
+          initialized. A listener was then started on 127.0.0.1:3724 (a Python socket).
+        - The gate line `reopen_gate deploy/smoke.sh && dck up -d` printed `SMOKE OK (M0, M1, M2)` and
+          `reopen gate passed: <time>`, and `dck up -d` failed: `Error response from daemon: ports are
+          not available: exposing port TCP 127.0.0.1:3724 -> 127.0.0.1:0: listen tcp4 127.0.0.1:3724:
+          bind: address already in use`. `ac-authserver` was left in the state `created`. The gate's
+          `reopen` line stayed in `$KIT/REOPEN_TIMES` (`reopen restore reopen`, compared).
+        - Compose's output shows `ac-worldserver` started before the error. That `up` ran without the
+          maintenance overlay, so the world port was presumably published on 127.0.0.1 until step 1
+          below. The script read neither the worldserver's state nor its ports at that point. This is
+          the "possibly open" window of the text, and the reason why step 1 closes before anything else.
+        - The listener was removed (checked: nothing answered on 3724). Then the four steps as written.
+          Step 1: `dckm up -d` completed and `closed_check` printed `closed: proven`. Step 2: `World
+          Initialized` appeared in the log of the recreated worldserver. Step 3: `ac-database` reported
+          `healthy`. Step 4: the gate line printed `SMOKE OK (M0, M1, M2)` and `reopen gate passed:
+          <time>`, and `dck up -d` completed.
+        - Afterwards `staging_ports` printed `127.0.0.1 only`, the probe logged in, the seed login
+          listed `Rehearsal`, and the world baselines matched, as in the other passes.
+        - Not shown by this drill: the same steps with `dcm` and `dc` (§3 step 9); an unhealthy database
+          as the cause, which is the case seen in aborted attempt 3, so the check of step 3 had nothing
+          to wait for; and a `dckm up -d` that fails as well.
       **What this item asks for:** one run of §3 and §4 exactly as written, with `deploy/clientprobe.py` from the
       kit, on a staging stack restored from a recent backup that contains a known character ("Rehearsing on
       staging" in §4), with that character's restoration verified after the rollback. The run includes the
@@ -1695,14 +1763,14 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
       run could not show because nothing failed in it. §3, §4 and the staging section were revised for them
       on 2026-12-25 (release `203ae3c`): (1) the gated reopen, (2) the staged closed check, (3) staging on
       127.0.0.1 only, (4) the probe credential, `PROBE_ACCOUNTS` and the `restore` marker after every
-      restore. A first run of the revised procedure passed on the passing paths only, and a review of its
-      record asked for the failure cases. A second run added them, and a review of its record found one
-      of them missing: the timestamp query that succeeds with other output. The run recorded here is that
-      second run again, in full, with the missing drill added. The same review asked for the stricter
-      engine check of the staging section and for the separate steps after a failed `up` in §3 step 9;
-      both are text changes made after `203ae3c` and were not part of any run. The owner's scope for
-      closing this item: fix those four, record the review's medium findings as known limits (below), and
-      pass one strict run of the revised procedure.
+      restore. Three runs of the revised procedure followed, each answering a review of the one before:
+      the passing paths, then the failure cases, then the one drill still missing (a timestamp query that
+      succeeds with other output). The last of them closed the item for `203ae3c`. Its review also asked
+      for the stricter engine check and for separate steps after a failed `up`. Both are text of release
+      `5dc255f`, which opened the item again. The run recorded here is the `203ae3c` run again, in full,
+      against the text of `5dc255f`, with those two steps added. The owner's scope for closing this item:
+      fix the four defects, record the review's medium findings as known limits (below), and pass one
+      strict run of the revised procedure.
 
       **The run.** A script ran "Rehearsing on staging" steps 0 to 8 in one bash process on the owner's Mac
       (Docker Desktop), with nobody online. Step 7 held §3 with its drills, a recovery, and then §4 three
@@ -1711,11 +1779,11 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
       completion message. Every SQL query of the script itself goes through one helper that fails on any
       MySQL error. Staging was a fresh clone with its own `deploy/.env`, compose project, database volume
       (`wow-game-staging_ac-database`) and image tag (`staging`). The old release was `d2fc655`, the new one
-      `203ae3c`. Every probe connected to 127.0.0.1, and the staging realm advertised `127.0.0.1:8085`. For
+      `5dc255f`. Every probe connected to 127.0.0.1, and the staging realm advertised `127.0.0.1:8085`. For
       each probe and smoke result below, the script required the exit status and the quoted text together.
 
-      Five attempts were aborted on 2026-12-25, before the previous run. None of them is part of the
-      result:
+      Five attempts were aborted on 2026-12-25, before the recorded run for `203ae3c`. None of them is
+      part of any result, and their logs are gone; they stay listed because the text refers to them:
       1. the `dc up -d` of the reopen failed after a passed gate; compose output was not logged at that time;
       2. the main realm was not running, so the announce into its console failed at the first step;
       3. `dc up -d` after the passed gate refused with `dependency failed to start: container ac-database
@@ -1727,10 +1795,10 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
          the operator observed curl error 92 (an HTTP/2 stream that was not closed cleanly) at the time.
 
       Other results of the run:
-      - Staging steps 0 to 6 (synthetic-seed branch): the overlay and the probe were taken from `203ae3c`
+      - Staging steps 0 to 6 (synthetic-seed branch): the overlay and the probe were taken from `5dc255f`
         with `git show`. `d2fc655` was deployed with §2 steps 1 and 3 to 6; smoke `--expect M2` passed. The
         seed account was created with SQL and the character `Rehearsal` over the protocol (`1 character(s):
-        Rehearsal`, exit 0). `deploy/backup.sh rehearsal-seed` exited 0 (27,202 bytes). The mount line named
+        Rehearsal`, exit 0). `deploy/backup.sh rehearsal-seed` exited 0 (27,196 bytes). The mount line named
         staging's volume, which was removed. After the fresh deploy the seed login failed with `logon
         challenge refused, error 4` and exit 1, and the character count was 0. The restore in normal mode
         exited 0; afterwards the seed login listed `Rehearsal`.
@@ -1741,7 +1809,7 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
         digits>`, and the three images had the same IDs under both tags. The kit was staged, the probe
         account was created and recorded, and the kit's probe passed on the open realm. The announce was
         typed into the staging console. Worldserver exit code 0 after the stop. The step 7 block printed
-        `backup taken; probe account in it: <name>` (79,092,864 bytes; the dump's `CREATE DATABASE`
+        `backup taken; probe account in it: <name>` (79,092,781 bytes; the dump's `CREATE DATABASE`
         statements named exactly the three databases). `ac-db-import` applied exactly one update file,
         `2026_12_09_00_morphdeck_purrli_combat.sql`. After the reopen: the probe logged in (`0
         character(s): -`, exit 0), `acore_world.updates` had 2759 rows, and the seed login listed
@@ -1781,21 +1849,28 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
         `purrli_combat` count was 0 and the checksum of `creature_template` was the baseline's, each
         compared with its baseline.
       - Closed windows: four watchers ran, one from the return of each stop command (the upgrade with its
-        drills, and the three rollback passes). Each tried to connect to 3724 and 8085 on 127.0.0.1 and
-        was judged on the attempts made before its cutoff, the time that the next passed gate printed.
-        Before their cutoffs the watchers had 110 attempts (upgrade) and 128, 132 and 124 attempts
-        (rollback passes 1 to 3), and none connected. The script required at least 10 attempts and no
-        connect. The upgrade window includes all four gate drills. Not every closed interval was watched:
-        from the closure at point 1 of
-        a recovery to the stop of the next pass no watcher ran; `closed_check` proved the closure there.
+        drills, and the three rollback passes). Each tried to connect to 3724 and 8085 on 127.0.0.1 about
+        once a second and was judged on the attempts made before its cutoff. For the upgrade and for
+        rollback passes 2 and 3 the cutoff was the time that the next passed gate printed. Before their
+        cutoffs the watchers had 100 attempts (upgrade) and 106, 116 and 118 attempts (rollback passes 1
+        to 3), and none connected. The script required at least 10 attempts and no connect. The upgrade
+        window includes all four gate drills. Not every closed interval was watched:
+        - In pass 1 the watcher was stopped just before the listener started, because the listener itself
+          would have answered on 3724. Its cutoff was the time read at that moment. From there to the
+          reopen of pass 1, about 15 s by the printed times, nothing watched the ports. That interval
+          holds the failed `dck up -d`, the `ac-worldserver` it started, and the closing `dckm up -d`.
+          `closed_check` proved the closure once in it, after the `dckm up -d`.
+        - From the closure at point 1 of a recovery to the stop of the next pass no watcher ran;
+          `closed_check` proved the closure there.
       - Cleanup (staging step 8): `Rehearsal` was deleted over the protocol, then the seed account from the
         console; 0 accounts and 0 characters were left (compared). The rollback images and the kit were
         removed, staging was taken down, and `MORPHDECK_REPO_ROOT` was unset. The main realm was started
         again; its `deploy/smoke.sh --expect M2` passed.
 
-      **Differences between the script and the text of `203ae3c`.** The script's blocks were compared with
-      "Rehearsing on staging", §2 steps 1 to 6, the gate functions, §3, "If a check fails after the reopen"
-      and §4. The function bodies and the pasted blocks are the text's, except where listed here.
+      **Differences between the script and the text of `5dc255f`.** The script's blocks were compared with
+      "Rehearsing on staging" (with `engine_check`), §2 steps 1 to 6, the gate functions, §3, "Repeating
+      the gate line", "If a check fails after the reopen" and §4. The function bodies and the pasted
+      blocks are the text's, except where listed here.
 
       Stand-ins for interactive steps:
       - `docker logs -f ac-worldserver` was replaced by polling `docker logs` for `World Initialized`,
@@ -1831,12 +1906,13 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
       Changes to commands:
       - The `; echo "exit $?"` after probe and smoke commands was replaced by a wrapper that requires the
         status and a text. Other commands were followed by an assertion.
-      - Several blocks ran inside a command substitution so that their output could be checked: the step 7
-        block of §3, `closed_check`, the gate line (`reopen_gate ... && dc up -d`, kept on one line, with
-        an added `&& echo REOPENED`), the restore block of §4 step 4, the credential check of §4 step 5
-        and the queries of recovery point 3. Variables that those blocks set (`GATE_TIME`, `CLOSED_*`)
-        therefore did not reach the main shell; nothing later reads them. The reopen time for the watcher
-        was read from the gate's printed message.
+      - Several blocks ran inside a command substitution so that their output could be checked:
+        `engine_check`, the step 7 block of §3, `closed_check`, the gate line (`reopen_gate ... && dc up
+        -d`, kept on one line, with an added `&& echo REOPENED`), the restore block of §4 step 4, the
+        credential check of §4 step 5 and the queries of recovery point 3. Variables that those blocks
+        set (`ENGINE`, `GATE_TIME`, `CLOSED_*`) therefore did not reach the main shell; nothing later
+        reads them. The reopen time for the watcher was read from the gate's printed message, except in
+        pass 1 (see "Closed windows" above).
       - The gate line of the database-pause drill had no `dc up -d` (item 1 above). The other three
         failing gates ran the full line.
       - Two assignments (`CRED=valid`, `CRED=fresh`) were added inside the decision block of §4 step 5, so
@@ -1873,6 +1949,14 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
         after the §3 reopen, `dc stop ac-worldserver`, `closed_check`, `dc start ac-worldserver`, with a
         wait for `World Initialized`. `staging_ports` was not run after that restart of the worldserver:
         it is not one of the seven scheduled checks.
+      - **The listener drill** in §4 step 6 of pass 1, after the closed start: a Python process bound
+        127.0.0.1:3724 and listened, so that the `dck up -d` after the passed gate failed. It was killed
+        afterwards, and the script checked that nothing answered on 3724. The port watcher of that pass
+        was stopped before the listener started. The four steps of "Repeating the gate line" followed
+        as written, with the stand-in for `docker logs -f` in step 2. Nothing had to be diagnosed: the
+        cause was the drill's own listener.
+      - `engine_check` after staging step 0. The staging section asks for it on Linux, before a
+        production backup is restored; this run was on a Mac and restored none.
       - **The recovery drills.** Three reopens were treated as failed although their checks passed;
         recovery points 1 to 4 followed as written, and §4 ran from step 1 each time.
       - Because the §3 reopen is treated as failed, the last part of §3 step 9 was not run: the probe
@@ -1881,7 +1965,7 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
         for the same reason and ran once, after pass 3.
       - The `world-connect` check from the probe itself, with the world address `127.0.0.1:1`.
       - The character `Afterup`, created on the new release after the §3 reopen.
-      - A daily backup (`deploy/backup.sh`, 27,772 bytes) taken after the §3 reopen: the file whose
+      - A daily backup (`deploy/backup.sh`, 27,742 bytes) taken after the §3 reopen: the file whose
         refusal was checked at the start of §4 step 4 in pass 1. This item asks for that check; §4 does
         not.
       - The baselines before §3 and their comparison after the upgrade and after each rollback pass; the
@@ -1890,8 +1974,9 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
         pattern of the rollback tag; the image IDs after §3 step 2 and §4 step 2; the contents of
         `PROBE_ACCOUNTS` after each change; a second computation of the reopen time, compared with `$T`;
         the line count and the sequence of `REOPEN_TIMES`; the counts of leftover accounts and
-        characters; the port watcher and its cutoff at the gate's reopen time; the main realm's smoke
-        test and published ports at the end.
+        characters; the port watcher and its cutoff (the gate's reopen time, except in rollback pass 1,
+        where it was the time just before the listener started); the main realm's smoke test and
+        published ports at the end.
       - The announcement that the staging section asks for: `announce The realm goes down for maintenance
         in 1 minute.` was typed into the main realm's console before that realm was taken down. The
         section does not give the wording.
@@ -1901,22 +1986,24 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
         showed one malformed output only: a single line of HTML with the time inside it.
       - `reopen_gate` with no smoke command or no kit. The failing gates ran in §3 step 9 only, not in §4
         step 6; the function is the same.
-      - The repeat after a failed `dc up -d` (§3 step 9, "Repeating the gate line", second case): written
-        after the run, checked with stub commands only.
+      - "Repeating the gate line" beyond the two repeats shown: the second case with `dcm` and `dc` in §3
+        step 9, with an unhealthy database as the cause, or with a closing `up` that fails as well; and
+        the first case in §4 step 6.
+      - `engine_check` on a Linux host, and its failing cases against a real engine (stub `docker` only).
+        The gateway mode and the daemon options of the prerequisite, which the function does not read.
       - `closed_check` with `login OK` and both servers up, with exit 64, and with a listed port alone.
         The world-only drill did not separate the `world-connect` text from the listed port.
       - `staging_ports` on a non-loopback publication or a failing `docker port`; `restored, but NOT
         recorded`; `PROBE_ACCOUNTS NOT reconciled`; the "stop here" branches of the account blocks.
-      - A fix forward after a failed check **after** a reopen. The retry of the gate line ran before the
-        first reopen; every recovery drill ended in a rollback.
+      - A fix forward after a failed check **after** a reopen. Both repeats of the gate line ran before a
+        completed reopen; every recovery drill ended in a rollback.
       - The production-backup branch of the staging section: a backup copied from production, its
         `realmlist` fix, the SQL check of the known character and the volume removal at the end.
       - The rebuild in §4 step 3 (no rollback images), and an old release without `deploy/backup.sh` or
         `deploy/smoke.sh`.
       - A Linux host (`sudo deploy/init-dirs.sh`, `df -h /var/lib/docker`, the engine prerequisite of the
-        staging section and its `engine_check`, which ran with a stub `docker` only), a check from another machine, and
-        zsh. The console prompt and replies were seen under Docker Desktop on a Mac only, and so were the loopback
-        publications.
+        staging section), a check from another machine, and zsh. The console prompt and replies were
+        seen under Docker Desktop on a Mac only, and so were the loopback publications.
       - A real failure after a reopen. The drills followed the recovery on a healthy stack: no player was
         online, nothing had to be diagnosed, and the decision of point 4 was fixed in advance.
       - Online players: the wait after an announce and the saving of players at the stop.
@@ -1925,10 +2012,13 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
 
       Limits of what the run's checks show:
       - The port watcher reported no successful connect in this run, and the attempts after each cutoff
-        were not judged. The interval from a recovery's closure to the next stop had no watcher. Its ability to report
-        an open port was seen only in aborted attempt 4, which counted one successful connect after the reopen. "Closed"
-        rests on `closed_check`. The `rc=` field of its log lines is always 0 and says nothing. The seconds while the
-        servers were shutting down are not covered by it.
+        were not judged. Two kinds of interval had no watcher: from a recovery's closure to the next
+        stop, and in pass 1 from the start of the listener drill to the reopen. In the second, the
+        failed `up` had started `ac-worldserver` without the maintenance overlay; whether its port
+        answered then was not measured. The watcher's ability to report an open port was seen only in
+        aborted attempt 4, which counted one successful connect after the reopen, and whose log is
+        gone. "Closed" rests on `closed_check`. The `rc=` field of the watcher's log lines is always 0
+        and says nothing. The seconds while the servers were shutting down are not covered by it.
       - "Nothing changed" on the refused restore and the return of the world database rest on sampled
         values (listed above), not on whole-database comparisons. One update file separated the two
         releases.
@@ -1968,13 +2058,16 @@ Not doable by an agent; see `ROADMAP.md` §3 M4.
         (`pre-upgrade-<image tag>-<commit>`): removing the images of one kit removes them for the other.
       - The probe checks the length of the realm list's two trailer bytes, not their values.
 
-      **Earlier runs** (same Mac, each `d2fc655` → new release → `d2fc655`):
+      **Earlier runs** (same Mac, each `d2fc655` → new release → `d2fc655`), one sentence each, from the
+      records written at the time. The raw logs of the first three listed are no longer available (see
+      "Where the evidence is"):
+      - `203ae3c`, 2026-12-25, the recorded run for that release: every check passed (106 `PASS` lines)
+        with the four gate drills, twelve proven closures and three rollback passes, but without
+        `engine_check` and without the repeat after a failed `up`.
       - `203ae3c`, 2026-12-25, strict script with failure drills: every check passed (103 `PASS` lines),
-        but a review found one case of criterion 1 missing, the timestamp query that succeeds with other
-        output, which the run above adds.
-      - `203ae3c`, 2026-12-25, strict script without failure drills: every check passed with three passed
-        gates, four proven closures and two rollback passes, but a review asked for the failure cases and
-        the `probe credential valid` branch, which the run above adds.
+        but one case of criterion 1 was missing, the timestamp query that succeeds with other output.
+      - `203ae3c`, 2026-12-25, strict script without failure drills: every check passed on the passing
+        paths only, with three passed gates, four proven closures and two rollback passes.
       - `7b10554`, 2026-12-24, strict script: every check passed and a review confirmed the results, but
         the procedure had the four defects above, which a run without a failure could not show.
       - `7b10554`, 2026-12-24, earlier script: the sequence passed, but a query in the refused-restore
