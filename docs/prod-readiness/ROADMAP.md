@@ -149,38 +149,72 @@ Not implementable by an agent. Listed so nobody mistakes M0–M3 for "launched".
       read correctly; the speed effect and the 30 s cooldown behave; item icons render. The applicable non-visual rows
       (all but D6, which needs pre-M2 characters) already passed over the real protocol with the WoWee headless
       driver (`PLAYTEST-WOWEE-2026-12-06.md`).
-- [ ] H1b Rehearse the upgrade and the rollback end to end on a staging stack (RUNBOOK §3, §4). **Open.**
-      Completed so far, 2026-12-24, release `7b10554`: a scripted run on the owner's Mac (Docker Desktop) took
-      the procedure as written, with `deploy/clientprobe.py` from the kit, and every check of its script
-      passed; a review confirmed these results. Staging was restored from a backup holding a known character;
-      that character was listed after the upgrade and after the rollback, and a character created on the new
-      release was gone after the rollback. Also shown, each with exit status and text: the probe refused while
-      closed (`ConnectionRefusedError`, exit 1), the migration counts (1 file on upgrade, 0 on rollback), both
-      smoke tests, the refusal of a daily backup with a sampled state unchanged, a login after each reopen,
-      and the probe account and rollback tag blocks. Compared with baselines taken before the upgrade: the row
-      count of `acore_world.updates` (plus one after the upgrade, back to the baseline after the rollback),
-      the checksum of `creature_template` and the character list after the rollback. The absence of the new
-      release's update row was compared with a literal 0, not with a baseline.
-      The same review found four serious defects in the procedure, fixed in the text on 2026-12-25 and checked
-      with stub commands only (bash and zsh):
-      1. the reopen is gated: it runs only if the smoke test exited 0, the timestamp query returned one valid
-         line and the line was appended to `REOPEN_TIMES`, also on a retry;
-      2. "closed" is `FAILED: auth-connect: ConnectionRefusedError` with exit 1, together with `docker port`
-         exiting 0 with no output (`world-connect` means the authserver answered: not closed);
-      3. staging layers `deploy/docker-compose.staging.yml` in every command, so a staging stack, which may
-         hold restored production accounts, publishes its ports on 127.0.0.1 only;
-      4. after every restore, only the probe account of the `pre-upgrade` backup can still be valid;
-         `PROBE_ACCOUNTS` is reconciled with the database and each restore is marked in `REOPEN_TIMES`.
-      **Remaining:** one strict run of the revised procedure, scoped to these four fixes (RUNBOOK §11 lists
-      what it must show). Not covered by the 2026-12-24 run: a Linux host, a check from another machine,
-      online players, the recovery after a failed reopen, whole-database comparisons, the real game client
-      (H1). Medium findings of the review are recorded as known limits and not fixed (owner's decision,
-      RUNBOOK §11). Details, deviations and limits: RUNBOOK §11. Repeat whenever the deploy tooling changes.
+- [x] H1b Rehearse the upgrade and the rollback end to end on a staging stack (RUNBOOK §3, §4). **Done for
+      release `203ae3c` on 2026-12-25**; repeat whenever the deploy tooling changes. The evidence:
+      A strict scripted run on the owner's Mac (Docker Desktop, nobody online) took "Rehearsing on staging",
+      §3, §4 and "If a check fails after the reopen" as written in that release, with
+      `deploy/clientprobe.py` from the kit, and added drills for the failure cases. Every check of its
+      script passed (106 `PASS` lines, then the completion message; exit 0). Staging was restored from a backup holding
+      a known character; that character was listed after the upgrade and after each of three rollbacks, and a character
+      created on the new release was gone. Compared with baselines after each rollback: the row count of
+      `acore_world.updates` (plus one after the upgrade), the checksum of `creature_template`, the absence of the new
+      release's update row, and the character list (the list printed at recovery point 3 was not compared when it was
+      printed; the comparison came after the rollback). A daily backup was refused as a rollback source with a sampled
+      state unchanged. The run answers a review of the 2026-12-24 run (release `7b10554`, which passed), which found
+      four serious defects in the procedure, a review of a first 2026-12-25 run, which had taken the fixes on their
+      passing paths only, and a review of a second one, which lacked one drill of criterion 1. Against the
+      criteria committed with `203ae3c` (RUNBOOK §11), all four met:
+      1. gated reopen: `reopen_gate` failed on the smoke command (`false`), on the timestamp query
+         (`ac-database` paused), on a timestamp query that exited 0 but printed one line of HTML (a
+         `mysql` client option file, `[mysql]` / `html`, written in `ac-database` and removed afterwards)
+         and on the append (`REOPEN_TIMES` read-only). Each time nothing was reopened, no `reopen` line
+         was written and `closed_check` printed `closed: proven`. The retry after the correction passed
+         with `SMOKE OK`, one `reopen` line and both ports listed; the gate passed again at each of the
+         three rollbacks. The format check thus ran on output of the real client, not of a stub;
+      2. closed check: `closed: proven` twelve times, each with the `auth-connect` refusal, exit 1 and
+         `docker port` status 0 with no output; not proven with a failed `docker port` (container renamed)
+         and with a world-only refusal (worldserver stopped, authserver answering, `FAILED:
+         world-connect`);
+      3. staging on loopback: the seven scheduled `staging_ports` checks printed `127.0.0.1 only` (three
+         starts, four reopens); the extra worldserver restart of the world-only drill had no port check.
+         The main realm was published on all interfaces again afterwards. This stands for
+         Docker Desktop on a Mac. On Linux, staging needs Docker Engine 28.0.0 or later before it restores
+         a production backup: Docker documents that older releases let hosts on the same L2 segment reach
+         ports published to localhost. The runbook's `engine_check` accepts only a stable
+         `MAJOR.MINOR.PATCH` version of 28.0.0 or later (RUNBOOK, "Rehearsing on staging");
+      4. probe credential: three reopens were treated as failed (drills), the recovery's points 1 to 4
+         were followed each time, including the `last_ip` query over every account, and §4 ran from
+         step 1 three times. Step 5 took `probe credential valid` (same terminal, straight from the failed
+         §3 reopen), then a fresh account (new terminal), then dropped a credential that the restore had
+         erased. `REOPEN_TIMES` read `reopen restore reopen restore reopen restore reopen`, and each
+         recovery took the reopen after the last restore.
+      Four port watchers ran, one from each stop; they had 110, 128, 132 and 124 connection attempts
+      before their cutoffs (the next passed gate's time), and none connected. The interval from a
+      recovery's closure to the next stop was not watched; `closed_check` proved the closure there.
+      The run exposed one gap in the text, now covered in RUNBOOK §3 step 9: `up -d` is refused until
+      `ac-database` reports healthy. Step 9 gives two repeats. If only the gate's timestamp query or
+      append failed: correct the cause, check `healthy`, re-run the gate line. If the `up` after a passed
+      gate failed: a `reopen` line exists, so close again (`dcm up -d`, `closed_check`), wait for `World
+      Initialized`, check `healthy`, then re-run the gate line. The second repeat was not run against a
+      stack.
+      **Still owed for H1b:** nothing for `203ae3c`. The item opens again for any release that changes
+      `deploy/`, RUNBOOK §3, §4 or the staging section.
+      **Not exercised:** a timestamp query that prints nothing or two lines (stub commands only), a fix
+      forward after a reopen, the repeat after a failed `up`, the production-backup branch of
+      staging, the rebuild without rollback images, a Linux host, zsh, a check from another machine, online players, a
+      real failure after a reopen, whole-database comparisons, the real game client (H1). The world-only drill did not
+      separate the `world-connect` text from the listed authserver port. The review's medium findings are recorded as
+      known limits and not fixed (owner's decision). Details, deviations and limits: RUNBOOK §11.
 - [ ] H2 Choose and set real secrets (`deploy/.env`), realm name and public address (`realmlist` row). Approach
       decided 2026-12-06 (RUNBOOK §11); open until set on the host.
 - [ ] H3 Provide hosting, DNS, firewall (3724 and 8085 only), TLS-less protocol caveat acknowledged. Host decided
       2026-12-24: the owner's Mac (RUNBOOK §11). Open until the router forwards both ports and a client on the
-      home network and a client outside it have both connected.
+      home network and a client outside it have both connected. Known limit, recorded 2026-12-25: one outage
+      was observed on 2026-12-24 (Docker Desktop and the realm stopped, and stayed down until Docker
+      Desktop was started again; cause unknown). When Docker Desktop stops, the realm stays down until
+      it is started again, and no independent realm-availability alert was configured. Recommended before launch
+      (RUNBOOK §10): a scheduled check from another machine (TCP 3724 or `deploy/clientprobe.py`), Docker Desktop
+      started at login, and a way to start it again remotely. Still open.
 - [x] H4 Decide whether to graft upstream git history (SPEC-M3 §8). Requires history-changing git commands.
       Decided 2026-12-06: not now (RUNBOOK §11).
 - [x] H5 Legal/ToS decision on running a 3.3.5a realm. Out of the agent's remit entirely. Decided by the owner

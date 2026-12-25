@@ -84,7 +84,11 @@ no published port), and no client can connect. Upgrade and rollback run under it
 **Staging overlay.** `deploy/docker-compose.staging.yml`, layered after the prod file on a staging stack only,
 republishes both game ports on `127.0.0.1` (`ports: !override`). With the maintenance overlay layered after it,
 both ports are still closed. `docker compose config` shows `127.0.0.1:3724` and `127.0.0.1:8085` for prod +
-staging, and no published port for prod + staging + maintenance. Use: §5 item 4.
+staging, and no published port for prod + staging + maintenance. Use: §5 item 4. The overlay sets the publication
+address only. Who can reach a port published on 127.0.0.1 depends on the Docker installation: Docker documents
+that in releases older than 28.0.0, hosts within the same L2 segment can reach ports published to localhost
+(<https://docs.docker.com/engine/network/port-publishing/#publishing-ports>). §5 item 4 carries the resulting
+prerequisite for Linux.
 
 **Host directories.** `deploy/init-dirs.sh` (run with `sudo`, rootful Docker on Linux only) creates the bind-mount
 sources `env/dist/etc`, `env/dist/etc/modules` and `env/dist/logs` owned by the container user, and `BACKUP_DIR`
@@ -233,9 +237,12 @@ Sections, each with exact commands:
    run for a while: `docker image rm "acore/ac-wotlk-$s:$(cat "$KIT/ROLLBACK_TAG")"` for the three images, and
    only then delete `$KIT`.
    A failure **before** the reopen (db-import, `World Initialized`, the gate): do not reopen; roll back (item 4) while
-   closed, unless only the gate's timestamp or append failed, which is corrected in place. A failure **after** the
-   reopen (a port missing, the probe not exiting 0) is a different case, because players may already be writing; the
-   runbook's "If a check fails after the reopen" applies:
+   closed, unless only the gate's timestamp or append failed, which is corrected in place: check that `ac-database`
+   reports `healthy`, then run the gate line again. If the `up` after a passed gate itself failed, a `reopen` line
+   exists and the servers may not be running: close again with the maintenance overlay and prove it, wait for `World
+   Initialized`, check `healthy`, then run the gate line again (runbook step 9, "Repeating the gate line"). A failure
+   **after** the reopen (a port missing, the probe not exiting 0) is a different case, because players may already be
+   writing; the runbook's "If a check fails after the reopen" applies:
    1. save `docker logs` of the worldserver and the authserver into `$KIT` (`open-worldserver-<time>.log`,
       `open-authserver-<time>.log`), then close again with the maintenance overlay (`up -d`)
    2. verify closed, as in step 8 (`closed_check`: the `auth-connect` refusal, exit 1, both `docker port`
@@ -288,8 +295,17 @@ Sections, each with exact commands:
    new release (`git show '<new release>:deploy/docker-compose.staging.yml'`, like the probe) and, for the
    rollback, from the kit. This is set up before the first `up` and before any restore, in the synthetic-seed
    branch too. After each start that opens staging, `docker port` must list exactly two publications, both on
-   127.0.0.1. The seed character and seed account are deleted at the end only in the synthetic-seed branch; with
-   a production backup no account is deleted and staging's database volume is removed.
+   127.0.0.1. **Linux prerequisite:** before staging restores a production backup, it must run Docker Engine
+   28.0.0 or later with the default isolation of the bridge network, because older releases let hosts on the
+   same L2 segment reach ports published to localhost (source in §2). The runbook gives the check
+   (`engine_check`): it reads `docker version --format '{{.Server.Version}}'` and passes only for a stable
+   `MAJOR.MINOR.PATCH` version, digits only, of 28.0.0 or later. An older, pre-release, unreadable or
+   unrecognised version, and a failing `docker version`, return non-zero with a message. The check does not
+   read the bridge isolation, which stays part of the prerequisite. If the check fails, rehearse with the
+   synthetic seed only. The loopback checks of the rehearsals were made under Docker Desktop on a Mac and
+   stand for that setup; Linux was not rehearsed. The seed character and seed account are deleted at the end
+   only in the synthetic-seed branch; with a production backup no account is deleted and staging's database
+   volume is removed.
 5. **Backup and restore** — §4, the cron line, off-host copy advice.
 6. **Configuration** — table of every `MorphDeck.*` key, default, env name; how to disable the module at runtime
    (`MORPHDECK_ENABLE=0` then recreate the worldserver container).
@@ -305,16 +321,50 @@ Sections, each with exact commands:
     Valley of Trials; WoW protocol is unencrypted at the transport level; not load-tested.
 11. **HUMAN launch checklist** — H1–H6 from the roadmap, plus **H1b**: rehearse items 3 and 4 end to end on a
     staging stack restored from a backup that contains a known character, with the kit's probe. Required before
-    the first production upgrade and again whenever the deploy tooling changes. **Status: open.** Completed so
-    far: a scripted run on 2026-12-24 took items 3 and 4 as written in release `7b10554` (Docker Desktop on a
-    Mac, nobody online), and every check of its script passed; a review confirmed its results, which the
-    runbook's H1b entry keeps. The same review found four serious defects in the procedure. Items 3, 4 and 5.1
-    carry the fixes (2026-12-25): the gated reopen; "closed" as the `auth-connect` refusal with checked
-    `docker port` statuses; staging on 127.0.0.1 only; and the probe credential, `PROBE_ACCOUNTS` and the
-    `restore` marker after every restore. They are checked with stub commands only. **Remaining:** one strict
-    run of the revised procedure, scoped to these four fixes. The review's medium findings are recorded as
-    known limits in the runbook's H1b entry and are not fixed (owner's decision). Not run at all: the saved
-    logs and the recovery after a failed reopen.
+    the first production upgrade and again whenever the deploy tooling changes. **Status: done for release
+    `203ae3c` on 2026-12-25; every criterion is shown against the stack.** A
+    scripted run on 2026-12-24 took items 3 and 4 as written in release `7b10554` and
+    passed, but a review found four serious defects in the procedure. Items 3, 4 and 5.1 carry the fixes:
+    the gated reopen; "closed" as the `auth-connect` refusal with checked `docker port` statuses; staging on
+    127.0.0.1 only; and the probe credential, `PROBE_ACCOUNTS` and the `restore` marker after every restore.
+    A first run of 2026-12-25 took each fix on its passing path, and a review asked for the failure cases.
+    A second run showed them against the stack, except one: a timestamp query that succeeds with other output.
+    The recorded run of 2026-12-25 (Docker Desktop on a Mac, nobody online, strict script, every check
+    passed: 106 `PASS` lines, then the completion message) is the second run again with that drill added.
+    Per criterion of the runbook's H1b entry:
+    1. `reopen_gate` failed on the smoke command, on the timestamp query (database paused), on a timestamp
+       query that exited 0 and printed one line of HTML (a `mysql` client option file written in
+       `ac-database`, removed afterwards) and on the append (`REOPEN_TIMES` read-only), each leaving the
+       realm closed (`closed: proven`) with no `reopen` line; the retry after the correction passed with
+       `SMOKE OK`; four passed gates in all. The format check ran on the real client's output, not a stub's;
+    2. `closed_check` proved twelve closures, and did not prove one on a failed `docker port` or on a
+       world-only refusal (`FAILED: world-connect`);
+    3. the seven scheduled `staging_ports` checks printed `127.0.0.1 only` (three starts, four reopens); the
+       extra worldserver restart of the world-only drill had no port check; the main realm was back on all
+       interfaces at the end;
+    4. three rollbacks, each after a recovery drill (points 1 to 4, with the all-account `last_ip` query):
+       step 5 took `probe credential valid`, the fresh-account branch and the erased-credential branch once
+       each; `REOPEN_TIMES` read `reopen restore reopen restore reopen restore reopen`.
+
+    The known character and the world baselines were compared after every rollback. The character list of
+    recovery point 3 was printed during each recovery and compared with the baseline only after the rollback
+    that followed. Four port watchers ran, one from each stop: they had 110, 128, 132 and 124 attempts before
+    their cutoffs, and none connected. The interval from a recovery's closure to the next stop was not
+    watched. The run exposed
+    one gap, now in item 3: `up -d` is refused until `ac-database` reports healthy (`depends_on` with
+    `condition: service_healthy`). Item 3 therefore gives two repeats of the gate line. If only the gate's
+    timestamp query or append failed: correct the cause, check `healthy`, re-run the gate line. If the `up`
+    after a passed gate failed: a `reopen` line was written and the game containers may not be running, so
+    close again and prove it, wait for `World Initialized`, check `healthy`, then re-run the gate line (not
+    run against a stack). H1b opens again for any release that changes `deploy/`, items 3 or 4, or the staging
+    section. Not exercised: a timestamp query that prints nothing or two lines (stub commands only), a fix
+    forward after a reopen, the production-backup branch, the rebuild without rollback images, a Linux host.
+    The review's medium
+    findings are recorded as known limits in the runbook's H1b entry and are not fixed (owner's decision).
+    H3 carries one known limit of the chosen host: one outage was observed on the owner's Mac (Docker Desktop
+    and the realm stopped, and stayed down until Docker Desktop was started again; cause unknown; no
+    independent realm-availability alert was configured). The
+    runbook's known limits give the recommended checks. H3 stays open.
 
 ### 5.1 Client probe (`deploy/clientprobe.py`)
 
