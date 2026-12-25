@@ -1,0 +1,24 @@
+# Staging overlay: publish the game ports on the host's loopback only.
+#
+# REQUIRES Docker Compose >= 2.24 (`!override`). Layer it AFTER the production override, and before the
+# maintenance overlay when closing:
+#
+#   docker compose --env-file deploy/.env -f docker-compose.yml -f deploy/docker-compose.prod.yml \
+#     -f <path>/docker-compose.staging.yml up -d
+#
+# Why: a staging stack uses the same host ports as the main realm (the compose files fix them), and a staging
+# database restored from a production backup holds real players' accounts. Bound to 127.0.0.1, the staging
+# authserver and worldserver cannot be reached from the network, whatever realmlist.address says.
+# Check: `docker port ac-authserver; docker port ac-worldserver` must list 127.0.0.1 only. RUNBOOK §4 "Rehearsing
+# on staging".
+#
+# With the maintenance overlay layered after this file, `ports: !reset []` still closes both ports.
+
+services:
+  ac-authserver:
+    ports: !override
+      - 127.0.0.1:${DOCKER_AUTH_EXTERNAL_PORT:-3724}:3724
+
+  ac-worldserver:
+    ports: !override
+      - 127.0.0.1:${DOCKER_WORLD_EXTERNAL_PORT:-8085}:8085
