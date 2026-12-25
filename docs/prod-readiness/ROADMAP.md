@@ -149,19 +149,33 @@ Not implementable by an agent. Listed so nobody mistakes M0–M3 for "launched".
       read correctly; the speed effect and the 30 s cooldown behave; item icons render. The applicable non-visual rows
       (all but D6, which needs pre-M2 characters) already passed over the real protocol with the WoWee headless
       driver (`PLAYTEST-WOWEE-2026-12-06.md`).
-- [ ] H1b Rehearse the upgrade and the rollback end to end on a staging stack (RUNBOOK §3, §4). Open. Completed
-      so far, on 2026-12-24, for the procedure as written in release `5444cb1`, on the owner's Mac (Docker
-      Desktop), with `deploy/clientprobe.py` from the kit: staging was restored from a backup holding a known
-      character; that character was listed after the upgrade and after the rollback, and a character created on
-      the new release was gone after the rollback. Also shown: the refused probes while closed, the migration
-      counts (1 file on upgrade, 0 on rollback), both smoke tests, the refusal of a daily backup, and a login
-      after each reopen. Stand-ins: log following and console input were scripted. Why it stays open: the
-      harness of that run was loose (any exit 1 counted as closed, some counts printed without being checked,
-      an unconditional completion message), and §3 and §4 changed afterwards (probe account recorded only after
-      it was created, stack- and release-specific rollback image tag, recovery after a failed reopen). Remaining:
-      one run of the revised procedure with a strict harness. Not covered either way: a Linux host, a check
-      from another machine, the real game client (H1). Details and limits: RUNBOOK §11. Repeat whenever the
-      deploy tooling changes.
+- [ ] H1b Rehearse the upgrade and the rollback end to end on a staging stack (RUNBOOK §3, §4). **Open.**
+      Completed so far, 2026-12-24, release `7b10554`: a scripted run on the owner's Mac (Docker Desktop) took
+      the procedure as written, with `deploy/clientprobe.py` from the kit, and every check of its script
+      passed; a review confirmed these results. Staging was restored from a backup holding a known character;
+      that character was listed after the upgrade and after the rollback, and a character created on the new
+      release was gone after the rollback. Also shown, each with exit status and text: the probe refused while
+      closed (`ConnectionRefusedError`, exit 1), the migration counts (1 file on upgrade, 0 on rollback), both
+      smoke tests, the refusal of a daily backup with a sampled state unchanged, a login after each reopen,
+      and the probe account and rollback tag blocks. Compared with baselines taken before the upgrade: the row
+      count of `acore_world.updates` (plus one after the upgrade, back to the baseline after the rollback),
+      the checksum of `creature_template` and the character list after the rollback. The absence of the new
+      release's update row was compared with a literal 0, not with a baseline.
+      The same review found four serious defects in the procedure, fixed in the text on 2026-12-25 and checked
+      with stub commands only (bash and zsh):
+      1. the reopen is gated: it runs only if the smoke test exited 0, the timestamp query returned one valid
+         line and the line was appended to `REOPEN_TIMES`, also on a retry;
+      2. "closed" is `FAILED: auth-connect: ConnectionRefusedError` with exit 1, together with `docker port`
+         exiting 0 with no output (`world-connect` means the authserver answered: not closed);
+      3. staging layers `deploy/docker-compose.staging.yml` in every command, so a staging stack, which may
+         hold restored production accounts, publishes its ports on 127.0.0.1 only;
+      4. after every restore, only the probe account of the `pre-upgrade` backup can still be valid;
+         `PROBE_ACCOUNTS` is reconciled with the database and each restore is marked in `REOPEN_TIMES`.
+      **Remaining:** one strict run of the revised procedure, scoped to these four fixes (RUNBOOK §11 lists
+      what it must show). Not covered by the 2026-12-24 run: a Linux host, a check from another machine,
+      online players, the recovery after a failed reopen, whole-database comparisons, the real game client
+      (H1). Medium findings of the review are recorded as known limits and not fixed (owner's decision,
+      RUNBOOK §11). Details, deviations and limits: RUNBOOK §11. Repeat whenever the deploy tooling changes.
 - [ ] H2 Choose and set real secrets (`deploy/.env`), realm name and public address (`realmlist` row). Approach
       decided 2026-12-06 (RUNBOOK §11); open until set on the host.
 - [ ] H3 Provide hosting, DNS, firewall (3724 and 8085 only), TLS-less protocol caveat acknowledged. Host decided

@@ -9,12 +9,14 @@ server authentication (AUTH_OK) and the character list. It does not enter the wo
         WORLD is "realm" (default: the address the realm list advertises) or HOST:PORT to override it.
         Either way the first realm's ID is sent to the world server, which checks it.
         Exit 0 only after world AUTH_OK and a character list. Exit 1: a network or protocol step failed and is
-        printed ("ConnectionRefusedError" on the authserver port = realm closed). Exit 64: usage; HOST, PORT,
-        ACCOUNT and WORLD are checked before any connection is opened.
+        printed as "FAILED: <stage>: ..." with stage auth-connect, auth, world-connect or world. The realm is
+        closed only on "FAILED: auth-connect: ConnectionRefusedError". Exit 64: usage; HOST, PORT, ACCOUNT
+        (1-17 characters, the core's limit) and WORLD are checked before any connection is opened.
         The character names on the account are printed. --create-character first creates NAME
         (human warrior; letters only, 2-12) over the protocol, as the client's create screen does;
-        --delete-character NAME deletes one of the account's characters the same way. Both check the final
-        character list: NAME must be in it after a create and absent after a delete, or the exit is 1.
+        --delete-character NAME deletes one of the account's characters the same way (not both in one
+        call). Both check the final character list: NAME must be in it after a create and absent after a
+        delete, or the exit is 1.
     CLIENTPROBE_PASSWORD=... deploy/clientprobe.py mksql ACCOUNT
         Prints one INSERT that creates ACCOUNT (level 0) with that password, for a staging or test stack.
         ACCOUNT must be 3-16 characters A-Z, 0-9 or _. The INSERT fails if the account already exists;
@@ -38,7 +40,7 @@ SERVER_ENCRYPTION_KEY = bytes.fromhex("CC98AE04E897EACA12DDC09342915357")  # src
 SERVER_DECRYPTION_KEY = bytes.fromhex("C2B3723CC6AED9B5343C53EE2F4367CE")
 REALM_FLAG_SPECIFYBUILD = 0x04
 ACCOUNT_RE = re.compile(r"[A-Z0-9_]{3,16}")
-LOGIN_ACCOUNT_RE = re.compile(r"[A-Za-z0-9_]{1,32}")  # acore_auth.account.username is varchar(32)
+LOGIN_ACCOUNT_RE = re.compile(r"[A-Za-z0-9_]{1,17}")  # MAX_ACCOUNT_STR = 17 (AccountMgr.h)
 PORT_RE = re.compile(r"[0-9]{1,5}")
 SMSG_AUTH_CHALLENGE, CMSG_AUTH_SESSION, SMSG_AUTH_RESPONSE = 0x1EC, 0x1ED, 0x1EE
 CMSG_CHAR_ENUM, SMSG_CHAR_ENUM, AUTH_OK = 0x037, 0x03B, 0x0C
@@ -78,6 +80,21 @@ def sha1_interleave(s):
     return bytes(v for pair in zip(even, odd) for v in pair)
 
 
+class StageError(RuntimeError):
+    """A failure tagged with the step it happened in: auth-connect, auth, world-connect or world."""
+
+    def __init__(self, stage, error):
+        super().__init__(f"{type(error).__name__}: {error}")
+        self.stage = stage
+
+
+def connect(stage, host, port):
+    try:
+        return socket.create_connection((host.strip("[]"), int(port)), timeout=10)  # [v6] -> v6
+    except OSError as e:
+        raise StageError(stage, e) from e
+
+
 def recv_exact(sock, n):
     data = b""
     while len(data) < n:
@@ -111,7 +128,7 @@ class Arc4Drop1024:
 def auth_login(host, port, user, password):
     """Returns (session key, list of (realm id, realm name, advertised address))."""
     name = user.upper().encode()
-    sock = socket.create_connection((host, int(port)), timeout=10)
+    sock = connect("auth-connect", host, port)
     body = (b"WoW\0" + bytes([3, 3, 5]) + struct.pack("<H", BUILD) + b"68x\0" + b"niW\0" + b"SUne"
             + struct.pack("<I", 0) + bytes(4) + bytes([len(name)]) + name)
     sock.sendall(bytes([0, 8]) + struct.pack("<H", len(body)) + body)
@@ -188,7 +205,7 @@ def parse_char_enum(data):
 def world_login(address, realm_id, user, key, create=None, delete=None):
     """Authenticates on the world server; optionally creates or deletes one character; returns the names."""
     host, port = address.rsplit(":", 1)
-    sock = socket.create_connection((host, int(port)), timeout=10)
+    sock = connect("world-connect", host, port)
     size = struct.unpack(">H", recv_exact(sock, 2))[0]
     opcode = struct.unpack("<H", recv_exact(sock, 2))[0]
     payload = recv_exact(sock, size - 2)
@@ -285,6 +302,9 @@ def main(argv):
                 print(f"{flag}: NAME must be 2-12 letters", file=sys.stderr)
                 return 64
     create, delete = opts.get("--create-character"), opts.get("--delete-character")
+    if create and delete:
+        print("--create-character and --delete-character cannot be combined", file=sys.stderr)
+        return 64
     def valid_port(text):
         return bool(PORT_RE.fullmatch(text)) and 1 <= int(text) <= 65535
 
@@ -298,17 +318,19 @@ def main(argv):
     host, port_text, user = argv[1], argv[2], argv[3]
     world = argv[4] if len(argv) == 5 else "realm"
     # Local arguments are checked before any connection, so exit 1 always means a network or protocol step failed.
-    if not re.fullmatch(r"[A-Za-z0-9.:\[\]-]{1,253}", host):
+    if not (re.fullmatch(r"[A-Za-z0-9.-]{1,253}", host) or re.fullmatch(r"\[?[0-9A-Fa-f:]{2,39}\]?", host)
+            and host.count("[") == host.count("]") and (host.startswith("[") == host.endswith("]"))):
         return usage(f"bad HOST {host!r}")
     if not valid_port(port_text):
         return usage(f"PORT must be 1-65535 in ASCII digits, got {port_text!r}")
     if not LOGIN_ACCOUNT_RE.fullmatch(user):
-        return usage("ACCOUNT must be 1-32 characters A-Z, a-z, 0-9 or _")
+        return usage("ACCOUNT must be 1-17 characters A-Z, a-z, 0-9 or _")
     if world != "realm":
         whost, _, wport = world.rpartition(":")
         if not re.fullmatch(r"[A-Za-z0-9.-]{1,253}", whost) or not valid_port(wport):
             return usage(f"WORLD must be 'realm' or HOST:PORT, got {world!r}")
     port = int(port_text)
+    stage = "auth"
     try:
         key, realms = auth_login(host, port, user, password)
         print("login OK")
@@ -321,6 +343,7 @@ def main(argv):
         ahost, _, aport = address.rpartition(":")
         if not ahost or not (PORT_RE.fullmatch(aport) and 1 <= int(aport) <= 65535):
             raise RuntimeError(f"bad world address {address!r}")  # server-advertised: a protocol failure
+        stage = "world"
         names = world_login(address, realm_id, user, key, create, delete)
         print(f"character list received: {len(names)} character(s): {', '.join(names) or '-'}")
         lowered = [n.lower() for n in names]
@@ -328,8 +351,11 @@ def main(argv):
             raise RuntimeError(f"'{create}' is not in the character list after the create")
         if delete and delete.lower() in lowered:
             raise RuntimeError(f"'{delete}' is still in the character list after the delete")
+    except StageError as e:
+        print(f"FAILED: {e.stage}: {e}")
+        return 1
     except (OSError, RuntimeError, ValueError, IndexError, struct.error) as e:
-        print(f"FAILED: {type(e).__name__}: {e}")
+        print(f"FAILED: {stage}: {type(e).__name__}: {e}")
         return 1
     return 0
 
